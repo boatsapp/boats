@@ -931,7 +931,13 @@ body.kbopen .scrim:not(.botscrim):not(.fullscrim){align-items:flex-start;top:var
 /* v169 popups: gray liquid glass everywhere, optional X */
 :root[data-theme="dark"] .askbox{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045)),rgba(28,28,27,.62)!important;backdrop-filter:blur(40px) saturate(1.8)!important;-webkit-backdrop-filter:blur(40px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 30px 80px rgba(0,0,0,.5)!important}.askbox{position:relative}.askx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.12)}:root[data-theme="dark"] .askscrim{background:rgba(10,10,9,.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important}
 /* v169 today header + room under Start workout */
-.todayhead{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.todayhead .h1{font-size:clamp(22px,6.4vw,30px)}.card.streak.mini{padding:9px 11px!important;gap:9px;text-align:left;width:100%;min-width:0;border-radius:16px}.card.streak.mini .flame{width:30px;height:30px;flex:none}.card.streak.mini .h2{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.streak.mini .small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.screen.hasbegin{padding-bottom:calc(var(--tab-h) + 112px + env(safe-area-inset-bottom,0px))!important}
+.todayhead{display:flex;gap:12px;align-items:center;justify-content:space-between}.todayhead>.stack{flex:1}
+.flamebtn{position:relative;width:44px;height:48px;display:grid;place-items:center;flex:none;background:none;border:0;padding:0}
+.flamebtn svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;fill:#FF6A2E;filter:drop-shadow(0 0 8px rgba(255,106,46,.75)) drop-shadow(0 0 18px rgba(255,80,30,.4));animation:flameglow 2.4s ease-in-out infinite}
+.flamebtn b{position:relative;top:7px;font-size:15px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(120,30,0,.5)}
+.flamebtn.quiet svg{fill:#5a5955;filter:none;animation:none}.flamebtn.quiet b{color:#e9e8e3;text-shadow:none}
+.flamebtn.risk svg{fill:#E5484D;filter:drop-shadow(0 0 8px rgba(229,72,77,.8))}
+@keyframes flameglow{50%{filter:drop-shadow(0 0 12px rgba(255,106,46,.95)) drop-shadow(0 0 26px rgba(255,80,30,.55))}}.todayhead .h1{font-size:clamp(22px,6.4vw,30px)}.card.streak.mini{padding:9px 11px!important;gap:9px;text-align:left;width:100%;min-width:0;border-radius:16px}.card.streak.mini .flame{width:30px;height:30px;flex:none}.card.streak.mini .h2{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.streak.mini .small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.screen.hasbegin{padding-bottom:calc(var(--tab-h) + 112px + env(safe-area-inset-bottom,0px))!important}
 /* v168 Workout complete: gray liquid glass */
 .done-wrap{background:rgba(14,14,13,.38)!important;backdrop-filter:blur(22px) saturate(1.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important}.done-glow{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 34%,transparent 62%)!important}.done-card{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))!important;backdrop-filter:blur(40px) saturate(1.8)!important;-webkit-backdrop-filter:blur(40px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:30px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.45)!important}.done-card .stat{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:16px!important}.done-badge{background:rgba(255,255,255,.14)!important;color:#F4F3EF!important;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 10px rgba(255,255,255,.06)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.done-card .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
 .equip button.eqt{min-height:38px!important;padding:6px 6px!important;font-size:12px!important;align-self:center;justify-content:center}
@@ -1006,6 +1012,44 @@ body.kbopen .scrim:not(.botscrim):not(.fullscrim){align-items:flex-start;top:var
   .pwave svg{animation-name:wave!important;animation-duration:1.4s!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}
   .bootmark,.shinymark{animation-name:shine!important;animation-duration:2.6s!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}}
 </style>
+<style id="glasslight">
+/* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
+:root[data-theme="light"]{ --bg:#F2F2F0; --surface:#FFFFFF; --surface-2:#ECECE9; --line:#E2E2DE; --fg:#111110; --muted:#6B6B66; --faint:#A3A29C;
+  --accent:#1A72A6; --accent-soft:#E3F0F8; --streak:#E0521C; --streak-soft:#FDE9E0; --good:#1E9E55; --good-soft:#E2F3E9; --bad:#D2452E; color-scheme:light;
+  --g-fill:rgba(255,255,255,.92); --g-fill2:rgba(255,255,255,.66); --g-edge:rgba(0,0,0,.06); --g-hi:#fff; --g-pane:rgba(250,250,248,.9); --gl:rgba(255,255,255,.72); --gl-edge:rgba(0,0,0,.07); --gl-hi:#fff; }
+:root[data-theme="light"] body{background:transparent}
+:root[data-theme="light"] body::before{content:"";position:fixed;inset:-80px 0;z-index:-1;pointer-events:none;background:radial-gradient(120% 45% at 50% 0%,#FAFAF9 0%,#F2F2F0 55%,#ECECE9 100%)}
+:root[data-theme="light"] .igpost{background:transparent!important;border:0!important;box-shadow:none!important}
+:where(:root[data-theme="light"]) .card{background:linear-gradient(180deg,var(--g-fill),var(--g-fill2));border-color:var(--g-edge);box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(20,20,18,.06)}
+:where(:root[data-theme="light"]) .input{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.07);box-shadow:none}
+:where(:root[data-theme="light"]) .input:focus{border-color:rgba(0,0,0,.22);background:#fff}
+:where(:root[data-theme="light"]) .seg{background:rgba(0,0,0,.045);border:1px solid rgba(0,0,0,.05)}
+:where(:root[data-theme="light"]) .seg button.on{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.1),inset 0 1px 0 #fff}
+:where(:root[data-theme="light"]) .chip{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.07)}
+:where(:root[data-theme="light"]) .btn:not(.primary):not(.danger):not(.ghost){background:rgba(0,0,0,.045);border-color:rgba(0,0,0,.07);box-shadow:none}
+:where(:root[data-theme="light"]) .btn.primary{box-shadow:0 6px 18px rgba(17,17,16,.18)}
+:where(:root[data-theme="light"]) .stepper button{background:rgba(0,0,0,.05)}
+:root[data-theme="light"] .finstats>div{background:linear-gradient(180deg,var(--g-fill),var(--g-fill2));border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 #fff}
+:root[data-theme="light"] .tabbar nav{background:var(--gl)!important;backdrop-filter:blur(24px) saturate(1.8)!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important;border:1px solid var(--gl-edge)!important;box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(20,20,18,.12)!important}
+:root[data-theme="light"] .sheet{background:var(--g-pane);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 30px 70px rgba(20,20,18,.18)}
+:root[data-theme="light"] .sheet.full{background:#F2F2F0!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none}
+:root[data-theme="light"] .askbox{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.76))!important;backdrop-filter:blur(40px) saturate(1.8)!important;-webkit-backdrop-filter:blur(40px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:28px!important;box-shadow:inset 0 1px 0 #fff,0 30px 70px rgba(20,20,18,.2)!important}
+:root[data-theme="light"] .askx{background:rgba(0,0,0,.05)!important;border-color:rgba(0,0,0,.06)!important}
+:root[data-theme="light"] .askscrim,:root[data-theme="light"] .scrim{background:rgba(236,236,233,.45)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}
+:root[data-theme="light"] .notebar,:root[data-theme="light"] .toast,:root[data-theme="light"] #undobar{background:rgba(255,255,255,.86)!important;color:var(--fg)!important;backdrop-filter:blur(26px) saturate(1.8)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8)!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(20,20,18,.14)!important}
+:root[data-theme="light"] .toast .tico{background:var(--fg);color:#fff}
+:root[data-theme="light"] body.feedscrolled .fhead3{background:linear-gradient(180deg,rgba(242,242,240,.9) 0%,rgba(242,242,240,.6) 70%,rgba(242,242,240,0) 100%)!important}
+:root[data-theme="light"] .done-wrap{background:rgba(236,236,233,.4)!important}
+:root[data-theme="light"] .done-glow{background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.7) 0%,transparent 60%)!important}
+:root[data-theme="light"] .done-card{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.74))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff,0 30px 80px rgba(20,20,18,.2)!important}
+:root[data-theme="light"] .done-card .stat{background:rgba(0,0,0,.04)!important;border:1px solid rgba(0,0,0,.05)!important}
+:root[data-theme="light"] .done-badge{background:#fff!important;color:var(--fg)!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:inset 0 1px 0 #fff,0 0 0 8px rgba(0,0,0,.03)!important}
+:root[data-theme="light"] .done-card .btn.ghost{background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.06)}
+:root[data-theme="light"] .beginbar .btn{box-shadow:0 8px 24px rgba(17,17,16,.28)!important;animation:none}
+:root[data-theme="light"] .wnbox .wnic{background:#fff!important;border:1px solid rgba(0,0,0,.07)!important;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.06)!important}
+:root[data-theme="light"] .flamebtn.quiet svg{fill:#CFCEC8}:root[data-theme="light"] .flamebtn.quiet b{color:#55554F}
+:root[data-theme="light"] .fgold{color:#B8892B}
+</style>
 <style id="glass">
 /* Liquid glass on gray (dark theme) */
 :root[data-theme="dark"]{ --bg:#0E0E0D; --surface:#1A1A19; --surface-2:#242423; --line:#2B2B29; --gl:rgba(22,22,21,.62); --gl-edge:rgba(255,255,255,.12); --gl-hi:rgba(255,255,255,.14);
@@ -1075,7 +1119,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v170';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v171';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1616,7 +1660,7 @@ function whatsNew(force){ const w=WHATS_NEW; if(!w||!Pf||!Pf.onboarded) return; 
 function undoToast(msg,act){ document.getElementById('undobar')?.remove(); const el=document.createElement('div'); el.id='undobar'; el.innerHTML=`<span>${esc(msg)}</span><button data-a="${act}">Undo</button>`; document.body.appendChild(el); clearTimeout(undoToast.t); undoToast.t=setTimeout(()=>el.remove(),4500); }
 function askConfirm(title,sub,yes,fn,no){ ASKFN=fn; askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="alertdialog" aria-label="${esc(title)}"><b>${esc(title)}</b>${sub?`<span class="muted small">${esc(sub)}</span>`:''}<div class="askbtns"><button class="btn" data-a="ask-no">${esc(no||'Cancel')}</button><button class="btn ${askConfirm.safe?'primary':'danger'}" data-a="ask-yes">${esc(yes)}</button></div></div></div>`; }
 let rootTheme = document.documentElement.getAttribute('data-theme');
-function applyTheme(){ const r=document.documentElement; if(Pf.theme!=='light') Pf.theme='dark'; if(Pf.theme==='system'){ if(rootTheme) r.setAttribute('data-theme',rootTheme); else r.removeAttribute('data-theme'); } else r.setAttribute('data-theme',Pf.theme); try{ const col=Pf.theme==='light'?'#F5F4F0':'#151514'; document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.setAttribute('content',col); m.removeAttribute('media'); }); }catch(e){} }
+function applyTheme(){ const r=document.documentElement; if(Pf.theme!=='light') Pf.theme='dark'; if(Pf.theme==='system'){ if(rootTheme) r.setAttribute('data-theme',rootTheme); else r.removeAttribute('data-theme'); } else r.setAttribute('data-theme',Pf.theme); try{ localStorage.setItem('boatsTheme',Pf.theme); }catch(e){} try{ const col=Pf.theme==='light'?'#F2F2F0':'#151514'; document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.setAttribute('content',col); m.removeAttribute('media'); }); }catch(e){} }
 
 const TOAST_SHOW=/Enter a |microphone|recording|voice note|Max |can't|cannot|could not|couldn|first|limit|Pick |needs|failed|broke|No |not in|isn't|Add a|Give |Paste|Long-press|minimum|Something/i;
 function popCue(){ if(!Pf||!Pf.sound) return; const c=ac(); if(!c) return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(980,t+.07); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.13,t+.01); g.gain.exponentialRampToValueAtTime(0.0001,t+.14); o.connect(g).connect(c.destination); o.start(t); o.stop(t+.16); }
@@ -1922,7 +1966,8 @@ function vToday(){
   return `<div class="screen${a?'':' hasbegin'}">
     <div class="todayhead">
       <div class="stack" style="gap:4px;min-width:0"><span class="eyebrow">${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</span><h1 class="h1">${trainedToday&&!a?'Nice work today':'Ready to lift'}</h1></div>
-      <button class="card streak sm hot mini ${st?'':'quiet'}" data-a="ranks"><span class="flame">${ic('flame','sm')}</span><div style="flex:1;min-width:0"><div class="h2 num">${st} day streak</div><div class="muted small" ${streakGrace()&&st?'style="font-weight:700"':''}>${streakGrace()?(streakDaysLeft()===1?'Train today to keep it':'Train by tomorrow'):'Leaderboards'}</div></div></button>
+      <div class="rowx" style="gap:10px;flex:none"><button class="flamebtn ${st?'':'quiet'} ${streakGrace()&&st?'risk':''}" data-a="ranks" aria-label="${st} day streak. ${streakGrace()?'Work out soon to keep it.':'Open leaderboards'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 2.6 4.9 4.3 6.8 1.6 1.8 2.7 3.8 2.7 6.2a7 7 0 0 1-14 0c0-2.4 1-4.3 2.5-5.9.3 1.6 1.1 2.7 2.3 3.3-.4-3.9.6-7.4 2.2-10.4z"/></svg><b class="num">${st}</b></button>
+      <button data-a="tab" data-v="me" aria-label="Your profile">${avatar(Pf.username,Pf.photo,myStatusCls())}</button></div>
     </div>
     ${weekStrip()}
     <section class="card hero">
@@ -1930,9 +1975,9 @@ function vToday(){
         <div class="h1" style="font-size:28px">${esc(workoutLabel(a.day))}</div>
         <div class="muted small">${a.items.filter(it=>it.sets.every(s=>s.st)).length} of ${a.items.length} exercises done</div>
         <button class="btn primary big" data-a="resume">${ic('play','sm')}Resume workout</button>`
-      :`<div class="rowx" style="gap:10px"><div class="h1" style="font-size:28px;flex:1;min-width:0">${esc(workoutLabel(dk))}</div><button class="btn sm" style="width:auto;flex:none" data-a="pick-day">${ic('swap','sm')}Change</button></div>
+      :`<div class="rowx" style="gap:8px">${dk!==tk?`<button class="iconbtn" style="flex:none;margin-left:-6px" data-a="pick" data-v="${tk}" aria-label="Back to today's plan, ${esc(workoutLabel(tk))}">${ic('back')}</button>`:''}<div class="h1" style="font-size:28px;flex:1;min-width:0">${esc(workoutLabel(dk))}</div><button class="btn sm" style="width:auto;flex:none" data-a="pick-day">${ic('swap','sm')}Change</button></div>
         ${plan.length?'':`<div class="muted small">${type==='rest'?'Recovery day. You can still log a session.':'No exercises yet.'} <button class="link" data-a="edit-day" data-v="${dk}">Add exercises</button></div>`}
-        ${dk!==tk?`<button class="link" style="align-self:center" data-a="pick" data-v="${tk}">Back to today's plan (${esc(workoutLabel(tk))})</button>`:''}`}
+`}
     </section>
     ${nameAsk()}${sexAsk()}
     ${weighCard()}
@@ -4154,7 +4199,7 @@ function onChange(e){
     boatLoading(true,'Loading pictures…'); (async()=>{ let small=0; for(const f of files){ try{ await npAdd(await readImage(f,{max:2400,q:.92,minSide:600})); }catch(e){ small++; } } boatLoading(false); if(small) toast(small===files.length?'Those photos are too low quality. Pick ones at least 600 pixels on the short side.':'Some photos were too low quality and were skipped.'); })(); return; }
   if((t.id==='photo-in'||t.id==='cam-in') && t.files[0]){
     const f=t.files[0], target=S.photoFor||'avatar'; S.photoFor=null; t.value='';
-    boatLoading(true,'Loading picture…'); readImage(f, target==='dm'?{max:2400,q:.9}:target==='avatar'?{max:2400,q:.92,minSide:200}:{max:2400,q:.92,minSide:600}).then(url=>target==='avatar'||target==='newpost'||target==='dm'?url:loadImg(url).then(im=>npRender(im,{x:.5,y:.5,z:1},1440))).finally(()=>boatLoading(false)).then(url=>{
+    boatLoading(true,'Loading picture…'); readImage(f, target==='dm'?{max:2400,q:.9}:target==='avatar'?{max:2400,q:.92,minSide:200}:{max:2400,q:.92,minSide:600}).then(url=>target==='avatar'||target==='newpost'||target==='dm'?url:target==='active'||target==='finish'?shrinkData(url,1920,.86):loadImg(url).then(im=>npRender(im,{x:.5,y:.5,z:1},1440))).finally(()=>boatLoading(false)).then(url=>{
       if(target==='avatar'){ loadImg(url).then(im=>{ AVIMG=im; S.sheet={kind:'avcrop',x:.5,y:.5,z:1}; renderSheet(); setTimeout(avDraw,0); }); }
       else if(target==='active'){ if(Pf.active){ Pf.active.pump=url; Store.save(); render(); toast('Pump picture saved. It goes with this workout when you end it.'); } }
       else if(target==='newpost'){ if(S.np) npAdd(url); }

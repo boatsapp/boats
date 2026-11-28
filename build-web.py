@@ -34,6 +34,7 @@ head='''<!doctype html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{if(localStorage.getItem("boatsTheme")==="light"){document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content","default");document.querySelector('meta[name="theme-color"]').setAttribute("content","#F2F2F0");}}catch(e){}</script>
 <meta name="apple-mobile-web-app-title" content="BOATS Beta">
 <meta name="description" content="Because who else is going to carry them. A simple lifting tracker with friends.">
 <meta property="og:type" content="website">
