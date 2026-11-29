@@ -4,7 +4,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
     // The app owner (Data center). Kept only here, not in the public site code.
-    function isAdmin() { return signedIn() && request.auth.token.email == 'swaizyofficial@gmail.com' && request.auth.token.email_verified == true; }
+    function isAdmin() { return signedIn() && request.auth.token.email in ['swaizyofficial@gmail.com', 'boatsapplication@gmail.com'] && request.auth.token.email_verified == true; }
     function small() { return request.resource.data.j is string && request.resource.data.j.size() < 900000; }
 
     // Your own profile and workouts: only you (the app owner can read them to moderate).
