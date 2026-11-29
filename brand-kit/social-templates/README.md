@@ -1,5 +1,13 @@
 # BOATS social post templates
 
+## Owner's style preferences (follow these for every new post)
+- **Favorites:** Gold Poster (gold + black) was the pick for the 100-lifter post; Blue Deep Water is the other favorite; Gray Glass is the original reference. Start new posts from one of these three, not a new style.
+- **Look like the app:** same fonts (Inter Tight headlines, Inter body, Bebas Neue only for the poster style), the app's dark grays and glass panels, and the real gold / silver anchor badges from Founding Crew and Early Crew.
+- **Color:** gold for the hero number and key words, silver for Early Crew, blue only in Deep Water. No orange or red accents.
+- **Wording:** anchors are free. Say "claimed", "join", "grab yours". Never "sold out", "buy" or anything that sounds paid.
+- **Format:** 3-slide portrait carousel, 1080×1350, exported at 2× (2160×2700) as PNG for download.
+- **Voice:** short, thankful, a little boat humor ("carrying the boats", "all aboard"). Name the milestone in the eyebrow (e.g. "2 days in").
+
 The three primary styles for BOATS Instagram posts. Each file is a 3-slide portrait carousel
 (1080×1350, rendered at 2× to 2160×2700 for a crisp upload).
 
