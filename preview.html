@@ -1143,7 +1143,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v177';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v178';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1638,7 +1638,8 @@ const DONE_LINES=[['Nice work today.','Every set is logged.'],['You killed it.',
 function doneLine(a){ const id=String((a&&a.id)||''); let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return DONE_LINES[h%DONE_LINES.length]; }
 function maybeCelebrate(){ const a=Pf.active; if(!allLogged(a)||a.celebrated) return; a.celebrated=true; S.rest=null; Store.save(); horn(); if(Pf.flash) flashScreen(); S.sheet={kind:'done'}; setTimeout(()=>renderSheet(),60); }
 function buzz(){ try{ navigator.vibrate&&navigator.vibrate([250,120,250]); }catch(e){} }
-function flashScreen(){ const f=document.createElement('div'); f.className='flash'; document.body.appendChild(f); setTimeout(()=>{ f.remove(); requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=getComputedStyle(document.body).backgroundColor||''; requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=''; }); }); },1300); }
+function tintNudge(){ try{ const m=[...document.querySelectorAll('meta[name="theme-color"]')], c=Pf&&Pf.theme==='light'?'#F2F2F0':'#151514'; m.forEach(x=>x.setAttribute('content',c==='#151514'?'#151515':'#F2F2F1')); requestAnimationFrame(()=>m.forEach(x=>x.setAttribute('content',c))); }catch(e){} }
+function flashScreen(){ const f=document.createElement('div'); f.className='flash'; document.body.appendChild(f); setTimeout(()=>{ f.remove(); tintNudge(); requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=getComputedStyle(document.body).backgroundColor||''; requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=''; }); }); },1300); }
 function noiseBuf(c){ if(NOISE) return NOISE; const b=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NOISE=b; }
 function tone(c,f,t,dur,g,type='sine'){ const o=c.createOscillator(),v=c.createGain(); o.type=type; o.frequency.value=f; v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+0.006); v.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(v).connect(c.destination); o.start(t); o.stop(t+dur+0.05); return o; }
 function ding(){ if(!Pf.sound) return; const c=ac(); if(!c) return; const t=c.currentTime; tone(c,1318.5,t,1.3,.28); tone(c,2637,t,.5,.07); tone(c,3951,t,.25,.03); }
@@ -1836,7 +1837,9 @@ async function openCam(target){
   try{ await camStart(); }catch(e){ closeCam(); camFallback(target); } }
 async function camStart(){ camStop(); const v=document.querySelector('#camui video');
   CAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:CAM.face,width:{ideal:1920},height:{ideal:1080}}});
-  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth) v.classList.add('live'); }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
+  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth){ camFit(); v.classList.add('live'); } }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
+function camFit(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return; const W=innerWidth, H=innerHeight, k=Math.max(W/v.videoWidth,H/v.videoHeight), w=Math.ceil(v.videoWidth*k), h=Math.ceil(v.videoHeight*k); Object.assign(v.style,{width:w+'px',height:h+'px',left:Math.round((W-w)/2)+'px',top:Math.round((H-h)/2)+'px',objectFit:'fill'}); }
+window.addEventListener('resize',()=>{ if(CAM.stream) camFit(); });
 function camStop(){ if(CAM.stream){ CAM.stream.getTracks().forEach(t=>t.stop()); CAM.stream=null; } }
 function closeCam(){ camStop(); const el=document.getElementById('camui'); if(el) el.classList.remove('on'); document.body.classList.remove('camopen'); }
 function camSnap(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return;
@@ -1852,7 +1855,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden&&CAM.strea
 document.addEventListener('focusin',e=>{ const t=e.target; if(!t||!/INPUT|TEXTAREA/.test(t.tagName)||!t.closest('#sbody')) return; [120,380,700].forEach(ms=>setTimeout(()=>{ if(document.activeElement!==t) return; const r=t.getBoundingClientRect(), vv=window.visualViewport, bottom=vv?vv.offsetTop+vv.height:innerHeight; if(r.bottom>bottom-12||r.top<(vv?vv.offsetTop:0)+8) t.scrollIntoView({block:'center',behavior:ms<200?'auto':'smooth'}); },ms)); });
 // Self-repair: clear screen states that should be off (stuck scroll lock, keyboard, camera, chat) so the menu and page never get stuck
 function uiHeal(){ try{ const b=document.body, ae=document.activeElement, typing=ae&&/INPUT|TEXTAREA/.test(ae.tagName);
-  if(b.classList.contains('locked')&&!S.sheet&&!askEl.innerHTML) scrollLock(false);
+  if(b.classList.contains('locked')&&!S.sheet&&!askEl.innerHTML){ scrollLock(false); tintNudge(); }
   if(b.classList.contains('camopen')&&!document.querySelector('#camui.on')) b.classList.remove('camopen');
   if(b.classList.contains('kbopen')&&!typing){ const v=window.visualViewport; if(!v||innerHeight-v.height<150) b.classList.remove('kbopen'); }
   if(b.classList.contains('chatopen')&&S.fview!=='chat') b.classList.remove('chatopen');
@@ -3449,7 +3452,7 @@ if(window.visualViewport){ const kb=()=>{ const v=visualViewport, r=document.doc
 document.addEventListener('touchmove',e=>{ if(e.target.closest&&e.target.closest('.photoview')){ if(e.cancelable) e.preventDefault(); return; } if(!document.body.classList.contains('chatopen')) return; const c=e.target.closest&&e.target.closest('#chat'); if(!c||c.scrollHeight<=c.clientHeight+1){ if(e.cancelable) e.preventDefault(); } },{passive:false});
 // Typing in a workout: stop iPhone from shoving the page up; only scroll as much as the field needs
 document.addEventListener('focusin',e=>{ const t=e.target; if(S.route!=='session'||!t.matches||!t.matches('input,textarea')) return; const y=window.scrollY;
-  const fix=()=>{ if(document.activeElement!==t) return; window.scrollTo(0,y); const vv=window.visualViewport, r=t.getBoundingClientRect(), h=vv?vv.height+vv.offsetTop:innerHeight; if(r.bottom>h-12) window.scrollBy(0,r.bottom-h+24); };
+  const fix=()=>{ if(document.activeElement!==t) return; window.scrollTo(0,y); const vv=window.visualViewport, r=t.getBoundingClientRect(), top=vv?vv.offsetTop:0, h=vv?vv.height+vv.offsetTop:innerHeight; if(r.bottom>h-12) window.scrollBy(0,r.bottom-h+24); else if(r.top<top+70) window.scrollBy(0,r.top-top-90); };
   setTimeout(fix,60); setTimeout(fix,320); setTimeout(fix,650); });
 // Swipe left or right on a main page to move between Feed, Plan, Lift, Progress and Profile
 const TABS=['friends','plan','today','progress','me']; let TSWP=null;
