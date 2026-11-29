@@ -13,6 +13,8 @@ Things the owner asked to come back to. Check this list at the start of a new wo
   current in outline, current with a boat as one of the letters, and a heavy italic version.
 - **Icon:** the one-piece sailboat (option 1) is used everywhere now. Other favorites for later: canoe (bold canoe with a wave),
   paper boat one-piece, paper boat leaning. Options page: https://claude.ai/artifact/6t9Co2d6eTnoLAn49Bbu79
+- **Saved logo files:** `brand-kit/logos/icons/boat-original-mast.svg` (the original boat with the mast bar) and
+  `boat-one-piece-sailboat.svg` (the one-piece sailboat live since v181). Being considered: 8C refined (canoe hull, thin pole, two sails).
 - **Next:** streetwear / Depop-style look for the whole app (mockups first).
 
 ## Reminders
