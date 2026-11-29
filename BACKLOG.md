@@ -8,6 +8,13 @@ Things the owner asked to come back to. Check this list at the start of a new wo
   composer with overlay swipe, end-workout Story / Feed toggles, "What's new" popup.
   Next: add the 8 new story overlay designs from the design canvas, then polish and ship when approved.
 
+## Brand (owner's picks)
+- **Wordmark:** keep the current "BOATS" (heavy, tight Inter Tight). Alternates to keep: lowercase rounded "boats",
+  current in outline, current with a boat as one of the letters, and a heavy italic version.
+- **Icon:** the one-piece sailboat (option 1) is used everywhere now. Other favorites for later: canoe (bold canoe with a wave),
+  paper boat one-piece, paper boat leaning. Options page: https://claude.ai/artifact/6t9Co2d6eTnoLAn49Bbu79
+- **Next:** streetwear / Depop-style look for the whole app (mockups first).
+
 ## Reminders
 - **Pick the post overlays** — choose favorites from the 24 post-overlay mockups on the design canvas (Strava-style,
   white / black / none) so they can replace or join the current Weight / Time / Carried / Rowboats styles.
