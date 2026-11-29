@@ -699,6 +699,13 @@ body.barmini .fhead3{transform:translateY(-100%)}
 .ovstage.dark{background:repeating-conic-gradient(#e9e7e2 0 25%,#f7f6f3 0 50%) 0 0/22px 22px}
 .ovstage canvas{display:block;width:100%;height:100%}
 .ovstage.photo{background:#111}
+.ovstage.post{aspect-ratio:4/5}.ewphoto.post .ovstage{width:min(300px,78vw)}
+.ewview{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2);margin-bottom:-2px}.ewview button{padding:8px 0;border-radius:9px;font:700 13px var(--body);color:var(--muted)}.ewview button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.storycomp .scdots{top:calc(52px + env(safe-area-inset-top,0px));bottom:auto!important}.scname{position:absolute;left:0;right:0;top:calc(26px + env(safe-area-inset-top,0px));text-align:center;color:#fff;font:800 13px var(--body);text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:3;pointer-events:none}
+.svsum{position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;max-width:calc(100% - 28px);padding:8px 12px;border-radius:999px;color:#fff;font:700 12.5px var(--body);background:rgba(20,20,20,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);z-index:4}
+.svsum b{font-weight:800}.svsum.own{bottom:calc(62px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 150px)}.svaddfeed{position:absolute;right:14px;bottom:calc(60px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;color:#111;background:#fff;font:800 13px var(--body);z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.warch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.warch img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.wkshared{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wkshared .tag{display:inline-flex;align-items:center;gap:4px}.wkarch{display:flex;gap:6px;overflow-x:auto}.wkarch button{flex:none;width:54px;height:96px;border-radius:10px;overflow:hidden;background:var(--surface-2)}.wkarch img{width:100%;height:100%;object-fit:cover}
 .livebar{pointer-events:auto;position:absolute;left:0;right:0;margin:0 auto;width:calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));max-width:400px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:16px;background:var(--fg);color:var(--bg);font-size:12px;border:0;box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12)}
 .livebar::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 30%,transparent)}
 .livebar .eyebrow{font-size:10px;opacity:.75}
@@ -948,7 +955,7 @@ body.storyopen .tabbar,body.storyopen .beginbar,body.storyopen .fbk{display:none
 /* End workout A */
 .ewstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ewstats div{padding:10px 4px;border-radius:14px;text-align:center;background:linear-gradient(180deg,var(--g-fill,rgba(255,255,255,.06)),var(--g-fill2,rgba(255,255,255,.03)));border:1px solid var(--g-edge,var(--line))}.ewstats b{display:block;font:900 17px var(--display);letter-spacing:-.02em}.ewstats span{font-size:11px;color:var(--muted)}
 .ewphoto{position:relative}.ewphoto .ovstage{border-radius:20px!important;max-height:52vh}.ewtools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}.ewtools button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:900 14px var(--display)}.ewtools svg{width:18px;height:18px}
-.ewovname{position:absolute;left:12px;bottom:12px;font:700 11px var(--body);color:#fff;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.ewovname{display:block;text-align:center;margin-top:8px;font:700 12px var(--body);color:var(--muted)}
 .ewadd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 12px;border-radius:20px;border:1.5px dashed color-mix(in srgb,var(--fg) 30%,transparent);background:transparent;color:var(--fg)}.ewadd svg{width:26px;height:26px}.ewadd b{font-size:15px}.ewadd span{font-size:12px;color:var(--muted)}
 .ewtgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ewtg{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px 12px;border-radius:14px;border:1px solid var(--g-edge,var(--line));background:linear-gradient(180deg,var(--g-fill,rgba(255,255,255,.06)),var(--g-fill2,rgba(255,255,255,.03)));color:var(--fg);font:700 14px var(--body)}.ewtg span:first-child{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}.ewtg.dis{opacity:.5}.ewtg .toggle{transform:scale(.85);flex:none}
 .ewdet{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:700 13px var(--body);padding:4px 0}
@@ -1211,7 +1218,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v180';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v181';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2188,6 +2195,7 @@ function prsFor(w){
 }
 
 const isShared = id => Social.myPosts().some(p=>p.id===id);
+const postNone = sh => (POST_OVS[sh.pov||0]||{}).id==='none';
 async function shareWorkout(w,photo){ boatLoading(true,'Posting…'); try{ return await shareWorkout0(w,photo); } finally{ boatLoading(false); } }
 async function shareWorkout0(w,photo){ const {v,n}=volume(w), src=photo||w.pump; const small=src?await shrinkData(src,480,.72):''; const hq=src?await savePhotoHq(w.id,src):false;
   await Social.addPost({id:w.id,ov:!!photo,at:w.endedAt,sharedAt:Date.now(),title:w.title,type:w.type||'',caption:w.caption||'',photo:small,hq,time:fmtDur(durOf(w)),sets:n,vol:Math.round(v),kcal:w.kcal||0}); }
@@ -2205,8 +2213,10 @@ function vHistory(list=Store.workouts){
         <div class="who">${avatar(Pf.username,Pf.photo,null)}<span style="flex:1;min-width:0"><b>${d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b><br><span class="muted small">${d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span>
         ${isShared(w.id)?`<button class="tag visbtn pub" data-a="vis-tog" data-v="${w.id}" aria-label="Public. Tap to make private">${ic('eye','xs')}</button>`:`<button class="tag visbtn" data-a="vis-tog" data-v="${w.id}" aria-label="Private. Tap to share to the feed">${ic('lock','xs')}</button>`}
         <button class="iconbtn" data-a="export" data-v="${w.id}" aria-label="Share or post this workout">${ic('share','sm')}</button><button class="iconbtn" data-a="post-menu" data-v="${w.id}" aria-label="Delete workout">${ic('trash','sm')}</button></div>
-        ${S.menu===w.id?`<div class="card rowx" style="gap:8px;padding:10px 12px"><span style="flex:1;min-width:0">Delete this workout?</span><button class="btn sm" style="width:auto" data-a="post-menu" data-v="">Cancel</button><button class="btn sm danger" style="width:auto" data-a="del-post" data-v="${w.id}">Delete</button></div>`:''}
+        ${S.menu===w.id?(()=>{ const linked=isShared(w.id)||storiesOf(Social.me()).some(x=>x.wid===w.id); return linked?`<div class="card stack" style="gap:8px;padding:12px"><b>Delete this workout?</b><span class="muted small">It’s also on your ${[isShared(w.id)?'feed':'',storiesOf(Social.me()).some(x=>x.wid===w.id)?'story':''].filter(Boolean).join(' and ')}.</span><div class="rowx" style="gap:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" data-a="post-menu" data-v="">Cancel</button><span class="spacer"></span><button class="btn sm" style="width:auto" data-a="del-post" data-v="${w.id}">Workout only</button><button class="btn sm danger" style="width:auto" data-a="del-all" data-v="${w.id}">Delete everywhere</button></div></div>`
+          :`<div class="card rowx" style="gap:8px;padding:10px 12px"><span style="flex:1;min-width:0">Delete this workout?</span><button class="btn sm" style="width:auto" data-a="post-menu" data-v="">Cancel</button><button class="btn sm danger" style="width:auto" data-a="del-post" data-v="${w.id}">Delete</button></div>`; })():''}
         ${w.caption?`<p style="margin:0">${esc(w.caption)}</p>`:''}
+        ${(()=>{ const live=storiesOf(Social.me()).filter(x=>x.wid===w.id), arch=w.stories||[]; if(!isShared(w.id)&&!live.length&&!arch.length) return ''; return `<div class="wkshared">${isShared(w.id)?`<span class="tag">${ic('grid','xs')}On your feed</span>`:''}${live.length?`<button class="tag accent" data-a="story-open" data-v="${esc(Social.me())}">${ic('plus','xs')}On your story now</button>`:''}${arch.length?`<button class="tag" data-a="wk-arch" data-v="${esc(w.id)}">${ic('layers','xs')}${arch.length} stor${arch.length===1?'y':'ies'} saved</button>`:''}</div>`; })()}
         ${w.pump?`<button data-a="pump-view" data-v="${w.id}" aria-label="Open pump picture"><img class="pump" src="${esc(w.pump)}" alt="Pump picture from ${esc(w.title)}" loading="lazy"></button>`:''}
         <div class="stats">
           <div class="stat"><div class="k">Time</div><div class="v num">${fmtDur(durOf(w))}</div></div>
@@ -2464,9 +2474,10 @@ function svShow(){ const uid=SV.q[SV.u]; if(!uid) return closeStories(); const s
   const skey=uid+':'+st.id, myR=Social.myReacts(), liked=!!(myR.sl||{})[skey], viewers=uid===me?storyViewers(st.id):[];
   if(uid!==me){ Pf.storySeen={...(Pf.storySeen||{}),[uid]:Math.max(storySeenAt(uid),st.at)}; if(!(myR.sv||{})[skey]){ const r=myR; r.sv={...pruneStory(r.sv),[skey]:Date.now()}; r.sl=pruneStory(r.sl); Social.saveReacts(r,true); } }
   el.innerHTML=`<img class="svimg" src="${esc(HQ[hid]||st.photo)}" alt="${esc(c.username||'')}'s story" draggable="false"><div class="svtop"><div class="svbars">${ss.map((_,k)=>`<i class="${k<SV.i?'done':''}"><b ${k===SV.i?'id="svfill"':''}></b></i>`).join('')}</div>
-    <div class="svhead"><button class="svwho" data-sv="profile">${avatar(c.username||'',c.photo,null)}<b>${esc(uid===me?'Your story':c.username||'')}</b><span>${ago(st.at)}</span></button>${live?'<span class="svlive"><i></i>Live</span>':''}<span class="sp"></span><div class="svglass">${uid===me?`<button data-sv="views" aria-label="${viewers.length} views">${ic('eye','sm')}<b>${viewers.length}</b></button><button data-sv="del" aria-label="Delete story">${ic('trash','sm')}</button>`:`<button class="${liked?'on':''}" data-sv="like" aria-label="${liked?'Unlike':'Like'} story">${ic('heart','sm')}</button><button data-sv="dm" aria-label="Message">${ic('send','sm')}</button>`}<button data-sv="close" aria-label="Close">${ic('x','sm')}</button></div></div></div>
+    <div class="svhead"><button class="svwho" data-sv="profile">${avatar(c.username||'',c.photo,null)}<b>${esc(uid===me?'Your story':c.username||'')}</b><span>${ago(st.at)}</span></button>${live?'<span class="svlive"><i></i>Live</span>':''}<span class="sp"></span><div class="svglass">${uid===me?`<button data-sv="views" aria-label="${viewers.length} views">${ic('eye','sm')}<b>${viewers.length}</b></button>${st.wid&&Store.workouts.some(w=>w.id===st.wid)&&!isShared(st.wid)?`<button data-sv="addfeed" aria-label="Add this workout to your feed">${ic('grid','sm')}</button>`:''}<button data-sv="del" aria-label="Delete story">${ic('trash','sm')}</button>`:`<button class="${liked?'on':''}" data-sv="like" aria-label="${liked?'Unlike':'Like'} story">${ic('heart','sm')}</button><button data-sv="dm" aria-label="Message">${ic('send','sm')}</button>`}<button data-sv="close" aria-label="Close">${ic('x','sm')}</button></div></div></div>
     <button class="svzone l" data-sv="prev" aria-label="Previous"></button><button class="svzone r" data-sv="next" aria-label="Next"></button>
     ${uid===me?`<button class="svup" data-sv="views">${ic('eye','xs')} ${viewers.length} view${viewers.length===1?'':'s'}${viewers.some(v=>v.liked)?` · ${ic('heart','xs')} ${viewers.filter(v=>v.liked).length}`:''} <span>Swipe down to see who</span></button>`:''}
+    ${st.sum&&st.plain&&(st.sum.t||st.sum.d)?`<div class="svsum ${uid===me?'own':''}">${ic('dumbbell','xs')}<b>${esc(st.sum.t||'')}</b>${st.sum.d?' · '+esc(st.sum.d):''}${st.sum.v?' · '+esc(st.sum.v):''}</div>`:''}
     <div class="svpanel ${SV.panel?'on':''}"><div class="svph"><b>Viewers</b><span>${viewers.length}</span><button data-sv="panel-x" aria-label="Close viewers">${ic('x','sm')}</button></div><div class="svpl">${viewers.length?viewers.map(v=>`<div class="svpr">${avatar(v.name,v.photo,null)}<b>${esc(v.name)}</b><span>${ago(v.at)}</span>${v.liked?`<i class="svlk">${ic('heart','sm')}</i>`:''}</div>`).join(''):'<div class="svpe">No views yet. They’ll show up here.</div>'}</div></div>`;
   if(st.hq&&!HQ[hid]&&Store.db){ Store.db.collection('photos').doc(hid).get().then(g=>{ const d=g&&g.data&&g.data(); if(d&&d.d){ HQ[hid]=d.d; const im=el.querySelector('.svimg'); if(im&&SV.q[SV.u]===uid) im.src=d.d; } }).catch(()=>{}); }
   cancelAnimationFrame(SV.raf); SV.t0=performance.now(); SV.paused=false; const step=t=>{ if(!document.getElementById('storyv')?.classList.contains('on')) return; if(SV.paused){ SV.t0+=16; SV.raf=requestAnimationFrame(step); return; } const k=Math.min(1,(t-SV.t0)/SV.dur), f=document.getElementById('svfill'); if(f) f.style.width=(k*100)+'%'; if(k>=1){ SV.i++; svShow(); return; } SV.raf=requestAnimationFrame(step); }; SV.raf=requestAnimationFrame(step); }
@@ -2475,25 +2486,26 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   if(k==='views'){ SV.panel=true; SV.paused=true; document.querySelector('#storyv .svpanel')?.classList.add('on'); return; }
   if(k==='panel-x'){ SV.panel=false; SV.paused=false; document.querySelector('#storyv .svpanel')?.classList.remove('on'); return; }
   if(k==='like'){ const st=storiesOf(uid)[SV.i]; if(!st) return; const key=uid+':'+st.id, r=Social.myReacts(); r.sl=pruneStory(r.sl); if(r.sl[key]) delete r.sl[key]; else { r.sl[key]=Date.now(); try{ popCue(); }catch(_){} } Social.saveReacts(r,true); b.classList.toggle('on',!!r.sl[key]); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); return; }
+  if(k==='addfeed'){ const st=storiesOf(uid)[SV.i]; if(!st||!st.wid) return; closeStories(); return A.export(st.wid); }
   if(k==='next'){ SV.i++; return svShow(); }
   if(k==='prev'){ if(SV.i>0) SV.i--; else if(SV.u>0){ SV.u--; SV.i=Math.max(0,storiesOf(SV.q[SV.u]).length-1); } return svShow(); }
   if(k==='dm'){ closeStories(); return A['dm-open']&&A['dm-open'](uid); }
   if(k==='profile'){ closeStories(); return uid===Social.me()?A.tab('me'):A.person(uid); }
-  if(k==='del'){ const ss=storiesOf(uid), st=ss[SV.i]; if(!st) return; SV.paused=true; askConfirm('Delete this story?','It disappears for everyone right away.','Delete',async()=>{ await Social.saveStories(Social.myStories().filter(x=>x.id!==st.id)); try{ Store.db&&Store.db.collection('photos').doc(Store.uid+'_'+st.id).delete(); }catch(_){} if(!storiesOf(uid).length) return closeStories(); svShow(); }); setTimeout(()=>{ if(!askEl.innerHTML) SV.paused=false; },300); } },true);
+  if(k==='del'){ const ss=storiesOf(uid), st=ss[SV.i]; if(!st) return; SV.paused=true; askConfirm('Delete this story?','It disappears for everyone right away.','Delete',async()=>{ await Social.saveStories(Social.myStories().filter(x=>x.id!==st.id)); if(st.wid){ const w=Store.workouts.find(x=>x.id===st.wid); if(w&&w.stories) Store.updateWorkout(w,{stories:w.stories.filter(i=>i!==st.id)}); } try{ Store.db&&Store.db.collection('photos').doc(Store.uid+'_'+st.id).delete(); }catch(_){} if(!storiesOf(uid).length) return closeStories(); svShow(); }); setTimeout(()=>{ if(!askEl.innerHTML) SV.paused=false; },300); } },true);
 let SCS=null;
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest||!e.target.closest('.storycomp')||e.target.closest('button')) return; SCS={x:e.clientX,y:e.clientY}; });
 document.addEventListener('pointerup',e=>{ if(!SCS) return; const dx=e.clientX-SCS.x, dy=e.clientY-SCS.y; SCS=null; if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)) return; storyOv(dx<0?1:-1); });
-function storyOv(d){ const sh=S.sheet; if(!sh||sh.kind!=='story'||!storyWk()) return; const n=STORY_OVS.length; sh.ov=((sh.ov||0)+d+n)%n; const o=STORY_OVS[sh.ov]; sh.style=o.style||0; sh.tone=o.tone==='none'?'none':(sh.toneSet||'light'); renderSheet(); }
+function storyOv(d){ const sh=S.sheet; if(!sh||sh.kind!=='story') return; const n=storyOvsFor(ovWorkout(sh)).length; if(n<2) return; sh.sov=((sh.sov||0)+d+n)%n; Pf.lastSov=sh.sov; renderSheet(); }
 let SVT=null;
 document.addEventListener('touchstart',e=>{ if(!e.target.closest||!e.target.closest('#storyv')) return; SVT={y:e.touches[0].clientY,x:e.touches[0].clientX,t:Date.now()}; SV.paused=true; },{passive:true});
 document.addEventListener('touchend',e=>{ if(!SVT) return; const t=e.changedTouches[0], dy=t.clientY-SVT.y, dx=t.clientX-SVT.x; SVT=null; if(SV.panel){ if(dy>60){ SV.panel=false; document.querySelector('#storyv .svpanel')?.classList.remove('on'); } SV.paused=SV.panel; return; } SV.paused=false; if(dy>90&&Math.abs(dy)>Math.abs(dx)){ if(SV.q[SV.u]===Social.me()){ SV.panel=true; SV.paused=true; document.querySelector('#storyv .svpanel')?.classList.add('on'); } else closeStories(); } else if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)){ if(dx<0){ SV.u++; SV.i=0; } else if(SV.u>0){ SV.u--; SV.i=0; } svShow(); } },{passive:true});
 /* posting a story: full-screen photo, swipe for overlays, then Save or Add to story */
 function storyWk(){ if(Pf.active) return Pf.active; const w=Store.workouts.filter(x=>Date.now()-(x.endedAt||x.startedAt)<18*3600e3).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0))[0]; return w||null; }
-const STORY_OVS=[{tone:'none'},{style:0,tone:'light'},{style:1,tone:'light'},{style:2,tone:'light'},{style:3,tone:'light'}];
-async function storyCanvasData(){ const sh=S.sheet; const c=document.createElement('canvas'); c.width=1080; c.height=1920; const bg=sh.bg; sh.bg='photo'; await drawOverlayInto(c); sh.bg=bg; let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
-async function postStory(data){ const sid='s'+uid(), me=Social.me(); boatLoading(true,'Adding to your story…');
+function storyMeta(w,plain){ if(!w||!w.items) return {}; const {v}=volume(w); return {plain:!!plain, wid:w.id, sum:{t:dayWord(w.type),d:fmtDur(durOf(w)),v:v>0?`${fmtN(Math.round(v))} ${w.unit||Pf.unit}`:''}}; }
+function storyArchive(wid,sid){ if(!wid) return; if(Pf.active&&'w_'+Pf.active.id===wid){ Pf.active.storyIds=[...(Pf.active.storyIds||[]),sid].slice(-10); Store.save(); return; } const w=Store.workouts.find(x=>x.id===wid); if(w) Store.updateWorkout(w,{stories:[...(w.stories||[]),sid].slice(-10)}); }
+async function postStory(data,meta={}){ const sid='s'+uid(), me=Social.me(); boatLoading(true,'Adding to your story…');
   try{ const hq=await savePhotoHq(sid,data); if(!hq) HQ[me+'_'+sid]=data; const thumb=await shrinkData(data,240,.5);
-    await Social.saveStories([...Social.myStories(),{id:sid,at:Date.now(),photo:thumb,hq,live:!!Pf.active}].slice(-8)); savedNote('Added to your story'); popCue(); return true; }
+    const rec={id:sid,at:Date.now(),photo:thumb,hq,live:!!Pf.active}; if(meta.wid) rec.wid=meta.wid; if(meta.sum) rec.sum=meta.sum; if(meta.plain) rec.plain=true; await Social.saveStories([...Social.myStories(),rec].slice(-8)); storyArchive(meta.wid,sid); savedNote('Added to your story'); popCue(); return true; }
   catch(e){ toast('That didn’t go to your story. Try again.'); return false; } finally{ boatLoading(false); } }
 function myActivity(){ const me=Social.me(), out=[];
   for(const [id,c] of Object.entries(Social.people||{})) if(id!==me&&c&&Array.isArray(c.following)&&c.following.includes(me)) out.push({kind:'follow',uid:id,at:c.followedAt&&c.followedAt[me]||0});
@@ -3251,12 +3263,12 @@ function vSheet(){
         <button class="btn primary" data-a="cfg-save">${sh.ctx.index!=null?'Save changes':'Add to '+where}</button>
         ${sh.ctx.index!=null?`<button class="btn ghost danger" data-a="cfg-remove">${ic('trash','sm')}Remove from ${DAYN[sh.ctx.day]}</button>`:''}`);
   }
-  if(sh.kind==='story'){ const ovs=storyWk()?STORY_OVS:STORY_OVS.slice(0,1), k=Math.min(sh.ov||0,ovs.length-1);
+  if(sh.kind==='story'){ const ovs=storyOvsFor(ovWorkout(sh)), k=Math.min(sh.sov||0,ovs.length-1), wk=ovWorkout(sh);
     return `<div class="scrim fullscrim storyscrim"><div class="storycomp" data-stop><div class="ovstage photo scstage" id="scstage"><canvas id="ovc" width="1080" height="1920" aria-label="Story preview"></canvas></div>
       <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
-      <div class="sctools">${ovs.length>1?`<button class="sct" data-a="story-ov" data-v="1" aria-label="Next overlay">${ic('layers')}</button><button class="sct ${k?'':'dis'}" data-a="story-tone" aria-label="Text color">Aa</button>`:''}<button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>
-      ${ovs.length>1?`<div class="scdots">${ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
-      <button class="sconebtn" data-a="story-post">${ic('plus','sm')}Add to story</button>${Pf.active?`<div class="scsub">Saved to this workout automatically</div>`:''}</div></div>`; }
+      <div class="sctools">${ovs.length>1?`<button class="sct" data-a="story-ov" data-v="1" aria-label="Next overlay">${ic('layers')}</button>`:''}<button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>
+      ${ovs.length>1?`<div class="scname">${esc(ovs[k].n)}</div><div class="scdots">${ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
+      <button class="sconebtn" data-a="story-post">${ic('plus','sm')}Add to story</button><div class="scsub">${Pf.active?'Linked to this workout':wk&&wk.id?'Linked to '+esc(dayWord(wk.type).toLowerCase())+' · '+esc(ago(wk.endedAt||wk.startedAt)):'Swipe for overlays'}</div></div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
     const v=a.items.reduce((t,it)=>it.cardio?t:t+it.sets.filter(s=>s.st).reduce((x,s)=>x+num(s.w)*num(s.r),0),0);
@@ -3266,8 +3278,7 @@ function vSheet(){
     const tgl=(k,on,icn,t,dis)=>`<button class="ewtg ${on&&!dis?'on':''} ${dis?'dis':''}" data-a="${dis?'pump-finish':'fin-tog'}" data-v="${k}" aria-pressed="${!!on}"><span>${ic(icn,'sm')}${t}</span><span class="toggle ${on&&!dis?'on':''}"></span></button>`;
     return wrap(`<div class="rowx" style="gap:8px"><span class="h2" style="flex:1">${esc(workoutLabel(a.day))}</span><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button><button class="iconbtn findel" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>`,
       `<div class="ewstats"><div><b class="num">${fmtDur(elapsed(a))}</b><span>Time</span></div><div><b class="num">${marked.length}</b><span>Sets</span></div><div><b class="num">${fmtBig(v)}</b><span>${Pf.unit}</span></div><div><b class="num">~${workoutKcal(a,Date.now())}</b><span>kcal</span></div></div>
-        ${hasPic?`<div class="ewphoto"><div class="ovstage photo"><canvas id="ovc" width="1080" height="1920" aria-label="Photo preview"></canvas></div><div class="ewtools"><button data-a="fin-ov" aria-label="Change overlay">${ic('layers','sm')}</button>${(sh.tone||'light')!=='none'?`<button data-a="fin-aa" aria-label="Text color">Aa</button>`:''}<button data-a="pump-finish" aria-label="Retake photo">${ic('camera','sm')}</button></div><span class="ewovname">${(sh.tone||'light')==='none'?'No overlay':['Weight','Time','Carried','Rowboats'][sh.style||0]}</span></div>`
-          :`<button class="ewadd" data-a="pump-finish">${ic('camera')}<b>Add a photo</b><span>Needed to post or share to story</span></button>`}
+        ${hasPic?`${sh.toStory&&sh.toFeed?`<div class="ewview">${['feed','story'].map(v=>`<button class="${(sh.view||'feed')===v?'on':''}" data-a="fin-view" data-v="${v}">${v==='feed'?'Feed post':'Story'}</button>`).join('')}</div>`:''}<div class="ewphoto ${ovMode(sh)}"><div class="ovstage photo ${ovMode(sh)}"><canvas id="ovc" width="1080" height="${ovMode(sh)==='story'?1920:1350}" aria-label="Photo preview"></canvas></div><div class="ewtools"><button data-a="fin-ov" aria-label="Change overlay">${ic('layers','sm')}</button><button data-a="pump-finish" aria-label="Retake photo">${ic('camera','sm')}</button></div><span class="ewovname">${esc(ovNameOf(ovIdOf(sh)))} · ${ovMode(sh)==='story'?'story':'feed'}</span></div>`:`<button class="ewadd" data-a="pump-finish">${ic('camera')}<b>Add a photo</b><span>Needed to post or share to story</span></button>`}
         <div class="fincap"><input class="input" id="f-cap" maxlength="200" placeholder="Caption (optional)" value="${esc(sh.caption||'')}" aria-label="Caption"></div>
         <div class="ewtgs">${tgl('story',sh.toStory,'plus','Story',!hasPic)}${tgl('feed',sh.toFeed,'grid',pt?'Feed · 3 posts today':'Feed',!hasPic||pt)}</div>
         <button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button>
@@ -3314,14 +3325,14 @@ function vSheet(){
   }
   if(sh.kind==='export'){ const w=Store.workouts.find(x=>x.id===sh.id); if(!w) return '';
     return wrap(`<div class="rowx"><div style="flex:1;min-width:0"><span class="h2">Share your workout</span><div class="muted small">${esc(dayWord(w.type))} · ${shortDate(w.startedAt)}</div></div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
-      `<div class="ovstage ${sh.bg==='photo'?'photo':sh.tone}"><canvas id="ovc" width="1080" height="1920" aria-label="Story overlay preview"></canvas></div>
-       <div class="field"><span class="flabel">Style</span>${chipRow('ov-style',String(sh.style),{0:'Weight',1:'Time',2:'Carried',3:'Rowboats'})}</div>
-       <div class="field"><span class="flabel">Text</span>${seg('ov-tone',sh.tone,w.pump?{light:'White',dark:'Black',none:'None'}:{light:'White',dark:'Black'})}</div>
-       ${w.pump?`<div class="field"><span class="flabel">Background</span>${seg('ov-bg',sh.bg,{clear:'Clear',photo:'Pump pic'})}</div>`:''}
+      `<div class="ovstage post ${w.pump?'photo':''}"><canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas></div>
+       <div class="field"><span class="flabel">Feed overlay</span>${chipRow('ov-pick',String(sh.pov||0),Object.fromEntries(POST_OVS.map((o,i)=>[i,o.n])))}</div>
+       ${w.pump?'':'<div class="muted small">Add a photo to post it. Text turns white or black by itself to fit the photo.</div>'}
        ${isShared(w.id)?`<div class="rowx" style="gap:8px;color:var(--muted);font-size:13px"><span style="color:var(--good);display:inline-flex">${ic('check','sm')}</span>Public on your feed. Change the look and update it.</div>${w.pump?`<button class="btn primary" data-a="ex-update" data-v="${esc(w.id)}">${ic('reset','sm')}Update post</button>`:''}`
          :w.pump?`<button class="btn primary" data-a="ex-post" data-v="${esc(w.id)}" ${Social.postedToday()?'disabled':''}>${ic('send','sm')}Post to feed</button>${Social.postedToday()?'<div class="muted small">You’ve shared 3 posts today. Post this one tomorrow.</div>':''}`
          :`<button class="btn primary" data-a="pump-add" data-v="${esc(w.id)}">${ic('camera','sm')}Add a photo to post it</button>`}
-       <div class="grid2"><button class="btn" data-a="ov-share">${ic('share','sm')}Share to story</button><button class="btn" data-a="ov-save">${ic('dl','sm')}Download</button></div>`); }
+       ${(()=>{ const ok=w.pump&&Date.now()-(w.endedAt||w.startedAt)<864e5; return `<button class="btn" data-a="${ok?'ex-story':'noop'}" data-v="${esc(w.id)}" ${ok?'':'disabled'}>${ic('plus','sm')}Add to your story</button>${w.pump&&!ok?'<div class="muted small">Stories are for today. This workout is more than 24 hours old.</div>':''}`; })()}
+       <button class="btn ghost" data-a="ov-save">${ic('dl','sm')}Save image</button>`); }
   if(sh.kind==='remind'){ const days=DAYS.filter(([d])=>Pf.split[d]&&Pf.split[d]!=='rest');
     return wrap(`<div class="rowx"><span class="h2" style="flex:1">Workout reminders</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `<p class="muted" style="margin:0">Get a reminder on each training day. It goes into your phone’s calendar, so it pops up even when BOATS is closed.</p>
@@ -3334,6 +3345,9 @@ function vSheet(){
       list.length?`<p class="muted small" style="margin:0">Kept for 30 days, then removed for good. Only you can see this.</p><div class="list">${list.map(t=>{ const it=t.item||{}, left=Math.max(1,30-Math.floor((Date.now()-t.at)/864e5)), title=t.type==='workout'?esc(it.title||dayWord(it.type)):esc(it.caption||it.title||'Post'), img=t.type==='workout'?it.pump:it.photo;
         return `<div class="li" style="gap:12px">${img?`<img src="${esc(img)}" alt="" style="width:44px;height:56px;border-radius:8px;object-fit:cover;flex:none">`:`<span class="ico">${ic(t.type==='workout'?'dumbbell':'grid')}</span>`}<span class="grow" style="min-width:0"><span class="t" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${title}</span><span class="s">${t.type==='workout'?'Workout':'Post'} · ${it.startedAt||it.at?shortDate(it.startedAt||it.at)+' · ':''}${left} day${left===1?'':'s'} left</span></span><button class="btn sm" style="width:auto;flex:none" data-a="trash-restore" data-v="${esc(t.doc)}">Restore</button></div>`; }).join('')}</div>`
       :`<div class="muted" style="text-align:center;padding:24px 0">Nothing deleted in the last 30 days.</div>`); }
+  if(sh.kind==='warch'){ const w=Store.workouts.find(x=>x.id===sh.id); if(!w) return ''; const me=Social.me(), ids=w.stories||[];
+    setTimeout(()=>ids.forEach(sid=>{ const k=me+'_'+sid, put=d=>{ const im=document.getElementById('wa-'+sid); if(im&&d) im.src=d; }; if(HQ[k]) put(HQ[k]); else if(Store.db) Store.db.collection('photos').doc(k).get().then(g=>{ const d=g&&g.data&&g.data(); if(d&&d.d){ HQ[k]=d.d; put(d.d); } }).catch(()=>{}); }),0);
+    return wrap(`<div class="rowx"><span class="h2" style="flex:1">Story archive</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,`<p class="muted small" style="margin:0">${esc(dayWord(w.type))} · ${shortDate(w.startedAt)}. Only you can see these after they leave your story.</p><div class="warch">${ids.map(sid=>`<img id="wa-${esc(sid)}" alt="Story from ${esc(dayWord(w.type))}">`).join('')}</div>`); }
   if(sh.kind==='wk'){ const w=Store.workouts.find(x=>x.id===sh.id); if(!w) return '';
     return wrap(`<div class="rowx"><span class="h2">${esc(dayWord(w.type))}</span><span class="spacer"></span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `${vHistory([w])}`); }
@@ -3510,7 +3524,7 @@ function previewLoad(kind){
     Social.posts.f3={items:[],stories:[st('f3','#4E3E6E','Done',300)]}; Social.posts.f4={items:[],stories:[st('f4','#2E6E4E','Cardio',90)]}; Pf.storySeen={f4:now}; };
   if(kind==='stories'){ seedStories(); go('app',{tab:'friends'}); return; }
   if(kind==='storyview'){ seedStories(); go('app',{tab:'friends'}); later(()=>openStories('f1')); return; }
-  if(kind==='storycompose'){ fsess(false); go('session'); S.sheet={kind:'story',pump:fakePic('#3B4650','You'),ov:0,style:0,tone:'none',bg:'photo'}; S.sheetFull=true; renderSheet(); return; }
+  if(kind==='storycompose'){ fsess(false); go('session'); S.sheet={kind:'story',pump:fakePic('#3B4650','You'),sov:Pf.lastSov!=null?Pf.lastSov:1,bg:'photo'}; S.sheetFull=true; renderSheet(); return; }
   if(kind==='finishstory'){ fsess(true); go('session'); A.finish(); S.sheet.pump=fakePic('#2E6F9E','PR'); renderSheet(); later(()=>document.querySelector('.shopts')?.scrollIntoView({block:'center'}),400); return; }
   if(kind==='whatsnew'){ go('app',{tab:'friends'}); later(()=>whatsNew(true)); return; }
   if(kind==='gym'){ const P3=Social.people; P3.f1.status.liveAt=now; P3.f2.status.activeSince=now-8*60000; P3.f2.status.liveAt=now; P3.f3.status.activeSince=now-52*60000; P3.f3.status.liveAt=now; P3.f3.following=['me']; P3.f3.status.streak=31; Pf.friends=['f1','f2','f3']; go('app',{tab:'friends'}); later(()=>A['gym-info']('f1')); return; }
@@ -3837,10 +3851,10 @@ function workoutKcal(a,end){ const mins=(a.activeMs!=null?a.activeMs:elapsed(a,e
 async function saveWorkoutNow(){
     const storyDone=!!(S.sheet&&S.sheet.storyDone); 
     const a=Pf.active, title=((S.sheet&&S.sheet.title)||'Workout').trim(), pump=(S.sheet&&S.sheet.pump)||'', caption=((document.getElementById('f-cap')||{}).value||'').trim(), share=S.sheet&&S.sheet.share&&!Social.postedToday()&&!!((S.sheet&&S.sheet.pump)||'');
-    const w=workoutFrom(a,{title,pump}); if(caption) w.caption=caption; const tone=S.sheet&&S.sheet.tone;
+    const w=workoutFrom(a,{title,pump}); if(caption) w.caption=caption; const pnone=!S.sheet||postNone(S.sheet);
     // draw the overlay while the End-workout settings still exist, so the posted photo carries it
     boatLoading(true,share?'Posting your workout…':'Saving your workout…');
-    let postPhoto=null; try{ postPhoto=share&&pump&&tone!=='none'?await portraitWithOverlay(pump):null; }catch(e){ postPhoto=null; }
+    let postPhoto=null; try{ postPhoto=share&&pump&&!pnone?await portraitWithOverlay(pump):null; }catch(e){ postPhoto=null; }
     S.sheet=null; S.sheetFull=false; renderSheet();
     let posted=false;
     try{
@@ -3850,7 +3864,7 @@ async function saveWorkoutNow(){
     } finally{ boatLoading(false); }
     const sug=suggestionsFor(w);
     go('app',{tab:'me',meView:null,pview:'list'}); saveCue(); savedNote(posted?'Workout saved and posted':'Workout saved');
-    if(sug.length){ S.sheet={kind:'suggest',items:sug}; renderSheet(); } else if(!storyDone&&!w.pump){ S.sheet={kind:'export',id:w.id,style:0,tone:'light',bg:'clear'}; renderSheet(); }
+    if(sug.length){ S.sheet={kind:'suggest',items:sug}; renderSheet(); } else if(!storyDone&&!w.pump){ S.sheet={kind:'export',id:w.id,pov:Pf.lastPov||0,bg:'clear'}; renderSheet(); }
 }
 function finWeights(a){ const u=Pf.unit;
   return a.items.map((it,i)=>{ if(it.cardio) return ''; const ds=it.sets.map((s,j)=>[s,j]).filter(([s])=>s.st); if(!ds.length) return '';
@@ -3860,7 +3874,7 @@ function finWeights(a){ const u=Pf.unit;
 }
 function workoutFrom(a,{title,pump}={}){ const w={id:'w_'+a.id,kind:'workout',startedAt:a.startedAt||Date.now(),endedAt:Date.now(),day:a.day,type:a.type,title:title||'Workout',unit:Pf.unit,pump:pump||'',
     items:a.items.map(it=>{ const o={exId:it.exId,equip:it.equip,cardio:!!it.cardio,repMin:it.repMin,repMax:it.repMax,sets:it.sets.filter(s=>s.st).map(s=>({w:String(s.w),r:String(s.r),st:s.st}))}; if(it.hurt) o.hurt=true; if(it.swapped) o.swapped=true; if(it.cardio){ o.cset={...(it.cset||{})}; o.kcal=it.kcal||0; } return o; }).filter(it=>it.sets.length)};
-  w.activeMs=elapsed(a); w.kcal=workoutKcal(a,w.endedAt); w.streak=streakCheck(w,w.activeMs).ok; return w; }
+  if(a.storyIds&&a.storyIds.length) w.stories=[...a.storyIds]; w.activeMs=elapsed(a); w.kcal=workoutKcal(a,w.endedAt); w.streak=streakCheck(w,w.activeMs).ok; return w; }
 function suggestionsFor(w){
   const out=[];
   for(const it of w.items){
@@ -4027,15 +4041,14 @@ const A = {
   'story-open'(v){ openStories(v); },
   'story-ov'(v){ storyOv(+v); },
   async 'story-dl'(){ const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
-  'story-tone'(){ const sh=S.sheet; if(!sh||!(sh.ov>0)) return; sh.tone=sh.tone==='dark'?'light':'dark'; sh.toneSet=sh.tone; renderSheet(); },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
-  async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; S.saving=true; try{ const data=await storyCanvasData(); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data); render(); } finally{ S.saving=false; } },
-  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if((sh.tone||'light')==='none'){ sh.tone=sh.lastTone||'light'; sh.style=0; } else if((sh.style||0)<3) sh.style=(sh.style||0)+1; else { sh.lastTone=sh.tone; sh.tone='none'; } renderSheet(); },
-  'fin-aa'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.tone=(sh.tone||'light')==='dark'?'light':'dark'; renderSheet(); },
+  async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; S.saving=true; try{ const data=await storyCanvasData(), meta=storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
+  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%POST_OVS.length; Pf.lastPov=sh.pov; } renderSheet(); },
+  'fin-view'(v){ const sh=S.sheet; if(!sh) return; readTitle(); sh.view=v; renderSheet(); },
   'fin-det'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.det=!sh.det; renderSheet(); },
-  'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; renderSheet(); },
+  'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; sh.view=sh.toStory&&!sh.toFeed?'story':sh.toFeed&&!sh.toStory?'feed':(sh.view||'feed'); renderSheet(); },
   async 'fin-go'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); if(textBlocked(sh.caption||'')) return blockedNote();
-    if(sh.toStory&&sh.pump){ try{ const data=await storyCanvasData(); await postStory(data); }catch(e){} }
+    if(sh.toStory&&sh.pump){ try{ const data=await storyCanvasData(); await postStory(data,storyMeta(ovWorkout(sh),ovIdOf({...sh,kind:'story'})==='none')); }catch(e){} }
     return sh.toFeed&&!Social.postedToday()?A['fin-post']():A['save-private'](); },
   'post-mine'(v){ S.sheet={kind:'pmine',id:v}; renderSheet(); },
   'post-more'(v){ const [u]=v.split(':'); S.sheet={kind:'pmore',key:v,uid:u}; renderSheet(); },
@@ -4059,7 +4072,7 @@ const A = {
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
   'rest-add'(){ if(S.rest){ S.rest.until+=15000; S.rest.total+=15; tick(); } },
   'rest-skip'(){ S.rest=null; render(); },
-  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',style:0,tone:'light',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
+  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:Pf.lastPov||0,sov:Pf.lastSov!=null?Pf.lastSov:1,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
   'fin-editw'(){ if(!S.sheet) return; readTitle(); S.sheet.editW=!S.sheet.editW; Store.save(); renderSheet(); },
   'fin-noweight'(v){ const a=Pf.active, it=a&&a.items[+v]; if(!it||!S.sheet) return; readTitle(); const all=it.sets.filter(s=>s.st).every(s=>!num(s.w)); it.sets.forEach(s=>{ if(s.st){ if(all) s.w=s.w0||s.w; else { s.w0=s.w0||s.w; s.w='0'; } } }); Store.save(); renderSheet(); },
   'share-tog'(){ readTitle(); S.sheet.share=!S.sheet.share; renderSheet(); },
@@ -4068,7 +4081,7 @@ const A = {
   'save-private'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=false; sh.storyDone=true; return A['save-workout'](); },
   'fin-post'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; if(textBlocked((document.getElementById('f-cap')||{}).value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit. Save it and post tomorrow.'); return; } readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'fin-story'(){ const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); const b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
-  async 'fin-share'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); const b=sh.tone==='none'?null:await overlayBlob(); if(b){ try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){} } if(S.sheet!==sh) S.sheet=sh; sh.share=true; sh.storyDone=true; return A['save-workout'](); },
+  async 'fin-share'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); const b=ovIdOf(sh)==='none'?null:await overlayBlob(); if(b){ try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){} } if(S.sheet!==sh) S.sheet=sh; sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'fin-dl'(){ const sh=S.sheet; readTitle(); const b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'save-workout'(){
     if(!Pf.active||S.saving) return; S.saving=true; try{ await saveWorkoutNow(); } finally{ S.saving=false; } },
@@ -4079,13 +4092,15 @@ const A = {
   'adj-skip'(v){ const g=S.sheet.items[+v]; g.done=`Keeping ${fmtN(g.top)} ${Pf.unit}`; Pf.adjusted[keyOf(g.exId,g.equip)]=Date.now(); Store.save(); renderSheet(); },
   discard(){ if(Pf.active) Pf.endedIds=[...(Pf.endedIds||[]),Pf.active.id].slice(-40); Pf.active=null; S.rest=null; S.sheet=null; S.sheetFull=false; Store.save(true); go('app',{tab:homeTab()}); toast('Workout discarded'); },
   pstep(_,el){ if(/rep(Min|Max)/.test(el.dataset.f)){ Pf.defaultsTouched=true; S.obDefTouched=true; } setTimeout(()=>{ if(/rep(Min|Max)/.test(el.dataset.f)) render(); },0); const f=el.dataset.f; let v=(+Pf[f]||0)+(+el.dataset.d); if(f==='repMin') v=Math.max(1,Math.min(Pf.repMax,v)); if(f==='repMax') v=Math.max(Pf.repMin,Math.min(50,v)); Pf[f]=v; document.getElementById('f-'+f).value=v; Store.save(); },
-  export(v){ S.menu=null; const w=Store.workouts.find(x=>x.id===v); S.sheet={kind:'export',id:v,style:0,tone:'light',bg:w&&w.pump?'photo':'clear'}; renderSheet(); },
+  export(v){ S.menu=null; const w=Store.workouts.find(x=>x.id===v); S.sheet={kind:'export',id:v,pov:Pf.lastPov||0,sov:Pf.lastSov!=null?Pf.lastSov:1,bg:w&&w.pump?'photo':'clear'}; renderSheet(); },
   async 'ex-update'(v){ const sh=S.sheet, w=Store.workouts.find(x=>x.id===v); if(!sh||!w||!w.pump||S.saving) return;
-    S.saving=true; boatLoading(true,'Updating your post…'); try{ const photo=sh.tone==='none'?w.pump:(await portraitWithOverlay(w.pump))||w.pump; const small=await shrinkData(photo,480,.72); const hq=await savePhotoHq(w.id,photo);
-      await Social.savePosts(Social.myPosts().map(p=>p.id===w.id?{...p,photo:small,hq,ov:sh.tone!=='none',caption:w.caption||p.caption||'',edited:Date.now()}:p)); S.sheet=null; renderSheet(); render(); savedNote('Post updated'); }catch(e){ toast('That didn’t update. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
+    S.saving=true; boatLoading(true,'Updating your post…'); try{ const photo=postNone(sh)?w.pump:(await portraitWithOverlay(w.pump))||w.pump; const small=await shrinkData(photo,480,.72); const hq=await savePhotoHq(w.id,photo);
+      await Social.savePosts(Social.myPosts().map(p=>p.id===w.id?{...p,photo:small,hq,ov:!postNone(sh),caption:w.caption||p.caption||'',edited:Date.now()}:p)); S.sheet=null; renderSheet(); render(); savedNote('Post updated'); }catch(e){ toast('That didn’t update. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
   async 'ex-post'(v){ const sh=S.sheet, w=Store.workouts.find(x=>x.id===v); if(!sh||!w||!w.pump||S.saving) return; if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; }
-    S.saving=true; boatLoading(true,'Posting your workout…'); try{ const photo=sh.tone==='none'?null:await portraitWithOverlay(w.pump); S.sheet=null; renderSheet(); await shareWorkout(w,photo); render(); savedNote('Posted to your feed'); popCue(); }catch(e){ toast('That didn’t post. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
-  'ov-style'(v){ if(!S.sheet) return; readTitle(); S.sheet.style=+v; renderSheet(); },
+    S.saving=true; boatLoading(true,'Posting your workout…'); try{ const photo=postNone(sh)?null:await portraitWithOverlay(w.pump); S.sheet=null; renderSheet(); await shareWorkout(w,photo); render(); savedNote('Posted to your feed'); popCue(); }catch(e){ toast('That didn’t post. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
+  'ov-pick'(v){ if(!S.sheet) return; readTitle(); S.sheet.pov=+v; Pf.lastPov=+v; renderSheet(); },
+  'ex-story'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w||!w.pump) return; S.sheet={kind:'story',pump:w.pump,wid:w.id,sov:Pf.lastSov!=null?Pf.lastSov:1,bg:'photo'}; S.sheetFull=true; renderSheet(); },
+  noop(){},
   'ov-tone'(v){ if(!S.sheet) return; readTitle(); S.sheet.tone=v; renderSheet(); },
   'ov-bg'(v){ if(!S.sheet) return; S.sheet.bg=v; renderSheet(); },
   async 'ov-share'(){ const b=await overlayBlob(); if(b) shareOrSave(b,true); },
@@ -4093,6 +4108,8 @@ const A = {
   'post-menu'(v){ S.menu=v||null; render(); },
   async 'vis-tog'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; if(isShared(v)) return A['wk-unshare'](v); return A.export(v);
     if(!w.pump){ S.shareAfterPhoto=v; toast('Add a pump picture to share it'); S.photoFor=v; document.getElementById('photo-in').click(); return; } return A['wk-share'](v); },
+  async 'del-all'(v){ S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(), drop=mine.filter(x=>x.wid===v); if(drop.length){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } await Store.removeWorkout(v); render(); toast('Deleted from your history, feed and story'); },
+  'wk-arch'(v){ S.sheet={kind:'warch',id:v}; renderSheet(); },
   async 'del-post'(v){ S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); await Store.removeWorkout(v); render(); toast('Workout deleted'); },
   'block-open'(){ S.sheetFull=true; S.sheet={kind:'block',weeks:Pf.program&&Pf.program.weeks?[...Pf.program.weeks]:blockDraft()}; renderSheet(); },
   'block-len'(v){ readBlock(); const w=S.sheet.weeks, n=Math.max(8,Math.min(12,w.length+(+v))); if(n>w.length){ const d=blockDraft(n); while(w.length<n) w.push(d[w.length]); } else w.length=n; renderSheet(); },
@@ -4318,7 +4335,7 @@ const A = {
     boatLoading(true,'Posting…'); try{ const L=np.list, small=await shrinkData(L[0].photo,540,.78); const hq=await savePhotoHq(id,L[0].photo); const mthumbs=[];
       for(let k=1;k<L.length;k++){ await savePhotoHq(`${id}_${k}`,L[k].photo); mthumbs.push(await shrinkData(L[k].photo,240,.6)); }
       await Social.addPost({id,at:Date.now(),sharedAt:Date.now(),title:'',type:'',caption:cap,photo:small,hq,kind:'photo',...(L.length>1?{more:L.length-1,mthumbs}:{})}); } finally{ boatLoading(false); }
-    if(np.toStory){ try{ await postStory(np.list[0].photo); }catch(e){} }
+    if(np.toStory){ try{ await postStory(np.list[0].photo,Pf.active?storyMeta(workoutFrom(Pf.active,{}),true):{}); }catch(e){} }
     S.pinNow=id; Pf.pinReload=id; Store.save(); S.np=null; NAVH.pop(); S.fview=null; S.feedN=10; S.feedSeed=Date.now(); window.scrollTo(0,0); render(); popCue(); },
   admin(){ if(!window.boatsAdmin) return; S.meView='admin'; S.adm=null; window.scrollTo(0,0); render(); window.boatsAdmin.load().then(d=>{ S.adm=d; },e=>{ S.adm={error:'Could not load data ('+((e&&e.code)||'error')+').'}; }).then(()=>{ if(S.meView==='admin') render(); }); },
   'adm-tab'(v){ S.admTab=v; render(); },
@@ -4464,7 +4481,7 @@ function onChange(e){
     const f=t.files[0], target=S.photoFor||'avatar'; S.photoFor=null; t.value='';
     boatLoading(true,'Loading picture…'); readImage(f, target==='dm'?{max:2400,q:.9}:target==='active'||target==='finish'||target==='story'?{max:2400,q:.92,minSide:360}:target==='avatar'?{max:2400,q:.92,minSide:200}:{max:2400,q:.92,minSide:600}).then(url=>target==='avatar'||target==='newpost'||target==='dm'?url:target==='active'||target==='finish'||target==='story'?shrinkData(url,1920,.86):loadImg(url).then(im=>npRender(im,{x:.5,y:.5,z:1},1440))).finally(()=>boatLoading(false)).then(url=>{
       if(target==='avatar'){ loadImg(url).then(im=>{ AVIMG=im; S.sheet={kind:'avcrop',x:.5,y:.5,z:1}; renderSheet(); setTimeout(avDraw,0); }); }
-      else if(target==='active'||target==='story'){ if(Pf.active){ Pf.active.pump=url; Store.save(); } S.sheet={kind:'story',pump:url,ov:0,style:0,tone:'none',bg:'photo'}; S.sheetFull=true; renderSheet(); }
+      else if(target==='active'||target==='story'){ if(Pf.active){ Pf.active.pump=url; Store.save(); } S.sheet={kind:'story',pump:url,sov:storyWk()?(Pf.lastSov!=null?Pf.lastSov:1):0,bg:'photo'}; S.sheetFull=true; renderSheet(); }
       else if(target==='newpost'){ if(S.np) npAdd(url); }
       else if(target==='dm'){ (async()=>{ const u=S.chatWith; if(!u) return; const at=Date.now(), im=await loadImg(url), k=Math.min(1,1080/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
           let q=.85, big=c.toDataURL('image/jpeg',q); while(big.length>800000&&q>.5){ q-=.1; big=c.toDataURL('image/jpeg',q); } boatLoading(true,'Sending photo…');
@@ -4479,46 +4496,87 @@ function onChange(e){
 /* ---------- story overlay export ---------- */
 function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
 const ROWBOAT={lb:150,kg:68};
-async function drawOverlayInto(c){
-  if(!c||!S.sheet||(S.sheet.kind!=='export'&&S.sheet.kind!=='finish'&&S.sheet.kind!=='story')) return; const sh=S.sheet, w=sh.kind==='finish'||sh.kind==='story'?(Pf.active?{...workoutFrom(Pf.active,sh),pump:sh.pump}:sh.kind==='story'?(storyWk()?{...storyWk(),pump:sh.pump}:{pump:sh.pump}):null):Store.workouts.find(x=>x.id===sh.id); if(!w) return;
-  try{ await Promise.all([document.fonts.load('900 100px "Inter Tight"'),document.fonts.load('700 40px "Inter Tight"'),document.fonts.load('600 30px "Inter"')]); }catch(e){}
-  const x=c.getContext('2d'), W=1080, H=1920; x.clearRect(0,0,W,H);
-  if(sh.bg==='photo'&&w.pump){ try{ const im=await loadImg(w.pump); const sc=Math.max(W/im.width,H/im.height), iw=im.width*sc, ih=im.height*sc; x.drawImage(im,Math.floor((W-iw)/2)-1,Math.floor((H-ih)/2)-1,Math.ceil(iw)+2,Math.ceil(ih)+2); }catch(e){} }
-  if((sh.kind==='finish'||sh.kind==='export'||sh.kind==='story')&&sh.tone==='none'&&w.pump){ try{ const im=await loadImg(w.pump); const sc=Math.max(W/im.width,H/im.height), iw=im.width*sc, ih=im.height*sc; x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih); }catch(e){} return; }
-  const light=sh.tone!=='dark', fg=light?'#ffffff':'#111111', sub=fg, acc=fg;
-  const D='"Inter Tight","Inter",system-ui,sans-serif', T='"Inter",system-ui,sans-serif';
-  const {v}=volume(w), unit=w.unit||Pf.unit, st=streak(), dur=fmtDur(durOf(w)), day=dayWord(w.type), date=longDate(w.startedAt), wt=fmtN(Math.round(v));
-  x.shadowColor=light?'rgba(0,0,0,.45)':'rgba(0,0,0,0)'; x.shadowBlur=light?(sh.bg==='photo'?28:20):0; x.shadowOffsetY=light?2:0;
-  const sp=px=>{ try{ x.letterSpacing=px+'px'; }catch(e){} };
-  const txt=(t,size,weight,y,opt={})=>{ x.textAlign=opt.align||'center'; x.fillStyle=opt.color||fg; x.font=`${weight} ${size}px ${opt.font||D}`; sp(opt.ls||0); x.fillText(t,opt.x??W/2,y); sp(0); };
-  const mark=y=>txt('BOATS',64,900,y,{ls:-3.2,color:sub});
-  const boat=(cx,cy,sz)=>{ const k=sz/24; x.save(); x.translate(cx-12*k,cy-12*k); x.scale(k,k); x.fillStyle=fg; x.strokeStyle=fg; x.lineWidth=1.7; x.lineJoin='round'; x.lineCap='round';
-    for(const d of ['M3 15.5h18l-2.2 4H5.2z','M12.9 4.5l6.1 9h-6.1z','M11.1 7l-4.6 6.5h4.6z']) x.fill(new Path2D(d)); x.stroke(new Path2D('M12 3.5v12')); x.restore(); };
-  boat(W/2,sh.style===2?300:250,110);
-  const big=(num,u,size,y)=>{ x.font=`900 ${size}px ${D}`; sp(-size*0.04); const a=x.measureText(num).width; x.font=`800 ${Math.round(size*.3)}px ${D}`; sp(0); const b=u?x.measureText(' '+u).width:0; const sx=W/2-(a+b)/2;
-    x.textAlign='left'; x.fillStyle=fg; x.font=`900 ${size}px ${D}`; sp(-size*0.04); x.fillText(num,sx,y); sp(0); if(u){ x.font=`800 ${Math.round(size*.3)}px ${D}`; x.fillStyle=sub; x.fillText(' '+u,sx+a,y); } };
-  if(sh.style===1){ // time first
-    txt('I WORKED OUT FOR',34,700,880,{font:T,ls:6,color:sub}); big(dur,'',250,1110);
-    txt(`${wt} ${unit} lifted`,64,800,1260); txt(day,52,700,1340,{color:sub}); txt(date,34,600,1400,{font:T,color:sub}); mark(1820);
-  } else if(sh.style===2){ // I carried the boats today
-    x.textAlign='left'; ['I carried','the boats','today.'].forEach((l,i)=>txt(l,150,900,1000+i*160,{align:'left',x:96,ls:-5,color:i===2?acc:fg}));
-    const cols=[['Lifted',`${wt} ${unit}`],['Time',dur],['Streak',`${st} day${st===1?'':'s'}`]];
-    cols.forEach(([l,val],i)=>{ const cx=96+i*320; txt(l.toUpperCase(),26,700,1560,{align:'left',x:cx,font:T,ls:4,color:sub}); txt(val,54,800,1625,{align:'left',x:cx}); });
-    txt(`${day} · ${date}`,32,600,1720,{align:'left',x:96,font:T,color:sub}); mark(1840);
-  } else if(sh.style===3){ // rowboats
-    const n=Math.max(1,Math.round(v/(ROWBOAT[unit]||150)));
-    txt('I lifted',72,800,720,{color:sub}); big(fmtN(n),'',300,1010); txt(n===1?'rowboat':'rowboats',120,900,1150,{color:acc,ls:-3}); txt('today.',58,700,1240,{color:sub});
-    txt(`${wt} ${unit} · ${dur} · ${day}`,44,700,1420); txt(`One rowboat ≈ ${ROWBOAT[unit]} ${unit}`,30,600,1480,{font:T,color:sub}); txt(date,32,600,1540,{font:T,color:sub}); mark(1820);
-  } else { // weight first
-    txt('I LIFTED',34,700,860,{font:T,ls:6,color:sub}); big(wt,unit,230,1080);
-    txt(`in ${dur}`,72,800,1230); txt(day,52,700,1310,{color:sub}); txt(date,34,600,1370,{font:T,color:sub}); mark(1820);
-  }
+const POST_OVS=[{id:'p-time',n:'Time'},{id:'p-streak',n:'Streak'},{id:'p-ex',n:'Exercises'},{id:'p-stack',n:'Stack'},{id:'p-boats',n:'Boats'},{id:'none',n:'No overlay'}];
+const STORY_OVL=[{id:'none',n:'Just the photo'},{id:'s-streak',n:'Streak'},{id:'s-clock',n:'Clocked in'},{id:'s-receipt',n:'Receipt'},{id:'s-boats',n:'Boats carried'},{id:'s-pr',n:'New PR',need:d=>!!d.pr},{id:'s-rank',n:'Rank',need:d=>!!d.rank},{id:'s-vs',n:'Vs last time',need:d=>d.vs!=null&&d.vs>0},{id:'s-week',n:'My week'},{id:'s-pass',n:'Boarding pass'},{id:'s-score',n:'Scoreboard'}];
+const OVC={or:'#FF6A2B',gd:'#F7C33B',bl:'#2F9BF0',gr:'#2FD07A',pk:'#FF4D8D',pu:'#8B6CFF',rd:'#FF4545'};
+function storyOvsFor(w){ if(!w||!w.items) return STORY_OVL.slice(0,1); const d=ovData(w); return STORY_OVL.filter(o=>!o.need||o.need(d)); }
+function ovNameOf(id){ return ([...POST_OVS,...STORY_OVL].find(o=>o.id===id)||{}).n||''; }
+function ovData(w){
+  const {v,n}=volume(w), unit=w.unit||Pf.unit, ms=durOf(w)||0, sec=Math.round(ms/1000), st=streak();
+  const items=(w.items||[]).filter(it=>it.sets&&it.sets.length);
+  const list=items.map(it=>{ const b=it.cardio?null:bestSet(it); return {n:exOf(it.exId).n, s:it.cardio?`${it.sets[0].w} min`:`${it.sets.length}×${(b&&b.r)||it.sets[0].r}`, w:it.cardio?'':(b&&num(b.w)?fmtN(num(b.w)):'BW')}; });
+  let pr=null; try{ const ps=prsFor(w); for(const it of items){ if(it.cardio||!ps.has(keyOf(it.exId,it.equip))) continue; const b=bestSet(it); let prev=0; for(const o of Store.workouts){ if(o.startedAt>=w.startedAt) continue; const x=o.items.find(i=>i.exId===it.exId&&i.equip===it.equip); if(x) for(const s of x.sets) prev=Math.max(prev,num(s.w)); } const gain=num(b.w)-prev; if(!pr||gain>pr.gain) pr={ex:exOf(it.exId).n,w:fmtN(num(b.w)),r:b.r,gain:fmtN(gain)}; } }catch(e){}
+  let rank=null; try{ const r=streakRank(Social.me()), c=rankCap(r,10); if(c) rank={n:c.n,where:c.where==='Global'?'in the world':'in '+c.where}; }catch(e){}
+  let vs=null, was=0; { const prev=Store.workouts.filter(o=>o.id!==w.id&&o.type===w.type&&o.startedAt<w.startedAt&&volume(o).v>0).sort((a,b)=>b.startedAt-a.startedAt)[0]; if(prev&&v>0){ was=volume(prev).v; vs=Math.round((v-was)/was*100); } }
+  const now=new Date(w.startedAt||Date.now()), mon=new Date(now); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const week=[0,0,0,0,0,0,0]; for(const o of [...Store.workouts.filter(o=>o.id!==w.id),w]){ const t=o.startedAt||0; if(t<+mon||t>=+mon+7*864e5) continue; week[Math.floor((t-mon)/864e5)]+=volume(o).v||1; }
+  const today=Math.floor((now-mon)/864e5);
+  return {v, vs:vs, was, unit, wt:fmtN(Math.round(v)), big:fmtBig(v), sets:items.reduce((t,it)=>t+it.sets.length,0), ex:items.length, list,
+    clock:`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`, mins:Math.round(ms/60000), dur:fmtDur(ms), streak:st, day:dayWord(w.type), type:(TYPES[w.type]||'Workout').toUpperCase(),
+    boats:Math.max(1,Math.round(v/(ROWBOAT[unit]||150))), per:ROWBOAT[unit]||150, date:new Date(w.startedAt||Date.now()), pr, rank, week, today, wcount:week.filter(x=>x>0).length, wvol:fmtN(Math.round(week.reduce((a,b)=>a+(b>1?b:0),0)))};
 }
-// Public post with the chosen overlay: the portrait photo with the whole story overlay scaled to fit (nothing cropped)
-async function portraitWithOverlay(pump){ try{ const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
-  const o=document.createElement('canvas'); o.width=1080; o.height=1920; const sh=S.sheet, bg=sh.bg; sh.bg='clear'; await drawOverlayInto(o); sh.bg=bg;
-  const k=Math.min(H/1920,W/1080), ow=1080*k, oh=1920*k; x.drawImage(o,(W-ow)/2,(H-oh)/2,ow,oh); let q=.92, u=c.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=c.toDataURL('image/jpeg',q); } return u; }catch(e){ return null; } }
-async function overlayBlob(){ const c=document.createElement('canvas'); c.width=1080; c.height=1920; await drawOverlayInto(c); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
+// white text unless the photo is bright
+async function autoTone(src){ try{ const im=await loadImg(src), c=document.createElement('canvas'); c.width=24; c.height=30; const g=c.getContext('2d'); g.drawImage(im,0,0,24,30); const d=g.getImageData(0,0,24,30).data; let s=0; for(let i=0;i<d.length;i+=4) s+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]; return s/(d.length/4)/255>.62?'dark':'light'; }catch(e){ return 'light'; } }
+const OVP={boat:['M3 15.5h18l-2.2 4H5.2z','M12.9 4.5l6.1 9h-6.1z','M11.1 7l-4.6 6.5h4.6z','M11.4 3.5h1.2v12h-1.2z'],flame:['M12 2c1 3.6 5.6 6 5.6 11.2A5.6 5.6 0 0 1 12 19a5.6 5.6 0 0 1-5.6-5.8c0-2.6 1.4-4.2 2.6-5.4.2 1.8 1 3 2.2 3.4C11 8.4 11.4 5 12 2z'],trophy:['M7 3h10v5a5 5 0 0 1-10 0z','M5 4h2v2.6A2.6 2.6 0 0 1 5 4zM19 4h-2v2.6A2.6 2.6 0 0 0 19 4z','M10.6 12.6h2.8l.6 4h-4z','M8 17h8v3H8z'],plane:['M2 13l8-1 5-8h2l-2 8 5-.5 2-2.5h2l-1 4 1 4h-2l-2-2.5-5-.5 2 8h-2l-5-8-8-1z']};
+// draws overlay `id` for workout data `d` into a canvas context sized W×H (posts use a 4:5 box, stories 9:16)
+function drawOv(x,W,H,id,d,tone){
+  if(!id||id==='none') return; const post=id[0]==='p', DW=post?320:300, DH=post?400:533, u=W/DW, oy=Math.max(0,(H-DH*u)/2);
+  const fg=tone==='dark'?'#111111':'#ffffff', shc=tone==='dark'?'rgba(255,255,255,.45)':'rgba(0,0,0,.42)';
+  const D='"Inter Tight","Inter",system-ui,sans-serif', I='"Inter",system-ui,sans-serif', M='ui-monospace,"SF Mono",Menlo,monospace';
+  x.save(); x.translate(0,oy); x.scale(u,u); if(!post){ x.translate(15,6); x.scale(.9,.9); } x.textBaseline='alphabetic';
+  const sh=(on,b=10)=>{ x.shadowColor=on?shc:'transparent'; x.shadowBlur=on?b*u:0; x.shadowOffsetY=on?2*u:0; };
+  const sp=v=>{ try{ x.letterSpacing=v+'px'; }catch(e){} };
+  const T=(t,px,py,size,o={})=>{ sh(o.sh!==false,o.blur); x.fillStyle=o.c||fg; x.font=`${o.w||900} ${size}px ${o.f||D}`; x.textAlign=o.a||'left'; sp(o.ls!=null?o.ls:(o.f?0:-size*.045)); x.fillText(String(t),px,py); sp(0); return x.measureText(String(t)).width; };
+  const L=(t,px,py,o={})=>T(String(t).toUpperCase(),px,py,o.s||9,{f:I,w:800,ls:1.5,...o});
+  const icon=(nm,cx,cy,s,c,o={})=>{ sh(o.sh!==false,o.blur); const k=s/24; x.save(); x.translate(cx-s/2,cy-s/2); x.scale(k,k); x.fillStyle=c||fg; for(const p of OVP[nm]) x.fill(new Path2D(p)); x.restore(); };
+  const rr=(px,py,w,h,r,c,o={})=>{ sh(!!o.sh,o.blur||14); x.fillStyle=c; x.beginPath(); x.roundRect(px,py,w,h,r); x.fill(); if(o.stroke){ sh(false); x.lineWidth=o.lw||2; x.strokeStyle=o.stroke; x.stroke(); } };
+  const mark=(px,py,a='left',c)=>{ x.font=`900 13px ${D}`; sp(-.5); const tw=x.measureText('BOATS').width+19; sp(0); const sx=a==='center'?px-tw/2:a==='right'?px-tw:px; icon('boat',sx+7.5,py-4.5,15,c); T('BOATS',sx+19,py,13,{c,ls:-.5}); };
+  const rot=(cx,cy,deg,f)=>{ x.save(); x.translate(cx,cy); x.rotate(deg*Math.PI/180); x.translate(-cx,-cy); f(); x.restore(); };
+  const ring=(cx,cy,r,lw,c,frac,bgc)=>{ sh(true); x.lineCap='round'; x.lineWidth=lw; if(bgc){ x.strokeStyle=bgc; x.beginPath(); x.arc(cx,cy,r,0,7); x.stroke(); } x.strokeStyle=c; x.beginPath(); x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*frac); x.stroke(); };
+  const DAYL=['M','T','W','T','F','S','S'];
+  switch(id){
+  case 'p-time': { mark(16,26); x.lineWidth=2.4; sh(true); x.strokeStyle=fg; x.beginPath(); x.arc(136,124,5,0,7); x.moveTo(136,121); x.lineTo(136,124); x.stroke(); L('Time',145,128); T(d.clock,160,222,d.clock.length>5?76:92,{a:'center'}); T(d.day,160,258,16,{a:'center',w:800,ls:-.3}); break; }
+  case 'p-streak': { icon('flame',160,110,64); T(d.streak,160,230,96,{a:'center'}); T(d.streak===1?'day streak':'day streak',160,266,30,{a:'center'}); for(let k=0;k<7;k++){ const cx=160+(k-3)*25, on=d.week[k]>0; sh(true,8); if(on){ x.fillStyle=fg; x.beginPath(); x.arc(cx,292,9,0,7); x.fill(); } else { x.strokeStyle=fg; x.lineWidth=2; x.beginPath(); x.arc(cx,292,8,0,7); x.stroke(); } } mark(160,386,'center'); break; }
+  case 'p-ex': { icon('boat',160,34,28); const cols=[[d.ex,'Exercises'],[d.sets,'Sets'],[d.mins,'Minutes']]; cols.forEach(([n,l],k)=>{ const cx=14+292/6*(2*k+1); T(n,cx,338,String(n).length>2?54:66,{a:'center'}); L(l,cx,360,{a:'center'}); if(k){ sh(true,8); x.fillStyle=fg; x.fillRect(14+292/3*k-1,292,2,72); } }); break; }
+  case 'p-stack': { icon('boat',160,32,28); [['Lifted',`${d.wt} ${d.unit}`],['Time',d.dur],['Sets',d.sets]].forEach(([l,v],k)=>{ L(l,20,246+k*52); T(v,20,280+k*52,36); }); mark(304,382,'right'); break; }
+  case 'p-boats': { T('I carried',160,86,17,{a:'center',w:800,ls:-.3}); T(fmtN(d.boats),160,192,d.boats>999?84:110,{a:'center'}); T(d.boats===1?'boat today':'boats today',160,228,36,{a:'center'}); for(let k=0;k<10;k++) icon('boat',33+k*28.2,330,24); T(`${d.wt} ${d.unit} · each boat = ${d.per} ${d.unit}`,160,374,11,{a:'center',f:I,w:700,ls:0}); break; }
+  case 's-streak': { mark(16,32); sh(false); x.save(); x.shadowColor='rgba(255,106,43,.6)'; x.shadowBlur=16*u; icon('flame',150,346,100,OVC.or,{sh:false}); x.restore(); icon('flame',150,368,58,OVC.gd,{sh:false}); T(`${d.streak} day${d.streak===1?'':'s'}`,150,452,60,{a:'center'}); T(d.streak>1?'Don’t break the streak.':'Day one. Let’s go.',150,476,15,{a:'center',w:800,ls:-.3}); for(let k=0;k<7;k++){ const px=150+(k-3.5)*31+2.5, on=d.week[k]>0, tdy=k===d.today; if(on) rr(px,490,26,20,7,tdy?OVC.gd:OVC.or,{sh:true}); else { sh(true,6); x.strokeStyle=fg; x.lineWidth=2; x.beginPath(); x.roundRect(px+1,491,24,18,6); x.stroke(); } T(DAYL[k],px+13,504,9,{a:'center',f:I,w:800,ls:0,c:on?(tdy?'#3a2a00':'#fff'):fg,sh:!on}); } break; }
+  case 's-clock': { mark(284,32,'right'); ring(80,340,46,12,OVC.gr,Math.min(1,(d.mins||1)/75),tone==='dark'?'rgba(0,0,0,.18)':'rgba(255,255,255,.28)'); T(d.dur,80,352,d.dur.length>4?26:34,{a:'center'}); T('Clocked',140,330,30); T('in.',140,360,30); T(`${d.day} · ${d.sets} sets`,140,382,12,{f:I,w:700,ls:0}); const ch=[[`${d.wt} ${d.unit}`,OVC.gr,'#06260f'],[`${d.streak}-day streak`,OVC.or,'#fff'],[`${d.ex} exercises`,OVC.gd,'#3a2a00']]; ch.forEach(([t,bg,c],k)=>{ const px=20+k*89; rr(px,480,83,30,10,bg,{sh:true}); T(t,px+41.5,499,10.5,{a:'center',f:I,w:800,ls:0,c,sh:false}); }); break; }
+  case 's-receipt': { const rows=d.list.slice(0,6), h=170+rows.length*16; rot(150,70+h/2,3,()=>{ rr(36,70,228,h,6,'#FBFAF6',{sh:true,blur:18}); const k='#1a1a18'; icon('boat',57,92,15,k,{sh:false}); T('BOATS',66,97,15,{c:k,sh:false}); T(d.date.toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase()+' · '+d.date.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}),250,96,8.5,{a:'right',f:M,w:700,c:k,sh:false,ls:0});
+      x.strokeStyle='#999'; x.setLineDash([3,3]); x.lineWidth=1.5; x.beginPath(); x.moveTo(50,110); x.lineTo(250,110); x.stroke(); let y=128; for(const r of rows){ T(r.n.toUpperCase().slice(0,18),50,y,9.5,{f:M,w:700,c:k,sh:false,ls:0}); T(r.w?`${r.s} · ${r.w}`:r.s,250,y,9.5,{a:'right',f:M,w:700,c:k,sh:false,ls:0}); y+=16; }
+      x.beginPath(); x.moveTo(50,y-4); x.lineTo(250,y-4); x.stroke(); x.setLineDash([]); T('TOTAL',50,y+14,12,{f:M,w:800,c:k,sh:false,ls:0}); T(`${d.wt} ${d.unit}`.toUpperCase(),250,y+14,12,{a:'right',f:M,w:800,c:'#E2541B',sh:false,ls:0}); T('TIME',50,y+30,9.5,{f:M,w:700,c:k,sh:false,ls:0}); T(d.clock,250,y+30,9.5,{a:'right',f:M,w:700,c:k,sh:false,ls:0});
+      x.fillStyle=k; for(let bx=50,i=0;bx<250;i++){ const bw=[2,1,3,1,2][i%5]; x.fillRect(bx,y+42,bw,26); bx+=bw+[2,3,1,2,3][i%5]; } T('THANKS FOR CARRYING THE BOATS',150,y+82,8.5,{a:'center',f:M,w:700,c:k,sh:false,ls:0}); }); break; }
+  case 's-boats': { mark(16,32); for(let k=0;k<16;k++) icon('boat',150+((k%8)-3.5)*28,300+Math.floor(k/8)*26,22,OVC.bl); T(fmtN(d.boats),150,440,d.boats>999?96:124,{a:'center'}); T(d.boats===1?'boat carried':'boats carried',150,478,38,{a:'center',c:OVC.bl}); T(`${d.wt} ${d.unit} · each boat = ${d.per} ${d.unit}`,150,500,12,{a:'center',f:I,w:700,ls:0}); break; }
+  case 's-pr': { const p=d.pr||{ex:'',w:'',r:'',gain:''}; [[40,150,OVC.pk],[244,132,OVC.bl],[62,330,OVC.gr],[226,322,OVC.or],[150,118,OVC.pu],[262,250,OVC.gd]].forEach(([cx,cy,c],k)=>{ sh(false); x.fillStyle=c; rot(cx,cy,k*25,()=>x.fillRect(cx-5,cy-5,10,k%2?10:5)); }); rot(150,250,-5,()=>{ rr(50,175,200,150,20,OVC.gd,{sh:true,blur:18}); const k='#2b1f00'; T('NEW PR',150,200,11,{a:'center',f:I,w:800,ls:2,c:k,sh:false}); const ww=T(p.w,150,262,64,{a:'center',c:k,sh:false}); T(d.unit,150+ww/2+3,262,20,{c:k,sh:false}); T(`${p.ex} · ${p.r} reps`.slice(0,30),150,286,13,{a:'center',f:I,w:800,ls:0,c:k,sh:false}); rr(84,296,132,20,10,k); T(`+${p.gain} ${d.unit} from last best`,150,310,10,{a:'center',f:I,w:800,ls:0,c:OVC.gd,sh:false}); }); mark(16,513); break; }
+  case 's-rank': { const r=d.rank||{n:'',where:''}; mark(16,32); x.save(); x.shadowColor='rgba(247,195,59,.55)'; x.shadowBlur=14*u; icon('trophy',150,112,74,OVC.gd,{sh:false}); x.restore(); T('#'+r.n,150,250,120,{a:'center',c:OVC.gd}); T(r.where,150,284,22,{a:'center'}); x.font=`800 9px ${I}`; const tw=x.measureText('STREAK LEADERBOARD').width+40; rr(150-tw/2,298,tw,24,12,OVC.gd,{sh:true}); T('STREAK LEADERBOARD',150,314,9,{a:'center',f:I,w:800,ls:1.5,c:'#3a2a00',sh:false}); T(`${d.streak}-day streak`,150,350,15,{a:'center',w:800,ls:-.3}); break; }
+  case 's-vs': { mark(16,32); const up=d.vs>=0, t=`${up?'▲ +':'▼ '}${d.vs}% vs last ${TYPES_SHORT(d)}`; x.font=`900 14px ${D}`; const tw=x.measureText(t).width+26; rr(24,380,tw,30,15,up?OVC.gr:OVC.or,{sh:true}); T(t,37,400,14,{c:up?'#06260f':'#fff',sh:false,ls:-.2}); T(d.wt,24,478,70); T(`${d.unit} lifted · was ${fmtN(Math.round(d.was))}`,24,502,14,{w:800,ls:-.3}); break; }
+  case 's-week': { mark(150,513,'center'); T('My week',22,262,34); T(`${d.wcount} workout${d.wcount===1?'':'s'} · ${d.wvol} ${d.unit}`,22,284,13,{f:I,w:800,ls:0}); const mx=Math.max(...d.week,1), cs=[OVC.bl,OVC.gr,OVC.pu,OVC.or,OVC.pk,OVC.gd,OVC.rd]; for(let k=0;k<7;k++){ const px=22+k*37.4, bw=31, h=d.week[k]>0?Math.max(18,d.week[k]/mx*150):0; if(h) rr(px,470-h,bw,h,6,cs[k],{sh:true}); else { sh(true,6); x.strokeStyle=fg; x.lineWidth=2; x.beginPath(); x.roundRect(px+1,462,bw-2,8,4); x.stroke(); } T(DAYL[k],px+bw/2,488,10,{a:'center',f:I,w:800,ls:0,c:k===d.today?OVC.gd:fg}); } break; }
+  case 's-pass': { rot(150,190,-3,()=>{ rr(26,96,248,190,16,'#FBFAF6',{sh:true,blur:18}); x.save(); x.beginPath(); x.roundRect(26,96,248,190,16); x.clip(); x.fillStyle=OVC.bl; x.fillRect(26,96,248,42); x.restore(); icon('boat',48,117,16,'#fff',{sh:false}); T('BOATS AIR',59,122,15,{c:'#fff',sh:false}); T('BOARDING PASS',260,121,9,{a:'right',f:I,w:800,ls:1.5,c:'#fff',sh:false}); const k='#14171a', g='#777';
+      T('FROM',40,160,9,{f:I,w:800,ls:1.5,c:g,sh:false}); T('SOFA',40,190,30,{c:k,sh:false}); T('TO',260,160,9,{a:'right',f:I,w:800,ls:1.5,c:g,sh:false}); T('GAINS',260,190,30,{a:'right',c:k,sh:false}); icon('plane',150,178,26,OVC.bl,{sh:false});
+      x.strokeStyle='#bbb'; x.setLineDash([4,3]); x.lineWidth=1.5; x.beginPath(); x.moveTo(40,208); x.lineTo(260,208); x.stroke(); x.setLineDash([]);
+      [['FLIGHT',d.type.slice(0,6)],['TIME',d.dur],['SETS',d.sets],['GATE',d.streak]].forEach(([l,v],i)=>{ const px=40+i*58; T(l,px,232,9,{f:I,w:800,ls:1.5,c:g,sh:false}); T(v,px,252,14,{f:I,w:800,ls:0,c:i===3?'#E2541B':k,sh:false}); }); T('Seat 1A · window to the weights',40,272,9.5,{f:I,w:600,ls:0,c:g,sh:false}); }); break; }
+  case 's-score': { rr(22,60,256,108,14,'#111',{sh:true,blur:18,stroke:OVC.gd,lw:3}); icon('boat',90,82,14,OVC.gd,{sh:false}); T(`BOATS · ${d.type}`,100,87,14,{c:OVC.gd,sh:false,ls:-.3}); [['TIME',d.mins,OVC.rd],['SETS',d.sets,OVC.gd],[d.unit.toUpperCase(),d.v>=1000?(Math.round(d.v/100)/10)+'K':Math.round(d.v),OVC.gr]].forEach(([l,v,c],k)=>{ const px=34+k*80; T(l,px+38,108,8,{a:'center',f:I,w:800,ls:1.5,c:'#bbb',sh:false}); rr(px,114,76,40,6,'#000'); x.save(); x.shadowColor=c; x.shadowBlur=8*u; T(String(v).replace(/,/g,''),px+38,144,26,{a:'center',f:M,w:800,ls:0,c,sh:false}); x.restore(); }); T('Final',20,470,44); T('score.',20,510,44); break; }
+  }
+  x.restore();
+}
+function TYPES_SHORT(d){ return d.day.replace(/ day$/i,' Day'); }
+// the workout an overlay sheet is about
+function ovWorkout(sh){ if(!sh) return null; if(sh.kind==='finish') return Pf.active?{...workoutFrom(Pf.active,sh),pump:sh.pump}:null; if(sh.kind==='story'){ const wid=sh.wid||sh.id, w=wid?Store.workouts.find(x=>x.id===wid):storyWk(); return w?{...(w===Pf.active?workoutFrom(Pf.active,{}):w),pump:sh.pump||w.pump}:{pump:sh.pump}; } return Store.workouts.find(x=>x.id===sh.id)||null; }
+function ovMode(sh){ return sh.kind==='story'||(sh.kind==='finish'&&sh.view==='story')?'story':'post'; }
+function ovIdOf(sh){ if(ovMode(sh)==='story'){ const l=storyOvsFor(ovWorkout(sh)); return (l[Math.min(sh.sov||0,l.length-1)]||{}).id||'none'; } return (POST_OVS[sh.pov||0]||POST_OVS[0]).id; }
+async function ovFonts(){ try{ await Promise.all([document.fonts.load('900 100px "Inter Tight"'),document.fonts.load('800 30px "Inter"'),document.fonts.load('700 30px "Inter"')]); }catch(e){} }
+async function drawOverlayInto(c,force){
+  const sh=S.sheet; if(!c||!sh||!/^(export|finish|story)$/.test(sh.kind)) return; const w=ovWorkout(sh); if(!w) return; await ovFonts();
+  const mode=force||ovMode(sh), W=1080, H=mode==='story'?1920:1350; if(c.width!==W) c.width=W; if(c.height!==H) c.height=H; const x=c.getContext('2d'); x.clearRect(0,0,W,H);
+  const id=force==='story'?ovIdOf({...sh,kind:'story'}):ovIdOf(sh); let tone='light';
+  if(w.pump&&sh.bg!=='clear'){ try{ const im=await loadImg(w.pump); const sc=Math.max(W/im.width,H/im.height), iw=im.width*sc, ih=im.height*sc; x.drawImage(im,Math.floor((W-iw)/2)-1,Math.floor((H-ih)/2)-1,Math.ceil(iw)+2,Math.ceil(ih)+2); }catch(e){} tone=await autoTone(w.pump); }
+  if(w.items&&id!=='none') drawOv(x,W,H,id,ovData(w),tone);
+}
+// feed post: the 4:5 photo at full size with the chosen one-color overlay
+async function portraitWithOverlay(pump){ try{ const sh=S.sheet, w=ovWorkout(sh), id=(POST_OVS[sh.pov||0]||POST_OVS[0]).id; const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+  if(w&&w.items&&id!=='none'){ await ovFonts(); drawOv(x,W,H,id,ovData(w),await autoTone(pump)); } let q=.92, u=c.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=c.toDataURL('image/jpeg',q); } return u; }catch(e){ return null; } }
+async function storyCanvasData(){ const c=document.createElement('canvas'); await drawOverlayInto(c,'story'); let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
+async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,S.sheet&&S.sheet.kind==='export'?'story':null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
 async function shareOrSave(blob,preferShare){
   const name=`boats-${(S.sheet&&S.sheet.bg==='photo')?'story':'overlay'}-${dateKey()}.png`;
   if(preferShare){ try{ const f=new File([blob],name,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e&&e.name==='AbortError') return; } }
