@@ -967,6 +967,26 @@ body.sideways #rotcover{display:flex}
 .svmsg{flex:1;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.2);color:#fff;font:600 14px Inter;text-align:left;padding:0 18px;backdrop-filter:blur(10px)}
 .svbtn{display:flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font:700 14px Inter;backdrop-filter:blur(10px)}
 body.storyopen .tabbar,body.storyopen .beginbar,body.storyopen .fbk{display:none!important}
+/* End workout A */
+.ewstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ewstats div{padding:10px 4px;border-radius:14px;text-align:center;background:linear-gradient(180deg,var(--g-fill,rgba(255,255,255,.06)),var(--g-fill2,rgba(255,255,255,.03)));border:1px solid var(--g-edge,var(--line))}.ewstats b{display:block;font:900 17px var(--display);letter-spacing:-.02em}.ewstats span{font-size:11px;color:var(--muted)}
+.ewphoto{position:relative}.ewphoto .ovstage{border-radius:20px!important;max-height:52vh}.ewtools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}.ewtools button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:900 14px var(--display)}.ewtools svg{width:18px;height:18px}
+.ewovname{position:absolute;left:12px;bottom:12px;font:700 11px var(--body);color:#fff;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.ewadd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 12px;border-radius:20px;border:1.5px dashed color-mix(in srgb,var(--fg) 30%,transparent);background:transparent;color:var(--fg)}.ewadd svg{width:26px;height:26px}.ewadd b{font-size:15px}.ewadd span{font-size:12px;color:var(--muted)}
+.ewtgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ewtg{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px 12px;border-radius:14px;border:1px solid var(--g-edge,var(--line));background:linear-gradient(180deg,var(--g-fill,rgba(255,255,255,.06)),var(--g-fill2,rgba(255,255,255,.03)));color:var(--fg);font:700 14px var(--body)}.ewtg span:first-child{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}.ewtg.dis{opacity:.5}.ewtg .toggle{transform:scale(.85);flex:none}
+.ewdet{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:700 13px var(--body);padding:4px 0}
+
+.np2{gap:14px!important}.np2h{display:grid;grid-template-columns:44px 1fr auto;align-items:center;margin:-6px -8px -4px}.np2h b{text-align:center;font:800 16px var(--body)}.np2share{background:none;border:0;color:#5BC0EB;font:800 15px var(--body);padding:8px 10px}.np2share:disabled{opacity:.35}
+.np2cap textarea{border-radius:18px!important;min-height:84px}
+.np2opts{border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--g-fill,rgba(255,255,255,.06)),var(--g-fill2,rgba(255,255,255,.03)));border:1px solid var(--g-edge,var(--line))}
+.np2row{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 16px;background:none;border:0;color:var(--fg);font:600 14px var(--body)}.np2row+.np2row{border-top:1px solid var(--g-edge,var(--line))}.np2row .mu{color:var(--muted);font-weight:500}.np2row:disabled{opacity:.6}
+.np2fine{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+
+.sctools{position:absolute;right:14px;top:calc(70px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:12px;z-index:3}
+.sct{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);font:900 15px var(--display)}.sct svg{width:20px;height:20px}.sct.dis{opacity:.4}
+.sconebtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(46px + env(safe-area-inset-bottom,0px));height:52px;padding:0 26px;border-radius:999px;border:0;display:flex;align-items:center;gap:8px;background:#F4F3EF;color:#0E0E0D;font:800 15px var(--body);box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3;white-space:nowrap}
+.scsub{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:11px;opacity:.75;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.scdots{bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+
 .svglass{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .svglass button{min-width:36px;height:34px;padding:0 9px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:5px;background:none;border:0;color:#fff;font:800 13px Inter}.svglass button svg{width:18px;height:18px}
 .svglass button.on{color:#FF4D5E}.svglass button.on svg{fill:#FF4D5E}.svglass button.pop svg{animation:hpop .35s ease}@keyframes hpop{40%{transform:scale(1.35)}}
@@ -994,6 +1014,8 @@ body.storyopen .tabbar,body.storyopen .beginbar,body.storyopen .fbk{display:none
 .done-wrap .done-card{animation:pop .5s cubic-bezier(.2,1.2,.4,1),doneglow 3.2s ease-in-out .5s infinite!important}
 @keyframes doneglow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.08),0 0 40px rgba(79,194,131,.18),0 30px 80px rgba(0,0,0,.45)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.12),0 0 70px rgba(79,194,131,.34),0 30px 80px rgba(0,0,0,.45)}}
 :root[data-theme="light"] .done-wrap .done-card .done-badge{background:#1E9E55!important;color:#fff!important}
+.done-wrap .done-card .done-badge{animation:checkglow 2.2s ease-in-out infinite!important}
+@keyframes checkglow{0%,100%{box-shadow:0 0 0 3px rgba(79,194,131,.55),0 0 0 9px rgba(79,194,131,.14),0 0 22px rgba(79,194,131,.55),0 0 46px rgba(79,194,131,.25)}50%{box-shadow:0 0 0 3px rgba(120,230,165,.85),0 0 0 11px rgba(79,194,131,.2),0 0 34px rgba(79,194,131,.85),0 0 70px rgba(79,194,131,.4)}}
 .done-card .doneeb{font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#4FC283;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.done-card{animation:none!important}}
 
@@ -1006,6 +1028,14 @@ body.storyopen .tabbar,body.storyopen .beginbar,body.storyopen .fbk{display:none
 #camui .camtop{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex}#camui .cambar{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-around}
 #camui .cambtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#camui .camshut{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:transparent;display:grid;place-items:center;padding:0}#camui .camshut i{width:64px;height:64px;border-radius:50%;background:#fff;transition:transform .12s}#camui .camshut:active i{transform:scale(.88)}
 body.camopen .tabbar,body.camopen .beginbar,body.camopen .fbk{display:none!important}
+/* camera A: Snapchat-style glass controls */
+#camui .camtop{display:flex;align-items:flex-start;gap:10px}#camui .camtop .sp{flex:1}#camui .camcol{display:flex;flex-direction:column;gap:10px}
+#camui .cambtn{width:44px!important;height:44px!important;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}#camui .cambtn svg{width:20px;height:20px}#camui .cambtn.on{background:#F6D58A!important;color:#1a1406}
+#camui .camzoom{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(0,0,0,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#camui .camzoom button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:800 12px var(--body)}#camui .camzoom button.on{background:rgba(255,255,255,.92);color:#000}
+#camui .cambar{justify-content:space-between!important;padding:0 28px}#camui .camsp{width:48px}
+#camui .camlib{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(14px)}#camui .camlib svg{width:22px;height:22px}
+
 /* keyboard open: centered sheets pin to the top of what's visible, so the search box never slides under the keyboard */
 body.kbopen .scrim:not(.botscrim):not(.fullscrim){align-items:flex-start;top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh);padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}body.kbopen .scrim:not(.botscrim):not(.fullscrim) .sheet{max-height:100%;animation:none}
 body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh)}body.kbopen .scrim.botscrim .sheet.bottom{height:auto;max-height:calc(100% - 8px);animation:none}
@@ -1897,23 +1927,26 @@ function camFallback(target){ S.photoFor=target; document.getElementById('cam-in
 async function openCam(target){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return camFallback(target);
   CAM.target=target; let el=document.getElementById('camui');
-  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button></div><div class="cambar"><button class="cambtn" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button></div>`; document.body.appendChild(el); }
+  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button><span class="sp"></span><div class="camcol"><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button><button class="cambtn" data-cam="torch" aria-label="Flash" hidden>${ic('bolt')}</button></div></div><div class="camzoom"><button data-cam="z" data-z="0.5" hidden>.5</button><button class="on" data-cam="z" data-z="1">1×</button><button data-cam="z" data-z="2">2</button></div><div class="cambar"><button class="camlib" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><span class="camsp"></span></div>`; document.body.appendChild(el); }
   el.classList.add('on'); document.body.classList.add('camopen');
   try{ await camStart(); }catch(e){ closeCam(); camFallback(target); } }
-async function camStart(){ camStop(); const v=document.querySelector('#camui video');
+async function camStart(){ camStop(); CAM.dz=1; CAM.z=1; CAM.torch=false; const v=document.querySelector('#camui video');
   CAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:CAM.face,width:{ideal:1920},height:{ideal:1080}}});
-  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth){ cancelAnimationFrame(CAM.raf); camLoop(); } }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
-function camCrop(v){ const vw=v.videoWidth, vh=v.videoHeight, a=innerWidth/innerHeight; let sw=vw, sh=vh; if(vw/vh>a) sw=vh*a; else sh=vw/a; return {sx:(vw-sw)/2, sy:(vh-sh)/2, sw, sh}; }
+  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth){ cancelAnimationFrame(CAM.raf); camCaps(); camLoop(); } }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
+function camCrop(v){ const vw=v.videoWidth, vh=v.videoHeight, a=innerWidth/innerHeight; let sw=vw, sh=vh; if(vw/vh>a) sw=vh*a; else sh=vw/a; const dz=CAM.dz||1; sw/=dz; sh/=dz; return {sx:(vw-sw)/2, sy:(vh-sh)/2, sw, sh}; }
+function camCaps(){ try{ const t=CAM.stream&&CAM.stream.getVideoTracks()[0], c=t&&t.getCapabilities?t.getCapabilities():{}; const el=document.getElementById('camui'); if(!el) return; el.querySelector('[data-cam="torch"]').hidden=!c.torch; el.querySelector('[data-z="0.5"]').hidden=!(c.zoom&&c.zoom.min<=0.5); CAM.hwz=c.zoom||null; }catch(e){} }
+async function camZoom(z){ CAM.z=z; const t=CAM.stream&&CAM.stream.getVideoTracks()[0]; CAM.dz=1; if(CAM.hwz&&t){ try{ await t.applyConstraints({advanced:[{zoom:Math.max(CAM.hwz.min,Math.min(CAM.hwz.max,z))}]}); }catch(e){ CAM.dz=z>=1?z:1; } } else CAM.dz=z>=1?z:1; document.querySelectorAll('#camui [data-cam="z"]').forEach(b=>b.classList.toggle('on',+b.dataset.z===z)); }
 function camLoop(){ const v=document.querySelector('#camui video'), cv=document.getElementById('camcv'); if(!v||!cv||!CAM.stream) return; if(v.videoWidth){ const d=Math.min(2,window.devicePixelRatio||1), W=Math.round(innerWidth*d), H=Math.round(innerHeight*d); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext('2d'), c=camCrop(v); g.save(); if(CAM.face==='user'){ g.translate(W,0); g.scale(-1,1); } g.drawImage(v,c.sx,c.sy,c.sw,c.sh,0,0,W,H); g.restore(); cv.classList.add('live'); } CAM.raf=requestAnimationFrame(camLoop); }
 function camFit(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return; const W=innerWidth, H=innerHeight, k=Math.max(W/v.videoWidth,H/v.videoHeight), w=Math.ceil(v.videoWidth*k), h=Math.ceil(v.videoHeight*k); Object.assign(v.style,{width:w+'px',height:h+'px',left:Math.round((W-w)/2)+'px',top:Math.round((H-h)/2)+'px',objectFit:'fill'}); }
 function camStop(){ cancelAnimationFrame(CAM.raf); const cv=document.getElementById('camcv'); if(cv) cv.classList.remove('live'); if(CAM.stream){ CAM.stream.getTracks().forEach(t=>t.stop()); CAM.stream=null; } }
 function closeCam(){ camStop(); const el=document.getElementById('camui'); if(el) el.classList.remove('on'); document.body.classList.remove('camopen'); }
 function camSnap(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return;
-  const {sx,sy,sw,sh}=camCrop(v), k=Math.min(1,1920/sh), c=document.createElement('canvas'); c.width=Math.round(sw*k); c.height=Math.round(sh*k);
+  const {sx,sy,sw,sh}=camCrop(v), k=Math.min(3,1920/sh), c=document.createElement('canvas'); c.width=Math.round(sw*k); c.height=Math.round(sh*k);
   const g=c.getContext('2d'); if(CAM.face==='user'){ g.translate(c.width,0); g.scale(-1,1); } g.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
   const target=CAM.target; closeCam(); try{ popCue(); }catch(_){}
   c.toBlob(b=>{ if(!b) return; try{ const f=new File([b],'boats-photo.jpg',{type:'image/jpeg'}), dt=new DataTransfer(); dt.items.add(f); const inp=document.getElementById('cam-in'); S.photoFor=target; inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){ toast('Could not use that photo. Try again.'); } },'image/jpeg',.92); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cam]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const k=b.dataset.cam;
+  if(k==='z'){ camZoom(+b.dataset.z); return; } if(k==='torch'){ const t=CAM.stream&&CAM.stream.getVideoTracks()[0]; CAM.torch=!CAM.torch; b.classList.toggle('on',CAM.torch); try{ t&&t.applyConstraints({advanced:[{torch:CAM.torch}]}); }catch(_){} return; }
   if(k==='close') closeCam(); else if(k==='snap') camSnap(); else if(k==='flip'){ CAM.face=CAM.face==='user'?'environment':'user'; camStart().catch(()=>{}); } else if(k==='lib'){ const t=CAM.target; closeCam(); S.photoFor=t; document.getElementById('photo-in').click(); } },true);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&CAM.stream) closeCam(); });
 // typing inside a sheet: keep the box you're typing in visible above the keyboard
@@ -2703,11 +2736,14 @@ function vNewPost(){ const np=S.np||{}, list=np.list||[], cur=npCur(), cr=cur&&c
         <div class="npthumbs" id="npthumbs">${list.map((x,k)=>`<button class="${k===(np.i||0)?'on':''}" data-a="np-sel" data-v="${k}" data-th="${k}" aria-label="Photo ${k+1}. Hold and drag to reorder"><img src="${esc(x.photo)}" alt=""></button>`).join('')}${list.length<5?`<button class="npadd" data-a="np-pick" aria-label="Add a photo">${ic('plus')}</button>`:''}</div>
         ${list.length>1?'<span class="muted small" style="margin-top:-4px">Hold a photo and drag to change the order.</span>':''}
         <div class="nptools"><button data-a="np-crop">${ic('crop','sm')}<span>Crop & zoom</span></button><button data-a="np-replace">${ic('swap','sm')}<span>Replace</span></button><button data-a="np-trash" aria-label="Remove this photo">${ic('trash','sm')}<span>Remove</span></button></div></div>`;
-  return `<div class="screen npage">
-    <div class="rowx" style="gap:8px;margin:-4px 0 -6px -8px"><button class="iconbtn" data-a="np-close" aria-label="Back">${ic('back')}</button><span class="h2" style="flex:1">New post</span>${list.length>1?`<span class="muted small">${list.length} photos</span>`:''}</div>
+  const lim=Social.postedToday(), canShare=list.length&&!lim&&!np.editing;
+  return `<div class="screen npage np2">
+    <div class="np2h"><button class="iconbtn" data-a="np-close" aria-label="Back">${ic('back')}</button><b>New post</b><button class="np2share" data-a="np-share" ${canShare?'':'disabled'}>Share</button></div>
     ${photo}
-    ${np.editing?'':`<div class="field mfield"><textarea class="input" id="np-cap" maxlength="300" rows="3" aria-label="Caption" placeholder="Write a caption, tag someone, and share to boats.">${esc(np.cap||'')}</textarea></div>
-    ${Social.postedToday()?`<div class="card muted small">You’ve shared 3 posts today, the daily limit.</div>`:`<p class="npnote">${ic('boat','xs')}<span>BOATS is a fitness and lifestyle app. Unrelated posts will be removed.</span></p><button class="btn primary" data-a="np-share" ${list.length?'':'disabled'}>Share to feed</button><span class="muted small" style="text-align:center;margin-top:-6px">Shows in the feed and on your profile. Up to 3 posts a day.</span>`}`}
+    ${np.editing?'':`<div class="np2cap"><textarea class="input" id="np-cap" maxlength="300" rows="3" aria-label="Caption" placeholder="Write a caption… tag friends with @">${esc(np.cap||'')}</textarea></div>
+    <div class="np2opts">${list.length?`<button class="np2row" data-a="np-pick" ${list.length>=5?'disabled':''}><span>Photos</span><span class="mu">${list.length} of 5 ${list.length<5?'· Add':''} ›</span></button>`:''}
+      <button class="np2row" data-a="np-story"><span>Also share to story</span><span class="toggle ${np.toStory?'on':''}"></span></button></div>
+    ${lim?`<div class="card muted small">You’ve shared 3 posts today, the daily limit.</div>`:`<p class="np2fine">Up to 3 posts a day · fitness & lifestyle only</p>`}`}
   </div>`; }
 // 4:5 crop at zoom z (1 = fill), centred on x/y (0..1)
 function npRegion(img,cr){ const iw=img.width, ih=img.height, r=4/5; let sw=iw, sh=iw/r; if(sh>ih){ sh=ih; sw=ih*r; } sw/=cr.z; sh/=cr.z; return {sx:(iw-sw)*cr.x, sy:(ih-sh)*cr.y, sw, sh}; }
@@ -3240,32 +3276,29 @@ function vSheet(){
   }
   if(sh.kind==='story'){ const ovs=storyWk()?STORY_OVS:STORY_OVS.slice(0,1), k=Math.min(sh.ov||0,ovs.length-1);
     return `<div class="scrim fullscrim storyscrim"><div class="storycomp" data-stop><div class="ovstage photo scstage" id="scstage"><canvas id="ovc" width="1080" height="1920" aria-label="Story preview"></canvas></div>
-      <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>${k>0?`<button class="scaa" data-a="story-tone" aria-label="Switch text color">Aa</button>`:''}
-      ${ovs.length>1?`<div class="scdots"><span>${k?'Overlay '+k:'No overlay'}</span>${ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div><div class="schint">Swipe for overlays</div>`:''}
-      ${ovs.length>1?`<button class="scarr l" data-a="story-ov" data-v="-1" aria-label="Previous overlay">${ic('back','sm')}</button><button class="scarr r" data-a="story-ov" data-v="1" aria-label="Next overlay">${ic('right','sm')}</button>`:''}
-      <div class="scbar">${Pf.active?`<button class="scsave" data-a="story-save">${ic('lock','sm')}Save</button>`:''}<button class="scpost" data-a="story-post"><span class="scme">${avatar(Pf.username||'?',Pf.photo,null)}</span><b>Your story</b><span class="scgo">${ic('send','sm')}</span></button></div></div></div></div>`; }
+      <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
+      <div class="sctools">${ovs.length>1?`<button class="sct" data-a="story-ov" data-v="1" aria-label="Next overlay">${ic('layers')}</button><button class="sct ${k?'':'dis'}" data-a="story-tone" aria-label="Text color">Aa</button>`:''}<button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>
+      ${ovs.length>1?`<div class="scdots">${ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
+      <button class="sconebtn" data-a="story-post">${ic('plus','sm')}Add to story</button>${Pf.active?`<div class="scsub">Saved to this workout automatically</div>`:''}</div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
     const v=a.items.reduce((t,it)=>it.cardio?t:t+it.sets.filter(s=>s.st).reduce((x,s)=>x+num(s.w)*num(s.r),0),0);
-    const sc=streakCheck(a,elapsed(a)), lv=(LEVELS[Pf.level]||'Beginner')+' minimum';
-    return wrap(`<div class="rowx" style="gap:8px"><span class="h2" style="flex:1">End workout</span><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button><button class="iconbtn findel" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>`,
-      `<div class="finstats"><div>${ic('clock','sm')}<b class="num">${fmtDur(elapsed(a))}</b><span>Time</span></div><div>${ic('check','sm')}<b class="num">${marked.length}</b><span>Sets</span></div><div>${ic('dumbbell','sm')}<b class="num">${fmtBig(v)}</b><span>${Pf.unit} moved</span></div></div>
-        <div class="card stack" style="gap:6px"><div class="rowx" style="gap:8px"><span class="h2" style="font-size:16px">Overview</span><span class="spacer"></span><span class="tag accent num">~${workoutKcal(a,Date.now())} kcal</span>${a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st))?`<button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button>`:''}</div>
-          ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st), ok=d.filter(s=>s.st==='ok').length; return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div>
-        ${sh.pump?`<div class="stack" style="gap:10px"><div class="rowx"><span class="h2" style="font-size:18px;flex:1">Share workout</span><button class="link small" data-a="pump-clear">Remove picture</button></div>
-          <div class="ovstage photo"><canvas id="ovc" width="1080" height="1920" aria-label="Story preview"></canvas></div>
-          <div class="card stack fincard" style="gap:12px"><div class="field"><span class="flabel">Style</span>${chipRow('ov-style',String(sh.style||0),{0:'Weight',1:'Time',2:'Carried',3:'Rowboats'})}</div>
-          <div class="field"><span class="flabel">Text</span>${seg('ov-tone',sh.tone||'light',{light:'White',dark:'Black',none:'None'})}</div></div></div>`
-          :''}
-        ${sh.pump?'<div class="card stack fincard" style="gap:12px">':''}<div class="fincap"><input class="input" id="f-cap" maxlength="200" placeholder="Caption your workout (optional)" value="${esc(sh.caption||'')}" aria-label="Caption">${sh.pump?'':`<button class="fincam" data-a="pump-finish" aria-label="Add a pump picture to post it">${ic('camera','sm')}</button>`}</div>
-        ${sh.pump?(()=>{ const pt=Social.postedToday(); if(sh.toFeed===undefined) sh.toFeed=Pf.autoShare!==false&&!pt; if(pt) sh.toFeed=false; if(sh.toStory===undefined) sh.toStory=false;
-          const lbl=sh.toStory&&sh.toFeed?'Share to story + feed':sh.toStory?'Share to story':sh.toFeed?'Post to feed':'Save, only me';
-          const opt=(k,on,icn,t,d,dis)=>`<button class="shopt ${on?'on':''} ${dis?'dis':''}" data-a="fin-tog" data-v="${k}" aria-pressed="${on}"><span class="shi">${ic(icn,'sm')}</span><span class="grow"><b>${t}</b><em>${d}</em></span><span class="toggle ${on?'on':''}"></span></button>`;
-          return `<div class="shopts">${opt('story',sh.toStory,'plus','Story','Followers see it for 24 hours')}${opt('feed',sh.toFeed,'grid',pt?'Feed (3 posts today, limit reached)':'Feed','Public post, stays on your profile',pt)}</div>
-          <button class="btn primary big fingo" data-a="fin-go">${sh.toStory||sh.toFeed?ic('send','sm'):ic('lock','sm')}${lbl}</button>
-          <div class="finnote">Always saved to your history. <button class="link" data-a="fin-story">Save image for Instagram</button></div></div>`; })():''}
-        ${sh.pump?'':`<span class="muted small" style="margin-top:-4px">${ic('camera','xs')} Add a photo to post it. Otherwise it saves privately.</span>
-        <div class="finend"><button class="btn" data-a="close-sheet">Continue</button><button class="btn primary" data-a="save-workout">End</button></div>`}`);
+    const sc=streakCheck(a,elapsed(a)), pt=Social.postedToday(), hasPic=!!sh.pump;
+    if(sh.toFeed===undefined) sh.toFeed=Pf.autoShare!==false&&!pt; if(pt) sh.toFeed=false; if(sh.toStory===undefined) sh.toStory=false;
+    const lbl=!hasPic?'End workout':sh.toStory&&sh.toFeed?'Share to story + feed':sh.toStory?'Share to story':sh.toFeed?'Post to feed':'Save, only me';
+    const tgl=(k,on,icn,t,dis)=>`<button class="ewtg ${on&&!dis?'on':''} ${dis?'dis':''}" data-a="${dis?'pump-finish':'fin-tog'}" data-v="${k}" aria-pressed="${!!on}"><span>${ic(icn,'sm')}${t}</span><span class="toggle ${on&&!dis?'on':''}"></span></button>`;
+    return wrap(`<div class="rowx" style="gap:8px"><span class="h2" style="flex:1">${esc(workoutLabel(a.day))}</span><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button><button class="iconbtn findel" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>`,
+      `<div class="ewstats"><div><b class="num">${fmtDur(elapsed(a))}</b><span>Time</span></div><div><b class="num">${marked.length}</b><span>Sets</span></div><div><b class="num">${fmtBig(v)}</b><span>${Pf.unit}</span></div><div><b class="num">~${workoutKcal(a,Date.now())}</b><span>kcal</span></div></div>
+        ${hasPic?`<div class="ewphoto"><div class="ovstage photo"><canvas id="ovc" width="1080" height="1920" aria-label="Photo preview"></canvas></div><div class="ewtools"><button data-a="fin-ov" aria-label="Change overlay">${ic('layers','sm')}</button>${(sh.tone||'light')!=='none'?`<button data-a="fin-aa" aria-label="Text color">Aa</button>`:''}<button data-a="pump-finish" aria-label="Retake photo">${ic('camera','sm')}</button></div><span class="ewovname">${(sh.tone||'light')==='none'?'No overlay':['Weight','Time','Carried','Rowboats'][sh.style||0]}</span></div>`
+          :`<button class="ewadd" data-a="pump-finish">${ic('camera')}<b>Add a photo</b><span>Needed to post or share to story</span></button>`}
+        <div class="fincap"><input class="input" id="f-cap" maxlength="200" placeholder="Caption (optional)" value="${esc(sh.caption||'')}" aria-label="Caption"></div>
+        <div class="ewtgs">${tgl('story',sh.toStory,'plus','Story',!hasPic)}${tgl('feed',sh.toFeed,'grid',pt?'Feed · 3 posts today':'Feed',!hasPic||pt)}</div>
+        <button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button>
+        <div class="finnote">Always saved to your history${hasPic?` · <button class="link" data-a="fin-story">Save image</button>`:''}</div>
+        <button class="ewdet" data-a="fin-det">${ic(sh.det?'down':'right','xs')}Exercises${a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st))?' · Edit weights':''}</button>
+        ${sh.det?`<div class="card stack" style="gap:6px"><div class="rowx"><span class="tag accent num">~${workoutKcal(a,Date.now())} kcal</span><span class="spacer"></span>${a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st))?`<button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button>`:''}</div>
+          ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st), ok=d.filter(s=>s.st==='ok').length; return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div></div>`:''}
+        <button class="btn ghost" data-a="close-sheet" style="margin-top:-4px">Keep going</button>`);
   }
   if(sh.kind==='pump'){
     const w=Store.workouts.find(x=>x.id===sh.id); if(!w||!w.pump) return '';
@@ -4016,9 +4049,13 @@ const A = {
   'story-new'(){ openCam('story'); },
   'story-open'(v){ openStories(v); },
   'story-ov'(v){ storyOv(+v); },
-  'story-tone'(){ const sh=S.sheet; if(!sh) return; sh.tone=sh.tone==='dark'?'light':'dark'; sh.toneSet=sh.tone; renderSheet(); },
+  async 'story-dl'(){ const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
+  'story-tone'(){ const sh=S.sheet; if(!sh||!(sh.ov>0)) return; sh.tone=sh.tone==='dark'?'light':'dark'; sh.toneSet=sh.tone; renderSheet(); },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
   async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; S.saving=true; try{ const data=await storyCanvasData(); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data); render(); } finally{ S.saving=false; } },
+  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if((sh.tone||'light')==='none'){ sh.tone=sh.lastTone||'light'; sh.style=0; } else if((sh.style||0)<3) sh.style=(sh.style||0)+1; else { sh.lastTone=sh.tone; sh.tone='none'; } renderSheet(); },
+  'fin-aa'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.tone=(sh.tone||'light')==='dark'?'light':'dark'; renderSheet(); },
+  'fin-det'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.det=!sh.det; renderSheet(); },
   'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; renderSheet(); },
   async 'fin-go'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); if(textBlocked(sh.caption||'')) return blockedNote();
     if(sh.toStory&&sh.pump){ try{ const data=await storyCanvasData(); await postStory(data); }catch(e){} }
@@ -4299,10 +4336,12 @@ const A = {
   'np-crop-cancel'(){ const c=npCur(); c.crop=S.np.prevCrop||c.crop; S.np.editing=false; render(); },
   'np-crop-done'(){ const c=npCur(); c.photo=npRender(c.im,c.crop,1440); S.np.editing=false; render(); },
   'np-pick'(){ if(S.np&&(S.np.list||[]).length>=5){ toast('Max 5 photos per post.'); return; } const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; S.np.replaceAt=null; S.photoFor='newpost'; const inp=document.getElementById('photo-in'); inp.multiple=true; inp.click(); },
+  'np-story'(){ const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; S.np.toStory=!S.np.toStory; render(); },
   async 'np-share'(){ const np=S.np; if(!np||!(np.list||[]).length) return; if(textBlocked(document.getElementById('np-cap')?.value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } const cap=(document.getElementById('np-cap')?.value||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,300), id='u'+uid();
     boatLoading(true,'Posting…'); try{ const L=np.list, small=await shrinkData(L[0].photo,540,.78); const hq=await savePhotoHq(id,L[0].photo); const mthumbs=[];
       for(let k=1;k<L.length;k++){ await savePhotoHq(`${id}_${k}`,L[k].photo); mthumbs.push(await shrinkData(L[k].photo,240,.6)); }
       await Social.addPost({id,at:Date.now(),sharedAt:Date.now(),title:'',type:'',caption:cap,photo:small,hq,kind:'photo',...(L.length>1?{more:L.length-1,mthumbs}:{})}); } finally{ boatLoading(false); }
+    if(np.toStory){ try{ await postStory(np.list[0].photo); }catch(e){} }
     S.pinNow=id; Pf.pinReload=id; Store.save(); S.np=null; NAVH.pop(); S.fview=null; S.feedN=10; S.feedSeed=Date.now(); window.scrollTo(0,0); render(); popCue(); },
   admin(){ if(!window.boatsAdmin) return; S.meView='admin'; S.adm=null; window.scrollTo(0,0); render(); window.boatsAdmin.load().then(d=>{ S.adm=d; },e=>{ S.adm={error:'Could not load data ('+((e&&e.code)||'error')+').'}; }).then(()=>{ if(S.meView==='admin') render(); }); },
   'adm-tab'(v){ S.admTab=v; render(); },
@@ -4448,7 +4487,7 @@ function onChange(e){
     const f=t.files[0], target=S.photoFor||'avatar'; S.photoFor=null; t.value='';
     boatLoading(true,'Loading picture…'); readImage(f, target==='dm'?{max:2400,q:.9}:target==='active'||target==='finish'||target==='story'?{max:2400,q:.92,minSide:360}:target==='avatar'?{max:2400,q:.92,minSide:200}:{max:2400,q:.92,minSide:600}).then(url=>target==='avatar'||target==='newpost'||target==='dm'?url:target==='active'||target==='finish'||target==='story'?shrinkData(url,1920,.86):loadImg(url).then(im=>npRender(im,{x:.5,y:.5,z:1},1440))).finally(()=>boatLoading(false)).then(url=>{
       if(target==='avatar'){ loadImg(url).then(im=>{ AVIMG=im; S.sheet={kind:'avcrop',x:.5,y:.5,z:1}; renderSheet(); setTimeout(avDraw,0); }); }
-      else if(target==='active'||target==='story'){ S.sheet={kind:'story',pump:url,ov:0,style:0,tone:'none',bg:'photo'}; S.sheetFull=true; renderSheet(); }
+      else if(target==='active'||target==='story'){ if(Pf.active){ Pf.active.pump=url; Store.save(); } S.sheet={kind:'story',pump:url,ov:0,style:0,tone:'none',bg:'photo'}; S.sheetFull=true; renderSheet(); }
       else if(target==='newpost'){ if(S.np) npAdd(url); }
       else if(target==='dm'){ (async()=>{ const u=S.chatWith; if(!u) return; const at=Date.now(), im=await loadImg(url), k=Math.min(1,1080/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
           let q=.85, big=c.toDataURL('image/jpeg',q); while(big.length>800000&&q>.5){ q-=.1; big=c.toDataURL('image/jpeg',q); } boatLoading(true,'Sending photo…');
