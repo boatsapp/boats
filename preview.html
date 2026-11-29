@@ -941,7 +941,7 @@ body.sideways #rotcover{display:flex}
 .rankcap{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;margin-left:auto;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.16);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:#fff;font:600 12px Inter;flex:none}.rankcap svg{width:13px;height:13px;color:#F6D58A}.rankcap.fl svg{color:#FF6A2E}.rankcap b{font-weight:800}.rankcap em{font-style:normal;opacity:.78}
 .igpost:not(.hasphoto) .rankcap{background:var(--surface-2);border-color:var(--line);color:var(--fg);box-shadow:none}
 
-#camui{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:7000;background:#000;display:none;overflow:hidden}#camui.on{display:block}#camui video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s}#camui video.live{opacity:1}#camui video.mirror{transform:scaleX(-1)}
+#camui{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:7000;background:#000;display:none;overflow:hidden}#camui.on{display:block}#camui video{position:absolute;top:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none}#camui #camcv{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;opacity:0;transition:opacity .18s}#camui #camcv.live{opacity:1}#camui video.mirror{transform:none}#camui video.mirror{transform:scaleX(-1)}
 #camui .camtop{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex}#camui .cambar{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-around}
 #camui .cambtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#camui .camshut{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:transparent;display:grid;place-items:center;padding:0}#camui .camshut i{width:64px;height:64px;border-radius:50%;background:#fff;transition:transform .12s}#camui .camshut:active i{transform:scale(.88)}
 body.camopen .tabbar,body.camopen .beginbar,body.camopen .fbk{display:none!important}
@@ -1143,7 +1143,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v178';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v179';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1827,24 +1827,24 @@ document.addEventListener('focusout',e=>{ const t=e.target; if(!t.dataset||!t.da
   if(t.value===''&&t.dataset.prev){ t.value=t.dataset.prev; } t.placeholder=t.dataset.ph||''; delete t.dataset.cleared; delete t.dataset.prev; delete t.dataset.ph; });
 /* Full-screen camera (like Snapchat): live view fills the screen and the photo is exactly what you see.
    Falls back to the phone's own camera if live camera access isn't available. */
-const CAM={stream:null,face:'environment',target:null};
+const CAM={stream:null,face:'environment',target:null,raf:0};
 function camFallback(target){ S.photoFor=target; document.getElementById('cam-in').click(); }
 async function openCam(target){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||PREVIEW&&!window.__camTest) return camFallback(target);
   CAM.target=target; let el=document.getElementById('camui');
-  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button></div><div class="cambar"><button class="cambtn" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button></div>`; document.body.appendChild(el); }
+  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button></div><div class="cambar"><button class="cambtn" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button></div>`; document.body.appendChild(el); }
   el.classList.add('on'); document.body.classList.add('camopen');
   try{ await camStart(); }catch(e){ closeCam(); camFallback(target); } }
 async function camStart(){ camStop(); const v=document.querySelector('#camui video');
   CAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:CAM.face,width:{ideal:1920},height:{ideal:1080}}});
-  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth){ camFit(); v.classList.add('live'); } }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
+  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth){ cancelAnimationFrame(CAM.raf); camLoop(); } }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
+function camCrop(v){ const vw=v.videoWidth, vh=v.videoHeight, a=innerWidth/innerHeight; let sw=vw, sh=vh; if(vw/vh>a) sw=vh*a; else sh=vw/a; return {sx:(vw-sw)/2, sy:(vh-sh)/2, sw, sh}; }
+function camLoop(){ const v=document.querySelector('#camui video'), cv=document.getElementById('camcv'); if(!v||!cv||!CAM.stream) return; if(v.videoWidth){ const d=Math.min(2,window.devicePixelRatio||1), W=Math.round(innerWidth*d), H=Math.round(innerHeight*d); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext('2d'), c=camCrop(v); g.save(); if(CAM.face==='user'){ g.translate(W,0); g.scale(-1,1); } g.drawImage(v,c.sx,c.sy,c.sw,c.sh,0,0,W,H); g.restore(); cv.classList.add('live'); } CAM.raf=requestAnimationFrame(camLoop); }
 function camFit(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return; const W=innerWidth, H=innerHeight, k=Math.max(W/v.videoWidth,H/v.videoHeight), w=Math.ceil(v.videoWidth*k), h=Math.ceil(v.videoHeight*k); Object.assign(v.style,{width:w+'px',height:h+'px',left:Math.round((W-w)/2)+'px',top:Math.round((H-h)/2)+'px',objectFit:'fill'}); }
-window.addEventListener('resize',()=>{ if(CAM.stream) camFit(); });
-function camStop(){ if(CAM.stream){ CAM.stream.getTracks().forEach(t=>t.stop()); CAM.stream=null; } }
+function camStop(){ cancelAnimationFrame(CAM.raf); const cv=document.getElementById('camcv'); if(cv) cv.classList.remove('live'); if(CAM.stream){ CAM.stream.getTracks().forEach(t=>t.stop()); CAM.stream=null; } }
 function closeCam(){ camStop(); const el=document.getElementById('camui'); if(el) el.classList.remove('on'); document.body.classList.remove('camopen'); }
 function camSnap(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return;
-  const vw=v.videoWidth, vh=v.videoHeight, a=innerWidth/innerHeight; let sw=vw, sh=vh; if(vw/vh>a) sw=vh*a; else sh=vw/a;
-  const sx=(vw-sw)/2, sy=(vh-sh)/2, k=Math.min(1,1920/sh), c=document.createElement('canvas'); c.width=Math.round(sw*k); c.height=Math.round(sh*k);
+  const {sx,sy,sw,sh}=camCrop(v), k=Math.min(1,1920/sh), c=document.createElement('canvas'); c.width=Math.round(sw*k); c.height=Math.round(sh*k);
   const g=c.getContext('2d'); if(CAM.face==='user'){ g.translate(c.width,0); g.scale(-1,1); } g.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
   const target=CAM.target; closeCam(); try{ popCue(); }catch(_){}
   c.toBlob(b=>{ if(!b) return; try{ const f=new File([b],'boats-photo.jpg',{type:'image/jpeg'}), dt=new DataTransfer(); dt.items.add(f); const inp=document.getElementById('cam-in'); S.photoFor=target; inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){ toast('Could not use that photo. Try again.'); } },'image/jpeg',.92); }
