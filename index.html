@@ -1125,7 +1125,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v174';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v175';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1402,6 +1402,7 @@ function normalizeProfile(p){
   for(const [k] of DAYS){ p.plans[k]=p.plans[k]||[]; p.split[k]=p.split[k]||'rest'; } if(p.onboarded&&p.defaultsTouched==null) p.defaultsTouched=true;
   if(p.v<2){ p.repMin=7; p.repMax=10; p.rest=90; if(p.onboarded) p.onboarded=false; p.v=2; }
   if(!p.bwLog.length && num(p.bodyweight)) p.bwLog.push({t:Date.now(),w:num(p.bodyweight)});
+  p.bwLog=bwDedupe(p.bwLog);
   if(p.active) for(const it of p.active.items){ it.repMin=it.repMin||p.repMin; it.repMax=it.repMax||p.repMax; for(const s of it.sets){ if(s.st===undefined) s.st=s.done?'ok':null; delete s.done; } }
   return p;
 }
@@ -1972,6 +1973,9 @@ function vProgramCard(){
 function autoChecks(){ const s=new Set(Pf.checks[dateKey()]||[]); if(Store.workouts.some(w=>sameDay(w.startedAt,Date.now()))) s.add('workout'); if(Pf.bwLog.some(x=>sameDay(x.t,Date.now()))) s.add('weigh'); return s; }
 function targetTags(){ return []; }
 function targetTags_old(){ const t=Pf.targets, a=[]; if(t.steps) a.push(t.steps+' steps'); if(t.cal) a.push(t.cal+' cal'); if(t.protein) a.push(t.protein+' protein'); if(t.sleep) a.push(t.sleep+' sleep'); return a; }
+// One weigh-in per day: logging again replaces that day's number
+function bwDedupe(log){ const by=new Map(); for(const x of (log||[])){ if(!x||!x.t) continue; const k=dateKey(new Date(x.t)), o=by.get(k); if(!o||x.t>=o.t) by.set(k,x); } return [...by.values()].sort((a,b)=>a.t-b.t); }
+function logWeighIn(v){ const now=Date.now(); Pf.bwLog=bwDedupe([...(Pf.bwLog||[]).filter(x=>!sameDay(x.t,now)),{t:now,w:v}]); }
 function weighCard(){ const last=Pf.bwLog[Pf.bwLog.length-1], today=last&&sameDay(last.t,Date.now());
   return `<section class="card rowx weigh" style="gap:10px;padding:12px 14px"><span class="ico">${ic('scale','sm')}</span>
     ${today&&!S.bwEdit?`<span style="color:var(--good);display:inline-flex">${ic('check','sm')}</span><div style="flex:1;min-width:0"><b>${fmtN(last.w)} ${Pf.unit}</b> <span class="muted small">logged today</span></div><button class="btn" style="width:auto;flex:none" data-a="bw-edit">Update</button>`
@@ -2069,7 +2073,7 @@ function prsFor(w){
 const isShared = id => Social.myPosts().some(p=>p.id===id);
 async function shareWorkout(w,photo){ boatLoading(true,'Posting…'); try{ return await shareWorkout0(w,photo); } finally{ boatLoading(false); } }
 async function shareWorkout0(w,photo){ const {v,n}=volume(w), src=photo||w.pump; const small=src?await shrinkData(src,480,.72):''; const hq=src?await savePhotoHq(w.id,src):false;
-  await Social.addPost({id:w.id,at:w.endedAt,sharedAt:Date.now(),title:w.title,type:w.type||'',caption:w.caption||'',photo:small,hq,time:fmtDur(durOf(w)),sets:n,vol:Math.round(v),kcal:w.kcal||0}); }
+  await Social.addPost({id:w.id,ov:!!photo,at:w.endedAt,sharedAt:Date.now(),title:w.title,type:w.type||'',caption:w.caption||'',photo:small,hq,time:fmtDur(durOf(w)),sets:n,vol:Math.round(v),kcal:w.kcal||0}); }
 const DAYWORD={push:'Push day',pull:'Pull day',legs:'Leg day',arms:'Arm day',full:'Full body day',cardio:'Cardio',rest:'Recovery'};
 const dayWord = t => DAYWORD[t] || (TYPES[t]?TYPES[t]+' day':'Workout');
 const dayTag = t => t&&TYPES[t]?`<span class="tag daytag">${ic(typeIcon(t),'xs')}${esc(TYPES[t])}</span>`:'';
@@ -2366,7 +2370,7 @@ function hqScan(){ if(!Store.db) return; document.querySelectorAll('#app img[dat
 async function savePhotoHq(postId,dataUrl){ if(!Store.db||!Store.uid||!dataUrl) return false; try{ await Store.db.collection('photos').doc(Store.uid+'_'+postId).set({d:dataUrl}); HQ[Store.uid+'_'+postId]=dataUrl; return true; }catch(e){ return false; } }
 function rankLabel(r,top){ const g=r.g&&r.g<=top, c=r.c&&r.c<=top&&r.city; if(!g&&!c) return ''; return g&&(!c||r.g<=r.c)?`#${r.g} Global`:`#${r.c} in ${r.city}`; }
 function postStreakBadge(uid){ const r=streakRank(uid), l=rankLabel(r,5); return l?`<button class="pstreak" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${esc(l)} streak">${ic('flame','xs')}${esc(l)}</button>`:''; }
-function slides(uid,p){ const n=1+(p.more||0), first=`<img class="pump" src="${esc(hqSrc(uid,p))}" ${p.hq&&!HQ[uid+'_'+p.id]?`data-hq="${esc(uid+'_'+p.id)}"`:''} alt="${esc(Social.nameOf(uid))}'s photo. Double tap to like, hold to see stats" loading="lazy" draggable="false">`;
+function slides(uid,p){ const n=1+(p.more||0), first=`<img class="pump" src="${esc(hqSrc(uid,p))}" ${p.hq&&!HQ[uid+'_'+p.id]?`data-hq="${esc(uid+'_'+p.id)}"`:''} alt="${esc(Social.nameOf(uid))}'s photo. Double tap to like" loading="lazy" draggable="false">`;
   if(n<2) return first;
   const rest=Array.from({length:n-1},(_,k)=>{ const id=`${uid}_${p.id}_${k+1}`; return `<img class="pump" src="${esc(HQ[id]||(p.mthumbs||[])[k]||p.photo)}" ${HQ[id]?'':`data-hq="${esc(id)}"`} alt="Photo ${k+2} of ${n}" loading="lazy" draggable="false">`; }).join('');
   return `<div class="slides" data-n="${n}">${first}${rest}</div><div class="sldots">${Array.from({length:n},(_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`; }
@@ -2375,7 +2379,7 @@ function postCard(uid,p,mine,suggest){
   const key=uid+':'+p.id, likes=Social.likes(key), liked=Social.liked(key), cm=Social.comments(key), d=new Date(p.at), go=uid===Social.me()?'data-a="tab" data-v="me"':`data-a="person" data-v="${esc(uid)}"`;
   return `<article class="card post igpost ${p.photo?'hasphoto':''}" data-key="${esc(key)}" ${suggest?'data-sug="1"':''}>
     <div class="who">${(()=>{ const rl=rankLabel(streakRank(uid),5); return `<button class="whobtn" ${go} aria-label="Open ${esc(Social.nameOf(uid))}'s profile${rl?', '+esc(rl)+' streak':''}"><span class="${rl?'hotring':''}">${avatar(Social.nameOf(uid),Social.photoOf(uid),null)}</span><span style="flex:1;min-width:0;text-align:left;display:flex;align-items:center;gap:4px"><b>${esc(Social.nameOf(uid))}</b>${fbadge(uid)}</span></button>${rl?`<button class="rankpill" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${esc(rl)} streak, see leaderboards">${ic('flame','xs')}${esc(rl)}</button>`:''}`; })()}</div>
-    ${p.photo?`<div class="phwrap"><div class="ovwrap" data-pk="${esc(key)}">${slides(uid,p)}<div class="holdstats">${p.kind==='photo'?`<div><b class="num">${fmtK(likes)}</b><span>like${likes===1?'':'s'}</span></div><div><b class="num">${fmtK(cm.length)}</b><span>comment${cm.length===1?'':'s'}</span></div>`:`<div><b class="num">${fmtN(p.vol||0)}</b><span>${Pf.unit} lifted</span></div><div><b class="num">${esc(p.time||'')}</b><span>time</span></div><div><b class="num">${esc(String(p.sets??''))}</b><span>sets</span></div>${p.kcal?`<div><b class="num">~${p.kcal}</b><span>kcal</span></div>`:''}`}</div><i class="burst">${ic('heart')}</i></div>`:''}
+    ${p.photo?`<div class="phwrap"><div class="ovwrap" data-pk="${esc(key)}">${slides(uid,p)}${p.kind!=='photo'&&p.ov===false?`<div class="holdstats"><div><b class="num">${fmtN(p.vol||0)}</b><span>${Pf.unit} lifted</span></div><div><b class="num">${esc(p.time||'')}</b><span>time</span></div><div><b class="num">${esc(String(p.sets??''))}</b><span>sets</span></div>${p.kcal?`<div><b class="num">~${p.kcal}</b><span>kcal</span></div>`:''}</div>`:''}<i class="burst">${ic('heart')}</i></div>`:''}
     <div class="stats" ${p.photo?'hidden':''}><div class="stat"><div class="k">Time</div><div class="v num">${esc(p.time||'')}</div></div><div class="stat"><div class="k">Sets</div><div class="v num">${esc(String(p.sets??''))}</div></div><div class="stat"><div class="k">${p.kcal?'Calories':'Volume'}</div><div class="v num">${p.kcal?'~'+p.kcal:fmtN(p.vol||0)}</div></div></div>
     ${`<div class="pacts"><button class="pact ${liked?'liked':''}" data-a="post-like" data-v="${esc(key)}" aria-pressed="${liked}" aria-label="${liked?'Unlike':'Like'}">${ic('heart')}</button>${likes?`<button class="pact pcount" data-a="likers-open" data-v="${esc(key)}" aria-label="See who liked this"><span class="num">${fmtK(likes)}</span></button>`:''}<button class="pact" data-a="cm-open" data-v="${esc(key)}" aria-label="Comment">${ic('chat')}${cm.length?`<span class="num">${fmtK(cm.length)}</span>`:''}</button><span class="spacer"></span><span class="pright">${suggest&&!Pf.friends.includes(uid)?`<button class="pfollow" data-a="follow-sug" data-v="${esc(uid)}">Follow</button>`:''}${mine?`<button class="iconbtn" data-a="post-mine" data-v="${esc(p.id)}" aria-label="Edit or delete this post">${ic('more','sm')}</button>`:`<button class="iconbtn" data-a="post-more" data-v="${esc(key)}" aria-label="More options">${ic('more','sm')}</button>`}</span></div>`}
     ${likedLine(key)}
@@ -3525,7 +3529,7 @@ document.addEventListener('touchend',()=>{ if(!PTR) return; const {dy}=PTR; PTR=
 let DT={t:0,k:''}, PH=null;
 document.addEventListener('scroll',e=>{ const t=e.target; if(!t.classList||!t.classList.contains('slides')) return; const i=Math.round(t.scrollLeft/t.clientWidth), w=t.parentElement, n=+t.dataset.n;
   w.querySelectorAll('.sldots i').forEach((d,k)=>d.classList.toggle('on',k===i)); },true);
-document.addEventListener('pointerdown',e=>{ const w=e.target.closest('.ovwrap[data-pk]'); if(!w) return; PH={w,x:e.clientX,y:e.clientY,t:setTimeout(()=>{ w.classList.add('showstats'); PH&&(PH.shown=true); },380)}; });
+document.addEventListener('pointerdown',e=>{ const w=e.target.closest('.ovwrap[data-pk]'); if(!w) return; const canHold=!!w.querySelector('.holdstats'); PH={w,x:e.clientX,y:e.clientY,t:canHold?setTimeout(()=>{ w.classList.add('showstats'); PH&&(PH.shown=true); },380):0}; });
 document.addEventListener('pointermove',e=>{ if(PH&&!PH.shown&&Math.hypot(e.clientX-PH.x,e.clientY-PH.y)>10){ clearTimeout(PH.t); PH=null; } });
 ['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{ if(!PH) return; clearTimeout(PH.t); const {w,shown}=PH; PH=null; w.classList.remove('showstats'); if(shown){ S.noClick=Date.now(); return; }
   if(t!=='pointerup') return; const k=w.dataset.pk, now=Date.now();
@@ -3872,7 +3876,7 @@ const A = {
   export(v){ S.menu=null; const w=Store.workouts.find(x=>x.id===v); S.sheet={kind:'export',id:v,style:0,tone:'light',bg:w&&w.pump?'photo':'clear'}; renderSheet(); },
   async 'ex-update'(v){ const sh=S.sheet, w=Store.workouts.find(x=>x.id===v); if(!sh||!w||!w.pump||S.saving) return;
     S.saving=true; boatLoading(true,'Updating your post…'); try{ const photo=sh.tone==='none'?w.pump:(await portraitWithOverlay(w.pump))||w.pump; const small=await shrinkData(photo,480,.72); const hq=await savePhotoHq(w.id,photo);
-      await Social.savePosts(Social.myPosts().map(p=>p.id===w.id?{...p,photo:small,hq,caption:w.caption||p.caption||'',edited:Date.now()}:p)); S.sheet=null; renderSheet(); render(); savedNote('Post updated'); }catch(e){ toast('That didn’t update. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
+      await Social.savePosts(Social.myPosts().map(p=>p.id===w.id?{...p,photo:small,hq,ov:sh.tone!=='none',caption:w.caption||p.caption||'',edited:Date.now()}:p)); S.sheet=null; renderSheet(); render(); savedNote('Post updated'); }catch(e){ toast('That didn’t update. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
   async 'ex-post'(v){ const sh=S.sheet, w=Store.workouts.find(x=>x.id===v); if(!sh||!w||!w.pump||S.saving) return; if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; }
     S.saving=true; boatLoading(true,'Posting your workout…'); try{ const photo=sh.tone==='none'?null:await portraitWithOverlay(w.pump); S.sheet=null; renderSheet(); await shareWorkout(w,photo); render(); savedNote('Posted to your feed'); popCue(); }catch(e){ toast('That didn’t post. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
   'ov-style'(v){ if(!S.sheet) return; readTitle(); S.sheet.style=+v; renderSheet(); },
@@ -3958,9 +3962,9 @@ const A = {
   autoshare(){ Pf.autoShare=Pf.autoShare===false; Store.save(); render(); },
   ptab(v){ S.ptab=v; render(); },
   'bw-edit'(){ S.bwEdit=true; render(); setTimeout(()=>document.getElementById('bw-today')?.focus(),30); },
-  'bw-today'(){ const i=document.getElementById('bw-today'), v=num(i&&i.value); if(!v){ i&&i.classList.add('bad'); i&&i.focus(); return; } const last=Pf.bwLog[Pf.bwLog.length-1];
-    if(last&&sameDay(last.t,Date.now())) last.w=v; else Pf.bwLog.push({t:Date.now(),w:v}); Pf.bodyweight=String(v); S.bwEdit=false; Store.save(); Social.publish(); render(); popCue(); },
-  'bw-log'(){ const v=num(document.getElementById('bw-in').value); if(!v){ toast('Enter your weight first.'); return; } if(!inLimit('bodyweight',v)){ toast('Enter a weight between '+limitOf('bodyweight')[2]+'.'); return; } const last=Pf.bwLog[Pf.bwLog.length-1]; if(last&&sameDay(last.t,Date.now())) last.w=v; else Pf.bwLog.push({t:Date.now(),w:v}); Pf.bodyweight=String(v); S.bwEdit2=false; Store.save(); Social.publish(); render(); popCue(); },
+  'bw-today'(){ const i=document.getElementById('bw-today'), v=num(i&&i.value); if(!v){ i&&i.classList.add('bad'); i&&i.focus(); return; } 
+    logWeighIn(v); Pf.bodyweight=String(v); S.bwEdit=false; Store.save(); Social.publish(); render(); popCue(); },
+  'bw-log'(){ const v=num(document.getElementById('bw-in').value); if(!v){ toast('Enter your weight first.'); return; } if(!inLimit('bodyweight',v)){ toast('Enter a weight between '+limitOf('bodyweight')[2]+'.'); return; } logWeighIn(v); Pf.bodyweight=String(v); S.bwEdit2=false; Store.save(); Social.publish(); render(); popCue(); },
   'bw-edit2'(){ S.bwEdit2=true; render(); setTimeout(()=>document.getElementById('bw-in')?.focus(),30); },
   'new-ex'(){ const sh=S.sheet; sh.step='new'; sh.newName=sh.q.trim(); sh.newTrack=sh.cat==='cardio'||sh.type==='cardio'?'time':'weight'; sh.newEq=[]; sh.newM=''; const c=sh.cat!=='all'?sh.cat:sh.type; sh.newCat=['push','pull','legs','arms','core'].includes(c)?c:''; renderSheet(); },
   newcat(v){ const sh=S.sheet; sh.newName=document.getElementById('nx-name').value; sh.newM=(document.getElementById('nx-m')||{}).value||''; sh.newCat=sh.newCat===v?'':v; renderSheet(); },
