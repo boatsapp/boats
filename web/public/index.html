@@ -1246,7 +1246,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v182';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v183';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1444,7 +1444,7 @@ const P = {
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
   chat:'<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
   send:'<path d="M21 3.5L10.5 13.5M21 3.5l-6.5 17-4-7-7-4z"/>',
-  boat:'<path d="M2 14.5h7.4L12.2 2.6c3.9 3 6.6 7.2 7.6 11.9H22l-2.4 4a3.4 3.4 0 0 1-2.9 1.6H7.3a3.4 3.4 0 0 1-2.9-1.6z"/>',
+  boat:'<path d="M3.6 16.3h16.8a.6.6 0 0 1 .52.9l-1.9 3.4a1.4 1.4 0 0 1-1.22.7H5.2a1.4 1.4 0 0 1-1.22-.7l-1.9-3.4a.6.6 0 0 1 .52-.9z"/><path d="M12 3v13.3"/><path d="M12 3.4c3.6 2.8 5.9 6.3 6.4 10.6H12"/><path d="M11.4 6.6L6.9 14h4.5"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 5.5v2M12 16.5v2M5.5 12h2M16.5 12h2"/>',
   health:'<path d="M3 12h4l2-4 3.5 8 2-4H21"/>',
   bandage:'<g transform="rotate(-45 12 12)"><rect x="2.2" y="7.6" width="19.6" height="8.8" rx="4.4"/><rect x="8.6" y="7.6" width="6.8" height="8.8" fill="currentColor" stroke="none"/><circle cx="5.4" cy="10.4" r=".75" fill="currentColor" stroke="none"/><circle cx="5.4" cy="13.6" r=".75" fill="currentColor" stroke="none"/><circle cx="18.6" cy="10.4" r=".75" fill="currentColor" stroke="none"/><circle cx="18.6" cy="13.6" r=".75" fill="currentColor" stroke="none"/></g>',
@@ -4556,7 +4556,7 @@ function ovData(w){
 }
 // white text unless the photo is bright
 async function autoTone(src){ try{ const im=await loadImg(src), c=document.createElement('canvas'); c.width=24; c.height=30; const g=c.getContext('2d'); g.drawImage(im,0,0,24,30); const d=g.getImageData(0,0,24,30).data; let s=0; for(let i=0;i<d.length;i+=4) s+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]; return s/(d.length/4)/255>.62?'dark':'light'; }catch(e){ return 'light'; } }
-const OVP={boat:['M2 14.5h7.4L12.2 2.6c3.9 3 6.6 7.2 7.6 11.9H22l-2.4 4a3.4 3.4 0 0 1-2.9 1.6H7.3a3.4 3.4 0 0 1-2.9-1.6z'],flame:['M12 2c1 3.6 5.6 6 5.6 11.2A5.6 5.6 0 0 1 12 19a5.6 5.6 0 0 1-5.6-5.8c0-2.6 1.4-4.2 2.6-5.4.2 1.8 1 3 2.2 3.4C11 8.4 11.4 5 12 2z'],trophy:['M7 3h10v5a5 5 0 0 1-10 0z','M5 4h2v2.6A2.6 2.6 0 0 1 5 4zM19 4h-2v2.6A2.6 2.6 0 0 0 19 4z','M10.6 12.6h2.8l.6 4h-4z','M8 17h8v3H8z'],plane:['M2 13l8-1 5-8h2l-2 8 5-.5 2-2.5h2l-1 4 1 4h-2l-2-2.5-5-.5 2 8h-2l-5-8-8-1z']};
+const OVP={boat:['M3.6 16.3h16.8a.6.6 0 0 1 .52.9l-1.9 3.4a1.4 1.4 0 0 1-1.22.7H5.2a1.4 1.4 0 0 1-1.22-.7l-1.9-3.4a.6.6 0 0 1 .52-.9z','M11.2 16.8V3.4a.8.8 0 0 1 1.3-.6c3.7 2.8 6 6.3 6.5 10.6a.8.8 0 0 1-.8.9h-4.6V16.8z','M11.2 6.6L6.6 13a.6.6 0 0 0 .5 1h4.1z'],flame:['M12 2c1 3.6 5.6 6 5.6 11.2A5.6 5.6 0 0 1 12 19a5.6 5.6 0 0 1-5.6-5.8c0-2.6 1.4-4.2 2.6-5.4.2 1.8 1 3 2.2 3.4C11 8.4 11.4 5 12 2z'],trophy:['M7 3h10v5a5 5 0 0 1-10 0z','M5 4h2v2.6A2.6 2.6 0 0 1 5 4zM19 4h-2v2.6A2.6 2.6 0 0 0 19 4z','M10.6 12.6h2.8l.6 4h-4z','M8 17h8v3H8z'],plane:['M2 13l8-1 5-8h2l-2 8 5-.5 2-2.5h2l-1 4 1 4h-2l-2-2.5-5-.5 2 8h-2l-5-8-8-1z']};
 // draws overlay `id` for workout data `d` into a canvas context sized W×H (posts use a 4:5 box, stories 9:16)
 function drawOv(x,W,H,id,d,tone){
   if(!id||id==='none') return; const post=id[0]==='p', DW=post?320:300, DH=post?400:533, u=W/DW, oy=Math.max(0,(H-DH*u)/2);
