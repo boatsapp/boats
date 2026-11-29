@@ -947,17 +947,29 @@ body.barmini .fhead3{transform:translateY(-100%)}
 #cropcv{touch-action:none}
 #rotcover .pwave svg{animation-play-state:running!important}#rotcover{position:fixed;inset:0;z-index:5000;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font-weight:700;font-size:18px;text-align:center;padding:24px;touch-action:none}
 body.sideways #rotcover{display:flex}
+/* v177 glass notifications + celebratory Workout complete */
+.savednote{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05)),rgba(24,24,23,.72)!important;color:#F4F3EF!important;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.45)!important;padding:10px 16px 10px 12px!important}
+.savednote svg{width:20px!important;height:20px!important;padding:3px;border-radius:50%;background:#4FC283;color:#0b2414;stroke-width:3}
+:root[data-theme="light"] .savednote{background:rgba(255,255,255,.86)!important;color:#111110!important;border-color:rgba(0,0,0,.06);box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(20,20,18,.16)!important}
+.done-badge{background:#4FC283!important;color:#0b2414!important;border:0!important;box-shadow:0 0 0 8px rgba(79,194,131,.18),0 0 34px rgba(79,194,131,.55)!important}
+.done-card{animation:pop .5s cubic-bezier(.2,1.2,.4,1),doneglow 3.2s ease-in-out .5s infinite!important}
+@keyframes doneglow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.08),0 0 40px rgba(79,194,131,.18),0 30px 80px rgba(0,0,0,.45)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.12),0 0 70px rgba(79,194,131,.34),0 30px 80px rgba(0,0,0,.45)}}
+:root[data-theme="light"] .done-badge{background:#1E9E55!important;color:#fff!important}
+.done-card .doneeb{font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#4FC283;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.done-card{animation:none!important}}
+
 /* v176 post header: white rings, glass rank capsule (trophy for top 5, flame + streak otherwise) */
 .wring{display:inline-grid;place-items:center;border-radius:50%;padding:2px;background:#F4F3EF;flex:none}.wring .av{border:2px solid var(--bg);box-sizing:border-box}
 .rankcap{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;margin-left:auto;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.16);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:#fff;font:600 12px Inter;flex:none}.rankcap svg{width:13px;height:13px;color:#F6D58A}.rankcap.fl svg{color:#FF6A2E}.rankcap b{font-weight:800}.rankcap em{font-style:normal;opacity:.78}
 .igpost:not(.hasphoto) .rankcap{background:var(--surface-2);border-color:var(--line);color:var(--fg);box-shadow:none}
 
-#camui{position:fixed;inset:0;z-index:7000;background:#000;display:none}#camui.on{display:block}#camui video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#camui video.mirror{transform:scaleX(-1)}
+#camui{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:7000;background:#000;display:none;overflow:hidden}#camui.on{display:block}#camui video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s}#camui video.live{opacity:1}#camui video.mirror{transform:scaleX(-1)}
 #camui .camtop{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex}#camui .cambar{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-around}
 #camui .cambtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}#camui .camshut{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:transparent;display:grid;place-items:center;padding:0}#camui .camshut i{width:64px;height:64px;border-radius:50%;background:#fff;transition:transform .12s}#camui .camshut:active i{transform:scale(.88)}
 body.camopen .tabbar,body.camopen .beginbar,body.camopen .fbk{display:none!important}
 /* keyboard open: centered sheets pin to the top of what's visible, so the search box never slides under the keyboard */
 body.kbopen .scrim:not(.botscrim):not(.fullscrim){align-items:flex-start;top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh);padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}body.kbopen .scrim:not(.botscrim):not(.fullscrim) .sheet{max-height:100%;animation:none}
+body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh)}body.kbopen .scrim.botscrim .sheet.bottom{height:auto;max-height:calc(100% - 8px);animation:none}
 .li.dayrow{display:flex!important;flex-direction:row!important;align-items:center;gap:4px;padding-right:6px!important}.dayrow .dmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;color:inherit;padding:0;font:inherit}.dayrow .clipbtn,.dayrow .dgo{width:36px;height:36px;flex:none;color:var(--muted)}.dayrow .clipbtn.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}.dayrow.copysrc{box-shadow:inset 0 0 0 1.5px var(--accent);border-radius:14px}.dayrow.copytgt{animation:copypulse 1.6s ease-in-out infinite}@keyframes copypulse{50%{background:color-mix(in srgb,var(--accent) 8%,transparent)}}.pastetag{flex:none}
 /* v169 popups: gray liquid glass everywhere, optional X */
 :root[data-theme="dark"] .askbox{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045)),rgba(28,28,27,.62)!important;backdrop-filter:blur(40px) saturate(1.8)!important;-webkit-backdrop-filter:blur(40px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 30px 80px rgba(0,0,0,.5)!important}.askbox{position:relative}.askx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.12)}:root[data-theme="dark"] .askscrim{background:rgba(10,10,9,.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important}
@@ -976,7 +988,7 @@ body.kbopen .scrim:not(.botscrim):not(.fullscrim){align-items:flex-start;top:var
 /* v167 seamless status bar (black-translucent): pad for the notch, paint the band in page color */
 .screen{padding-top:calc(20px + env(safe-area-inset-top,0px))}.fhead3{margin-top:calc(-20px - env(safe-area-inset-top,0px))!important}.session{padding-top:env(safe-area-inset-top,0px)}.sheet.full{padding-top:env(safe-area-inset-top,0px)}.chatpage{padding-top:calc(12px + env(safe-area-inset-top,0px))!important}body::after{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:35;pointer-events:none}body.chatopen::after{display:none}body.sideways{overflow:hidden}body.sideways #app,body.sideways #sheet,body.sideways #ask,body.sideways .toast,body.sideways #undobar{visibility:hidden!important}
 #rotcover{top:-200px!important;bottom:-200px!important;left:-200px!important;right:-200px!important;z-index:2147483000!important}
-.flash{position:fixed;top:-120px;bottom:-120px;left:-20px;right:-20px;z-index:1000;background:#fff;pointer-events:none;will-change:opacity;transform:translateZ(0);animation:flash 1.2s ease-out forwards}
+.flash{position:fixed;top:0;bottom:0;left:0;right:0;z-index:1000;background:radial-gradient(70% 55% at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 85%);pointer-events:none;will-change:opacity;transform:translateZ(0);animation:flash 1.2s ease-out forwards}
 @keyframes flash{0%{opacity:.85}25%{opacity:0}45%{opacity:.6}100%{opacity:0}}
 .btn.liked{color:var(--bad);border-color:var(--bad-soft);background:var(--bad-soft)}
 .done-wrap{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeS .25s ease}
@@ -1154,7 +1166,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v176';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v177';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1629,7 +1641,9 @@ let AC=null, NOISE=null;
 try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
 document.addEventListener('touchstart',()=>{ try{ if(AC&&AC.state!=='running') AC.resume(); }catch(e){} },{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{ try{ if(!document.hidden&&AC&&AC.state!=='running') AC.resume(); }catch(e){} });
-function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
+// 'ambient' = app sounds mix over the user's music instead of stopping it (iOS 17+ Safari/PWA)
+try{ if(navigator.audioSession) navigator.audioSession.type='ambient'; }catch(e){}
+function ac(){ try{ if(navigator.audioSession&&navigator.audioSession.type!=='ambient') navigator.audioSession.type='ambient'; }catch(e){} try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
 // iPhones pause web audio after the screen locks or another app plays sound; wake it on every touch so dings keep working
 let AU=false; document.addEventListener('pointerdown',()=>{ if(!Pf||!Pf.sound) return; const c=ac(); if(c&&!AU){ try{ const b=c.createBuffer(1,1,22050), s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(0); AU=true; }catch(e){} } },true);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&AC&&AC.state!=='running') AU=false; });
@@ -1642,9 +1656,12 @@ function horn(){ if(!Pf.sound) return; const c=ac(); if(!c) return; const t=c.cu
   bell(1046.5,t+.36,1.5,.4); pad(523.25,t+.36,1.6,.12); pad(659.25,t+.36,1.6,.1); pad(783.99,t+.36,1.6,.1);
   bell(2093,t+.44,.7,.07); bell(2637,t+.54,.6,.05); }
 function allLogged(a){ return a&&a.items.length&&a.items.every(it=>it.sets.length&&it.sets.every(s=>s.st)); }
+// Rotating congratulations for the Workout complete card (stable per workout)
+const DONE_LINES=[['Nice work today.','Every set is logged.'],['You killed it.','That’s a wrap on today’s session.'],['Boats carried.','Another load hauled ashore.'],['Ship shape.','Every set logged, captain.'],['Anchors up.','This one’s in the logbook.'],['Full steam ahead.','Your streak stays afloat.']];
+function doneLine(a){ const id=String((a&&a.id)||''); let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return DONE_LINES[h%DONE_LINES.length]; }
 function maybeCelebrate(){ const a=Pf.active; if(!allLogged(a)||a.celebrated) return; a.celebrated=true; S.rest=null; Store.save(); horn(); if(Pf.flash) flashScreen(); S.sheet={kind:'done'}; setTimeout(()=>renderSheet(),60); }
 function buzz(){ try{ navigator.vibrate&&navigator.vibrate([250,120,250]); }catch(e){} }
-function flashScreen(){ const f=document.createElement('div'); f.className='flash'; document.body.appendChild(f); setTimeout(()=>f.remove(),1300); }
+function flashScreen(){ const f=document.createElement('div'); f.className='flash'; document.body.appendChild(f); setTimeout(()=>{ f.remove(); requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=getComputedStyle(document.body).backgroundColor||''; requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=''; }); }); },1300); }
 function noiseBuf(c){ if(NOISE) return NOISE; const b=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NOISE=b; }
 function tone(c,f,t,dur,g,type='sine'){ const o=c.createOscillator(),v=c.createGain(); o.type=type; o.frequency.value=f; v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+0.006); v.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(v).connect(c.destination); o.start(t); o.stop(t+dur+0.05); return o; }
 function ding(){ if(!Pf.sound) return; const c=ac(); if(!c) return; const t=c.currentTime; tone(c,1318.5,t,1.3,.28); tone(c,2637,t,.5,.07); tone(c,3951,t,.25,.03); }
@@ -1842,7 +1859,7 @@ async function openCam(target){
   try{ await camStart(); }catch(e){ closeCam(); camFallback(target); } }
 async function camStart(){ camStop(); const v=document.querySelector('#camui video');
   CAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:CAM.face,width:{ideal:1920},height:{ideal:1080}}});
-  v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); await v.play().catch(()=>{}); }
+  v.classList.remove('live'); v.srcObject=CAM.stream; v.classList.toggle('mirror',CAM.face==='user'); const show=()=>{ if(v.videoWidth) v.classList.add('live'); }; v.onplaying=show; v.onloadeddata=show; await v.play().catch(()=>{}); show(); }
 function camStop(){ if(CAM.stream){ CAM.stream.getTracks().forEach(t=>t.stop()); CAM.stream=null; } }
 function closeCam(){ camStop(); const el=document.getElementById('camui'); if(el) el.classList.remove('on'); document.body.classList.remove('camopen'); }
 function camSnap(){ const v=document.querySelector('#camui video'); if(!v||!v.videoWidth) return;
@@ -1854,6 +1871,20 @@ function camSnap(){ const v=document.querySelector('#camui video'); if(!v||!v.vi
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cam]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const k=b.dataset.cam;
   if(k==='close') closeCam(); else if(k==='snap') camSnap(); else if(k==='flip'){ CAM.face=CAM.face==='user'?'environment':'user'; camStart().catch(()=>{}); } else if(k==='lib'){ const t=CAM.target; closeCam(); S.photoFor=t; document.getElementById('photo-in').click(); } },true);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&CAM.stream) closeCam(); });
+// typing inside a sheet: keep the box you're typing in visible above the keyboard
+document.addEventListener('focusin',e=>{ const t=e.target; if(!t||!/INPUT|TEXTAREA/.test(t.tagName)||!t.closest('#sbody')) return; [120,380,700].forEach(ms=>setTimeout(()=>{ if(document.activeElement!==t) return; const r=t.getBoundingClientRect(), vv=window.visualViewport, bottom=vv?vv.offsetTop+vv.height:innerHeight; if(r.bottom>bottom-12||r.top<(vv?vv.offsetTop:0)+8) t.scrollIntoView({block:'center',behavior:ms<200?'auto':'smooth'}); },ms)); });
+// Self-repair: clear screen states that should be off (stuck scroll lock, keyboard, camera, chat) so the menu and page never get stuck
+function uiHeal(){ try{ const b=document.body, ae=document.activeElement, typing=ae&&/INPUT|TEXTAREA/.test(ae.tagName);
+  if(b.classList.contains('locked')&&!S.sheet&&!askEl.innerHTML) scrollLock(false);
+  if(b.classList.contains('camopen')&&!document.querySelector('#camui.on')) b.classList.remove('camopen');
+  if(b.classList.contains('kbopen')&&!typing){ const v=window.visualViewport; if(!v||innerHeight-v.height<150) b.classList.remove('kbopen'); }
+  if(b.classList.contains('chatopen')&&S.fview!=='chat') b.classList.remove('chatopen');
+  if(b.classList.contains('swipeback')&&!PSW){ uiHeal.sb=(uiHeal.sb||0)+1; if(uiHeal.sb>=2){ b.classList.remove('swipeback'); uiHeal.sb=0; try{ behindHide(); }catch(_){} render(); } } else uiHeal.sb=0;
+}catch(e){} }
+setInterval(uiHeal,2000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(uiHeal,300); });
+window.addEventListener('pageshow',()=>setTimeout(uiHeal,300));
+document.addEventListener('focusout',()=>setTimeout(uiHeal,450));
 function blockedNote(){ toast('That has language that isn’t allowed on BOATS. Please change it.'); }
 function nameNorm(u){ return String(u||'').toLowerCase().replace(/[0@4]/g,m=>({'0':'o','@':'a','4':'a'})[m]).replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[5$]/g,'s').replace(/7/g,'t').replace(/8/g,'b').replace(/[^a-z]/g,''); }
 function nameStrip(x){ let p; do{ p=x; x=x.replace(/^(the|real|im|iam|its|official|not)/,'').replace(/(official|real|irl|xo|og)$/,''); }while(x!==p&&x.length>2); return x; }
@@ -2088,6 +2119,9 @@ function lastTime(exId,equip,before=Infinity){
   for(const w of Store.workouts){ if(w.startedAt>=before) continue; const it=w.items.find(i=>i.exId===exId&&i.equip===equip&&i.sets.length); if(it) return {set:bestSet(it),unit:w.unit||Pf.unit}; }
   return null;
 }
+// Same exercise + equipment + cable attachment (rope vs V-bar can be very different weights)
+function lastTimeAtt(exId,equip,attach){ attach=attach||''; for(const w of Store.workouts){ const it=w.items.find(i=>i.exId===exId&&i.equip===equip&&(i.attach||'')===attach&&i.sets.length); if(it) return {set:bestSet(it),unit:w.unit||Pf.unit}; } return null; }
+function attWeight(it){ const lt=lastTimeAtt(it.exId,it.equip,it.attach); return lt&&lt.set&&num(lt.set.w)?String(lt.set.w):''; }
 function lastItem(exId,equip){ for(const w of Store.workouts){ const it=w.items.find(i=>i.exId===exId&&i.equip===equip&&i.sets.length); if(it) return it; } return null; }
 function volume(w){ let v=0,n=0; for(const it of w.items){ if(it.cardio) continue; for(const s of it.sets){ v+=num(s.w)*num(s.r); n++; } } return {v,n}; }
 function prsFor(w){
@@ -2562,7 +2596,7 @@ function vChat(){ const u=S.chatWith, msgs=chatWith(u), req=dmThreads().find(t=>
 function npKeep(){ const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; }
 function npCur(){ const np=S.np; return np&&np.list&&np.list[np.i||0]; }
 function vNewPost(){ const np=S.np||{}, list=np.list||[], cur=npCur(), cr=cur&&cur.crop;
-  const photo=!list.length?`<button class="btn npick" data-a="np-pick">${ic('grid','sm')}Add photos<span class="muted small" style="font-weight:500">Camera or library · up to 5</span></button>`
+  const photo=!list.length?`<button class="btn npick" data-a="np-pick">${ic('grid','sm')}Add up to 5 pictures<span class="muted small" style="font-weight:500">Camera or photo library</span></button>`
     :np.editing?`<div class="stack" style="gap:12px"><canvas class="cropcv" id="cropcv" width="800" height="1000" aria-label="Drag to move the photo"></canvas>
         <div class="rowx" style="gap:10px">${ic('search','sm')}<input type="range" id="np-zoom" min="1" max="3" step="0.01" value="${cr.z}" aria-label="Zoom" style="flex:1"></div>
         <span class="muted small" style="text-align:center">Drag to move · slide to zoom</span>
@@ -3192,8 +3226,7 @@ function vSheet(){
   if(sh.kind==='done'){
     const a=Pf.active; if(!a) return ''; const sets=a.items.reduce((n,it)=>n+it.sets.length,0), hit=a.items.reduce((n,it)=>n+it.sets.filter(x=>x.st==='ok').length,0);
     return `<div class="done-wrap" role="dialog" aria-label="Workout complete"><div class="done-glow"></div><div class="done-card">
-      <div class="done-badge">${ic('check')}</div><h2 class="h1" style="font-size:32px">Workout complete</h2>
-      <p class="muted" style="margin:0">Every set is logged. You carried the boats.</p>
+      <div class="done-badge">${ic('check')}</div>${(()=>{ const c=doneLine(a); return `<span class="doneeb">Workout complete</span><h2 class="h1" style="font-size:32px;margin:0">${esc(c[0])}</h2><p class="muted" style="margin:0">${esc(c[1])}</p>`; })()}
       <div class="stats" style="width:100%;margin-top:6px"><div class="stat"><div class="k">Time</div><div class="v num">${fmtDur(elapsed(a))}</div></div><div class="stat"><div class="k">Sets hit</div><div class="v num">${hit}/${sets}</div></div><div class="stat"><div class="k">Calories</div><div class="v num">~${workoutKcal(a,Date.now())}</div></div></div>
       <button class="btn primary" style="margin-top:8px" data-a="finish">End workout</button>
       <button class="btn ghost" data-a="close-sheet">Keep going</button></div></div>`;
@@ -3669,7 +3702,7 @@ setInterval(()=>{ if(cardioRunning()) try{ Social.publish(); }catch(e){} },4*600
 function touchActive(){ const a=Pf&&Pf.active; if(!a) return; a.lastAct=Date.now(); }
 function checkIdle(){ const a=Pf&&Pf.active; if(!a||!a.startedAt||a.pausedAt) return false; const last=a.lastAct||a.startedAt;
   if(a.items.some(it=>it.cardio&&it.tRun)||S.rest) return false;
-  if(Date.now()-last<IDLE_PAUSE) return false; a.pausedAt=last+IDLE_GRACE; Store.save(); return true; }
+  if(Date.now()-last<IDLE_PAUSE) return false; a.pausedAt=last+IDLE_PAUSE; Store.save(); return true; }
 function workoutKcal(a,end){ const mins=(a.activeMs!=null?a.activeMs:elapsed(a,end))/60000; let cardioMin=0, ck=0;
   for(const it of a.items) if(it.cardio&&it.sets[0]&&it.sets[0].st==='ok'){ const m=num(it.sets[0].w); cardioMin+=m; ck+=it.kcal||cardioKcal(it,m); }
   const lift=Math.max(0,mins-cardioMin); return Math.round(ck+5*3.5*bodyKg()/200*lift*metCorr()); }
@@ -3677,10 +3710,12 @@ async function saveWorkoutNow(){
     const storyDone=!!(S.sheet&&S.sheet.storyDone); 
     const a=Pf.active, title=((S.sheet&&S.sheet.title)||'Workout').trim(), pump=(S.sheet&&S.sheet.pump)||'', caption=((document.getElementById('f-cap')||{}).value||'').trim(), share=S.sheet&&S.sheet.share&&!Social.postedToday()&&!!((S.sheet&&S.sheet.pump)||'');
     const w=workoutFrom(a,{title,pump}); if(caption) w.caption=caption; const tone=S.sheet&&S.sheet.tone;
-    S.sheet=null; S.sheetFull=false; renderSheet(); boatLoading(true,share?'Posting your workout…':'Saving your workout…');
+    // draw the overlay while the End-workout settings still exist, so the posted photo carries it
+    boatLoading(true,share?'Posting your workout…':'Saving your workout…');
+    let postPhoto=null; try{ postPhoto=share&&pump&&tone!=='none'?await portraitWithOverlay(pump):null; }catch(e){ postPhoto=null; }
+    S.sheet=null; S.sheetFull=false; renderSheet();
     let posted=false;
     try{
-    let postPhoto=null; try{ postPhoto=share&&pump&&tone!=='none'?await portraitWithOverlay(pump):null; }catch(e){ postPhoto=null; }
     for(const it of w.items){ if(it.cardio) continue; const used=num(it.sets[0].w); if(used) for(const [d] of DAYS) for(const p of Pf.plans[d]) if(p.exId===it.exId&&p.equip===it.equip) p.weight=String(used); }
     Pf.endedIds=[...(Pf.endedIds||[]),a.id].slice(-40); Pf.active=null; S.rest=null; S.sheet=null; S.sheetFull=false; Store.save(true); try{ await Store.addWorkout(w); }catch(e){} try{ Social.publish(); }catch(e){}
     posted=share; if(share){ try{ await shareWorkout(w,postPhoto); }catch(e){ posted=false; toast('Saved, but the post didn’t go through. Try posting it again from your profile.'); } }
@@ -3728,7 +3763,7 @@ const A = {
   sex(v){ Pf.sex=v; document.getElementById('f-sex')?.classList.remove('bad'); Store.save(); render(); },
   goal(v){ Pf.goal=v; applyRecDefaults(); Store.save(); render(); },
   theme(v){ Pf.theme=v; applyTheme(); Store.save(); render(); },
-  sound(){ Pf.sound=!Pf.sound; Store.save(); render(); if(Pf.sound){ try{ ac(); }catch(e){} setTimeout(()=>{ try{ ding(); }catch(e){} },40); } },
+  sound(){ Pf.sound=!Pf.sound; Store.save(); render(); if(!Pf.sound&&AC){ try{ AC.close(); }catch(e){} AC=null; AU=false; } if(Pf.sound){ try{ ac(); }catch(e){} setTimeout(()=>{ try{ ding(); }catch(e){} },40); } },
   show(v){ Pf.show[v]=!Pf.show[v]; Store.save(); render(); },
   photo(){ S.photoFor='avatar'; document.getElementById('photo-in').click(); },
   'pump-finish'(){ readTitle(); openCam('finish'); },
@@ -3769,7 +3804,7 @@ const A = {
     const inp=document.getElementById('d-'+f); if(inp) inp.value=d[f]; },
   'cfg-save'(){ if(!S.sheet||!S.sheet.draft){ S.sheet=null; render(); return; } readDraft(); const sh=S.sheet, d=sh.draft;
     if(sh.ctx.mode==='plan'){ const day=sh.ctx.day||S.planDay||dayKey(new Date()); Pf.plans[day]=Array.isArray(Pf.plans[day])?Pf.plans[day]:[]; sh.ctx.day=day; const arr=Pf.plans[day]; const old=sh.ctx.index!=null?arr[sh.ctx.index]:null; d.pid=(old&&old.pid)||d.pid||'p'+uid(); if(old) arr[sh.ctx.index]=d; else arr.push(d); const synced=syncPlanToWorkout(day,d,sh.ctx.index,old&&old.exId); Store.save(); S.sheet=null; render(); toast((old?'Saved':`Added to ${DAYN[day]}`)+(synced?' · workout updated':'')); }
-    else { const a=Pf.active, ni=itemFromPlan(d); a.items.push(ni); a.idx=a.items.length-1; let msg=''; if(!a.startedAt){ a.startedAt=Date.now(); msg='Workout timer started'; if(ni.cardio){ ni.tRun=Date.now(); msg='Workout and cardio timers started'; } ac(); Social.publish(); } Store.save(); S.sheet=null; render(); if(msg) toast(msg); const c=document.getElementById('car'); c.scrollLeft=a.idx*cardW(); } },
+    else { const a=Pf.active, ni=itemFromPlan(d); a.items.push(ni); a.idx=a.items.length-1; let msg=''; if(!a.startedAt){ a.startedAt=Date.now(); msg='Workout timer started'; if(ni.cardio){ ni.tRun=Date.now(); msg='Workout and cardio timers started'; } if(Pf.sound) ac(); Social.publish(); } Store.save(); S.sheet=null; render(); if(msg) toast(msg); const c=document.getElementById('car'); c.scrollLeft=a.idx*cardW(); } },
   'plan-del'(v){ const day=S.planDay, i=+v, old=(Pf.plans[day]||[])[i]; if(!old) return; Pf.plans[day].splice(i,1); S.planUndo={day,i,p:old};
     const a=Pf.active; if(a&&a.day===day){ const k=findLinked(a,day,old.pid,i,old.exId); if(k>=0&&!a.items[k].sets.some(x=>x.st)){ a.items.splice(k,1); a.idx=Math.min(a.idx,a.items.length); } }
     Store.save(); render(); undoToast(`Removed ${exOf(old.exId).n}`,'plan-undo'); },
@@ -3782,7 +3817,7 @@ const A = {
   resume(){ go('session'); },
   minimize(){ go('app',{tab:'friends'}); },
   'd-att'(v){ readDraft(); const d=S.sheet.draft; d.attach=d.attach===v?'':v; renderSheet(); },
-  's-att'(v){ const it=Pf.active.items[S.sheet.idx]; it.attach=it.attach===v?'':v; if(S.sheet.plan&&it.pid){ const p=(Pf.plans[Pf.active.day]||[]).find(x=>x.pid===it.pid); if(p) p.attach=it.attach; } Store.save(); render(); renderSheet(); },
+  's-att'(v){ const it=Pf.active.items[S.sheet.idx]; it.attach=it.attach===v?'':v; { const w=attWeight(it); it.sets.forEach(s=>{ if(!s.st){ s.w=w; s.wEdited=false; } }); } if(S.sheet.plan&&it.pid){ const p=(Pf.plans[Pf.active.day]||[]).find(x=>x.pid===it.pid); if(p) p.attach=it.attach; } Store.save(); render(); renderSheet(); },
   'w-resume'(){ const a=Pf.active; if(!a||!a.pausedAt) return; a.pausedMs=(a.pausedMs||0)+(Date.now()-a.pausedAt); a.pausedAt=null; touchActive(); Store.save(); render(); toast('Workout resumed'); },
   'pump-mid'(){ openCam('active'); },
   's-go'(v){ if(S.dotDragAt&&Date.now()-S.dotDragAt<400) return; document.getElementById('car').scrollTo({left:(+v)*cardW(),behavior:'smooth'}); },
@@ -3814,10 +3849,10 @@ const A = {
     Store.save(); render(); toast(it.hurt?(it.cardio?'Take it easy this week.':'Weight cut 50% for this week. Go easy.'):'Back to normal'); },
   'inj-still'(v){ const it=Pf.active.items[+v], k=keyOf(it.exId,it.equip); Pf.injured={...(Pf.injured||{}),[k]:{...(Pf.injured||{})[k],at:Date.now()}}; it.injAsk=false; Store.save(); render(); },
   'inj-ok'(v){ const it=Pf.active.items[+v], k=keyOf(it.exId,it.equip), base=((Pf.injured||{})[k]||{}).w; Pf.injured={...(Pf.injured||{})}; delete Pf.injured[k]; it.injAsk=false; it.inj=false; it.hurt=false; if(base) it.sets.forEach(x=>{ if(!x.st) x.w=String(base); }); Store.save(); render(); popCue(); },
-  'c-toggle'(v){ const it=Pf.active.items[+v]; ac(); if(!it.tRun){ const other=Pf.active.items.findIndex((x,k)=>k!==+v&&x.cardio&&x.tRun); if(other>=0){ const o=Pf.active.items[other]; o.tEl=(o.tEl||0)+Date.now()-o.tRun; o.tRun=0; toast(`Paused ${exOf(o.exId).n}. One cardio timer at a time.`); } } if(it.tRun){ it.tEl=(it.tEl||0)+Date.now()-it.tRun; it.tRun=0; } else { it.tRun=Date.now(); } Store.save(); render(); },
+  'c-toggle'(v){ const it=Pf.active.items[+v]; if(Pf.sound) ac(); if(!it.tRun){ const other=Pf.active.items.findIndex((x,k)=>k!==+v&&x.cardio&&x.tRun); if(other>=0){ const o=Pf.active.items[other]; o.tEl=(o.tEl||0)+Date.now()-o.tRun; o.tRun=0; toast(`Paused ${exOf(o.exId).n}. One cardio timer at a time.`); } } if(it.tRun){ it.tEl=(it.tEl||0)+Date.now()-it.tRun; it.tRun=0; } else { it.tRun=Date.now(); } Store.save(); render(); },
   'c-reset'(v){ const it=Pf.active.items[+v]; it.tEl=0; it.tRun=0; it.tAlert=false; Store.save(); render(); },
   'c-min'(v,el){ const it=Pf.active.items[+v]; it.min=Math.max(5,(num(it.min)||20)+(+el.dataset.d)); it.tAlert=cardioEl(it)>=it.min*60000; Store.save(); render(); },
-  'c-done'(v){ const it=Pf.active.items[+v], el=cardioEl(it); it.tEl=el; it.tRun=0; const m=Math.max(1,Math.round((el>=30000?el:(num(it.min)||20)*60000)/60000));
+  'c-done'(v){ touchActive(); const it=Pf.active.items[+v], el=cardioEl(it); it.tEl=el; it.tRun=0; const m=Math.max(1,Math.round((el>=30000?el:(num(it.min)||20)*60000)/60000));
     it.sets[0].w=String(m); it.sets[0].st='ok'; it.kcal=cardioKcal(it,m); ding(); Store.save(); render(); toast(`${m} min logged · about ${it.kcal} kcal`); maybeCelebrate(); },
   'c-int'(v){ const [i,x]=v.split('.'), it=Pf.active.items[+i]; it.cset=it.cset||{}; it.cset.int=x; if(it.sets[0].st==='ok') it.kcal=cardioKcal(it,num(it.sets[0].w)); Store.save(); render(); },
   'c-adj'(v,el){ const it=Pf.active.items[+v], m=Math.max(1,num(it.sets[0].w)+(+el.dataset.d)); it.sets[0].w=String(m); it.tEl=m*60000; it.kcal=cardioKcal(it,m); Store.save(); render(); },
@@ -3850,7 +3885,7 @@ const A = {
     let msg=`Switched to ${v}`;
     it.eqLocal=!(sh.plan&&it.pid);
     if(sh.plan&&it.pid){ for(const p of (Pf.plans[a.day]||[])) if(p.pid===it.pid){ p.equip=v; p.weight=w||p.weight; msg+=` · ${DAYN[a.day]} plan updated`; } }
-    if(!isCableEq(v)) it.attach=''; else if(!it.attach) it.attach=attachDefault(it.exId);
+    if(!isCableEq(v)) it.attach=''; else { if(!it.attach) it.attach=attachDefault(it.exId); const aw=attWeight(it); it.sets.forEach(s=>{ if(!s.st){ s.w=aw; s.wEdited=false; } }); }
     Store.save(); if(v==='Cable'){ render(); renderSheet(); toast(msg+' · pick an attachment'); } else { S.sheet=null; render(); toast(msg); } },
   'type-other'(v){ S.addType=S.addType===v?null:v; render(); setTimeout(()=>document.getElementById('nt-name')?.focus(),30); },
   'type-add'(v){ const i=document.getElementById('nt-name'), n=(i&&i.value||'').trim(); if(!n){ i&&i.classList.add('bad'); i&&i.focus(); return; }
@@ -4117,7 +4152,7 @@ const A = {
     if(changedName){ Pf.nameAt=Date.now(); S.nameTaken=false; }
     Pf.realName=String(d.realName||'').trim().slice(0,40); if(!Pf.realName) Pf.nameSkip=true; Pf.username=u; Pf.town=town; Pf.bio=String(d.bio||'').slice(0,130); Pf.link=String(d.link||'').trim();
     S.draft=null; Store.save(true); Social.publish(); S.meView=null; window.scrollTo(0,0); render(); popCue(); savedNote('Profile saved'); },
-  'np-open'(){ if(Social.postedToday()) return A['np-limit'](); navPush(); S.np={list:[],i:0,cap:''}; S.fview='newpost'; S.tab='friends'; S.route='app'; window.scrollTo(0,0); render(); S.photoFor='newpost'; const inp=document.getElementById('photo-in'); inp.multiple=true; inp.click(); },
+  'np-open'(){ if(Social.postedToday()) return A['np-limit'](); navPush(); S.np={list:[],i:0,cap:''}; S.fview='newpost'; S.tab='friends'; S.route='app'; window.scrollTo(0,0); render(); },   // the picker opens only from “Add up to 5 pictures”
   'np-limit'(){ infoBox('Limit reached','<span class="muted small">You can share 3 posts a day. Come back tomorrow for more.</span>'); },
   'adm-post-del'(v){ const [u,pid]=v.split(':'); askConfirm('Delete this post?','It’s removed for everyone.','Delete',async()=>{ try{ const old=(((Social.posts||{})[u]||{}).items||[]).find(x=>x.id===pid); await window.boatsAdmin.edit('posts',u,d=>({...d,items:(d.items||[]).filter(x=>x.id!==pid)})); if(old) await window.boatsAdmin.delPhotos(u,pid,old.more); if(Social.posts[u]) Social.posts[u]={...Social.posts[u],items:(Social.posts[u].items||[]).filter(x=>x.id!==pid)}; S.sheet=null; renderSheet(); refreshSocial(); savedNote('Post deleted'); }catch(e){ toast('Could not delete it ('+((e&&e.code)||'error')+').'); } }); },
   'adm-reset'(v){ askConfirm('Reset this profile?','Their photo, bio and link are removed.','Reset',async()=>{ try{ await window.boatsAdmin.edit('people',v,d=>({...d,photo:'',photoHq:0,bio:'',link:''})); const cur=(Social.mod||{})[v]||{}; await window.boatsAdmin.setStatus(v,{...cur,resetAt:Date.now()}); S.sheet=null; renderSheet(); savedNote('Profile reset'); }catch(e){ toast('Could not reset it ('+((e&&e.code)||'error')+').'); } }); },
@@ -4185,7 +4220,7 @@ document.addEventListener('touchmove',e=>{ if(DR) e.preventDefault(); },{passive
 document.addEventListener('contextmenu',e=>{ if(e.target.closest&&e.target.closest('.prow')) e.preventDefault(); });
 document.addEventListener('click',e=>{
   if(S.route==='app'&&S.tab==='friends'&&!S.fview&&e.target.closest&&e.target.closest('#feed')) S.feedFreeze=S.feedSeed;
-  if(Pf&&Pf.active&&S.route==='session'&&!Pf.active.pausedAt) touchActive();
+  if(Pf&&Pf.active&&!Pf.active.pausedAt) touchActive();   // any tap anywhere in the app counts as activity
   if(S.noClick&&Date.now()-S.noClick<450){ e.preventDefault(); e.stopPropagation(); return; }
   const el=e.target.closest('[data-a]'); if(!el) return;
   if(el.classList.contains('scrim') && e.target.closest('[data-stop]')) return;
@@ -4349,7 +4384,7 @@ async function shareOrSave(blob,preferShare){
 }
 
 /* ---------- clock ---------- */
-function autoFinishCardio(it){ const m=num(it.min)||20; it.tEl=m*60000; it.tRun=0; it.tAlert=true; it.sets[0].w=String(m); it.sets[0].st='ok'; it.kcal=cardioKcal(it,m);
+function autoFinishCardio(it){ touchActive(); const m=num(it.min)||20; it.tEl=m*60000; it.tRun=0; it.tAlert=true; it.sets[0].w=String(m); it.sets[0].st='ok'; it.kcal=cardioKcal(it,m);
   restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); Store.save(); if(S.route==='session') render(); toast(`${exOf(it.exId).n} done · ${m} min logged · about ${it.kcal} kcal`); maybeCelebrate(); }
 function tick(){
   if(Pf&&Pf.active&&checkIdle()){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } }
