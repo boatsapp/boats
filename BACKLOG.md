@@ -2,6 +2,13 @@
 
 Things the owner asked to come back to. Check this list at the start of a new working session.
 
+## Launch scope (owner, Nov 30 2026)
+Must be in the store launch: **Stories**, **Widget** (rest timer, tap current set, next/previous exercise; plus Lock Screen /
+Dynamic Island rest timer), **Exercise how-to pages** (tap an exercise for a full page: moving demo, steps, cues, muscles).
+How-to plan: ~210 exercises. Use public-domain exercise photos (start + end position, animated as a loop) where available,
+written steps/cues for every exercise, and swap in the owner's own filmed clips over time. Confirm image licenses before use.
+After launch: **HYROX suite** and **Pilates suite** (picking one adds quick-add options during the session).
+
 ## In progress (not live)
 - **Stories** — built on the `stories-preview` branch (try it in the Preview copy). Still being refined before it ships:
   stories row with in-gym friends first, full-screen viewer with likes and viewers list, mid-workout "Your story"
@@ -19,7 +26,16 @@ Things the owner asked to come back to. Check this list at the start of a new wo
 - **App icon:** still the "BOATS" word. Paper-boat app icon options: https://claude.ai/artifact/VfnDxmF9oGJ4yryZNtfCcg.
 - **Next:** streetwear / Depop-style look for the whole app (mockups first).
 
+## Idea: Doubloons (in-app currency) — proposed, not built
+Earn doubloons for real training (workouts that count, streak rings with a multiplier, PRs, weekly ring bonus, first story
+of the day, inviting a friend who works out). Spend them on cosmetics only: overlay packs (pirate / treasure themes),
+profile ring colors, bio flair and badges, app themes. No buying doubloons with money (that would require Apple/Google
+in-app purchase), no trading or cash-out, no random paid boxes. Feed posts and messages earn nothing, so nobody spams.
+Balances verified on the server before cosmetics matter. Can ship as a live update after launch.
+
 ## Reminders
+- **Redo the whole sound suite** (set done, rest timer, PRs, likes, etc.). Sound files update live after launch; only the
+  "mix with the user's music" setting has to be in the first store build.
 - **Pick the post overlays** — choose favorites from the 24 post-overlay mockups on the design canvas (Strava-style,
   white / black / none) so they can replace or join the current Weight / Time / Carried / Rowboats styles.
 - **Exercise how-to library** — a "?" next to each exercise during a workout that opens how to do it (photos or a short

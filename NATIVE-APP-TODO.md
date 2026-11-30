@@ -37,3 +37,13 @@ Android gets a matching widget. This is native code, so it ships with a store up
 - **Artists on BOATS music**: the owner sends approved song files and they're added to the library live.
   Only songs with written permission from the artist.
 - Turning ads on, if the ad SDK and tracking prompt are already in the build.
+
+## Audio rules (owner confirmed)
+- BOATS sounds (set done, rest over, PRs) must **mix with** the user's Spotify / Apple Music and never pause or duck it.
+  iPhone: audio session "ambient" (mix with others). Android: play without taking audio focus.
+- **No background audio.** Post music clips (Artists on BOATS) play only while the app is open and stop when the phone locks
+  or the app closes. Do not enable the background audio capability.
+- Rest-over alerts when the app is closed come from **local notifications**, not audio.
+
+## Money
+- **No paid features or in-app purchases at launch.** Goal is as many free users as possible. Ads stay switched off but ready.
