@@ -2238,7 +2238,7 @@ function prsFor(w){
 }
 
 const isShared = id => Social.myPosts().some(p=>p.id===id);
-const postNone = sh => (POST_OVS[sh.pov||0]||{}).id==='none';
+const postNone = sh => (postOvs()[sh.pov||0]||{}).id==='none';
 async function shareWorkout(w,photo){ boatLoading(true,'Posting…'); try{ return await shareWorkout0(w,photo); } finally{ boatLoading(false); } }
 async function shareWorkout0(w,photo){ const {v,n}=volume(w), src=photo||w.pump; const small=src?await shrinkData(src,480,.72):''; const hq=src?await savePhotoHq(w.id,src):false;
   await Social.addPost({id:w.id,ov:!!photo,at:w.endedAt,sharedAt:Date.now(),title:w.title,type:w.type||'',caption:w.caption||'',photo:small,hq,time:fmtDur(durOf(w)),sets:n,vol:Math.round(v),kcal:w.kcal||0}); }
@@ -2552,7 +2552,7 @@ function scDrawNear(){ scDraw(SC.k); scDraw(SC.k+1); scDraw(SC.k-1); }
 function scPlace(anim,dx=0){ const t=document.getElementById('sctrack'); if(!t) return; t.style.transition=anim?'transform .36s cubic-bezier(.22,.8,.24,1)':'none'; t.style.transform=`translate3d(calc(${-SC.k*100}% + ${dx}px),0,0)`; }
 function scBlur(px,anim){ const b=document.getElementById('scbg'); if(!b) return; b.style.transition=anim?'filter .36s ease,transform .36s ease':'none'; b.style.filter=px?`blur(${px}px) brightness(${1-px/70})`:''; b.style.transform=px?`scale(${1+px/200})`:''; }
 function scGo(k){ k=Math.max(0,Math.min(SC.ovs.length-1,k)); const ch=k!==SC.k; SC.k=k; const sh=S.sheet; if(sh&&sh.kind==='story'){ sh.sov=k; Pf.lastSov=k; } scPlace(true); scBlur(0,true); scDrawNear();
-  const nm=document.getElementById('scname'); if(nm&&ch){ nm.textContent=SC.ovs[k].n; nm.classList.remove('pop'); void nm.offsetWidth; nm.classList.add('pop'); } document.querySelectorAll('#scdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); }
+  const nm=document.getElementById('scname'); if(nm&&ch){ nm.textContent=SC.ovs[k].n; nm.classList.remove('pop'); void nm.offsetWidth; nm.classList.add('pop'); } document.querySelectorAll('#scdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); const cc=document.getElementById('sccount'); if(cc) cc.textContent=(k+1)+' / '+SC.ovs.length; }
 let SCG=null;
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest||!e.target.closest('.storycomp')||e.target.closest('button')||SC.ovs.length<2) return; SCG={x:e.clientX,y:e.clientY,t:performance.now(),dx:0,lock:null}; },{passive:true});
 document.addEventListener('pointermove',e=>{ if(!SCG) return; const dx=e.clientX-SCG.x, dy=e.clientY-SCG.y; if(SCG.lock==null&&Math.hypot(dx,dy)>6) SCG.lock=Math.abs(dx)>=Math.abs(dy)?'x':'y'; if(SCG.lock!=='x') return;
@@ -3352,7 +3352,7 @@ function vSheet(){
       <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="720" height="1280" aria-hidden="true"></canvas></div>`).join('')}</div>
       <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
       ${sh.link?'':`<div class="sctools"><button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>`}
-      ${ovs.length>1?`<div class="scname" id="scname">${esc(ovs[k].n)}</div><div class="scdots" id="scdots">${ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
+      ${ovs.length>1?`<div class="scname" id="scname">${esc(ovs[k].n)}</div><div class="scdots" id="scdots">${ovs.length>15?`<span id="sccount" style="font:800 11px var(--body);margin:0">${k+1} / ${ovs.length}</span>`:ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
       <button class="sconebtn" data-a="story-post">${ic('plus','sm')}Add to story</button><div class="scsub">${sh.link?'Viewers can tap through to the post':ovs.length>1?'Swipe to change the overlay':''}</div></div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
@@ -3411,7 +3411,7 @@ function vSheet(){
   if(sh.kind==='export'){ const w=Store.workouts.find(x=>x.id===sh.id); if(!w) return '';
     return wrap(`<div class="rowx"><div style="flex:1;min-width:0"><span class="h2">Share your workout</span><div class="muted small">${esc(dayWord(w.type))} · ${shortDate(w.startedAt)}</div></div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `<div class="ovstage post ${w.pump?'photo':''}"><canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas></div>
-       <div class="field"><span class="flabel">Feed overlay</span>${chipRow('ov-pick',String(sh.pov||0),Object.fromEntries(POST_OVS.map((o,i)=>[i,o.n])))}</div>
+       <div class="field"><span class="flabel">Feed overlay</span>${chipRow('ov-pick',String(sh.pov||0),Object.fromEntries(postOvs().map((o,i)=>[i,o.n])))}</div>
        ${w.pump?'':'<div class="muted small">Add a photo to post it. Text turns white or black by itself to fit the photo.</div>'}
        ${isShared(w.id)?`<div class="rowx" style="gap:8px;color:var(--muted);font-size:13px"><span style="color:var(--good);display:inline-flex">${ic('check','sm')}</span>Public on your feed. Change the look and update it.</div>${w.pump?`<button class="btn primary" data-a="ex-update" data-v="${esc(w.id)}">${ic('reset','sm')}Update post</button>`:''}`
          :w.pump?`<button class="btn primary" data-a="ex-post" data-v="${esc(w.id)}" ${Social.postedToday()?'disabled':''}>${ic('send','sm')}Post to feed</button>${Social.postedToday()?'<div class="muted small">You’ve shared 3 posts today. Post this one tomorrow.</div>':''}`
@@ -4130,7 +4130,7 @@ const A = {
   async 'story-dl'(){ const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
   async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
-  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%POST_OVS.length; Pf.lastPov=sh.pov; } renderSheet(); },
+  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
   'fin-view'(v){ const sh=S.sheet; if(!sh) return; readTitle(); sh.view=v; renderSheet(); },
   'fin-det'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.det=!sh.det; renderSheet(); },
   'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; sh.view=sh.toStory&&!sh.toFeed?'story':sh.toFeed&&!sh.toStory?'feed':(sh.view||'feed'); renderSheet(); },
@@ -4581,13 +4581,18 @@ function onChange(e){
 /* ---------- story overlay export ---------- */
 function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
 const ROWBOAT={lb:150,kg:68};
-const POST_OVS=[{id:'p-carried',n:'I carried the boats'},{id:'p-lifted',n:'I lifted'},{id:'p-worked',n:'In the gym for'},{id:'p-streak',n:'Streak'},{id:'p-stack',n:'Stack'},{id:'none',n:'No overlay'}];
-const STORY_OVL=[{id:'none',n:'Just the photo'},{id:'st-fire',n:'Streak'},{id:'st-fire2',n:'Workout streak'},{id:'st-rank',n:'Rank',need:d=>!!d.rank},{id:'st-rank2',n:'Rank badge',need:d=>!!d.rank},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5},{id:'st-pr',n:'New PR',need:d=>!!d.pr},{id:'st-pr2',n:'New PR · clean',need:d=>!!d.pr},{id:'st-score',n:'Scoreboard'},{id:'st-pass',n:'Boarding pass'},{id:'st-carried',n:'I carried the boats'}];
+const POST_ALL=[{id:'p-carried',n:'I carried the boats'},{id:'q6',n:'I lifted'},{id:'q8',n:'Minutes at sea'},{id:'p-stack',n:'Stack'},{id:'p-streak',n:'Streak'},{id:'q15',n:'Ship manifest',own:true},{id:'p-worked',n:'In the gym for',own:true},{id:'p-lifted',n:'I lifted · big',own:true},{id:'q3',n:'Boats carried',own:true},{id:'q2',n:'Rope frame',own:true},{id:'qb',n:'Gym baddie',own:true},{id:'qr',n:'Gym rat',own:true},{id:'q5',n:'Treasure hauled',own:true},{id:'q9',n:'Captain\'s log',own:true},{id:'q11',n:'Anchored',own:true},{id:'q12',n:'Orange flame',own:true},{id:'q14',n:'Stack · right',own:true},{id:'none',n:'No overlay'}];
+const STORY_ALL=[{id:'none',n:'Just the photo'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard'},{id:'s-receipt',n:'Receipt'},{id:'st-pr2',n:'New PR',need:d=>!!d.pr},{id:'st-fire2',n:'Workout streak'},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
+// owner-only extras: the owner (and the preview) sees every overlay; locked ones show a lock and are hidden from everyone else
+const ovOwner=()=>!!(PREVIEW||window.boatsAdmin);
+const ovLab=o=>o.own?'🔒 '+o.n:o.n;
+function postOvs(){ return POST_ALL.filter(o=>!o.own||ovOwner()).map(o=>({...o,n:ovLab(o)})); }
+function storyBase(){ return STORY_ALL.filter(o=>!o.own||ovOwner()).map(o=>({...o,n:ovLab(o)})); }
 const OVC={or:'#FF6A2B',gd:'#F7C33B',bl:'#2F9BF0',gr:'#2FD07A',pk:'#FF4D8D',pu:'#8B6CFF',rd:'#FF4545'};
 const GAL_POST=[{id:'p-carried',n:'I carried the boats · classic',g:'carried'},{id:'q2',n:'I carried the boats · rope frame',g:'carried'},{id:'q3',n:'Boats carried today · blue',g:'carried'},{id:'p-lifted',n:'I lifted · classic',g:'lifted'},{id:'q5',n:'Treasure hauled · gold',g:'lifted'},{id:'q6',n:'I lifted · corner',g:'lifted'},{id:'p-worked',n:'In the gym for · classic',g:'gym'},{id:'q8',n:'Minutes at sea · clock',g:'gym'},{id:'q9',n:"Captain's log",g:'gym'},{id:'p-streak',n:'Streak · classic',g:'streak'},{id:'q11',n:'Anchored for · anchor',g:'streak'},{id:'q12',n:'Streak · orange flame',g:'streak'},{id:'p-stack',n:'Stack · classic',g:'stack'},{id:'q14',n:'Stack · right side',g:'stack'},{id:'q15',n:'Ship manifest',g:'stack'},{id:'qb',n:'Gym baddie',g:'vibe'},{id:'qr',n:'Certified gym rat',g:'vibe'}];
 const GAL_STORY=[{id:'st-fire',n:'Streak · flame'},{id:'st-fire2',n:'Streak · I have a streak of'},{id:'st-rank',n:'Rank · trophy'},{id:'st-rank2',n:'Rank · badge'},{id:'st-laurel',n:'Rank · crest (top 5)'},{id:'st-pr',n:'PR · card'},{id:'st-pr2',n:'PR · clean'},{id:'st-score',n:'Scoreboard · black'},{id:'st-pass',n:'Boarding pass · day to day'},{id:'st-carried',n:'I carried the boats'},{id:'st-lifted',n:'I lifted'},{id:'st-min1',n:'Simple · corner'},{id:'st-min2',n:'Simple · line'},{id:'st-min3',n:'Simple · outline BOATS'},{id:'s-receipt',n:'Receipt'},{id:'r1',n:'Treasure map'},{id:'r2',n:'Wanted poster'},{id:'r3',n:'Message in a bottle'},{id:'r4',n:"Captain's log"},{id:'r5',n:"Ship's wheel"},{id:'r6',n:'Gold coin'},{id:'r7',n:'Treasure chest'},{id:'r8',n:'Compass'},{id:'r9',n:'Pirate flag · the crew'},{id:'r10',n:'Lighthouse'},{id:'r11',n:'Sea chart coordinates'},{id:'r12',n:'Color chips'},{id:'r13',n:'Ocean gradient number'},{id:'r14',n:'Ticket · navy'},{id:'r15',n:'Ahoy bubble'},{id:'b1',n:'Gym baddie · script'},{id:'b2',n:'Gym baddie era'},{id:'g1',n:'Certified gym rat · stamp'},{id:'g2',n:'Gym rat · caution tape'}];
-function storyOvsFor(w){ if(!w||!w.items) return STORY_OVL.slice(0,1); if(!w.items.length) return STORY_OVL.filter(o=>o.id==='none'||o.id==='s-streak'||o.id==='s-week'); const d=ovData(w); return STORY_OVL.filter(o=>!o.need||o.need(d)); }
-function ovNameOf(id){ return ([...POST_OVS,...STORY_OVL].find(o=>o.id===id)||{}).n||''; }
+function storyOvsFor(w){ if(!w||!w.items) return storyBase().slice(0,1); if(!w.items.length) return storyBase().filter(o=>o.id==='none'||o.id==='st-fire2'||o.id==='st-fire'); const d=ovData(w); return storyBase().filter(o=>!o.need||o.need(d)); }
+function ovNameOf(id){ return ([...postOvs(),...storyBase()].find(o=>o.id===id)||{}).n||''; }
 function ovData(w){
   const {v,n}=volume(w), unit=w.unit||Pf.unit, ms=durOf(w)||0, sec=Math.round(ms/1000), st=streak();
   const items=(w.items||[]).filter(it=>it.sets&&it.sets.length);
@@ -4711,7 +4716,7 @@ function TYPES_SHORT(d){ return d.day.replace(/ day$/i,' Day'); }
 // the workout an overlay sheet is about
 function ovWorkout(sh){ if(!sh) return null; if(sh.kind==='story'&&sh.link) return {pump:sh.pump}; if(sh.kind==='finish') return Pf.active?{...workoutFrom(Pf.active,sh),pump:sh.pump}:null; if(sh.kind==='story'){ const wid=sh.wid||sh.id, w=wid?Store.workouts.find(x=>x.id===wid):storyWk(); return w?{...(w===Pf.active?workoutFrom(Pf.active,{}):w),pump:sh.pump||w.pump}:{id:'',items:[],startedAt:Date.now(),type:'',unit:Pf.unit,pump:sh.pump}; } return Store.workouts.find(x=>x.id===sh.id)||null; }
 function ovMode(sh){ return sh.kind==='story'?'story':'post'; }
-function ovIdOf(sh){ if(ovMode(sh)==='story'){ const l=storyOvsFor(ovWorkout(sh)); return (l[Math.min(sh.sov||0,l.length-1)]||{}).id||'none'; } return (POST_OVS[sh.pov||0]||POST_OVS[0]).id; }
+function ovIdOf(sh){ if(ovMode(sh)==='story'){ const l=storyOvsFor(ovWorkout(sh)); return (l[Math.min(sh.sov||0,l.length-1)]||{}).id||'none'; } return (postOvs()[sh.pov||0]||postOvs()[0]).id; }
 async function ovFonts(){ try{ await Promise.all([document.fonts.load('900 100px "Inter Tight"'),document.fonts.load('800 30px "Inter"'),document.fonts.load('700 30px "Inter"')]); }catch(e){} }
 async function drawOverlayInto(c,force){
   const sh=S.sheet; if(!c||!sh||!/^(export|finish|story)$/.test(sh.kind)) return; const w=ovWorkout(sh); if(!w) return; await ovFonts();
@@ -4721,7 +4726,7 @@ async function drawOverlayInto(c,force){
   if(w.items&&id!=='none') drawOv(x,W,H,id,ovData(w),tone);
 }
 // feed post: the 4:5 photo at full size with the chosen one-color overlay
-async function portraitWithOverlay(pump){ try{ const sh=S.sheet, w=ovWorkout(sh), id=(POST_OVS[sh.pov||0]||POST_OVS[0]).id; const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+async function portraitWithOverlay(pump){ try{ const sh=S.sheet, w=ovWorkout(sh), id=(postOvs()[sh.pov||0]||postOvs()[0]).id; const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
   if(w&&w.items&&id!=='none'){ await ovFonts(); drawOv(x,W,H,id,ovData(w),await autoTone(pump)); } let q=.92, u=c.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=c.toDataURL('image/jpeg',q); } return u; }catch(e){ return null; } }
 async function storyCanvasData(){ const c=document.createElement('canvas'); await drawOverlayInto(c,'story'); let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
 async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
