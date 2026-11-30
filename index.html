@@ -1391,7 +1391,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v201';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v202';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2711,6 +2711,11 @@ document.addEventListener('touchend',e=>{ if(!SVT) return; const t=e.changedTouc
 /* posting a story: full-screen photo, swipe for overlays, then Save or Add to voyage */
 function storyWk(){ if(Pf.active) return Pf.active; const w=Store.workouts.filter(x=>Date.now()-(x.endedAt||x.startedAt)<18*3600e3).sort((a,b)=>(b.endedAt||0)-(a.endedAt||0))[0]; return w||null; }
 // "Add post to your voyage": the post card on a frosted, color-matched background, like Instagram
+async function postPhotoImage(key){ const [uid,id]=key.split(':'); const p=(((Social.posts||{})[uid]||{}).items||[]).find(x=>x.id===id); if(!p||!p.photo) return null;
+  let src=HQ[uid+'_'+id]; if(!src&&p.hq&&Store.db){ try{ const g=await Store.db.collection('photos').doc(uid+'_'+id).get(); const d=g&&g.data&&g.data(); if(d&&d.d) src=HQ[uid+'_'+id]=d.d; }catch(e){} } src=src||p.photo;
+  const im=await loadImg(src); await ovFonts(); const W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); const k=Math.max(W/im.width,H/im.height); x.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k);
+  if(!p.ov){ const g=x.createLinearGradient(0,H-220,0,H); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.45)'); x.fillStyle=g; x.fillRect(0,H-220,W,220); x.save(); x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=14; x.fillStyle='#fff'; x.font='800 38px "Inter Tight","Inter",sans-serif'; x.textAlign='center'; x.fillText('BOATS',W/2,H-56); x.font='600 26px Inter,sans-serif'; x.globalAlpha=.85; x.fillText('@'+(Social.nameOf(uid)||''),W/2,H-102); x.restore(); }
+  let q=.92, u=c.toDataURL('image/jpeg',q); return u; }
 async function postStoryImage(key){ const [uid,id]=key.split(':'); const p=(((Social.posts||{})[uid]||{}).items||[]).find(x=>x.id===id); if(!p||!p.photo) return null;
   let src=HQ[uid+'_'+id]; if(!src&&p.hq&&Store.db){ try{ const g=await Store.db.collection('photos').doc(uid+'_'+id).get(); const d=g&&g.data&&g.data(); if(d&&d.d) src=HQ[uid+'_'+id]=d.d; }catch(e){} } src=src||p.photo;
   const im=await loadImg(src); await ovFonts(); const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
@@ -3435,7 +3440,7 @@ function vSheet(){
   if(sh.kind==='pmore'||sh.kind==='umore'){ const u=sh.uid, n=esc(Social.nameOf(u)), bl=(Pf.blocked||[]).includes(u), mu=isMuted(u);
     return wrap(`<span class="h2" style="flex:1">${sh.kind==='pmore'?'Post options':'@'+n}</span>`,`<div class="list">
       <button class="li" data-a="user-mute" data-v="${esc(u)}"><span class="ico">${ic('eye','sm')}</span><span class="grow"><span class="t">${mu?'Show':'Hide'} @${n}’s posts</span><br><span class="s">${mu?'Show them in your feed again':'They won’t know'}</span></span></button>
-      ${sh.kind==='pmore'&&VOY?`<button class="li" data-a="post-to-story" data-v="${esc(sh.key)}"><span class="ico">${ic('plus','sm')}</span><span class="grow"><span class="t">Add post to your voyage</span></span></button><button class="li" data-a="share-post" data-v="${esc(sh.key)}"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share this post</span></span></button>`:`<button class="li" data-a="share-profile" data-v="${esc(u)}"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share profile</span></span></button>`}
+      ${sh.kind==='pmore'&&!VOY?`<button class="li" data-a="post-ig" data-v="${esc(sh.key)}|story"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share to Instagram or Snapchat story</span><br><span class="s">Saves a story-size image of this post</span></span></button><button class="li" data-a="post-ig" data-v="${esc(sh.key)}|post"><span class="ico">${ic('dl','sm')}</span><span class="grow"><span class="t">Share as a photo</span><br><span class="s">Saves the post with its BOATS overlay</span></span></button><button class="li" data-a="share-post" data-v="${esc(sh.key)}"><span class="ico">${ic('link','sm')}</span><span class="grow"><span class="t">Share link</span></span></button>`:''}${sh.kind==='pmore'&&VOY?`<button class="li" data-a="post-to-story" data-v="${esc(sh.key)}"><span class="ico">${ic('plus','sm')}</span><span class="grow"><span class="t">Add post to your voyage</span></span></button><button class="li" data-a="share-post" data-v="${esc(sh.key)}"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share this post</span></span></button>`:`<button class="li" data-a="share-profile" data-v="${esc(u)}"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share profile</span></span></button>`}
       <button class="li" data-a="report-open" data-v="${esc(u)}|${esc(sh.key||'')}"><span class="ico" style="color:var(--bad)">${ic('bolt','sm')}</span><span class="grow"><span class="t" style="color:var(--bad)">Report ${sh.kind==='pmore'?'post':'@'+n}</span><br><span class="s">Private</span></span></button>
       ${window.boatsAdmin&&(Pf.modMode||S.viaAdmin)?`<span class="flabel" style="margin:8px 0 0 4px">Admin${modOf(u)?` · ${modOf(u).status==='deleted'?'removed':'suspended'+(modOf(u).until?' until '+shortDate(modOf(u).until):'')}`:''}</span>
         ${sh.kind==='pmore'?`<button class="li" data-a="adm-post-del" data-v="${esc(sh.key)}"><span class="ico" style="color:var(--bad)">${ic('trash','sm')}</span><span class="grow"><span class="t" style="color:var(--bad)">Delete this post</span></span></button>`:''}
@@ -4304,6 +4309,7 @@ const A = {
   prange(v){ S.prange=v; Pf.prange=v; Store.save(); render(); },
   'pmine-go'(v){ const i=v.indexOf('|'), a=v.slice(0,i), id=v.slice(i+1); S.sheet=null; renderSheet(); A[a](id); },
   'story-new'(){ if(!VOY) return; openCam('story'); },
+  async 'post-ig'(v){ const [key,kind]=v.split('|'); S.sheet=null; renderSheet(); boatLoading(true,'Making your image…'); let d=null; try{ d=kind==='story'?await postStoryImage(key):await postPhotoImage(key); }catch(e){} boatLoading(false); if(!d){ toast('That post can’t be shared as an image.'); return; } dlTrack(); try{ const b=await (await fetch(d)).blob(); await shareOrSave(b,true); }catch(e){ toast('Could not share right now.'); } },
   async 'post-to-story'(v){ S.sheet=null; renderSheet(); boatLoading(true,'Making your voyage…'); let data=null; try{ data=await postStoryImage(v); }catch(e){} boatLoading(false); if(!data){ toast('That post can’t be added to a voyage.'); return; } S.sheet={kind:'story',pump:data,link:v,sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); },
   'story-open'(v){ openStories(v); },
   'story-ov'(v){ storyOv(+v); },
@@ -4808,7 +4814,7 @@ async function autoTone(src){ try{ const im=await loadImg(src), c=document.creat
 const OVP={sparkle:['M12 1.5l2 7.2 7.5 2.3-7.5 2.3-2 7.2-2-7.2-7.5-2.3 7.5-2.3z'],heart:['M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'],anchor:['M12 2a2.2 2.2 0 0 1 1 4.15V8h3v2h-3v9.9c3-.4 5.2-2.5 5.8-5.4l-1.9.4 2.6-3.9 1.5 4.5-1.6-.6C18.6 18.8 15.6 22 12 22s-6.6-3.2-7.4-7.1L3 15.5l1.5-4.5 2.6 3.9-1.9-.4c.6 2.9 2.8 5 5.8 5.4V10H8V8h3V6.15A2.2 2.2 0 0 1 12 2z'],compass:['M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z'],boat:['M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z'],flame:['M12 2c1 3.6 5.6 6 5.6 11.2A5.6 5.6 0 0 1 12 19a5.6 5.6 0 0 1-5.6-5.8c0-2.6 1.4-4.2 2.6-5.4.2 1.8 1 3 2.2 3.4C11 8.4 11.4 5 12 2z'],trophy:['M7 3h10v5a5 5 0 0 1-10 0z','M5 4h2v2.6A2.6 2.6 0 0 1 5 4zM19 4h-2v2.6A2.6 2.6 0 0 0 19 4z','M10.6 12.6h2.8l.6 4h-4z','M8 17h8v3H8z'],plane:['M2 13l8-1 5-8h2l-2 8 5-.5 2-2.5h2l-1 4 1 4h-2l-2-2.5-5-.5 2 8h-2l-5-8-8-1z']};
 // draws overlay `id` for workout data `d` into a canvas context sized W×H (posts use a 4:5 box, stories 9:16)
 function drawOv(x,W,H,id,d,tone){
-  if(!id||id==='none') return; const post=id[0]==='p', DW=post?320:300, DH=post?400:533, u=W/DW, oy=Math.max(0,(H-DH*u)/2);
+  if(!id||id==='none') return; const post=id[0]==='p'||id[0]==='q', DW=post?320:300, DH=post?400:533, u=W/DW, oy=Math.max(0,(H-DH*u)/2);
   const fg=tone==='dark'?'#111111':'#ffffff', shc=tone==='dark'?'rgba(255,255,255,.45)':'rgba(0,0,0,.42)';
   const D='"Inter Tight","Inter",system-ui,sans-serif', I='"Inter",system-ui,sans-serif', M='ui-monospace,"SF Mono",Menlo,monospace';
   x.save(); x.translate(0,oy); x.scale(u,u); if(!post){ x.translate(33,28); x.scale(.78,.78); } x.textBaseline='alphabetic';
