@@ -26,6 +26,13 @@ After launch: **HYROX suite** and **Pilates suite** (picking one adds quick-add 
 - **App icon:** still the "BOATS" word. Paper-boat app icon options: https://claude.ai/artifact/VfnDxmF9oGJ4yryZNtfCcg.
 - **Next:** streetwear / Depop-style look for the whole app (mockups first).
 
+## Idea: Doubloons (in-app currency) — proposed, not built
+Earn doubloons for real training (workouts that count, streak rings with a multiplier, PRs, weekly ring bonus, first story
+of the day, inviting a friend who works out). Spend them on cosmetics only: overlay packs (pirate / treasure themes),
+profile ring colors, bio flair and badges, app themes. No buying doubloons with money (that would require Apple/Google
+in-app purchase), no trading or cash-out, no random paid boxes. Feed posts and messages earn nothing, so nobody spams.
+Balances verified on the server before cosmetics matter. Can ship as a live update after launch.
+
 ## Reminders
 - **Redo the whole sound suite** (set done, rest timer, PRs, likes, etc.). Sound files update live after launch; only the
   "mix with the user's music" setting has to be in the first store build.
