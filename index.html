@@ -1149,13 +1149,10 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 
 /* v193 */
 .rankcap{height:26px!important;padding:0 10px!important}.rankcap b{font-size:14px!important}.rankcap em{font-size:12px!important}.rankcap svg{width:12px!important;height:12px!important}
-.fbk{background:rgba(20,20,19,.82)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 0 0 1px rgba(91,192,235,.18),0 0 18px rgba(91,192,235,.35),0 4px 14px rgba(0,0,0,.35)!important;font-weight:700!important;font-size:12.5px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fbk{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1))!important;color:#fff!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:999px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.28)!important;font-weight:600!important;font-size:12.5px!important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+:root[data-theme="light"] .fbk{color:#141412!important;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6))!important;border-color:rgba(0,0,0,.1)!important}
 .fingoon{margin-top:-2px}
 .ovnudge{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);color:var(--fg);text-align:left;font:inherit}.ovnudge>span{flex:1;display:flex;flex-direction:column;gap:1px}.ovnudge b{font-size:14.5px}.ovnudge span span{font-size:12.5px;color:var(--muted)}
-#camui.pmode #camcv{top:calc(env(safe-area-inset-top,0px) + 74px)!important;height:auto!important;aspect-ratio:4/5;bottom:auto!important}
-.storycomp.pmode{background:#000}.storycomp.pmode .scbg{top:calc(env(safe-area-inset-top,0px) + 74px)!important;bottom:auto!important;height:auto!important;aspect-ratio:4/5;border-radius:24px}
-.storycomp.pmode .scslot canvas{position:absolute;left:0;top:calc(env(safe-area-inset-top,0px) + 74px);width:100%;height:auto;aspect-ratio:4/5}
-.storycomp.pmode .scname{top:calc(env(safe-area-inset-top,0px) + 22px)}.storycomp.pmode .scdots{top:calc(env(safe-area-inset-top,0px) + 46px)!important}
 
 /* v195 overlay manager */
 .ovmseg{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px}.ovmseg button{flex:1;border:0;background:none;color:var(--muted);font:700 14px var(--body);padding:8px;border-radius:9px}.ovmseg button.on{background:var(--surface);color:var(--fg)}
@@ -1164,6 +1161,39 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .ovmth{position:relative;border-radius:14px;overflow:hidden;background:var(--surface-2)}.ovmth canvas{display:block;width:100%;height:auto}
 .ovmst{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font:800 11px var(--body);background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px)}.ovmst.pub{background:rgba(52,199,89,.9);color:#04210f}.ovmst.off{background:rgba(255,69,58,.9)}.ovmst svg{width:11px;height:11px}
 .ovmc b{font-size:14px}.ovmbtns{display:flex;flex-direction:column;gap:6px}.ovmbtns .btn{min-height:0;padding:8px 10px;font-size:13px}
+
+/* v196 camera with feed outline */
+#camui{--cav:calc(100dvh - env(safe-area-inset-top,0px) - 92px - env(safe-area-inset-bottom,0px));--cw:min(100vw,calc(var(--cav)*9/16));--ch:calc(var(--cw)*16/9)}
+#camui.guided #camcv{left:0!important;right:0!important;margin:0 auto!important;width:var(--cw)!important;height:var(--ch)!important;max-height:none!important}
+.camguide{display:none}
+#camui.guided .camguide{display:block;position:absolute;left:0;right:0;margin:0 auto;width:var(--cw);aspect-ratio:4/5;top:calc(env(safe-area-inset-top,0px) + var(--ch)/2);transform:translateY(-50%);border:1.5px solid rgba(255,255,255,.7);border-radius:18px;pointer-events:none}
+#camui.guided .camguide span{position:absolute;left:10px;top:10px;font:700 11px var(--body);letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.42);padding:4px 9px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#camui.guided .camzoom{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + var(--ch) - 54px)!important}
+#camui.guided .cambar{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important}
+#camui.guided .camtop{left:calc((100vw - var(--cw))/2 + 14px)!important;right:calc((100vw - var(--cw))/2 + 14px)!important}
+#camui.guided .camshut{width:72px!important;height:72px!important;border-width:4px!important}#camui.guided .camshut i{width:56px!important;height:56px!important}
+/* pump pic screen outline */
+.scguide{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:70.3125%;border:1.5px solid rgba(255,255,255,.7);border-radius:18px;pointer-events:none;z-index:2;box-shadow:0 0 0 2000px rgba(0,0,0,.22)}.storycomp{overflow:hidden}
+.scguide span{position:absolute;left:10px;top:10px;font:700 11px var(--body);color:#fff;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:999px}
+/* photo-first end workout */
+.finscrim{padding:0!important;background:#000!important;align-items:stretch!important}
+.finpage{position:relative;width:100%;max-width:560px;height:100%;margin:0 auto;overflow-y:auto;background:var(--bg);padding-bottom:calc(150px + env(safe-area-inset-bottom,0px));display:block!important}
+.fpphoto{position:relative;width:100%;aspect-ratio:4/5;background:#111;overflow:hidden}.fpphoto canvas{display:block;width:100%;height:100%}
+.fpphoto::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent);pointer-events:none;z-index:1}
+.fpphoto.empty::before{display:none}.fpadd{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:radial-gradient(80% 60% at 50% 40%,var(--surface-2),var(--surface));color:var(--fg);font:inherit}.fpadd svg{width:34px;height:34px}.fpadd b{font-size:18px}.fpadd span{font-size:13px;color:var(--muted)}
+.fptop{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;align-items:center}
+.fpglass{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:38px;height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.35);color:#fff;font:700 13.5px var(--body);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}.fpx{padding:0;width:38px}
+.fptools{position:absolute;z-index:2;right:14px;bottom:14px;display:flex;gap:8px}.fptools .fpglass{padding:0;width:40px;height:40px}
+.fpnote{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px 0;font-size:12px;color:var(--muted)}
+.fpbody{padding:14px 16px 0;display:flex;flex-direction:column;gap:12px}
+.fphead{display:flex;align-items:center;gap:12px}.fpt{font:800 28px var(--display,var(--body));letter-spacing:-.02em}.fps{font-size:14px;color:var(--muted);margin-top:2px}
+.fpgrp{border-radius:14px;background:var(--surface);overflow:hidden;border:1px solid var(--line)}
+.fprow{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 14px;border:0;background:none;color:var(--fg);font:500 15.5px var(--body);text-align:left}.fprow+.fprow{border-top:1px solid var(--line)}.fprow small{display:block;font-size:12px;color:var(--muted)}
+.fpcap{flex:1;border:0;background:none;color:var(--fg);font:500 15.5px var(--body);padding:14px 0;outline:none;min-width:0}.fpcap::placeholder{color:var(--muted)}
+.finpage .capsug{margin-top:-4px}.finpage .ewdet{align-self:flex-start}
+.fpdiscard{align-self:center;border:0;background:none;color:var(--bad);font:600 14px var(--body);padding:10px}
+.fpfoot{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 26%);display:flex;flex-direction:column;gap:6px;z-index:3}
+.fpfoot .fingo{margin:0}.fpkeep{border:0;background:none;color:var(--fg);opacity:.75;font:600 15px var(--body);padding:8px}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1274,7 +1304,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v195';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v196';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1966,8 +1996,8 @@ function camFallback(target){ S.photoFor=target; document.getElementById('cam-in
 async function openCam(target){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return camFallback(target);
   CAM.target=target; let el=document.getElementById('camui');
-  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button><span class="sp"></span><div class="camcol"><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button><button class="cambtn" data-cam="torch" aria-label="Flash" hidden>${ic('bolt')}</button></div></div><div class="camzoom"><button data-cam="z" data-z="0.5" hidden>.5</button><button class="on" data-cam="z" data-z="1">1×</button><button data-cam="z" data-z="2">2</button></div><div class="cambar"><button class="camlib" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><span class="camsp"></span></div>`; document.body.appendChild(el); }
-  el.classList.toggle('pmode',!VOY); el.classList.add('on'); document.body.classList.add('camopen'); try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content','#000000')); }catch(_){}
+  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camguide" aria-hidden="true"><span>Feed post · full photo saves as a story</span></div><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button><span class="sp"></span><div class="camcol"><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button><button class="cambtn" data-cam="torch" aria-label="Flash" hidden>${ic('bolt')}</button></div></div><div class="camzoom"><button data-cam="z" data-z="0.5" hidden>.5</button><button class="on" data-cam="z" data-z="1">1×</button><button data-cam="z" data-z="2">2</button></div><div class="cambar"><button class="camlib" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><span class="camsp"></span></div>`; document.body.appendChild(el); }
+  el.classList.toggle('guided',!VOY); el.classList.add('on'); document.body.classList.add('camopen'); try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content','#000000')); }catch(_){}
   try{ await camStart(); }catch(e){ closeCam(); camFallback(target); } }
 async function camStart(){ camStop(); CAM.dz=1; CAM.z=1; CAM.torch=false; const v=document.querySelector('#camui video');
   CAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:CAM.face,width:{ideal:1920},height:{ideal:1080}}});
@@ -2254,7 +2284,7 @@ function prsFor(w){
 }
 
 const isShared = id => Social.myPosts().some(p=>p.id===id);
-const postNone = sh => (postOvs()[sh.pov||0]||{}).id==='none';
+const postNone = sh => ovIdOf(sh)==='none';
 async function shareWorkout(w,photo){ boatLoading(true,'Posting…'); try{ return await shareWorkout0(w,photo); } finally{ boatLoading(false); } }
 async function shareWorkout0(w,photo){ const {v,n}=volume(w), src=photo||w.pump; const small=src?await shrinkData(src,480,.72):''; const hq=src?await savePhotoHq(w.id,src):false;
   await Social.addPost({id:w.id,ov:!!photo,at:w.endedAt,sharedAt:Date.now(),title:w.title,type:w.type||'',caption:w.caption||'',photo:small,hq,time:fmtDur(durOf(w)),sets:n,vol:Math.round(v),kcal:w.kcal||0}); }
@@ -2561,7 +2591,7 @@ function svReply(on){ const el=document.getElementById('storyv'); SV.reply=!!on;
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='svr-in'){ e.preventDefault(); document.querySelector('#storyv [data-sv="rsend"]')?.click(); } if(e.key==='Escape'&&SV.reply) svReply(false); });
 /* story composer: the photo stays put, overlays slide over it with the finger (blur while moving) */
 const SC={k:0,ovs:[],d:null,tone:'light',drawn:{}};
-async function scInit(){ const sh=S.sheet; if(!sh||sh.kind!=='story') return; const w=ovWorkout(sh); SC.ovs=VOY?storyOvsFor(w):postOvs(); SC.k=Math.max(0,Math.min(sh.sov||0,SC.ovs.length-1)); sh.sov=SC.k; SC.d=w&&w.items&&w.items.length!==undefined?ovData(w):null; SC.drawn={}; scPlace(false);
+async function scInit(){ const sh=S.sheet; if(!sh||sh.kind!=='story') return; const w=ovWorkout(sh); SC.ovs=storyOvsFor(w); SC.k=Math.max(0,Math.min(sh.sov||0,SC.ovs.length-1)); sh.sov=SC.k; SC.d=w&&w.items&&w.items.length!==undefined?ovData(w):null; SC.drawn={}; scPlace(false);
   const bg=document.getElementById('scbg'); if(bg&&sh.pump){ try{ const im=await loadImg(sh.pump), g=bg.getContext('2d'), W=bg.width, H=bg.height, k=Math.max(W/im.width,H/im.height); g.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k); }catch(e){} }
   SC.tone=sh.pump?await autoTone(sh.pump):'light'; await ovFonts(); scDrawNear(); }
 function scDraw(i){ if(SC.drawn[i]||i<0||i>=SC.ovs.length) return; const c=document.querySelector(`#sctrack .scslot[data-i="${i}"] canvas`); if(!c) return; SC.drawn[i]=1; const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); const o=SC.ovs[i]; if(o.id!=='none'&&SC.d) drawOv(x,c.width,c.height,o.id,SC.d,SC.tone); }
@@ -3373,35 +3403,44 @@ function vSheet(){
         ${sh.ctx.index!=null?`<button class="btn ghost danger" data-a="cfg-remove">${ic('trash','sm')}Remove from ${DAYN[sh.ctx.day]}</button>`:''}`);
   }
   if(sh.kind==='story'){ const ovs=storyOvsFor(ovWorkout(sh)), k=Math.max(0,Math.min(sh.sov||0,ovs.length-1)), wk=ovWorkout(sh);
-    return `<div class="scrim fullscrim storyscrim"><div class="storycomp ${VOY?'':'pmode'}" data-stop><canvas class="scbg" id="scbg" width="${VOY?720:1080}" height="${VOY?1280:1350}" aria-label="Pump picture"></canvas>
-      <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="${VOY?720:1080}" height="${VOY?1280:1350}" aria-hidden="true"></canvas></div>`).join('')}</div>
+    return `<div class="scrim fullscrim storyscrim"><div class="storycomp" data-stop><canvas class="scbg" id="scbg" width="720" height="1280" aria-label="Pump picture"></canvas>${VOY?'':'<div class="scguide" aria-hidden="true"><span>Feed post</span></div>'}
+      <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="720" height="1280" aria-hidden="true"></canvas></div>`).join('')}</div>
       <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
       ${sh.link?'':`<div class="sctools"><button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>`}
       ${ovs.length>1?`<div class="scname" id="scname">${esc(ovs[k].n)}</div><div class="scdots" id="scdots">${ovs.length>15?`<span id="sccount" style="font:800 11px var(--body);margin:0">${k+1} / ${ovs.length}</span>`:ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
-      <button class="sconebtn" data-a="story-post">${VOY?ic('plus','sm')+'Add to voyage':ic('check','sm')+'Save pump pic'}</button><div class="scsub">${sh.link?'Viewers can tap through to the post':!VOY?'Swipe for overlays · tap download to share anywhere':ovs.length>1?'Swipe to change the overlay':''}</div></div></div>`; }
+      <button class="sconebtn" data-a="story-post">${VOY?ic('plus','sm')+'Add to voyage':ic('check','sm')+'Save pump pic'}</button><div class="scsub">${sh.link?'Viewers can tap through to the post':!VOY?'Inside the frame posts to your feed · download saves the full story':ovs.length>1?'Swipe to change the overlay':''}</div></div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
     const v=a.items.reduce((t,it)=>it.cardio?t:t+it.sets.filter(s=>s.st).reduce((x,s)=>x+num(s.w)*num(s.r),0),0);
     const sc=streakCheck(a,elapsed(a)), pt=Social.postedToday(), hasPic=!!sh.pump;
-    if(sh.toFeed===undefined) sh.toFeed=Pf.autoShare!==false&&!pt; if(pt) sh.toFeed=false; sh.toStory=false;
+    if(sh.toFeed===undefined) sh.toFeed=!pt; if(pt) sh.toFeed=false; sh.toStory=false;
     const lbl=!hasPic?'End workout':sh.toFeed?'Post to feed':'Save, only me';
     let od=null; try{ od=ovData(ovWorkout(sh)); }catch(e){}
     const mom=od&&od.pr?{k:'p-pr',i:'trophy',t:`New PR · ${od.pr.ex}`,s:`${od.pr.w} ${od.unit}${num(od.pr.gain)>0?` (+${od.pr.gain})`:''}. Share it with the PR overlay.`}:od&&MILES.includes(+od.streak)?{k:'p-mile',i:'flame',t:`${od.streak}-day streak`,s:'A milestone. Share it with the streak overlay.'}:null;
     const capSug=`${workoutLabel(a.day)} · ${fmtBig(v)} ${Pf.unit} lifted${od&&od.pr?` · New PR on ${od.pr.ex}`:''}`;
     const tgl=(k,on,icn,t,dis)=>`<button class="ewtg ${on&&!dis?'on':''} ${dis?'dis':''}" data-a="${dis?'pump-finish':'fin-tog'}" data-v="${k}" aria-pressed="${!!on}"><span>${ic(icn,'sm')}${t}</span><span class="toggle ${on&&!dis?'on':''}"></span></button>`;
-    return wrap(`<div class="rowx" style="gap:8px"><span class="h2" style="flex:1">${esc(workoutLabel(a.day))}</span><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button><button class="iconbtn findel" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>`,
-      `<div class="ewstats"><div><b class="num">${fmtDur(elapsed(a))}</b><span>Time</span></div><div><b class="num">${marked.length}</b><span>Sets</span></div><div><b class="num">${fmtBig(v)}</b><span>${Pf.unit}</span></div><div><b class="num">~${workoutKcal(a,Date.now())}</b><span>kcal</span></div></div>
-        ${hasPic?`<div class="ewphoto ${ovMode(sh)}"><div class="ovstage photo ${ovMode(sh)}"><canvas id="ovc" width="1080" height="${ovMode(sh)==='story'?1920:1350}" aria-label="Photo preview"></canvas></div><div class="ewtools"><button data-a="fin-ov" aria-label="Change overlay">${ic('layers','sm')}</button><button data-a="pump-finish" aria-label="Change photo">${ic('camera','sm')}</button><button data-a="fin-story" aria-label="Save image">${ic('dl','sm')}</button></div><span class="ewovname">${esc(ovNameOf(ovIdOf(sh)))} · tap ${ic('layers','xs')} to change</span></div>`:`<button class="ewadd" data-a="pump-finish">${ic('camera')}<b>Add a photo</b><span>Needed to post to the feed</span></button>`}
-        ${!mom&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge" data-a="fin-ov">${ic('layers','sm')}<span><b>Add your stats to the photo</b><span>Posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
-        ${mom&&!(hasPic&&ovIdOf(sh)===mom.k)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${mom.k}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
-        <div class="fincap"><input class="input" id="f-cap" maxlength="200" placeholder="${esc(v>0?'e.g. '+capSug:'Caption (optional)')}" value="${esc(sh.caption||'')}" aria-label="Caption">${!sh.caption&&v>0?`<button class="capsug" data-a="fin-capsug" data-v="${esc(capSug)}">${ic('edit','xs')}${esc(capSug)}</button>`:''}</div>
-        <div class="ewtgs one">${tgl('feed',sh.toFeed,'grid',pt?'Post to feed · 3 posts today':'Post to feed',!hasPic||pt)}</div>
-        <button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button>
-        <button class="btn ghost fingoon" data-a="close-sheet">Keep going</button>
-        <button class="ewdet" data-a="fin-det">${ic(sh.det?'down':'right','xs')}Exercises${a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st))?' · Edit weights':''}</button>
-        ${sh.det?`<div class="card stack" style="gap:6px"><div class="rowx"><span class="tag accent num">~${workoutKcal(a,Date.now())} kcal</span><span class="spacer"></span>${a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st))?`<button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button>`:''}</div>
-          ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st), ok=d.filter(s=>s.st==='ok').length; return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div></div>`:''}
-        `);
+    const crop=SCROP(sh), momK=mom?(crop?(mom.k==='p-pr'?'st-pr2':'st-fire2'):mom.k):null, ovName=ovNameOf(ovIdOf(sh)).replace(/^🔒 /,'');
+    const momOk=mom&&(!crop||storyOvsFor(ovWorkout(sh)).some(o=>o.id===momK));
+    const hasEx=a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st));
+    return `<div class="scrim fullscrim finscrim"><div class="finpage" id="sbody" data-stop>
+      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>Add a photo</b><span>Pick your pump pic from your photos</span></button>`}
+        <div class="fptop"><button class="fpglass fpx" data-a="close-sheet" aria-label="Keep going">${ic('x')}</button><span class="spacer"></span>${hasPic?`<button class="fpglass fpov" data-a="fin-ov">${esc(ovName||'No overlay')} ${ic('down','xs')}</button>`:''}</div>
+        ${hasPic?`<div class="fptools"><button class="fpglass" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button><button class="fpglass" data-a="fin-story" aria-label="Save as a story">${ic('dl','sm')}</button></div>`:''}</div>
+      ${hasPic?`<div class="fpnote">${ic('dl','xs')}Download saves the full photo as a story for Instagram or Snapchat</div>`:''}
+      <div class="fpbody">
+      <div class="fphead"><div class="grow"><div class="fpt">${esc(workoutLabel(a.day))}</div><div class="fps num">${fmtDur(elapsed(a))} · ${marked.length} sets · ${fmtBig(v)} ${Pf.unit} · ~${workoutKcal(a,Date.now())} kcal</div></div><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button></div>
+      ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge" data-a="fin-ov">${ic('layers','sm')}<span><b>Add your stats to the photo</b><span>Posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
+      ${momOk&&!(hasPic&&ovIdOf(sh)===momK)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${momK}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
+      <div class="fpgrp"><div class="fprow"><input class="fpcap" id="f-cap" maxlength="200" placeholder="${esc(v>0?'e.g. '+capSug:'Write a caption…')}" value="${esc(sh.caption||'')}" aria-label="Caption"></div>
+        <button class="fprow" data-a="${!hasPic||pt?'pump-finish':'fin-tog'}" data-v="feed" aria-pressed="${!!(sh.toFeed&&hasPic)}"><span class="grow">${pt?'Post to feed · 3 posts today':'Post to feed'}${!hasPic?'<small>Add a photo to post</small>':''}</span><span class="toggle ${sh.toFeed&&hasPic&&!pt?'on':''}"></span></button></div>
+      ${!sh.caption&&v>0?`<button class="capsug" data-a="fin-capsug" data-v="${esc(capSug)}">${ic('edit','xs')}${esc(capSug)}</button>`:''}
+      <button class="ewdet" data-a="fin-det">${ic(sh.det?'down':'right','xs')}Exercises${hasEx?' · Edit weights':''}</button>
+      ${sh.det?`<div class="card stack" style="gap:6px">${hasEx?`<div class="rowx"><span class="spacer"></span><button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button></div>`:''}
+        ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st); return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div>`:''}
+      <button class="fpdiscard" data-a="discard-ask">Discard workout</button>
+      </div>
+      <div class="fpfoot"><button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button><button class="fpkeep" data-a="close-sheet">Keep going</button></div>
+    </div></div>`;
   }
   if(sh.kind==='ovman'){
     const tab=sh.tab||'post', list=(tab==='post'?POST_ALL:STORY_ALL).filter(o=>o.id!=='none'), f=sh.f||'all';
@@ -3719,7 +3758,7 @@ function render(){ if(document.body.classList.contains('swipeback')){ render._pe
   if(c2){ c2.scrollLeft = sl!=null ? sl : (Pf.active.idx||0)*(c2.querySelector('.ex-card').offsetWidth+10); c2.addEventListener('scroll',onCarScroll,{passive:true}); }
   window.scrollTo(0,wy);
   if(window.PTRHOLD){ const s2=app.querySelector('.screen'); if(s2){ s2.style.transition='none'; s2.style.transform='translateY(84px)'; } }
-  if(S.route!=='splash') app.insertAdjacentHTML('beforeend',`<button class="fbk ${S.route==='app'||S.route==='session'?'intab':''} ${S.route==='session'?'insess':''} ${S.fview==='chat'&&S.tab==='friends'?'inchat':''}" data-a="feedback" aria-label="Send beta feedback">${ic('chat','sm')}<span>Give BOATS feedback</span></button>`);
+  if(S.route!=='splash') app.insertAdjacentHTML('beforeend',`<button class="fbk ${S.route==='app'||S.route==='session'?'intab':''} ${S.route==='session'?'insess':''} ${S.fview==='chat'&&S.tab==='friends'?'inchat':''}" data-a="feedback" aria-label="Send beta feedback">${ic('chat','sm')}<span>Give feedback</span></button>`);
   if(PREVIEW) app.insertAdjacentHTML('beforeend',devPanel());
   if(!S.keepSheet) renderSheet();
   if(_keep){ const n=_keep.id?document.getElementById(_keep.id):app.querySelector(`[data-set="${_keep.set}"]`); if(n&&n.tagName&&/INPUT|TEXTAREA/.test(n.tagName)){ if(_keep.cl){ n.dataset.cleared='1'; if(_keep.prev!=null) n.dataset.prev=_keep.prev; if(_keep.ph!=null) n.dataset.ph=_keep.ph; n.placeholder=_keep.pph||''; } if(n.value!==_keep.val) n.value=_keep.val; try{ n.focus({preventScroll:true}); if(_keep.ss!=null) n.setSelectionRange(_keep.ss,_keep.se); }catch(e){} } }
@@ -4174,11 +4213,11 @@ const A = {
   'story-ov'(v){ storyOv(+v); },
   async 'story-dl'(){ dlTrack(); const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
-  async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; if(!VOY){ if(Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.pov=sh.sov||0; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); toast(Pf.active?'Pump picture saved. It goes with this workout when you end it.':'Saved'); return; } S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
-  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
+  async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; if(!VOY){ if(Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.sov=sh.sov||0; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); toast(Pf.active?'Pump picture saved. It goes with this workout when you end it.':'Saved'); return; } S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
+  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'||SCROP(sh)){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
   'fin-view'(v){ const sh=S.sheet; if(!sh) return; readTitle(); sh.view=v; renderSheet(); },
   'fin-det'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.det=!sh.det; renderSheet(); },
-  'fin-moment'(v){ const sh=S.sheet; if(!sh) return; readTitle(); const i=postOvs().findIndex(o=>o.id===v); if(i<0) return; sh.view='feed'; sh.pov=i; renderSheet(); },
+  'fin-moment'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(SCROP(sh)){ const i=storyOvsFor(ovWorkout(sh)).findIndex(o=>o.id===v); if(i<0) return; sh.sov=i; renderSheet(); return; } const i=postOvs().findIndex(o=>o.id===v); if(i<0) return; sh.view='feed'; sh.pov=i; renderSheet(); },
   'fin-capsug'(v){ const sh=S.sheet; if(!sh) return; const n=document.getElementById('f-cap'); if(n) n.value=v; sh.caption=v; readTitle(); renderSheet(); },
   'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; sh.view=sh.toStory&&!sh.toFeed?'story':sh.toFeed&&!sh.toStory?'feed':(sh.view||'feed'); renderSheet(); },
   async 'fin-go'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); if(textBlocked(sh.caption||'')) return blockedNote();
@@ -4205,7 +4244,7 @@ const A = {
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
   'rest-add'(){ if(S.rest){ S.rest.until+=15000; S.rest.total+=15; tick(); } },
   'rest-skip'(){ S.rest=null; render(); },
-  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:a.pov||0,sov:0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
+  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:a.pov||0,sov:a.sov||0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
   'fin-editw'(){ if(!S.sheet) return; readTitle(); S.sheet.editW=!S.sheet.editW; Store.save(); renderSheet(); },
   'fin-noweight'(v){ const a=Pf.active, it=a&&a.items[+v]; if(!it||!S.sheet) return; readTitle(); const all=it.sets.filter(s=>s.st).every(s=>!num(s.w)); it.sets.forEach(s=>{ if(s.st){ if(all) s.w=s.w0||s.w; else { s.w0=s.w0||s.w; s.w='0'; } } }); Store.save(); renderSheet(); },
   'share-tog'(){ readTitle(); S.sheet.share=!S.sheet.share; renderSheet(); },
@@ -4634,7 +4673,7 @@ function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.on
 const ROWBOAT={lb:150,kg:68};
 const MILES=[3,7,14,21,30,50,75,100,150,200,250,300,365,500,730,1000];
 const POST_ALL=[{id:'none',n:'None'},{id:'p-pr',n:'New PR',need:d=>!!d.pr},{id:'p-mile',n:'Streak milestone',need:d=>MILES.includes(+d.streak)},{id:'p-carried',n:'I carried the boats'},{id:'q6',n:'I lifted'},{id:'q8',n:'Minutes at sea'},{id:'p-stack',n:'Stack'},{id:'p-streak',n:'Streak'},{id:'q15',n:'Ship manifest',own:true},{id:'p-worked',n:'In the gym for',own:true},{id:'p-lifted',n:'I lifted · big',own:true},{id:'q3',n:'Boats carried',own:true},{id:'q2',n:'Rope frame',own:true},{id:'qb',n:'Gym baddie',own:true},{id:'qr',n:'Gym rat',own:true},{id:'q5',n:'Treasure hauled',own:true},{id:'q9',n:'Captain\'s log',own:true},{id:'q11',n:'Anchored',own:true},{id:'q12',n:'Orange flame',own:true},{id:'q14',n:'Stack · right',own:true}];
-const STORY_ALL=[{id:'none',n:'None'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard',own:true},{id:'s-receipt',n:'Receipt',own:true},{id:'st-pr2',n:'New PR',need:d=>!!d.pr,own:true},{id:'st-fire2',n:'Workout streak',own:true},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5,own:true},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
+const STORY_ALL=[{id:'none',n:'None'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard',own:true},{id:'s-receipt',n:'Receipt',own:true},{id:'st-pr2',n:'New PR',need:d=>!!d.pr},{id:'st-fire2',n:'Streak milestone',need:d=>MILES.includes(+d.streak)},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5,own:true},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
 // owner-only extras: the owner (and the preview) sees every overlay; locked ones show a lock and are hidden from everyone else
 const ovOwner=()=>!!(PREVIEW||window.boatsAdmin);
 let OVCFG={}; try{ OVCFG=JSON.parse(localStorage.getItem('boats_ovcfg')||'{}')||{}; }catch(e){}
@@ -4774,10 +4813,16 @@ function drawOv(x,W,H,id,d,tone){
 function TYPES_SHORT(d){ return d.day.replace(/ day$/i,' Day'); }
 // the workout an overlay sheet is about
 function ovWorkout(sh){ if(!sh) return null; if(sh.kind==='story'&&sh.link) return {pump:sh.pump}; if(sh.kind==='finish') return Pf.active?{...workoutFrom(Pf.active,sh),pump:sh.pump}:null; if(sh.kind==='story'){ const wid=sh.wid||sh.id, w=wid?Store.workouts.find(x=>x.id===wid):storyWk(); return w?{...(w===Pf.active?workoutFrom(Pf.active,{}):w),pump:sh.pump||w.pump}:{id:'',items:[],startedAt:Date.now(),type:'',unit:Pf.unit,pump:sh.pump}; } return Store.workouts.find(x=>x.id===sh.id)||null; }
-function ovMode(sh){ return sh.kind==='story'&&VOY?'story':'post'; }
-function ovIdOf(sh){ if(ovMode(sh)==='story'){ const l=storyOvsFor(ovWorkout(sh)); return (l[Math.min(sh.sov||0,l.length-1)]||{}).id||'none'; } const pi=sh.kind==='story'?(sh.sov||0):(sh.pov||0); return (postOvs()[pi]||postOvs()[0]).id; }
+function ovMode(sh){ return sh.kind==='story'?'story':'post'; }
+const SCROP=sh=>!VOY&&!!sh&&(sh.kind==='finish'||sh.kind==='story');
+function ovIdOf(sh){ if(ovMode(sh)==='story'||SCROP(sh)){ const l=storyOvsFor(ovWorkout(sh)); return (l[Math.min(sh.sov||0,l.length-1)]||{}).id||'none'; } return (postOvs()[sh.pov||0]||postOvs()[0]).id; }
 async function ovFonts(){ try{ await Promise.all([document.fonts.load('900 100px "Inter Tight"'),document.fonts.load('800 30px "Inter"'),document.fonts.load('700 30px "Inter"')]); }catch(e){} }
+async function storyComposite(pump,id,w){ await ovFonts(); const W=1080,H=1920, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,W,H); let tone='light';
+  if(pump){ try{ const im=await loadImg(pump); const k=Math.max(W/im.width,H/im.height), iw=im.width*k, ih=im.height*k; x.drawImage(im,Math.floor((W-iw)/2)-1,Math.floor((H-ih)/2)-1,Math.ceil(iw)+2,Math.ceil(ih)+2); tone=await autoTone(pump); }catch(e){} }
+  if(w&&w.items&&id&&id!=='none') drawOv(x,W,H,id,ovData(w),tone); return c; }
+function feedCrop(src,out){ const W=1080,H=1350; out.width=W; out.height=H; out.getContext('2d').drawImage(src,0,(1920-H)/2,W,H,0,0,W,H); return out; }
 async function drawOverlayInto(c,force){
+  if(SCROP(S.sheet)){ const sh=S.sheet, w=ovWorkout(sh); if(!c||!w) return; const comp=await storyComposite(w.pump||sh.pump,ovIdOf(sh),w); if(force==='story'){ c.width=1080; c.height=1920; c.getContext('2d').drawImage(comp,0,0); } else feedCrop(comp,c); return; }
   const sh=S.sheet; if(!c||!sh||!/^(export|finish|story)$/.test(sh.kind)) return; const w=ovWorkout(sh); if(!w) return; await ovFonts();
   const mode=force||ovMode(sh), W=1080, H=mode==='story'?1920:1350; if(c.width!==W) c.width=W; if(c.height!==H) c.height=H; const x=c.getContext('2d'); x.clearRect(0,0,W,H);
   const id=force==='story'?ovIdOf({...sh,kind:'story'}):ovIdOf(sh); let tone='light';
@@ -4785,13 +4830,13 @@ async function drawOverlayInto(c,force){
   if(w.items&&id!=='none') drawOv(x,W,H,id,ovData(w),tone);
 }
 // feed post: the 4:5 photo at full size with the chosen one-color overlay
-async function portraitWithOverlay(pump){ try{ const sh=S.sheet, w=ovWorkout(sh), id=(postOvs()[sh.pov||0]||postOvs()[0]).id; const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+async function portraitWithOverlay(pump){ try{ if(SCROP(S.sheet)){ const sh=S.sheet, w=ovWorkout(sh); const out=feedCrop(await storyComposite(pump,ovIdOf(sh),w),document.createElement('canvas')); let q=.92, u=out.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=out.toDataURL('image/jpeg',q); } return u; } const sh=S.sheet, w=ovWorkout(sh), id=(postOvs()[sh.pov||0]||postOvs()[0]).id; const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
   if(w&&w.items&&id!=='none'){ await ovFonts(); drawOv(x,W,H,id,ovData(w),await autoTone(pump)); } let q=.92, u=c.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=c.toDataURL('image/jpeg',q); } return u; }catch(e){ return null; } }
 async function ovmDraw(){ await ovFonts(); const w=Store.workouts.find(x=>x.items&&x.items.length)||(Pf.active?workoutFrom(Pf.active,{}):null); let d=null; try{ d=w?ovData(w):null; }catch(e){}
   d=d||{wfull:'6,265',kw:'6.3K',unit:Pf.unit||'lb',mins:48,streak:30,ex:5,type:'Push',dateS:'Nov 30',list:[],week:[1,0,1,1,0,1,0],user:Pf.username||'you'};
   d={...d,pr:d.pr||{ex:'Bench press',w:'185',r:10,gain:'5'},rank:d.rank||{n:3,where:'in Nashville'}};
   document.querySelectorAll('canvas[data-ovm]').forEach((c,i)=>{ const x=c.getContext('2d'), W=c.width, H=c.height, hue=[210,25,160,280,0,45][i%6]; const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,`hsl(${hue},16%,34%)`); g.addColorStop(1,`hsl(${hue},22%,10%)`); x.fillStyle=g; x.fillRect(0,0,W,H); try{ drawOv(x,W,H,c.dataset.ovm,d,'light'); }catch(e){} }); }
-async function storyCanvasData(){ const c=document.createElement('canvas'); await drawOverlayInto(c,VOY?'story':'post'); let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
+async function storyCanvasData(){ const c=document.createElement('canvas'); await drawOverlayInto(c,'story'); let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
 async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
 function dlTrack(){ try{ const now=Date.now(); Pf.dls=[...(Pf.dls||[]).filter(t=>now-t<30*864e5),now].slice(-200); Pf.dlTotal=(Pf.dlTotal||0)+1; Store.save(); Social.publish(); }catch(e){} }
 async function shareOrSave(blob,preferShare){
