@@ -20,6 +20,8 @@ Things the owner asked to come back to. Check this list at the start of a new wo
 - **Next:** streetwear / Depop-style look for the whole app (mockups first).
 
 ## Reminders
+- **Redo the whole sound suite** (set done, rest timer, PRs, likes, etc.). Sound files update live after launch; only the
+  "mix with the user's music" setting has to be in the first store build.
 - **Pick the post overlays** — choose favorites from the 24 post-overlay mockups on the design canvas (Strava-style,
   white / black / none) so they can replace or join the current Weight / Time / Carried / Rowboats styles.
 - **Exercise how-to library** — a "?" next to each exercise during a workout that opens how to do it (photos or a short
