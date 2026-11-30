@@ -53,3 +53,12 @@ script / era, gym rat stamp / caution tape. Overlay gallery: https://claude.ai/a
   to be used as background music on posts and stories. Only songs with written permission from the artist.
 - **Redesign the posting experience** — the current posting UI feels too "CapCut", elementary and not intuitive.
   Make it cleaner, more Apple-like and more intuitive (new post, end-workout share, overlays, stories composer).
+
+## Voyages (stories)
+- Built and saved in Preview (VOY flag). Off in the live app.
+- Bring back at ~300–500 weekly active lifters (Data center shows the count) and steady feed posting. Test with the Founding Crew for a week first.
+- Explore a look that is less like Instagram stories.
+
+## Overlay ideas
+- Crew leaderboard overlays: Top 3 podium, Top 5 list, "#1 in my crew · Beat that" (concepts made Nov 30).
+- End workout full-page redesign: options A (summary first), B (photo first), C (Apple Fitness style).
