@@ -516,7 +516,12 @@ body.chatopen{position:fixed;inset:0;width:100%;overflow:hidden}
 .daytag{margin-left:auto;flex:none}
 .pacts{align-items:center}
 .swrap{position:relative;overflow:hidden;border-radius:12px}
-.bootload{position:fixed;inset:0;display:grid;place-items:center;background:#0E0E0D;color:#F4F3EF;z-index:2}.bootload .floatboat{color:#F4F3EF;margin:0}.bootload .floatboat .pboat svg{width:58px;height:58px}.bootload .floatboat .pwave{width:104px}.bootmark{font:900 52px/1 var(--display,'Inter Tight'),system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(105deg,#4a4945 0%,#4a4945 35%,#F4F3EF 50%,#4a4945 65%,#4a4945 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.5s linear infinite}@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.bootload{position:fixed;inset:0;display:grid;place-items:center;background:#0E0E0D;color:#F4F3EF;z-index:2}.bootload.silver{background:radial-gradient(90% 60% at 50% 42%,#17181B 0%,#08090A 60%,#000 100%)}.bootin{display:flex;flex-direction:column;align-items:center;gap:22px}
+.bootwm{font:900 56px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.055em;background-image:linear-gradient(110deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 65%),linear-gradient(180deg,#FFFFFF 0%,#E3E6EA 30%,#9DA3AC 55%,#D9DDE2 75%,#F7F8FA 100%);background-size:250% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.15)) drop-shadow(0 6px 18px rgba(200,210,225,.10));animation:bootsweep 2.8s ease-in-out infinite}
+@keyframes bootsweep{0%{background-position:150% 0,0 0}60%,100%{background-position:-60% 0,0 0}}
+.bootboat{display:block;width:30px;height:30px;color:#C9CDD3;transform-origin:50% 80%;animation:bootrock 2.4s ease-in-out infinite}.bootboat svg{width:100%;height:100%;display:block}
+@keyframes bootrock{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.bootwm,.bootboat{animation:none}}.bootload .floatboat{color:#F4F3EF;margin:0}.bootload .floatboat .pboat svg{width:58px;height:58px}.bootload .floatboat .pwave{width:104px}.bootmark{font:900 52px/1 var(--display,'Inter Tight'),system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(105deg,#4a4945 0%,#4a4945 35%,#F4F3EF 50%,#4a4945 65%,#4a4945 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.5s linear infinite}@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 .floatboat{display:flex;flex-direction:column;align-items:center;margin:6px auto 0;color:var(--muted)}
 .floatboat .pboat{line-height:0;animation:bob 2.4s ease-in-out infinite}
 .floatboat .pboat svg{width:30px;height:30px}
@@ -1226,7 +1231,7 @@ body.kbopen .tabbar,body.kbopen .fbk,body.kbopen .beginbar{opacity:0!important;p
 .wnbox .wnic{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.18)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
 </style>
 
-<div id="app"><div class="bootload" role="status" aria-label="Loading BOATS"><div class="floatboat bigboat" aria-hidden="true"><span class="pboat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path style="stroke-linejoin:miter;stroke-miterlimit:8" d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/></svg></span><span class="pwave"><svg viewBox="0 0 120 10" width="120" height="10" aria-hidden="true"><path d="M0 5 Q7.5 0 15 5 T30 5 T45 5 T60 5 T75 5 T90 5 T105 5 T120 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div></div></div>
+<div id="app"><div class="bootload silver" role="status" aria-label="Loading BOATS"><div class="bootin"><b class="bootwm">BOATS</b><span class="bootboat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="8"/></svg></span></div></div></div>
 <p class="legal" id="sitefoot">BOATS is a workout tracker you use with friends, operated by Swole LLC. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
 
 <div id="sheet"></div><div id="ask"></div>

@@ -11,3 +11,29 @@ Things BOATS can't do as a web app, to build once it ships as a native app.
 ## Other native-only items already discussed
 - Photo picker that opens the library directly (no "Choose File" option).
 - Push notifications that don't need the Home Screen install.
+
+## Must be in the FIRST store build (owner confirmed, Nov 30 2026)
+Adding any of these later means a new App Store / Play Store update, so they go in from day one:
+- **Camera** (photos now, videos later) and **photo library** (read, and save images/videos).
+- **Microphone** (short videos with sound, coming later).
+- **Apple Health (HealthKit)** on iPhone and **Health Connect** on Android: read steps for the future step counter.
+- **Push notifications** (likes, comments, DMs, reminders).
+- **Ads readiness**: App Tracking Transparency prompt text on iPhone, Google's consent form (UMP) for EU users,
+  and the ad network SDK if possible, so ads can be turned on later. Update the privacy policy and store privacy labels to match.
+- **Widget foundation**: App Group shared storage so a widget can read the current workout.
+- Standard Apple and Google policies: Sign in with Apple (required alongside Google sign-in), in-app account deletion,
+  report and block for user content, word filter, terms + zero tolerance at signup, support contact, privacy policy.
+
+## Widget (owner wants it, build after launch or in the first build)
+Home Screen / Lock Screen widget that shows the current workout:
+- **Rest timer** counting down (best as a Live Activity on the Lock Screen and Dynamic Island).
+- **Tap the set you're on** to mark it done.
+- **Switch between exercises** with next/previous buttons (iPhone widgets allow taps but not swipes).
+Android gets a matching widget. This is native code, so it ships with a store update.
+
+## Can update live (no store review), as long as the permissions above are in the first build
+- Stories, overlays, design, new screens, feed changes, bug fixes.
+- **Short videos** (record, post, play), since camera and microphone are already allowed.
+- **Artists on BOATS music**: the owner sends approved song files and they're added to the library live.
+  Only songs with written permission from the artist.
+- Turning ads on, if the ad SDK and tracking prompt are already in the build.
