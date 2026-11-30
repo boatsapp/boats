@@ -16,6 +16,7 @@ Things the owner asked to come back to. Check this list at the start of a new wo
 - **Saved logo files:** `brand-kit/logos/icons/boat-original-mast.svg` (the original boat with the mast bar) and
   `boat-one-piece-sailboat.svg` (the one-piece sailboat live since v181). **Current icon (v182): 8C** — original hull with slightly rounded corners, a little space, pole, curved main sail and small front sail
   (`boat-8c.svg` solid, `boat-8c-outline.svg` for in-app line icons).
+- **App icon:** still the "BOATS" word. Paper-boat app icon options: https://claude.ai/artifact/ (see App Icon Options).
 - **Next:** streetwear / Depop-style look for the whole app (mockups first).
 
 ## Reminders
