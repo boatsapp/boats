@@ -2,6 +2,13 @@
 
 Things the owner asked to come back to. Check this list at the start of a new working session.
 
+## Launch scope (owner, Nov 30 2026)
+Must be in the store launch: **Stories**, **Widget** (rest timer, tap current set, next/previous exercise; plus Lock Screen /
+Dynamic Island rest timer), **Exercise how-to pages** (tap an exercise for a full page: moving demo, steps, cues, muscles).
+How-to plan: ~210 exercises. Use public-domain exercise photos (start + end position, animated as a loop) where available,
+written steps/cues for every exercise, and swap in the owner's own filmed clips over time. Confirm image licenses before use.
+After launch: **HYROX suite** and **Pilates suite** (picking one adds quick-add options during the session).
+
 ## In progress (not live)
 - **Stories** — built on the `stories-preview` branch (try it in the Preview copy). Still being refined before it ships:
   stories row with in-gym friends first, full-screen viewer with likes and viewers list, mid-workout "Your story"
