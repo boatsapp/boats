@@ -165,6 +165,11 @@ window.boatsClaimFounder = async () => {
 const OFFICIAL_EMAIL = "boatsapplication@gmail.com";
 window.boatsOfficialMe = false;
 window.boatsOfficialReady = authReady.then(u => { const me = !!(u && u.email === OFFICIAL_EMAIL && u.emailVerified); window.boatsOfficialMe = me; if(me) setDoc(doc(fs, "meta", "official"), { uid: u.uid, at: Date.now() }).catch(() => {}); return me; });
+// Overlay settings (public / owner only / deleted): everyone signed in reads, only the owner writes.
+window.boatsOverlays = {
+  watch: cb => authReady.then(u => { if(!u) return; onSnapshot(doc(fs, "meta", "overlays"), s => cb(s.exists() ? (s.data().st || {}) : {}), () => {}); }),
+  save: st => setDoc(doc(fs, "meta", "overlays"), { st, at: Date.now() }),
+};
 window.boatsWatchOfficial = cb => authReady.then(u => { if(!u) return; onSnapshot(doc(fs, "meta", "official"), s => cb(s.exists() ? s.data().uid : null), () => {}); });
 // Moderation: moderation/{uid} = {status:'suspended'|'deleted', until, reason} (owner writes, everyone signed in reads);
 // notices/{uid} = {items:[{at,text}]} pop-up messages from BOATS (owner writes, only that person reads).

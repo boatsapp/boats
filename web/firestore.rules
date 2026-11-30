@@ -50,6 +50,8 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if signedIn() && request.auth.token.email == 'boatsapplication@gmail.com' && request.auth.token.email_verified == true;
     }
+    // Which overlays are public, owner-only or deleted. Everyone signed in reads; only the owner writes.
+    match /meta/overlays { allow read: if signedIn(); allow write: if isAdmin(); }
     match /founders/{uid} {
       allow read: if signedIn();
       allow create: if isMe(uid) && request.resource.data.n is int

@@ -1178,6 +1178,14 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .storycomp.pmode{background:#000}.storycomp.pmode .scbg{top:calc(env(safe-area-inset-top,0px) + 74px)!important;bottom:auto!important;height:auto!important;aspect-ratio:4/5;border-radius:24px}
 .storycomp.pmode .scslot canvas{position:absolute;left:0;top:calc(env(safe-area-inset-top,0px) + 74px);width:100%;height:auto;aspect-ratio:4/5}
 .storycomp.pmode .scname{top:calc(env(safe-area-inset-top,0px) + 22px)}.storycomp.pmode .scdots{top:calc(env(safe-area-inset-top,0px) + 46px)!important}
+
+/* v195 overlay manager */
+.ovmseg{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px}.ovmseg button{flex:1;border:0;background:none;color:var(--muted);font:700 14px var(--body);padding:8px;border-radius:9px}.ovmseg button.on{background:var(--surface);color:var(--fg)}
+.ovmf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ovmf button{flex:none;border:1px solid var(--line);background:none;color:var(--muted);font:600 13px var(--body);padding:6px 12px;border-radius:999px}.ovmf button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ovmgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ovmc{display:flex;flex-direction:column;gap:6px}.ovmc.off .ovmth{opacity:.45}
+.ovmth{position:relative;border-radius:14px;overflow:hidden;background:var(--surface-2)}.ovmth canvas{display:block;width:100%;height:auto}
+.ovmst{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font:800 11px var(--body);background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px)}.ovmst.pub{background:rgba(52,199,89,.9);color:#04210f}.ovmst.off{background:rgba(255,69,58,.9)}.ovmst svg{width:11px;height:11px}
+.ovmc b{font-size:14px}.ovmbtns{display:flex;flex-direction:column;gap:6px}.ovmbtns .btn{min-height:0;padding:8px 10px;font-size:13px}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1290,7 +1298,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v194';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v195';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1673,14 +1681,14 @@ const Social = {
     Store.db.collection('posts').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.posts=m; refreshSocial(); },()=>{});
     Store.db.collection('dms').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.dms=m; refreshSocial(); },()=>{});
     try{ Store.db.collection('founders').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.n) m[d.id]=x.n; }); this.founders=m; refreshSocial(); },()=>{}); }catch(e){}
-    if(window.boatsWatchOfficial) window.boatsWatchOfficial(id=>{ this.officialUid=id; refreshSocial(); });
+    if(window.boatsWatchOfficial) window.boatsWatchOfficial(id=>{ this.officialUid=id; refreshSocial(); }); try{ ovWatch(); }catch(e){}
     if(window.boatsMod){ window.boatsMod.watchAll(m=>{ this.mod=m; const mine=m[Store.uid]; if(mine&&mine.resetAt&&mine.resetAt>(Pf.resetSeen||0)){ Pf.resetSeen=mine.resetAt; Pf.photo=''; Pf.photoHq=0; Pf.bio=''; Pf.link=''; Store.save(true); this.publish(); } if(modBlocked()||S.wasBlocked) { S.wasBlocked=modBlocked(); render(); } else refreshSocial(); }); window.boatsMod.watchNotices(items=>{ const seen=Pf.noticeSeen||0, fresh=items.filter(x=>x.at>seen); if(!fresh.length) return; Pf.noticeSeen=Math.max(...fresh.map(x=>x.at)); Store.save(); const n=fresh[fresh.length-1]; infoBox('Message from BOATS',`<span style="text-align:left;white-space:pre-line">${esc(n.text)}</span>`); try{ popCue(); }catch(_){} }); }
     Store.db.collection('reactions').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.reacts=m; refreshSocial(); },()=>{});
     Store.db.collection('library').onSnapshot(s=>{ LIB_EX=s.docs.map(d=>{const x=d.data()||{}; return {id:d.id,n:String(x.n||d.id),c:CATS[x.c]?x.c:'push',m:String(x.m||''),p:+x.p||50};}).filter(e=>e.c!=='all'); rebuildEx(); if(S.sheet&&S.sheet.kind==='picker'&&S.sheet.step==='list'){ const l=document.getElementById('plist'); if(l) l.innerHTML=pickerList(); } },()=>{});
   },
   card(){
     const sh=Pf.show, last=Store.workouts[0];
-    return { cpins:Object.fromEntries(Object.entries(Pf.cmPins||{}).slice(-60)), pins:(Pf.pinnedPosts||[]).slice(0,3), blocked:(Pf.blocked||[]).slice(-500), username:(Pf.username||'Lifter').slice(0,40), bio:(Pf.bio||'').slice(0,150), link:linkOf(Pf.link), name:String(Pf.realName||'').trim().slice(0,40), photo: Pf.photo||'', photoHq: Pf.photoHq||0, town: sh.town&&placeValid(Pf.town)?Pf.town.trim():'', goal: sh.goal?Pf.goal:'', wcount: sh.status?Store.workouts.length:null, following:(Pf.friends||[]).slice(0,500), splitPub:Pf.shareSplit?splitPayload():null, splitFrom:Pf.splitFrom||'', followedAt:Object.fromEntries(Object.entries(Pf.followedAt||{}).filter(([k])=>(Pf.friends||[]).includes(k))),
+    return { cpins:Object.fromEntries(Object.entries(Pf.cmPins||{}).slice(-60)), pins:(Pf.pinnedPosts||[]).slice(0,3), blocked:(Pf.blocked||[]).slice(-500), username:(Pf.username||'Lifter').slice(0,40), bio:(Pf.bio||'').slice(0,150), link:linkOf(Pf.link), name:String(Pf.realName||'').trim().slice(0,40), photo: Pf.photo||'', photoHq: Pf.photoHq||0, town: sh.town&&placeValid(Pf.town)?Pf.town.trim():'', goal: sh.goal?Pf.goal:'', wcount: sh.status?Store.workouts.length:null, following:(Pf.friends||[]).slice(0,500), splitPub:Pf.shareSplit?splitPayload():null, splitFrom:Pf.splitFrom||'', dlw:(Pf.dls||[]).filter(t=>Date.now()-t<7*864e5).length, dlt:Pf.dlTotal||0, followedAt:Object.fromEntries(Object.entries(Pf.followedAt||{}).filter(([k])=>(Pf.friends||[]).includes(k))),
       height: sh.height?heightStr():'', weight: sh.weight&&Pf.bodyweight?`${Pf.bodyweight} ${Pf.unit}`:'',
       status: sh.status?{ activeSince:Pf.active&&!Pf.active.pausedAt&&(cardioRunning()||Date.now()-(Pf.active.lastAct||Pf.active.startedAt||0)<IDLE_PAUSE)?Pf.active.startedAt:0, liveAt:Pf.active?(cardioRunning()?Date.now():(Pf.active.lastAct||Pf.active.startedAt||0)):0, lastAt:last?last.startedAt:0, lastTitle:last?last.title:'', streak:streak() }:null };
   },
@@ -3036,11 +3044,14 @@ function vAdmin(){
   const d=S.adm, tab=S.admTab||'users', now=Date.now(), day=864e5;
   const head=`<div><button class="link rowx" style="gap:4px" data-a="settings">${ic('back','sm')}Settings</button></div>
     <div class="rowx"><div class="stack" style="gap:4px"><span class="eyebrow">Only you</span><h1 class="h1">Data center</h1></div><span class="spacer"></span><button class="iconbtn" data-a="admin" aria-label="Refresh">${ic('reset')}</button></div>
+    <button class="li card" style="padding:12px 16px" data-a="ovman"><span class="grow"><span class="t">Overlays</span><br><span class="s">Unlock, keep private or delete overlays</span></span>${ic('right','sm')}</button>
     <button class="li card" style="padding:12px 16px" data-a="mod-mode"><span class="grow"><span class="t">Moderator mode</span><br><span class="s">${Pf.modMode?'On: profiles show the moderator box (saved workouts and messages)':'Off: use the app like everyone else'}</span></span><span class="toggle ${Pf.modMode?'on':''}"></span></button>`;
   if(!d) return `<div class="screen">${head}<div class="card muted small">Loading…</div></div>${tabbar()}`;
   if(d.error) return `<div class="screen">${head}<div class="card small" style="color:var(--bad)">${esc(d.error)}</div></div>${tabbar()}`;
   const ppl=Social.people||{}, have=new Set(d.accounts.map(a=>a.uid));
   const wau=Object.values(ppl).filter(c=>c&&c.status&&Date.now()-(c.status.lastAt||0)<7*864e5).length+1, wauGoal=300;
+  const dlPeople=[...Object.values(ppl),Social.card()].filter(c=>c&&c.dlw>0), dlWeek=dlPeople.reduce((t,c)=>t+(c.dlw||0),0), dlAll=[...Object.values(ppl),Social.card()].reduce((t,c)=>t+((c&&c.dlt)||0),0);
+  const dlCard=`<div class="card" style="padding:14px 16px"><div class="rowx"><b style="flex:1">Overlay downloads</b><span class="num" style="font-weight:800">${dlWeek} this week</span></div><div class="muted small" style="margin-top:4px">${dlPeople.length} ${dlPeople.length===1?'person':'people'} saved an overlay image this week · ${dlAll} all time. Counts every Save image or share from the app.</div></div>`;
   const wauCard=`<div class="card" style="padding:14px 16px;${wau>=wauGoal?'border:1px solid #F6D58A;box-shadow:0 0 18px rgba(246,213,138,.25)':''}"><div class="rowx"><b style="flex:1">${wau>=wauGoal?'Time to revisit Voyages':'Weekly active lifters'}</b><span class="num" style="font-weight:800">${wau} / ${wauGoal}</span></div><div class="muted small" style="margin-top:4px">${wau>=wauGoal?'You passed 300 people working out this week. Voyages are ready in Preview.':'Voyages come back once 300 to 500 people work out each week (logged a workout in the last 7 days).'}</div></div>`;
   // People with a public profile but no account record yet (signed up before v89 and haven't opened the app since)
   const extra=Object.keys(ppl).filter(u=>!have.has(u)&&ppl[u]&&ppl[u].username).map(u=>({uid:u,email:'',name:'',createdAt:ppl[u].createdAt||0,lastAt:(ppl[u].status&&ppl[u].status.lastAt)||0,noRecord:true}));
@@ -3049,7 +3060,7 @@ function vAdmin(){
   const q=(S.admQ||'').trim().toLowerCase(), shown=q?users.filter(u=>[u.email,u.name,u.card&&u.card.username,u.card&&u.card.name].some(x=>String(x||'').toLowerCase().includes(q))):users;
   const tile=(k,v)=>`<div class="card stat" style="padding:12px 14px;display:flex;flex-direction:column;gap:2px"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const dt=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—';
-  return `<div class="screen">${head}${wauCard}
+  return `<div class="screen">${head}${wauCard}${dlCard}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       ${tile('Users',fmtN(users.length))}${tile('Profiles set up',fmtN(users.filter(u=>u.card).length))}
       ${tile('New this week',fmtN(users.filter(u=>now-(u.createdAt||0)<7*day).length))}${tile('Active today',fmtN(users.filter(u=>now-(u.lastAt||0)<day).length))}
@@ -3414,6 +3425,17 @@ function vSheet(){
         ${sh.det?`<div class="card stack" style="gap:6px"><div class="rowx"><span class="tag accent num">~${workoutKcal(a,Date.now())} kcal</span><span class="spacer"></span>${a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st))?`<button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button>`:''}</div>
           ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st), ok=d.filter(s=>s.st==='ok').length; return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div></div>`:''}
         `);
+  }
+  if(sh.kind==='ovman'){
+    const tab=sh.tab||'post', list=(tab==='post'?POST_ALL:STORY_ALL).filter(o=>o.id!=='none'), f=sh.f||'all';
+    const cnt=k=>list.filter(o=>ovSt(o)===k).length;
+    const shown=list.filter(o=>f==='all'||ovSt(o)===f);
+    const lab={pub:'Public',own:'Only you',off:'Deleted'};
+    return wrap(`<div class="rowx"><div style="flex:1;min-width:0"><span class="h2">Overlays</span><div class="muted small">Make an overlay public, keep it just for you, or delete it. Changes reach everyone right away.</div></div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
+      `<div class="seg ovmseg">${[['post','Posts'],['story','Voyages']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-a="ovm-tab" data-v="${k}">${t}</button>`).join('')}</div>
+       <div class="ovmf">${[['all',`All ${list.length}`],['pub',`Public ${cnt('pub')}`],['own',`Only you ${cnt('own')}`],['off',`Deleted ${cnt('off')}`]].map(([k,t])=>`<button class="${f===k?'on':''}" data-a="ovm-f" data-v="${k}">${t}</button>`).join('')}</div>
+       ${tab==='story'&&!VOY?'<div class="muted small">Voyages are off in the live app, so these only show once voyages come back.</div>':''}
+       <div class="ovmgrid ${tab}">${shown.map(o=>{ const st=ovSt(o); return `<div class="ovmc ${st}"><div class="ovmth"><canvas data-ovm="${o.id}" width="${tab==='post'?320:300}" height="${tab==='post'?400:533}"></canvas><span class="ovmst ${st}">${st==='pub'?ic('check','xs'):st==='own'?'🔒':ic('trash','xs')}${lab[st]}</span></div><b>${esc(o.n)}</b>${o.need?'<span class="muted small">Shows only when it applies</span>':''}<div class="ovmbtns">${st!=='pub'?`<button class="btn primary" data-a="ovm-set" data-v="${o.id}|pub">${st==='off'?'Restore public':'Make public'}</button>`:''}${st!=='own'?`<button class="btn" data-a="ovm-set" data-v="${o.id}|own">${st==='off'?'Restore for me':'Only me'}</button>`:''}${st!=='off'?`<button class="btn ghost danger" data-a="ovm-set" data-v="${o.id}|off">Delete</button>`:''}</div></div>`; }).join('')||'<div class="muted small">Nothing here.</div>'}</div>`);
   }
   if(sh.kind==='pump'){
     const w=Store.workouts.find(x=>x.id===sh.id); if(!w||!w.pump) return '';
@@ -3898,7 +3920,7 @@ function revealCards(){ return; if(!('IntersectionObserver' in window)) return; 
   document.querySelectorAll('#feed > *, .pgrid3 > button, .prof .post').forEach((n,i)=>{ n.classList.add('rv'); n.style.transitionDelay=Math.min(i,6)*40+'ms'; RIO.observe(n); }); }
 function scrollLock(on){ const b=document.body; if(on&&!b.classList.contains('locked')){ b.dataset.ly=window.scrollY; b.style.top=-window.scrollY+'px'; b.classList.add('locked'); } else if(!on&&b.classList.contains('locked')){ const y=+b.dataset.ly||0; b.classList.remove('locked'); b.style.top=''; window.scrollTo(0,y); } }
 new MutationObserver(()=>scrollLock(!!(S.sheet||askEl.innerHTML))).observe(document.getElementById('ask'),{childList:true});
-function renderSheet(){ setTimeout(()=>scrollLock(!!(S.sheet||askEl.innerHTML)),0); const b=document.getElementById('sbody'), st=b?b.scrollTop:0, same=S.sheet&&renderSheet._k===S.sheet.kind; const _typed=same?['fb-in','rep-in','sus-in'].map(id=>{ const n=document.getElementById(id); return n&&n.value?[id,n.value]:null; }).filter(Boolean):[]; renderSheet._k=S.sheet&&S.sheet.kind; setTimeout(()=>{ for(const [id,v] of _typed){ const n=document.getElementById(id); if(n&&!n.value) n.value=v; } },0); sheetEl.innerHTML=vSheet()+(PREVIEW&&S.sheet&&S.sheet.kind!=='dev'?devPanel():''); const nb=document.getElementById('sbody'); if(nb) nb.scrollTop=st; if(same){ sheetEl.querySelectorAll('.scrim,.sheet').forEach(n=>n.style.animation='none'); } if(S.sheet&&(S.sheet.kind==='export'||(S.sheet.kind==='finish'&&S.sheet.pump))) drawOverlayInto(document.getElementById('ovc')); if(S.sheet&&S.sheet.kind==='story') scInit(); if(S.sheet&&S.sheet.kind==='avcrop') avDraw(); }
+function renderSheet(){ setTimeout(()=>scrollLock(!!(S.sheet||askEl.innerHTML)),0); const b=document.getElementById('sbody'), st=b?b.scrollTop:0, same=S.sheet&&renderSheet._k===S.sheet.kind; const _typed=same?['fb-in','rep-in','sus-in'].map(id=>{ const n=document.getElementById(id); return n&&n.value?[id,n.value]:null; }).filter(Boolean):[]; renderSheet._k=S.sheet&&S.sheet.kind; setTimeout(()=>{ for(const [id,v] of _typed){ const n=document.getElementById(id); if(n&&!n.value) n.value=v; } },0); sheetEl.innerHTML=vSheet()+(PREVIEW&&S.sheet&&S.sheet.kind!=='dev'?devPanel():''); const nb=document.getElementById('sbody'); if(nb) nb.scrollTop=st; if(same){ sheetEl.querySelectorAll('.scrim,.sheet').forEach(n=>n.style.animation='none'); } if(S.sheet&&(S.sheet.kind==='export'||(S.sheet.kind==='finish'&&S.sheet.pump))) drawOverlayInto(document.getElementById('ovc')); if(S.sheet&&S.sheet.kind==='story') scInit(); if(S.sheet&&S.sheet.kind==='avcrop') avDraw(); if(S.sheet&&S.sheet.kind==='ovman') ovmDraw(); }
 function go(route,opts={}){ document.body.classList.remove('barmini'); Object.assign(S,opts); S.route=route; if(route==='session'&&Pf.active){ try{ reconcileWorkout(); Store.save(); }catch(e){} } window.scrollTo(0,0); render(); }
 function cardW(){ const c=document.getElementById('car'); return c?c.querySelector('.ex-card').offsetWidth+10:1; }
 function onCarScroll(e){
@@ -4173,7 +4195,7 @@ const A = {
   async 'post-to-story'(v){ S.sheet=null; renderSheet(); boatLoading(true,'Making your voyage…'); let data=null; try{ data=await postStoryImage(v); }catch(e){} boatLoading(false); if(!data){ toast('That post can’t be added to a voyage.'); return; } S.sheet={kind:'story',pump:data,link:v,sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); },
   'story-open'(v){ openStories(v); },
   'story-ov'(v){ storyOv(+v); },
-  async 'story-dl'(){ const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
+  async 'story-dl'(){ dlTrack(); const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
   async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; if(!VOY){ if(Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.pov=sh.sov||0; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); toast(Pf.active?'Pump picture saved. It goes with this workout when you end it.':'Saved'); return; } S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
   'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
@@ -4214,9 +4236,9 @@ const A = {
   'discard-ask'(){ askConfirm('Discard this workout?','Nothing from this session will be saved.','Discard',()=>A.discard(),'Keep it'); },
   'save-private'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=false; sh.storyDone=true; return A['save-workout'](); },
   'fin-post'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; if(textBlocked((document.getElementById('f-cap')||{}).value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit. Save it and post tomorrow.'); return; } readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  async 'fin-story'(){ const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); const b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
+  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); const b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
   async 'fin-share'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); const b=ovIdOf(sh)==='none'?null:await overlayBlob(); if(b){ try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){} } if(S.sheet!==sh) S.sheet=sh; sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  async 'fin-dl'(){ const sh=S.sheet; readTitle(); const b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
+  async 'fin-dl'(){ dlTrack(); const sh=S.sheet; readTitle(); const b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'save-workout'(){
     if(!Pf.active||S.saving) return; S.saving=true; try{ await saveWorkoutNow(); } finally{ S.saving=false; } },
   adj(v){ const [i,n]=v.split('.').length===3?[v.split('.')[0],v.split('.').slice(1).join('.')]:v.split('.'); const g=S.sheet.items[+i];
@@ -4237,8 +4259,8 @@ const A = {
   noop(){},
   'ov-tone'(v){ if(!S.sheet) return; readTitle(); S.sheet.tone=v; renderSheet(); },
   'ov-bg'(v){ if(!S.sheet) return; S.sheet.bg=v; renderSheet(); },
-  async 'ov-share'(){ const b=await overlayBlob(); if(b) shareOrSave(b,true); },
-  async 'ov-save'(){ const b=await overlayBlob(); if(b) shareOrSave(b,false); },
+  async 'ov-share'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,true); },
+  async 'ov-save'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,false); },
   'post-menu'(v){ S.menu=v||null; render(); },
   async 'vis-tog'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; if(isShared(v)) return A['wk-unshare'](v); return A.export(v);
     if(!w.pump){ S.shareAfterPhoto=v; toast('Add a pump picture to share it'); S.photoFor=v; document.getElementById('photo-in').click(); return; } return A['wk-share'](v); },
@@ -4455,6 +4477,10 @@ const A = {
   async 'adm-unsuspend'(v){ try{ await window.boatsAdmin.setStatus(v,null); S.sheet=null; renderSheet(); render(); savedNote('Suspension lifted'); }catch(e){ toast('Could not lift it ('+((e&&e.code)||'error')+').'); } },
   'adm-delete'(v){ askConfirm('Delete @'+Social.nameOf(v)+'’s account?','Their profile, workouts, posts, likes, comments and messages are removed for good, and they can’t use BOATS again. This can’t be undone.','Delete account',async()=>{ boatLoading(true,'Deleting account…'); try{ await window.boatsAdmin.wipe(v); S.sheet=null; renderSheet(); A['person-back'](); savedNote('Account deleted'); }catch(e){ toast('Could not delete it ('+((e&&e.code)||'error')+').'); } finally{ boatLoading(false); } }); },
   'post-pin'(v){ const P=(Pf.pinnedPosts||[]).filter(id=>Social.myPosts().some(p=>p.id===id)); if(P.includes(v)){ Pf.pinnedPosts=P.filter(x=>x!==v); savedNote('Unpinned'); } else { if(P.length>=3){ askInfo('Maximum of 3 pins','Hold a pinned post to unpin it, then pin this one.'); return; } Pf.pinnedPosts=[...P,v]; savedNote('Pinned to your profile'); } Store.save(); Social.publish(); render(); },
+  'ovman'(){ S.sheet={kind:'ovman',tab:'post',f:'all'}; S.sheetFull=true; renderSheet(); },
+  'ovm-tab'(v){ if(!S.sheet) return; S.sheet.tab=v; renderSheet(); },
+  'ovm-f'(v){ if(!S.sheet) return; S.sheet.f=v; renderSheet(); },
+  'ovm-set'(v){ const [id,st]=v.split('|'); const go=()=>ovSetSt(id,st); if(st==='off') askConfirm('Delete this overlay?','Nobody can use it, including you. You can restore it later from Deleted.','Delete',go); else go(); },
   'mod-mode'(){ Pf.modMode=!Pf.modMode; Store.save(); render(); },
   'np-close'(){ S.np=null; if(navBack()) return; S.fview=null; render(); },
   'np-trash'(){ npKeep(); const np=S.np; np.list.splice(np.i||0,1); np.i=Math.max(0,Math.min((np.i||0),np.list.length-1)); np.editing=false; render(); },
@@ -4634,9 +4660,14 @@ const POST_ALL=[{id:'none',n:'None'},{id:'p-pr',n:'New PR',need:d=>!!d.pr},{id:'
 const STORY_ALL=[{id:'none',n:'None'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard',own:true},{id:'s-receipt',n:'Receipt',own:true},{id:'st-pr2',n:'New PR',need:d=>!!d.pr,own:true},{id:'st-fire2',n:'Workout streak',own:true},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5,own:true},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
 // owner-only extras: the owner (and the preview) sees every overlay; locked ones show a lock and are hidden from everyone else
 const ovOwner=()=>!!(PREVIEW||window.boatsAdmin);
-const ovLab=o=>o.own?'🔒 '+o.n:o.n;
-function postOvs(){ let d; const dat=()=>{ if(d===undefined){ try{ const w=S.sheet?ovWorkout(S.sheet):null; d=w&&w.items&&w.items.length?ovData(w):null; }catch(e){ d=null; } } return d; }; return POST_ALL.filter(o=>(!o.own||ovOwner())&&(!o.need||(dat()&&o.need(dat())))).map(o=>({...o,n:ovLab(o)})); }
-function storyBase(){ return STORY_ALL.filter(o=>!o.own||ovOwner()).map(o=>({...o,n:ovLab(o)})); }
+let OVCFG={}; try{ OVCFG=JSON.parse(localStorage.getItem('boats_ovcfg')||'{}')||{}; }catch(e){}
+const ovSt=o=>o.id==='none'?'pub':(OVCFG[o.id]||(o.own?'own':'pub'));
+const ovShow=o=>{ const st=ovSt(o); return st==='pub'||(st==='own'&&ovOwner()); };
+function ovWatch(){ if(ovWatch.on||!window.boatsOverlays) return; ovWatch.on=1; window.boatsOverlays.watch(m=>{ OVCFG=m||{}; try{ localStorage.setItem('boats_ovcfg',JSON.stringify(OVCFG)); }catch(e){} try{ if(S.sheet&&S.sheet.kind==='ovman') renderSheet(); }catch(e){} }); }
+async function ovSetSt(id,st){ OVCFG={...OVCFG,[id]:st}; try{ localStorage.setItem('boats_ovcfg',JSON.stringify(OVCFG)); }catch(e){} if(window.boatsOverlays&&!PREVIEW){ try{ await window.boatsOverlays.save(OVCFG); }catch(e){ toast('Couldn’t save. Check your connection.'); } } renderSheet(); }
+const ovLab=o=>ovSt(o)==='own'?'🔒 '+o.n:o.n;
+function postOvs(){ let d; const dat=()=>{ if(d===undefined){ try{ const w=S.sheet?ovWorkout(S.sheet):null; d=w&&w.items&&w.items.length?ovData(w):null; }catch(e){ d=null; } } return d; }; return POST_ALL.filter(o=>ovShow(o)&&(!o.need||(dat()&&o.need(dat())))).map(o=>({...o,n:ovLab(o)})); }
+function storyBase(){ return STORY_ALL.filter(ovShow).map(o=>({...o,n:ovLab(o)})); }
 const OVC={or:'#FF6A2B',gd:'#F7C33B',bl:'#2F9BF0',gr:'#2FD07A',pk:'#FF4D8D',pu:'#8B6CFF',rd:'#FF4545'};
 const GAL_POST=[{id:'p-carried',n:'I carried the boats · classic',g:'carried'},{id:'q2',n:'I carried the boats · rope frame',g:'carried'},{id:'q3',n:'Boats carried today · blue',g:'carried'},{id:'p-lifted',n:'I lifted · classic',g:'lifted'},{id:'q5',n:'Treasure hauled · gold',g:'lifted'},{id:'q6',n:'I lifted · corner',g:'lifted'},{id:'p-worked',n:'In the gym for · classic',g:'gym'},{id:'q8',n:'Minutes at sea · clock',g:'gym'},{id:'q9',n:"Captain's log",g:'gym'},{id:'p-streak',n:'Streak · classic',g:'streak'},{id:'q11',n:'Anchored for · anchor',g:'streak'},{id:'q12',n:'Streak · orange flame',g:'streak'},{id:'p-stack',n:'Stack · classic',g:'stack'},{id:'q14',n:'Stack · right side',g:'stack'},{id:'q15',n:'Ship manifest',g:'stack'},{id:'qb',n:'Gym baddie',g:'vibe'},{id:'qr',n:'Certified gym rat',g:'vibe'}];
 const GAL_STORY=[{id:'st-fire',n:'Streak · flame'},{id:'st-fire2',n:'Streak · I have a streak of'},{id:'st-rank',n:'Rank · trophy'},{id:'st-rank2',n:'Rank · badge'},{id:'st-laurel',n:'Rank · crest (top 5)'},{id:'st-pr',n:'PR · card'},{id:'st-pr2',n:'PR · clean'},{id:'st-score',n:'Scoreboard · black'},{id:'st-pass',n:'Boarding pass · day to day'},{id:'st-carried',n:'I carried the boats'},{id:'st-lifted',n:'I lifted'},{id:'st-min1',n:'Simple · corner'},{id:'st-min2',n:'Simple · line'},{id:'st-min3',n:'Simple · outline BOATS'},{id:'s-receipt',n:'Receipt'},{id:'r1',n:'Treasure map'},{id:'r2',n:'Wanted poster'},{id:'r3',n:'Message in a bottle'},{id:'r4',n:"Captain's log"},{id:'r5',n:"Ship's wheel"},{id:'r6',n:'Gold coin'},{id:'r7',n:'Treasure chest'},{id:'r8',n:'Compass'},{id:'r9',n:'Pirate flag · the crew'},{id:'r10',n:'Lighthouse'},{id:'r11',n:'Sea chart coordinates'},{id:'r12',n:'Color chips'},{id:'r13',n:'Ocean gradient number'},{id:'r14',n:'Ticket · navy'},{id:'r15',n:'Ahoy bubble'},{id:'b1',n:'Gym baddie · script'},{id:'b2',n:'Gym baddie era'},{id:'g1',n:'Certified gym rat · stamp'},{id:'g2',n:'Gym rat · caution tape'}];
@@ -4779,8 +4810,13 @@ async function drawOverlayInto(c,force){
 // feed post: the 4:5 photo at full size with the chosen one-color overlay
 async function portraitWithOverlay(pump){ try{ const sh=S.sheet, w=ovWorkout(sh), id=(postOvs()[sh.pov||0]||postOvs()[0]).id; const im=await loadImg(pump), W=im.width, H=im.height, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
   if(w&&w.items&&id!=='none'){ await ovFonts(); drawOv(x,W,H,id,ovData(w),await autoTone(pump)); } let q=.92, u=c.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=c.toDataURL('image/jpeg',q); } return u; }catch(e){ return null; } }
+async function ovmDraw(){ await ovFonts(); const w=Store.workouts.find(x=>x.items&&x.items.length)||(Pf.active?workoutFrom(Pf.active,{}):null); let d=null; try{ d=w?ovData(w):null; }catch(e){}
+  d=d||{wfull:'6,265',kw:'6.3K',unit:Pf.unit||'lb',mins:48,streak:30,ex:5,type:'Push',dateS:'Nov 30',list:[],week:[1,0,1,1,0,1,0],user:Pf.username||'you'};
+  d={...d,pr:d.pr||{ex:'Bench press',w:'185',r:10,gain:'5'},rank:d.rank||{n:3,where:'in Nashville'}};
+  document.querySelectorAll('canvas[data-ovm]').forEach((c,i)=>{ const x=c.getContext('2d'), W=c.width, H=c.height, hue=[210,25,160,280,0,45][i%6]; const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,`hsl(${hue},16%,34%)`); g.addColorStop(1,`hsl(${hue},22%,10%)`); x.fillStyle=g; x.fillRect(0,0,W,H); try{ drawOv(x,W,H,c.dataset.ovm,d,'light'); }catch(e){} }); }
 async function storyCanvasData(){ const c=document.createElement('canvas'); await drawOverlayInto(c,VOY?'story':'post'); let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
 async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
+function dlTrack(){ try{ const now=Date.now(); Pf.dls=[...(Pf.dls||[]).filter(t=>now-t<30*864e5),now].slice(-200); Pf.dlTotal=(Pf.dlTotal||0)+1; Store.save(); Social.publish(); }catch(e){} }
 async function shareOrSave(blob,preferShare){
   const name=`boats-${(S.sheet&&S.sheet.bg==='photo')?'story':'overlay'}-${dateKey()}.png`;
   if(preferShare){ try{ const f=new File([blob],name,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e&&e.name==='AbortError') return; } }
