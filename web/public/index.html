@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#151514">
+<meta name="theme-color" content="#0A0A09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1193,10 +1193,10 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 </style>
 <style id="glass">
 /* Liquid glass on gray (dark theme) */
-:root[data-theme="dark"]{ --bg:#0E0E0D; --surface:#1A1A19; --surface-2:#242423; --line:#2B2B29; --gl:rgba(22,22,21,.62); --gl-edge:rgba(255,255,255,.12); --gl-hi:rgba(255,255,255,.14);
+:root[data-theme="dark"]{ --bg:#0A0A09; --surface:#1A1A19; --surface-2:#242423; --line:#2B2B29; --gl:rgba(22,22,21,.62); --gl-edge:rgba(255,255,255,.12); --gl-hi:rgba(255,255,255,.14);
   --g-fill:rgba(255,255,255,.045); --g-fill2:rgba(255,255,255,.022); --g-edge:rgba(255,255,255,.09); --g-hi:rgba(255,255,255,.08); --g-pane:rgba(17,17,16,.86); }
 :root[data-theme="dark"] body{background:transparent}
-:root[data-theme="dark"] body::before{content:"";position:fixed;inset:-80px 0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#161615 0%,#0E0E0D 45%,#0B0B0A 100%)}
+:root[data-theme="dark"] body::before{content:"";position:fixed;inset:-80px 0;z-index:-1;pointer-events:none;background:#0A0A09}
 :root[data-theme="dark"] .igpost{background:transparent!important;border:0!important;box-shadow:none!important}
 /* cards */
 :where(:root[data-theme="dark"]) .card{background:linear-gradient(180deg,var(--g-fill),var(--g-fill2));border-color:var(--g-edge);box-shadow:inset 0 1px 0 var(--g-hi),0 8px 24px rgba(0,0,0,.28)}
@@ -1214,7 +1214,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="dark"] .tabbar nav{background:var(--gl)!important;backdrop-filter:blur(26px) saturate(1.6)!important;-webkit-backdrop-filter:blur(26px) saturate(1.6)!important;border:1px solid var(--gl-edge)!important;box-shadow:inset 0 1px 0 var(--gl-hi),0 14px 34px rgba(0,0,0,.5)!important}
 /* panes: sheets, pop-ups, banners, toasts */
 :root[data-theme="dark"] .sheet{background:var(--g-pane);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 var(--g-hi),0 30px 70px rgba(0,0,0,.55)}
-:root[data-theme="dark"] .sheet.full{background:#0E0E0D;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none}
+:root[data-theme="dark"] .sheet.full{background:#0A0A09;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none}
 :root[data-theme="dark"] .askbox{background:rgba(20,20,19,.86);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 70px rgba(0,0,0,.55)}
 :root[data-theme="dark"] .notebar{background:rgba(22,22,21,.8)!important;backdrop-filter:blur(26px) saturate(1.6)!important;-webkit-backdrop-filter:blur(26px) saturate(1.6)!important;border:1px solid var(--g-edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.5)!important;color:var(--fg)!important}
 :root[data-theme="dark"] .toast{background:rgba(20,20,19,.86)!important;color:var(--fg)!important;backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.5)}
@@ -1262,7 +1262,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v186';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v187';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1760,7 +1760,7 @@ const DONE_LINES=[['Nice work today.','Every set is logged.'],['You killed it.',
 function doneLine(a){ const id=String((a&&a.id)||''); let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return DONE_LINES[h%DONE_LINES.length]; }
 function maybeCelebrate(){ const a=Pf.active; if(!allLogged(a)||a.celebrated) return; a.celebrated=true; S.rest=null; Store.save(); horn(); if(Pf.flash) flashScreen(); S.sheet={kind:'done'}; setTimeout(()=>renderSheet(),60); }
 function buzz(){ try{ navigator.vibrate&&navigator.vibrate([250,120,250]); }catch(e){} }
-function tintNudge(){ try{ const m=[...document.querySelectorAll('meta[name="theme-color"]')], c=Pf&&Pf.theme==='light'?'#F2F2F0':'#151514'; m.forEach(x=>x.setAttribute('content',c==='#151514'?'#151515':'#F2F2F1')); requestAnimationFrame(()=>m.forEach(x=>x.setAttribute('content',c))); }catch(e){} }
+function tintNudge(){ try{ const m=[...document.querySelectorAll('meta[name="theme-color"]')], c=Pf&&Pf.theme==='light'?'#F2F2F0':'#0A0A09'; m.forEach(x=>x.setAttribute('content',c==='#0A0A09'?'#0B0B0A':'#F2F2F1')); requestAnimationFrame(()=>m.forEach(x=>x.setAttribute('content',c))); }catch(e){} }
 function flashScreen(){ const f=document.createElement('div'); f.className='flash'; document.body.appendChild(f); setTimeout(()=>{ f.remove(); tintNudge(); requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=getComputedStyle(document.body).backgroundColor||''; requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=''; }); }); },1300); }
 function noiseBuf(c){ if(NOISE) return NOISE; const b=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NOISE=b; }
 function tone(c,f,t,dur,g,type='sine'){ const o=c.createOscillator(),v=c.createGain(); o.type=type; o.frequency.value=f; v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+0.006); v.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(v).connect(c.destination); o.start(t); o.stop(t+dur+0.05); return o; }
@@ -1813,7 +1813,7 @@ function whatsNew(force){ const w=WHATS_NEW; if(!w||!Pf||!Pf.onboarded) return; 
 function undoToast(msg,act){ document.getElementById('undobar')?.remove(); const el=document.createElement('div'); el.id='undobar'; el.innerHTML=`<span>${esc(msg)}</span><button data-a="${act}">Undo</button>`; document.body.appendChild(el); clearTimeout(undoToast.t); undoToast.t=setTimeout(()=>el.remove(),4500); }
 function askConfirm(title,sub,yes,fn,no){ ASKFN=fn; askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="alertdialog" aria-label="${esc(title)}"><b>${esc(title)}</b>${sub?`<span class="muted small">${esc(sub)}</span>`:''}<div class="askbtns"><button class="btn" data-a="ask-no">${esc(no||'Cancel')}</button><button class="btn ${askConfirm.safe?'primary':'danger'}" data-a="ask-yes">${esc(yes)}</button></div></div></div>`; }
 let rootTheme = document.documentElement.getAttribute('data-theme');
-function applyTheme(){ const r=document.documentElement; if(Pf.theme!=='light') Pf.theme='dark'; if(Pf.theme==='system'){ if(rootTheme) r.setAttribute('data-theme',rootTheme); else r.removeAttribute('data-theme'); } else r.setAttribute('data-theme',Pf.theme); try{ localStorage.setItem('boatsTheme',Pf.theme); }catch(e){} try{ const col=Pf.theme==='light'?'#F2F2F0':'#151514'; document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.setAttribute('content',col); m.removeAttribute('media'); }); }catch(e){} }
+function applyTheme(){ const r=document.documentElement; if(Pf.theme!=='light') Pf.theme='dark'; if(Pf.theme==='system'){ if(rootTheme) r.setAttribute('data-theme',rootTheme); else r.removeAttribute('data-theme'); } else r.setAttribute('data-theme',Pf.theme); try{ localStorage.setItem('boatsTheme',Pf.theme); }catch(e){} try{ const col=Pf.theme==='light'?'#F2F2F0':'#0A0A09'; document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ m.setAttribute('content',col); m.removeAttribute('media'); }); }catch(e){} }
 
 const TOAST_SHOW=/Enter a |microphone|recording|voice note|Max |can't|cannot|could not|couldn|first|limit|Pick |needs|failed|broke|No |not in|isn't|Add a|Give |Paste|Long-press|minimum|Something/i;
 function popCue(){ if(!Pf||!Pf.sound) return; const c=ac(); if(!c) return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(980,t+.07); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.13,t+.01); g.gain.exponentialRampToValueAtTime(0.0001,t+.14); o.connect(g).connect(c.destination); o.start(t); o.stop(t+.16); }
@@ -3609,7 +3609,7 @@ function previewLoad(kind){
     Social.posts.f3={items:[],stories:[st('f3','#4E3E6E','Done',300)]}; Social.posts.f4={items:[],stories:[st('f4','#2E6E4E','Cardio',90)]}; Pf.storySeen={f4:now}; };
   if(kind==='stories'){ seedStories(); go('app',{tab:'friends'}); return; }
   if(kind==='storyview'){ seedStories(); go('app',{tab:'friends'}); later(()=>openStories('f1')); return; }
-  if(kind==='storycompose'){ fsess(false); go('session'); S.sheet={kind:'story',pump:fakePic('#3B4650','You'),sov:Pf.lastSov!=null?Pf.lastSov:1,bg:'photo'}; S.sheetFull=true; renderSheet(); return; }
+  if(kind==='storycompose'){ fsess(false); go('session'); S.sheet={kind:'story',pump:fakePic('#3B4650','You'),sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); return; }
   if(kind==='finishstory'){ fsess(true); go('session'); A.finish(); S.sheet.pump=fakePic('#2E6F9E','PR'); renderSheet(); later(()=>document.querySelector('.shopts')?.scrollIntoView({block:'center'}),400); return; }
   if(kind==='whatsnew'){ go('app',{tab:'friends'}); later(()=>whatsNew(true)); return; }
   if(kind==='gym'){ const P3=Social.people; P3.f1.status.liveAt=now; P3.f2.status.activeSince=now-8*60000; P3.f2.status.liveAt=now; P3.f3.status.activeSince=now-52*60000; P3.f3.status.liveAt=now; P3.f3.following=['me']; P3.f3.status.streak=31; Pf.friends=['f1','f2','f3']; go('app',{tab:'friends'}); later(()=>A['gym-info']('f1')); return; }
@@ -3949,7 +3949,7 @@ async function saveWorkoutNow(){
     } finally{ boatLoading(false); }
     const sug=suggestionsFor(w);
     go('app',{tab:'me',meView:null,pview:'list'}); saveCue(); savedNote(posted?'Workout saved and posted':'Workout saved');
-    if(sug.length){ S.sheet={kind:'suggest',items:sug}; renderSheet(); } else if(!storyDone&&!w.pump){ S.sheet={kind:'export',id:w.id,pov:Pf.lastPov||0,bg:'clear'}; renderSheet(); }
+    if(sug.length){ S.sheet={kind:'suggest',items:sug}; renderSheet(); } else if(!storyDone&&!w.pump){ S.sheet={kind:'export',id:w.id,pov:0,bg:'clear'}; renderSheet(); }
 }
 function finWeights(a){ const u=Pf.unit;
   return a.items.map((it,i)=>{ if(it.cardio) return ''; const ds=it.sets.map((s,j)=>[s,j]).filter(([s])=>s.st); if(!ds.length) return '';
@@ -4159,7 +4159,7 @@ const A = {
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
   'rest-add'(){ if(S.rest){ S.rest.until+=15000; S.rest.total+=15; tick(); } },
   'rest-skip'(){ S.rest=null; render(); },
-  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:Pf.lastPov||0,sov:Pf.lastSov!=null?Pf.lastSov:1,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
+  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:0,sov:0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
   'fin-editw'(){ if(!S.sheet) return; readTitle(); S.sheet.editW=!S.sheet.editW; Store.save(); renderSheet(); },
   'fin-noweight'(v){ const a=Pf.active, it=a&&a.items[+v]; if(!it||!S.sheet) return; readTitle(); const all=it.sets.filter(s=>s.st).every(s=>!num(s.w)); it.sets.forEach(s=>{ if(s.st){ if(all) s.w=s.w0||s.w; else { s.w0=s.w0||s.w; s.w='0'; } } }); Store.save(); renderSheet(); },
   'share-tog'(){ readTitle(); S.sheet.share=!S.sheet.share; renderSheet(); },
@@ -4179,14 +4179,14 @@ const A = {
   'adj-skip'(v){ const g=S.sheet.items[+v]; g.done=`Keeping ${fmtN(g.top)} ${Pf.unit}`; Pf.adjusted[keyOf(g.exId,g.equip)]=Date.now(); Store.save(); renderSheet(); },
   discard(){ if(Pf.active) Pf.endedIds=[...(Pf.endedIds||[]),Pf.active.id].slice(-40); Pf.active=null; S.rest=null; S.sheet=null; S.sheetFull=false; Store.save(true); go('app',{tab:homeTab()}); toast('Workout discarded'); },
   pstep(_,el){ if(/rep(Min|Max)/.test(el.dataset.f)){ Pf.defaultsTouched=true; S.obDefTouched=true; } setTimeout(()=>{ if(/rep(Min|Max)/.test(el.dataset.f)) render(); },0); const f=el.dataset.f; let v=(+Pf[f]||0)+(+el.dataset.d); if(f==='repMin') v=Math.max(1,Math.min(Pf.repMax,v)); if(f==='repMax') v=Math.max(Pf.repMin,Math.min(50,v)); Pf[f]=v; document.getElementById('f-'+f).value=v; Store.save(); },
-  export(v){ S.menu=null; const w=Store.workouts.find(x=>x.id===v); S.sheet={kind:'export',id:v,pov:Pf.lastPov||0,sov:Pf.lastSov!=null?Pf.lastSov:1,bg:w&&w.pump?'photo':'clear'}; renderSheet(); },
+  export(v){ S.menu=null; const w=Store.workouts.find(x=>x.id===v); S.sheet={kind:'export',id:v,pov:0,sov:0,bg:w&&w.pump?'photo':'clear'}; renderSheet(); },
   async 'ex-update'(v){ const sh=S.sheet, w=Store.workouts.find(x=>x.id===v); if(!sh||!w||!w.pump||S.saving) return;
     S.saving=true; boatLoading(true,'Updating your post…'); try{ const photo=postNone(sh)?w.pump:(await portraitWithOverlay(w.pump))||w.pump; const small=await shrinkData(photo,480,.72); const hq=await savePhotoHq(w.id,photo);
       await Social.savePosts(Social.myPosts().map(p=>p.id===w.id?{...p,photo:small,hq,ov:!postNone(sh),caption:w.caption||p.caption||'',edited:Date.now()}:p)); S.sheet=null; renderSheet(); render(); savedNote('Post updated'); }catch(e){ toast('That didn’t update. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
   async 'ex-post'(v){ const sh=S.sheet, w=Store.workouts.find(x=>x.id===v); if(!sh||!w||!w.pump||S.saving) return; if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; }
     S.saving=true; boatLoading(true,'Posting your workout…'); try{ const photo=postNone(sh)?null:await portraitWithOverlay(w.pump); S.sheet=null; renderSheet(); await shareWorkout(w,photo); render(); savedNote('Posted to your feed'); popCue(); }catch(e){ toast('That didn’t post. Try again.'); } finally{ S.saving=false; boatLoading(false); } },
   'ov-pick'(v){ if(!S.sheet) return; readTitle(); S.sheet.pov=+v; Pf.lastPov=+v; renderSheet(); },
-  'ex-story'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w||!w.pump) return; S.sheet={kind:'story',pump:w.pump,wid:w.id,sov:Pf.lastSov!=null?Pf.lastSov:1,bg:'photo'}; S.sheetFull=true; renderSheet(); },
+  'ex-story'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w||!w.pump) return; S.sheet={kind:'story',pump:w.pump,wid:w.id,sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); },
   noop(){},
   'ov-tone'(v){ if(!S.sheet) return; readTitle(); S.sheet.tone=v; renderSheet(); },
   'ov-bg'(v){ if(!S.sheet) return; S.sheet.bg=v; renderSheet(); },
@@ -4567,7 +4567,7 @@ function onChange(e){
     const f=t.files[0], target=S.photoFor||'avatar'; S.photoFor=null; t.value='';
     boatLoading(true,'Loading picture…'); readImage(f, target==='dm'?{max:2400,q:.9}:target==='active'||target==='finish'||target==='story'?{max:2400,q:.92,minSide:360}:target==='avatar'?{max:2400,q:.92,minSide:200}:{max:2400,q:.92,minSide:600}).then(url=>target==='avatar'||target==='newpost'||target==='dm'?url:target==='active'||target==='finish'||target==='story'?shrinkData(url,1920,.86):loadImg(url).then(im=>npRender(im,{x:.5,y:.5,z:1},1440))).finally(()=>boatLoading(false)).then(url=>{
       if(target==='avatar'){ loadImg(url).then(im=>{ AVIMG=im; S.sheet={kind:'avcrop',x:.5,y:.5,z:1}; renderSheet(); setTimeout(avDraw,0); }); }
-      else if(target==='active'||target==='story'){ if(Pf.active){ Pf.active.pump=url; Store.save(); } S.sheet={kind:'story',pump:url,sov:Pf.lastSov!=null?Pf.lastSov:1,bg:'photo'}; S.sheetFull=true; renderSheet(); }
+      else if(target==='active'||target==='story'){ if(Pf.active){ Pf.active.pump=url; Store.save(); } S.sheet={kind:'story',pump:url,sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); }
       else if(target==='newpost'){ if(S.np) npAdd(url); }
       else if(target==='dm'){ (async()=>{ const u=S.chatWith; if(!u) return; const at=Date.now(), im=await loadImg(url), k=Math.min(1,1080/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
           let q=.85, big=c.toDataURL('image/jpeg',q); while(big.length>800000&&q>.5){ q-=.1; big=c.toDataURL('image/jpeg',q); } boatLoading(true,'Sending photo…');
@@ -4582,8 +4582,8 @@ function onChange(e){
 /* ---------- story overlay export ---------- */
 function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
 const ROWBOAT={lb:150,kg:68};
-const POST_ALL=[{id:'p-carried',n:'I carried the boats'},{id:'q6',n:'I lifted'},{id:'q8',n:'Minutes at sea'},{id:'p-stack',n:'Stack'},{id:'p-streak',n:'Streak'},{id:'q15',n:'Ship manifest',own:true},{id:'p-worked',n:'In the gym for',own:true},{id:'p-lifted',n:'I lifted · big',own:true},{id:'q3',n:'Boats carried',own:true},{id:'q2',n:'Rope frame',own:true},{id:'qb',n:'Gym baddie',own:true},{id:'qr',n:'Gym rat',own:true},{id:'q5',n:'Treasure hauled',own:true},{id:'q9',n:'Captain\'s log',own:true},{id:'q11',n:'Anchored',own:true},{id:'q12',n:'Orange flame',own:true},{id:'q14',n:'Stack · right',own:true},{id:'none',n:'No overlay'}];
-const STORY_ALL=[{id:'none',n:'Just the photo'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard'},{id:'s-receipt',n:'Receipt'},{id:'st-pr2',n:'New PR',need:d=>!!d.pr},{id:'st-fire2',n:'Workout streak'},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
+const POST_ALL=[{id:'none',n:'None'},{id:'p-carried',n:'I carried the boats'},{id:'q6',n:'I lifted'},{id:'q8',n:'Minutes at sea'},{id:'p-stack',n:'Stack'},{id:'p-streak',n:'Streak'},{id:'q15',n:'Ship manifest',own:true},{id:'p-worked',n:'In the gym for',own:true},{id:'p-lifted',n:'I lifted · big',own:true},{id:'q3',n:'Boats carried',own:true},{id:'q2',n:'Rope frame',own:true},{id:'qb',n:'Gym baddie',own:true},{id:'qr',n:'Gym rat',own:true},{id:'q5',n:'Treasure hauled',own:true},{id:'q9',n:'Captain\'s log',own:true},{id:'q11',n:'Anchored',own:true},{id:'q12',n:'Orange flame',own:true},{id:'q14',n:'Stack · right',own:true}];
+const STORY_ALL=[{id:'none',n:'None'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard'},{id:'s-receipt',n:'Receipt'},{id:'st-pr2',n:'New PR',need:d=>!!d.pr},{id:'st-fire2',n:'Workout streak'},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
 // owner-only extras: the owner (and the preview) sees every overlay; locked ones show a lock and are hidden from everyone else
 const ovOwner=()=>!!(PREVIEW||window.boatsAdmin);
 const ovLab=o=>o.own?'🔒 '+o.n:o.n;
