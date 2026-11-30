@@ -1238,6 +1238,31 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .fpdots{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
 .fpdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}.fpdots i.on{background:#fff;width:16px;border-radius:3px}.fpdots span{font:800 11px var(--body);color:#fff}
 .fpov{bottom:14px!important}.fpswipe{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:12px!important}.fpdots{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.14)!important}.fpsw{font-size:12px;color:var(--muted)}
+
+/* v199 end workout · big photo, frosted, lowercase */
+.finpage.fg{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.fg{font-family:var(--display)}
+.fgbar{display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0}
+.fglink{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--fg);opacity:.8;font:700 14px var(--display);letter-spacing:-.01em;padding:8px 6px}.fglink.del{color:var(--bad);opacity:.9}.fglink svg{width:16px;height:16px}
+.fghead{display:flex;align-items:center;gap:12px;padding:4px 16px 0}
+.fgtitle{flex:1;min-width:0;font:900 30px/1.05 var(--display);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgcount{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--muted);font:800 14px var(--display);letter-spacing:-.01em;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.fgcount.on{color:#FF7A3D;background:rgba(255,106,46,.14);border-color:rgba(255,122,61,.35)}.fgcount svg{width:15px;height:15px}
+.fgtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px 14px}
+.fgt,.fgglass{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.fgt{border-radius:16px;padding:11px 4px 10px;text-align:center;display:flex;flex-direction:column;gap:1px}.fgt b{font:900 19px var(--display);letter-spacing:-.03em}.fgt span{font:700 12px var(--display);color:var(--muted);letter-spacing:.01em}
+.fg .fpphoto{border-radius:0}
+.fg .fpbody{gap:10px;padding-top:12px}
+.fgcap{width:100%;min-height:68px;resize:none;border-radius:16px;padding:13px 14px;color:var(--fg);font:600 15.5px/1.35 var(--display);letter-spacing:-.01em;outline:none;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.fgcap::placeholder{color:var(--muted)}
+.fgacts{display:flex;gap:10px}
+.fgpost{flex:1;height:54px;border-radius:16px;border:0;background:linear-gradient(180deg,#fff,#E9E8E3);color:#0B0B0A;display:flex;align-items:center;justify-content:center;gap:8px;font:900 18px var(--display);letter-spacing:-.02em;box-shadow:0 6px 20px rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.08)}.fgpost svg{width:18px;height:18px}
+.fglock{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.fgshare{width:100%;height:50px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:var(--fg);display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px var(--display);letter-spacing:-.01em}.fgshare svg{width:17px;height:17px}
+.fgovrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:10px 16px 0}.fgovrow .fpdots{justify-self:center}.fgchip{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;max-width:100%;border-radius:999px;color:var(--fg);font:800 13px var(--display);letter-spacing:-.01em;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}.fgchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fgchip svg{width:15px;height:15px;flex:none}.fgchip em{font-style:normal;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.14);font-size:10px}.fgchip.sq{justify-self:end;width:36px;padding:0;justify-content:center}
+.fgex{font:700 14px var(--display)!important;margin-top:4px}
+.fg .fpov,.fg .fpsw,.fg .fpadd{font-family:var(--display)}.fg .fpov{font-weight:800}
+.fg .fpdots{background:rgba(255,255,255,.08)!important}
+:root[data-theme="light"] .fgt,:root[data-theme="light"] .fgcap,:root[data-theme="light"] .fglock,:root[data-theme="light"] .fgcount{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}:root[data-theme="light"] .fgshare{border-color:rgba(0,0,0,.18)}:root[data-theme="light"] .fgpost{background:#141412;color:#fff}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1348,7 +1373,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v198';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v200';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2182,7 +2207,10 @@ function vOnboard(){
 
 function homeTab(){ return 'friends'; }
 // Only reopen a workout in progress if it's actually live (started in the last 3 hours)
-const liveWorkout = () => !!(Pf.active&&Date.now()-(Pf.active.startedAt||0)<3*3600e3);
+/* open straight into the workout only when it is really going: not paused, touched in the last 45 min (or cardio running) */
+const liveWorkout = () => { const a=Pf.active; if(!a) return false; if(cardioRunning()) return true; if(a.pausedAt) return false; const last=a.lastAct||a.startedAt||0; return !!last&&Date.now()-last<45*60000; };
+/* a workout with nothing logged that has sat for 30+ minutes was never really started: clear it quietly */
+function dropStaleWorkout(){ const a=Pf&&Pf.active; if(!a||cardioRunning()) return; const any=(a.items||[]).some(it=>(it.sets||[]).some(x=>x.st)); const last=a.lastAct||a.startedAt||0; if(!any&&(!last||Date.now()-last>30*60000)){ Pf.endedIds=[...(Pf.endedIds||[]),a.id].slice(-40); Pf.active=null; S.rest=null; Store.save(true); } }
 // Time spent on the feed vs. the workout side (Lift, Plan, Progress, a workout), counted on this phone
 setInterval(()=>{ if(document.hidden||!Pf||!Pf.onboarded||S.route==='splash'||S.route==='onboard') return; const k=S.route==='session'||(S.route==='app'&&['today','plan','progress'].includes(S.tab))?'lift':(S.route==='app'&&S.tab==='friends')?'feed':null; if(!k) return;
   const u=lsGet('boats.usage')||{}; u[k]=(u[k]||0)+15; lsSet('boats.usage',u); },15000);
@@ -3472,22 +3500,24 @@ function vSheet(){
     const crop=SCROP(sh), momK=mom?mom.k:null, ovName=ovNameOf(ovIdOf(sh)).replace(/^🔒 /,'');
     const momOk=mom&&ovListOf(sh).some(o=>o.id===momK);
     const hasEx=a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st));
-    return `<div class="scrim fullscrim finscrim"><div class="finpage" id="sbody" data-stop>
-      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>Add a photo</b><span>Pick your pump pic from your photos</span></button>`}
-        <div class="fptop"><button class="fpglass fpx" data-a="close-sheet" aria-label="Keep going">${ic('x')}</button><span class="spacer"></span><button class="fpglass fpx" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>
-        ${hasPic?`<button class="fpglass fpov" data-a="fin-ov" aria-label="Next overlay">${ic('layers','sm')}<span>${esc(ovName||'No overlay')}</span>${ovOnlyMe(ovIdOf(sh))?'<em>Only you</em>':''}</button><div class="fptools"><button class="fpglass" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:''}</div>
-      ${hasPic?`<div class="fpswipe">${(()=>{ const L=ovListOf(sh), k=Math.max(0,L.findIndex(o=>o.id===ovIdOf(sh))); return L.length>1?`<div class="fpdots">${L.length>12?`<span>${k+1} / ${L.length}</span>`:L.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''; })()}<span class="fpsw">Swipe for overlays</span></div><button class="fpstory" data-a="fin-story">${ic('dl','sm')}<span><b>Share as a story</b><small>Saves the full photo for Instagram or Snapchat</small></span>${ic('right','xs')}</button>`:''}
+    const L=ovListOf(sh), ok=Math.max(0,L.findIndex(o=>o.id===ovIdOf(sh)));
+    const tile=(v,k)=>`<div class="fgt"><b class="num">${v}</b><span>${k}</span></div>`;
+    return `<div class="scrim fullscrim finscrim"><div class="finpage fg" id="sbody" data-stop>
+      <div class="fgbar"><button class="fglink" data-a="close-sheet">${ic('back','sm')}keep going</button><span class="spacer"></span><button class="fglink del" data-a="discard-ask">${ic('trash','xs')}delete workout</button></div>
+      <div class="fghead"><div class="fgtitle">${esc(workoutLabel(a.day)).toLowerCase()}</div><button class="fgcount ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'counts':'doesn’t count'}</button></div>
+      <div class="fgtiles">${tile(fmtBig(v),Pf.unit)}${tile('~'+workoutKcal(a,Date.now()),'kcal')}${tile(marked.length,'sets')}${tile(fmtDur(elapsed(a)),'time')}</div>
+      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>add a photo</b><span>pick your pump pic from your photos</span></button>`}</div>
+      ${hasPic?`<div class="fgovrow"><button class="fgchip" data-a="fin-ov" aria-label="Next overlay">${ic('layers','sm')}<span>${esc((ovName||'no overlay').toLowerCase())}</span>${ovOnlyMe(ovIdOf(sh))?'<em>only you</em>':''}</button><div class="fpdots">${L.length>12?`<span>${ok+1} / ${L.length}</span>`:L.map((_,i)=>`<i class="${i===ok?'on':''}"></i>`).join('')}</div><button class="fgchip sq" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:''}
       <div class="fpbody">
-      <div class="fphead"><div class="grow"><div class="fpt">${esc(workoutLabel(a.day))}</div><div class="fps num">${fmtDur(elapsed(a))} · ${marked.length} sets · ${fmtBig(v)} ${Pf.unit} · ~${workoutKcal(a,Date.now())} kcal</div></div><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button></div>
-      ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge" data-a="fin-ov">${ic('layers','sm')}<span><b>Add your stats to the photo</b><span>Posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
+      ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge fgglass" data-a="fin-ov">${ic('layers','sm')}<span><b>add your stats to the photo</b><span>posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
       ${momOk&&!(hasPic&&ovIdOf(sh)===momK)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${momK}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
-      <div class="fpgrp"><div class="fprow"><input class="fpcap" id="f-cap" maxlength="200" placeholder="Caption your workout" value="${esc(sh.caption||'')}" aria-label="Caption"></div></div>
-      <div class="fpgrp"><button class="fprow" data-a="${!hasPic||pt?'pump-finish':'fin-tog'}" data-v="feed" aria-pressed="${!!(sh.toFeed&&hasPic)}">${ic('grid','sm')}<span class="grow">${pt?'Post to feed · 3 posts today':'Post to feed'}${!hasPic?'<small>Add a photo to post</small>':!sh.toFeed?'<small>Off: saves privately to your history</small>':''}</span><span class="toggle ${sh.toFeed&&hasPic&&!pt?'on':''}"></span></button></div>
-      <button class="ewdet" data-a="fin-det">${ic(sh.det?'down':'right','xs')}Exercises${hasEx?' · Edit weights':''}</button>
-      ${sh.det?`<div class="card stack" style="gap:6px">${hasEx?`<div class="rowx"><span class="spacer"></span><button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button></div>`:''}
+      <textarea class="fgcap" id="f-cap" rows="2" maxlength="200" placeholder="caption your workout" aria-label="Caption">${esc(sh.caption||'')}</textarea>
+      <div class="fgacts">${hasPic&&!pt?`<button class="fgpost" data-a="fin-post-now">${ic('send','sm')}post</button><button class="fglock" data-a="fin-private" aria-label="Save privately">${ic('lock','sm')}</button>`:`<button class="fgpost" data-a="fin-private">${ic('check','sm')}${hasPic?'save · 3 posts today':'save workout'}</button>`}</div>
+      ${hasPic?`<button class="fgshare" data-a="fin-story">${ic('share','sm')}share story to instagram or snapchat</button>`:''}
+      <button class="ewdet fgex" data-a="fin-det">${ic(sh.det?'down':'right','xs')}exercises${hasEx?' · edit weights':''}</button>
+      ${sh.det?`<div class="card stack fgglass" style="gap:6px">${hasEx?`<div class="rowx"><span class="spacer"></span><button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button></div>`:''}
         ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st); return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div>`:''}
       </div>
-      <div class="fpfoot"><button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button><button class="fpkeep" data-a="close-sheet">Keep going</button></div>
     </div></div>`;
   }
   if(sh.kind==='ovman'){
@@ -4115,7 +4145,7 @@ const A = {
   'g-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('google').finally(()=>{ S.signing=false; render(); }); },
   login(){ if(!S.ready){ S.waiting='login'; render(); return; } const a0=Store.accounts(), r0=a0.filter(x=>x.p.onboarded), a=r0.length?r0:a0; if(!a.length) return A['new-acct'](); if(a.length===1) return A['pick-acct'](a[0].id); S.picker=true; render(); },
   async 'new-acct'(){ if(!S.ready){ S.waiting='new'; render(); return; } { const r=Store.accounts().filter(x=>x.p.onboarded); if(r.length){ toast('You already have a BOATS account on this sign-in. Opening it.'); return A['pick-acct'](r[0].id); } } Store.create(); if(window.boatsOfficialReady&&await window.boatsOfficialReady){ await setupOfficial(); return; } Social.publish(); go('onboard',{ob:0}); },
-  async 'pick-acct'(v){ Store.use(v); Social.last=''; if(!Pf.onboarded&&window.boatsOfficialReady&&await window.boatsOfficialReady){ await setupOfficial(); return; } Social.publish(); if(Pf.onboarded) go(liveWorkout()?'session':'app',{tab:homeTab(),pick:null,planDay:null}); else go('onboard',{ob:0}); },
+  async 'pick-acct'(v){ Store.use(v); Social.last=''; if(!Pf.onboarded&&window.boatsOfficialReady&&await window.boatsOfficialReady){ await setupOfficial(); return; } Social.publish(); try{ dropStaleWorkout(); }catch(e){} if(Pf.onboarded) go(liveWorkout()?'session':'app',{tab:homeTab(),pick:null,planDay:null}); else go('onboard',{ob:0}); },
   splash(){ S.sheet=null; S.picker=true; go('splash'); },
   unit(v){ Pf.unit=v; Store.save(); render(); },
   sex(v){ Pf.sex=v; document.getElementById('f-sex')?.classList.remove('bad'); Store.save(); render(); },
@@ -4268,6 +4298,8 @@ const A = {
   'fin-moment'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(SCROP(sh)){ const i=ovListOf(sh).findIndex(o=>o.id===v); if(i<0) return; sh.sov=i; renderSheet(); return; } const i=postOvs().findIndex(o=>o.id===v); if(i<0) return; sh.view='feed'; sh.pov=i; renderSheet(); },
   'fin-capsug'(v){ const sh=S.sheet; if(!sh) return; const n=document.getElementById('f-cap'); if(n) n.value=v; sh.caption=v; readTitle(); renderSheet(); },
   'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; sh.view=sh.toStory&&!sh.toFeed?'story':sh.toFeed&&!sh.toStory?'feed':(sh.view||'feed'); renderSheet(); },
+  'fin-post-now'(){ const sh=S.sheet; if(!sh) return; sh.toFeed=true; return A['fin-go'](); },
+  'fin-private'(){ const sh=S.sheet; if(!sh) return; sh.toFeed=false; readTitle(); return sh.pump?A['fin-go']():A['save-workout'](); },
   async 'fin-go'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); if(textBlocked(sh.caption||'')) return blockedNote();
     return sh.toFeed&&!Social.postedToday()?A['fin-post']():A['save-private'](); },
   'post-mine'(v){ S.sheet={kind:'pmine',id:v}; renderSheet(); },
@@ -4297,7 +4329,7 @@ const A = {
   'fin-noweight'(v){ const a=Pf.active, it=a&&a.items[+v]; if(!it||!S.sheet) return; readTitle(); const all=it.sets.filter(s=>s.st).every(s=>!num(s.w)); it.sets.forEach(s=>{ if(s.st){ if(all) s.w=s.w0||s.w; else { s.w0=s.w0||s.w; s.w='0'; } } }); Store.save(); renderSheet(); },
   'share-tog'(){ readTitle(); S.sheet.share=!S.sheet.share; renderSheet(); },
   'post-nofilter'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  'discard-ask'(){ askConfirm('Discard this workout?','Nothing from this session will be saved.','Discard',()=>A.discard(),'Keep it'); },
+  'discard-ask'(){ askConfirm('Delete this workout?','Nothing from this session will be saved.','Delete',()=>A.discard(),'Keep it'); },
   'save-private'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=false; sh.storyDone=true; return A['save-workout'](); },
   'fin-post'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; if(textBlocked((document.getElementById('f-cap')||{}).value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit. Save it and post tomorrow.'); return; } readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); const b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
