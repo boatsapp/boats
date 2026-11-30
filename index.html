@@ -1140,9 +1140,12 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .who .anchorb{width:18px;height:18px}.who .anchorb svg{width:17px;height:17px}
 
 /* v191 thin rings so profile pictures stand out */
-.who .wring:not(.hasst) .av{width:37px!important;height:37px!important;box-shadow:0 0 0 1.5px var(--fg)!important}
-.igpost.hasphoto .who .wring:not(.hasst) .av{box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 1px 6px rgba(0,0,0,.35)!important}
-.avbtn:not(.sring) .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
+.who .wring:not(.hasst) .av{width:35px!important;height:35px!important;box-shadow:0 0 0 1.5px var(--bg),0 0 0 3.25px var(--fg)!important}
+.igpost.hasphoto .who .wring:not(.hasst) .av{box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 0 3.25px rgba(255,255,255,.95)!important}
+.avbtn:not(.sring) .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
+.ewmoment{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#F6D58A 22%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#F6D58A 40%,transparent)}.ewmoment .mi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F6D58A;color:#2b1f00;flex:none}.ewmoment .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ewmoment .mt b{font-size:15px}.ewmoment .mt span{font-size:12.5px;color:var(--muted)}.ewmoment{flex-direction:row!important;text-align:left}.ewmoment .mt{flex:1 1 auto!important;width:auto!important}.ewmoment .btn{padding:9px 16px!important;min-height:0!important;height:auto!important;flex:none!important;width:auto!important;font-size:14px!important}
+.capsug{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--muted);font:600 12.5px var(--body);text-align:left;max-width:100%}
+.splitcp{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--fg)}.splitcp svg{width:14px;height:14px}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1253,7 +1256,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v191';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v192';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1643,7 +1646,7 @@ const Social = {
   },
   card(){
     const sh=Pf.show, last=Store.workouts[0];
-    return { cpins:Object.fromEntries(Object.entries(Pf.cmPins||{}).slice(-60)), pins:(Pf.pinnedPosts||[]).slice(0,3), blocked:(Pf.blocked||[]).slice(-500), username:(Pf.username||'Lifter').slice(0,40), bio:(Pf.bio||'').slice(0,150), link:linkOf(Pf.link), name:String(Pf.realName||'').trim().slice(0,40), photo: Pf.photo||'', photoHq: Pf.photoHq||0, town: sh.town&&placeValid(Pf.town)?Pf.town.trim():'', goal: sh.goal?Pf.goal:'', wcount: sh.status?Store.workouts.length:null, following:(Pf.friends||[]).slice(0,500), splitPub:Pf.shareSplit?splitPayload():null, followedAt:Object.fromEntries(Object.entries(Pf.followedAt||{}).filter(([k])=>(Pf.friends||[]).includes(k))),
+    return { cpins:Object.fromEntries(Object.entries(Pf.cmPins||{}).slice(-60)), pins:(Pf.pinnedPosts||[]).slice(0,3), blocked:(Pf.blocked||[]).slice(-500), username:(Pf.username||'Lifter').slice(0,40), bio:(Pf.bio||'').slice(0,150), link:linkOf(Pf.link), name:String(Pf.realName||'').trim().slice(0,40), photo: Pf.photo||'', photoHq: Pf.photoHq||0, town: sh.town&&placeValid(Pf.town)?Pf.town.trim():'', goal: sh.goal?Pf.goal:'', wcount: sh.status?Store.workouts.length:null, following:(Pf.friends||[]).slice(0,500), splitPub:Pf.shareSplit?splitPayload():null, splitFrom:Pf.splitFrom||'', followedAt:Object.fromEntries(Object.entries(Pf.followedAt||{}).filter(([k])=>(Pf.friends||[]).includes(k))),
       height: sh.height?heightStr():'', weight: sh.weight&&Pf.bodyweight?`${Pf.bodyweight} ${Pf.unit}`:'',
       status: sh.status?{ activeSince:Pf.active&&!Pf.active.pausedAt&&(cardioRunning()||Date.now()-(Pf.active.lastAct||Pf.active.startedAt||0)<IDLE_PAUSE)?Pf.active.startedAt:0, liveAt:Pf.active?(cardioRunning()?Date.now():(Pf.active.lastAct||Pf.active.startedAt||0)):0, lastAt:last?last.startedAt:0, lastTitle:last?last.title:'', streak:streak() }:null };
   },
@@ -2928,6 +2931,8 @@ function pinSort(list,pins){ pins=(pins||[]).filter(id=>list.some(p=>p.id===id))
 const pinIco=on=>on?`<i class="ppinned" aria-label="Pinned">${ic('pin','xs')}</i>`:'';
 function taggedPosts(uid){ const u=String(((cardOf(uid)||{}).username)||'').toLowerCase(); if(!u) return []; const re=new RegExp('@'+u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z0-9._])','i'), out=[];
   for(const [id,doc] of Object.entries(Social.posts||{})) if(id!==uid&&!blockedWith(id)) for(const p of ((doc||{}).items||[])) if(p.photo&&re.test(String(p.caption||''))) out.push({uid:id,p}); return out.sort((a,b)=>b.p.at-a.p.at); }
+const SPLIT_SHOW=3;
+function splitCopies(uid){ const me=Social.me(); return Object.entries(Social.people||{}).filter(([id,c])=>id!==uid&&id!==me&&c&&c.splitFrom===uid).length+(uid!==me&&Pf.splitFrom===uid?1:0); }
 function followedBy(uid){ const me=Social.me(); return (Pf.friends||[]).filter(f=>f!==uid&&f!==me&&Social.people[f]&&(Social.people[f].following||[]).includes(uid)); }
 function profileBlock(uid,c,me){
   c=c||{}; const st=statusOf(c.status), posts=((Social.posts[uid]||{}).items||[]), pics=pinSort(posts.filter(p=>p.photo),c.pins);
@@ -2944,6 +2949,7 @@ function profileBlock(uid,c,me){
     <div class="pinforow"><div class="pinfo">
       ${c.name?`<b class="pname">${esc(c.name)}</b>`:''}
       ${info?`<span class="pmeta">${info}</span>`:''}
+      ${(()=>{ const n=splitCopies(uid); return n>=SPLIT_SHOW?`<span class="splitcp">${ic('layers','xs')}Split copied by ${n} lifters</span>`:''; })()}
       ${c.bio?`<p class="bio2" style="margin:2px 0 0;white-space:pre-line">${bioHtml(c.bio)}</p>`:me?`<button class="link" style="text-align:left" data-a="edit-profile">Add a bio</button>`:''}
       ${c.link&&linkHtml(c.link)?`<div>${linkHtml(c.link)}</div>`:''}
       ${fb.length?`<button class="fby" data-a="plist" data-v="${esc(uid)}|crew"><span class="fbyav">${fb.slice(0,2).map(f=>avatar(Social.nameOf(f),Social.photoOf(f),null)).join('')}</span><span>Followed by <b>${esc(Social.nameOf(fb[0]))}</b>${fb.length>1?` and ${fb.length-1} other${fb.length>2?'s':''}`:''}</span></button>`:''}
@@ -3355,11 +3361,15 @@ function vSheet(){
     const sc=streakCheck(a,elapsed(a)), pt=Social.postedToday(), hasPic=!!sh.pump;
     if(sh.toFeed===undefined) sh.toFeed=Pf.autoShare!==false&&!pt; if(pt) sh.toFeed=false; sh.toStory=false;
     const lbl=!hasPic?'End workout':sh.toFeed?'Post to feed':'Save, only me';
+    let od=null; try{ od=ovData(ovWorkout(sh)); }catch(e){}
+    const mom=od&&od.pr?{k:'p-pr',i:'trophy',t:`New PR · ${od.pr.ex}`,s:`${od.pr.w} ${od.unit}${num(od.pr.gain)>0?` (+${od.pr.gain})`:''}. Share it with the PR overlay.`}:od&&MILES.includes(+od.streak)?{k:'p-mile',i:'flame',t:`${od.streak}-day streak`,s:'A milestone. Share it with the streak overlay.'}:null;
+    const capSug=`${workoutLabel(a.day)} · ${fmtBig(v)} ${Pf.unit} lifted${od&&od.pr?` · New PR on ${od.pr.ex}`:''}`;
     const tgl=(k,on,icn,t,dis)=>`<button class="ewtg ${on&&!dis?'on':''} ${dis?'dis':''}" data-a="${dis?'pump-finish':'fin-tog'}" data-v="${k}" aria-pressed="${!!on}"><span>${ic(icn,'sm')}${t}</span><span class="toggle ${on&&!dis?'on':''}"></span></button>`;
     return wrap(`<div class="rowx" style="gap:8px"><span class="h2" style="flex:1">${esc(workoutLabel(a.day))}</span><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button><button class="iconbtn findel" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>`,
       `<div class="ewstats"><div><b class="num">${fmtDur(elapsed(a))}</b><span>Time</span></div><div><b class="num">${marked.length}</b><span>Sets</span></div><div><b class="num">${fmtBig(v)}</b><span>${Pf.unit}</span></div><div><b class="num">~${workoutKcal(a,Date.now())}</b><span>kcal</span></div></div>
-        ${hasPic?`<div class="ewphoto ${ovMode(sh)}"><div class="ovstage photo ${ovMode(sh)}"><canvas id="ovc" width="1080" height="${ovMode(sh)==='story'?1920:1350}" aria-label="Photo preview"></canvas></div><div class="ewtools"><button data-a="fin-ov" aria-label="Change overlay">${ic('layers','sm')}</button><button data-a="pump-finish" aria-label="Retake photo">${ic('camera','sm')}</button></div><span class="ewovname">${esc(ovNameOf(ovIdOf(sh)))} · tap ${ic('layers','xs')} to change</span></div>`:`<button class="ewadd" data-a="pump-finish">${ic('camera')}<b>Add a photo</b><span>Needed to post or share to your voyage</span></button>`}
-        <div class="fincap"><input class="input" id="f-cap" maxlength="200" placeholder="Caption (optional)" value="${esc(sh.caption||'')}" aria-label="Caption"></div>
+        ${hasPic?`<div class="ewphoto ${ovMode(sh)}"><div class="ovstage photo ${ovMode(sh)}"><canvas id="ovc" width="1080" height="${ovMode(sh)==='story'?1920:1350}" aria-label="Photo preview"></canvas></div><div class="ewtools"><button data-a="fin-ov" aria-label="Change overlay">${ic('layers','sm')}</button><button data-a="pump-finish" aria-label="Retake photo">${ic('camera','sm')}</button></div><span class="ewovname">${esc(ovNameOf(ovIdOf(sh)))} · tap ${ic('layers','xs')} to change</span></div>`:`<button class="ewadd" data-a="pump-finish">${ic('camera')}<b>Add a photo</b><span>Needed to post to the feed</span></button>`}
+        ${mom&&!(hasPic&&ovIdOf(sh)===mom.k)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${mom.k}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
+        <div class="fincap"><input class="input" id="f-cap" maxlength="200" placeholder="Caption (optional)" value="${esc(sh.caption||'')}" aria-label="Caption">${!sh.caption&&v>0?`<button class="capsug" data-a="fin-capsug" data-v="${esc(capSug)}">${ic('edit','xs')}${esc(capSug)}</button>`:''}</div>
         <div class="ewtgs one">${tgl('feed',sh.toFeed,'grid',pt?'Post to feed · 3 posts today':'Post to feed',!hasPic||pt)}</div>
         <button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button>
         <div class="finnote">Always saved to your history${hasPic?` · <button class="link" data-a="fin-story">Save image</button>`:''}</div>
@@ -4128,6 +4138,8 @@ const A = {
   'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
   'fin-view'(v){ const sh=S.sheet; if(!sh) return; readTitle(); sh.view=v; renderSheet(); },
   'fin-det'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.det=!sh.det; renderSheet(); },
+  'fin-moment'(v){ const sh=S.sheet; if(!sh) return; readTitle(); const i=postOvs().findIndex(o=>o.id===v); if(i<0) return; sh.view='feed'; sh.pov=i; renderSheet(); },
+  'fin-capsug'(v){ const sh=S.sheet; if(!sh) return; const n=document.getElementById('f-cap'); if(n) n.value=v; sh.caption=v; readTitle(); renderSheet(); },
   'fin-tog'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(v==='feed'){ if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } sh.toFeed=!sh.toFeed; } else sh.toStory=!sh.toStory; sh.view=sh.toStory&&!sh.toFeed?'story':sh.toFeed&&!sh.toStory?'feed':(sh.view||'feed'); renderSheet(); },
   async 'fin-go'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); if(textBlocked(sh.caption||'')) return blockedNote();
     return sh.toFeed&&!Social.postedToday()?A['fin-post']():A['save-private'](); },
@@ -4286,7 +4298,7 @@ const A = {
   'split-view'(v){ S.sheet={kind:'splitview',id:v}; renderSheet(); },
   'split-copy-ask'(){ S.sheet.confirm=true; renderSheet(); },
   'split-copy-no'(){ S.sheet.confirm=false; renderSheet(); },
-  'split-copy'(v){ const sp=(Social.people[v]||{}).splitPub; if(!sp) return;
+  'split-copy'(v){ const sp=(Social.people[v]||{}).splitPub; if(!sp) return; Pf.splitFrom=v;
     Pf.customTypes={...(Pf.customTypes||{}),...(sp.types||{})}; syncTypes();
     for(const [k] of DAYS){ Pf.split[k]=sp.split[k]||'rest';
       Pf.plans[k]=((sp.plans||{})[k]||[]).map(p=>{ if(!EXM[p.exId]){ Pf.custom=[...(Pf.custom||[]),{id:p.exId,n:p.n,c:p.c||'push',m:'From '+(Social.people[v].username||'a friend'),p:50,own:true}]; rebuildEx(); }
@@ -4576,12 +4588,13 @@ function onChange(e){
 /* ---------- story overlay export ---------- */
 function loadImg(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
 const ROWBOAT={lb:150,kg:68};
-const POST_ALL=[{id:'none',n:'None'},{id:'p-carried',n:'I carried the boats'},{id:'q6',n:'I lifted'},{id:'q8',n:'Minutes at sea'},{id:'p-stack',n:'Stack'},{id:'p-streak',n:'Streak'},{id:'q15',n:'Ship manifest',own:true},{id:'p-worked',n:'In the gym for',own:true},{id:'p-lifted',n:'I lifted · big',own:true},{id:'q3',n:'Boats carried',own:true},{id:'q2',n:'Rope frame',own:true},{id:'qb',n:'Gym baddie',own:true},{id:'qr',n:'Gym rat',own:true},{id:'q5',n:'Treasure hauled',own:true},{id:'q9',n:'Captain\'s log',own:true},{id:'q11',n:'Anchored',own:true},{id:'q12',n:'Orange flame',own:true},{id:'q14',n:'Stack · right',own:true}];
+const MILES=[3,7,14,21,30,50,75,100,150,200,250,300,365,500,730,1000];
+const POST_ALL=[{id:'none',n:'None'},{id:'p-pr',n:'New PR',need:d=>!!d.pr},{id:'p-mile',n:'Streak milestone',need:d=>MILES.includes(+d.streak)},{id:'p-carried',n:'I carried the boats'},{id:'q6',n:'I lifted'},{id:'q8',n:'Minutes at sea'},{id:'p-stack',n:'Stack'},{id:'p-streak',n:'Streak'},{id:'q15',n:'Ship manifest',own:true},{id:'p-worked',n:'In the gym for',own:true},{id:'p-lifted',n:'I lifted · big',own:true},{id:'q3',n:'Boats carried',own:true},{id:'q2',n:'Rope frame',own:true},{id:'qb',n:'Gym baddie',own:true},{id:'qr',n:'Gym rat',own:true},{id:'q5',n:'Treasure hauled',own:true},{id:'q9',n:'Captain\'s log',own:true},{id:'q11',n:'Anchored',own:true},{id:'q12',n:'Orange flame',own:true},{id:'q14',n:'Stack · right',own:true}];
 const STORY_ALL=[{id:'none',n:'None'},{id:'st-carried',n:'I carried the boats'},{id:'st-min1',n:'Simple'},{id:'st-lifted',n:'I lifted'},{id:'st-min2',n:'Simple line'},{id:'st-pass',n:'Boarding pass'},{id:'st-score',n:'Scoreboard',own:true},{id:'s-receipt',n:'Receipt',own:true},{id:'st-pr2',n:'New PR',need:d=>!!d.pr,own:true},{id:'st-fire2',n:'Workout streak',own:true},{id:'st-laurel',n:'Top 5 crest',need:d=>!!d.rank&&d.rank.n<=5,own:true},{id:'g1',n:'Certified gym rat · stamp',own:true},{id:'r13',n:'Ocean gradient number',own:true},{id:'b1',n:'Gym baddie · script',own:true},{id:'b2',n:'Gym baddie era',own:true},{id:'r9',n:'Pirate flag · the crew',own:true},{id:'r6',n:'Gold coin',own:true},{id:'r7',n:'Treasure chest',own:true},{id:'r4',n:'Captain\'s log',own:true},{id:'r5',n:'Ship\'s wheel',own:true},{id:'r1',n:'Treasure map',own:true},{id:'r2',n:'Wanted poster',own:true},{id:'r3',n:'Message in a bottle',own:true},{id:'r11',n:'Sea chart coordinates',own:true},{id:'st-fire',n:'Streak · flame',own:true},{id:'st-rank',n:'Rank · trophy',need:d=>!!d.rank,own:true},{id:'st-rank2',n:'Rank · badge',need:d=>!!d.rank,own:true},{id:'st-pr',n:'PR · card',need:d=>!!d.pr,own:true},{id:'st-min3',n:'Simple · outline BOATS',own:true},{id:'r8',n:'Compass',own:true},{id:'r10',n:'Lighthouse',own:true},{id:'r12',n:'Color chips',own:true},{id:'r14',n:'Ticket · navy',own:true},{id:'r15',n:'Ahoy bubble',own:true},{id:'g2',n:'Gym rat · caution tape',own:true}];
 // owner-only extras: the owner (and the preview) sees every overlay; locked ones show a lock and are hidden from everyone else
 const ovOwner=()=>!!(PREVIEW||window.boatsAdmin);
 const ovLab=o=>o.own?'🔒 '+o.n:o.n;
-function postOvs(){ return POST_ALL.filter(o=>!o.own||ovOwner()).map(o=>({...o,n:ovLab(o)})); }
+function postOvs(){ let d; const dat=()=>{ if(d===undefined){ try{ const w=S.sheet?ovWorkout(S.sheet):null; d=w&&w.items&&w.items.length?ovData(w):null; }catch(e){ d=null; } } return d; }; return POST_ALL.filter(o=>(!o.own||ovOwner())&&(!o.need||(dat()&&o.need(dat())))).map(o=>({...o,n:ovLab(o)})); }
 function storyBase(){ return STORY_ALL.filter(o=>!o.own||ovOwner()).map(o=>({...o,n:ovLab(o)})); }
 const OVC={or:'#FF6A2B',gd:'#F7C33B',bl:'#2F9BF0',gr:'#2FD07A',pk:'#FF4D8D',pu:'#8B6CFF',rd:'#FF4545'};
 const GAL_POST=[{id:'p-carried',n:'I carried the boats · classic',g:'carried'},{id:'q2',n:'I carried the boats · rope frame',g:'carried'},{id:'q3',n:'Boats carried today · blue',g:'carried'},{id:'p-lifted',n:'I lifted · classic',g:'lifted'},{id:'q5',n:'Treasure hauled · gold',g:'lifted'},{id:'q6',n:'I lifted · corner',g:'lifted'},{id:'p-worked',n:'In the gym for · classic',g:'gym'},{id:'q8',n:'Minutes at sea · clock',g:'gym'},{id:'q9',n:"Captain's log",g:'gym'},{id:'p-streak',n:'Streak · classic',g:'streak'},{id:'q11',n:'Anchored for · anchor',g:'streak'},{id:'q12',n:'Streak · orange flame',g:'streak'},{id:'p-stack',n:'Stack · classic',g:'stack'},{id:'q14',n:'Stack · right side',g:'stack'},{id:'q15',n:'Ship manifest',g:'stack'},{id:'qb',n:'Gym baddie',g:'vibe'},{id:'qr',n:'Certified gym rat',g:'vibe'}];
@@ -4637,6 +4650,8 @@ function drawOv(x,W,H,id,d,tone){
   case 'p-carried': { icon('boat',160,36,28); ['I carried','the boats','today.'].forEach((t,k)=>T(t,22,160+k*50,50)); [['Lifted',`${d.wfull} ${d.unit}`],['Time',`${d.mins} min`],['Streak',`${d.streak} day${d.streak===1?'':'s'}`]].forEach(([l,v],k)=>{ const px=22+k*100; L(l,px,306); T(v,px,330,19); }); dd(22,356,'left'); mark(160,388,'center'); break; }
   case 'p-rowboats': { icon('boat',160,36,28); T('I lifted',160,118,20,{a:'center',w:800,ls:-.3}); T(fmtN(d.boats),160,214,d.boats>999?80:104,{a:'center'}); T(d.boats===1?'rowboat':'rowboats',160,254,40,{a:'center'}); T('today.',160,280,18,{a:'center',w:800,ls:-.3}); info(160,318); dd(160,338); mark(160,386,'center'); break; }
   case 'p-time': { mark(16,26); const w1=T(d.mins,160,226,110,{a:'center'}); T('min',160+w1/2+4,226,26,{}); T(`${d.kw} ${d.unit} lifted`,160,262,17,{a:'center',w:800,ls:-.3}); T(d.day,160,284,13,{a:'center',f:I,w:700,ls:0}); break; }
+  case 'p-pr': { const p=d.pr||{ex:'',w:'',r:'',gain:0}; icon('trophy',160,92,54); L('New PR',160,150,{a:'center',s:14,ls:4}); const ww=T(p.w,160,250,104,{a:'center'}); T(d.unit,160+ww/2+6,250,26,{}); T(p.ex,160,286,22,{a:'center'}); T(`${p.r} reps${num(p.gain)>0?` · +${p.gain} ${d.unit}`:''}`,160,312,14,{a:'center',f:I,w:800,ls:0}); dd(160,334); mark(160,386,'center'); break; }
+  case 'p-mile': { icon('flame',160,96,58); L('Streak milestone',160,150,{a:'center',s:13,ls:3}); T(d.streak,160,262,120,{a:'center'}); T('days strong',160,298,28,{a:'center'}); T(`${d.mins} min · ${d.wfull} ${d.unit}`,160,326,14,{a:'center',f:I,w:800,ls:0}); dd(160,346); mark(160,386,'center'); break; }
   case 'p-streak': { icon('flame',160,104,60); T(d.streak,160,222,96,{a:'center'}); T('day streak',160,256,28,{a:'center'}); T(`${d.mins} min · ${d.wfull} ${d.unit}`,160,290,14,{a:'center',f:I,w:800,ls:0}); dd(160,310); mark(160,386,'center'); break; }
   case 'p-ex': { icon('boat',160,34,28); const cols=[[d.ex,'Exercises'],[d.mins,'Minutes'],[d.kw,d.unit==='kg'?'Kilos':'Pounds']]; cols.forEach(([n,l],k)=>{ const cx=14+292/6*(2*k+1); T(n,cx,338,String(n).length>3?46:String(n).length>2?56:66,{a:'center'}); L(l,cx,360,{a:'center'}); if(k){ sh(true,8); x.fillStyle=fg; x.fillRect(14+292/3*k-1,292,2,72); } }); break; }
   case 'p-stack': { icon('boat',160,32,28); [['Lifted',`${d.wfull} ${d.unit}`],['Time',`${d.mins} min`],['Exercises',d.ex]].forEach(([l,v],k)=>{ L(l,20,226+k*48); T(v,20,258+k*48,32); }); dd(20,384,'left'); mark(304,384,'right'); break; }
