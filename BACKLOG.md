@@ -33,6 +33,15 @@ profile ring colors, bio flair and badges, app themes. No buying doubloons with 
 in-app purchase), no trading or cash-out, no random paid boxes. Feed posts and messages earn nothing, so nobody spams.
 Balances verified on the server before cosmetics matter. Can ship as a live update after launch.
 
+## Overlay shop (future, with doubloons)
+Free at launch: feed = I carried the boats, I lifted, In the gym for, Streak, Stack. Stories = Streak, Workout streak, Rank,
+Rank badge, Top 5 crest, New PR (card + clean), Scoreboard, Boarding pass, I carried the boats.
+Saved for the shop (already drawn in the code as GAL_POST / GAL_STORY): feed rope frame, boats carried, treasure hauled,
+lifted corner, minutes at sea, captain's log, anchored, orange flame streak, stack right, ship manifest, gym baddie, gym rat;
+stories I lifted, simple corner / line / outline, receipt, treasure map, wanted poster, bottle, captain's log, ship's wheel,
+gold coin, treasure chest, compass, pirate flag, lighthouse, sea chart, color chips, ocean gradient, ticket, ahoy, gym baddie
+script / era, gym rat stamp / caution tape. Overlay gallery: https://claude.ai/artifact/BjfDAgsHUpKLpAaUuH9d3v
+
 ## Reminders
 - **Redo the whole sound suite** (set done, rest timer, PRs, likes, etc.). Sound files update live after launch; only the
   "mix with the user's music" setting has to be in the first store build.
