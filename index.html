@@ -1194,6 +1194,28 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .fpdiscard{align-self:center;border:0;background:none;color:var(--bad);font:600 14px var(--body);padding:10px}
 .fpfoot{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 26%);display:flex;flex-direction:column;gap:6px;z-index:3}
 .fpfoot .fingo{margin:0}.fpkeep{border:0;background:none;color:var(--fg);opacity:.75;font:600 15px var(--body);padding:8px}
+
+/* v197 */
+#camui .camright{display:flex;gap:10px;align-items:center;justify-content:flex-end;min-width:48px}
+#camui .cambar{align-items:center}
+#camui.guided .camglass{display:block;position:absolute;left:0;right:0;margin:0 auto;width:var(--cw);pointer-events:none;background:rgba(10,10,10,.28);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.camglass{display:none}
+#camui.guided .camglass.top{top:env(safe-area-inset-top,0px);height:calc((var(--ch) - var(--cw)*1.25)/2);border-radius:24px 24px 0 0}
+#camui.guided .camglass.bot{top:calc(env(safe-area-inset-top,0px) + (var(--ch) + var(--cw)*1.25)/2);height:calc((var(--ch) - var(--cw)*1.25)/2);border-radius:0 0 24px 24px}
+#camui.guided .camgl{position:absolute;left:64px;right:64px;bottom:10px;text-align:center;font:700 12px var(--body);color:#fff;letter-spacing:.01em;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+#camui.guided .camguide{border-radius:4px!important;border-color:rgba(255,255,255,.85)!important}
+#camui.guided .camzoom{top:calc(env(safe-area-inset-top,0px) + (var(--ch) + var(--cw)*1.25)/2 + (var(--ch) - var(--cw)*1.25)/4 - 21px)!important}
+#camui.guided .camtop{z-index:3}#camui .camzoom{z-index:3}
+.scguide span{left:0!important;right:0;top:auto!important;bottom:calc(100% + 10px);text-align:center;background:none!important;padding:0!important;font:700 12px var(--body)!important;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.scguide{border-radius:4px!important;border-left:0!important;border-right:0!important}
+.scname .onlyme,.fpov em{font-style:normal;margin-left:6px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.2);font:800 10.5px var(--body);letter-spacing:.02em;vertical-align:1px}
+.fpov{position:absolute;z-index:2;left:14px;bottom:14px;max-width:calc(100% - 90px)}.fpov span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpphoto{touch-action:pan-y}.fpphoto canvas{will-change:transform}
+.fpswipe{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 0}
+.fpstory{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-align:left;font:inherit;width:calc(100% - 32px)}.fpstory>span{flex:1;display:flex;flex-direction:column;gap:1px}.fpstory b{font-size:15px}.fpstory small{font-size:12.5px;color:var(--muted)}
+.fphead .sbadge{height:34px;padding:0 13px;font-size:14.5px;font-weight:800;align-self:center;flex:none;white-space:nowrap}.fphead .grow{min-width:0}
+.fprow>svg{flex:none;color:var(--muted)}
+.npicks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.npicks .npick{margin:0}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1304,7 +1326,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v196';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v197';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1996,8 +2018,8 @@ function camFallback(target){ S.photoFor=target; document.getElementById('cam-in
 async function openCam(target){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return camFallback(target);
   CAM.target=target; let el=document.getElementById('camui');
-  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camguide" aria-hidden="true"><span>Feed post · full photo saves as a story</span></div><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button><span class="sp"></span><div class="camcol"><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button><button class="cambtn" data-cam="torch" aria-label="Flash" hidden>${ic('bolt')}</button></div></div><div class="camzoom"><button data-cam="z" data-z="0.5" hidden>.5</button><button class="on" data-cam="z" data-z="1">1×</button><button data-cam="z" data-z="2">2</button></div><div class="cambar"><button class="camlib" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><span class="camsp"></span></div>`; document.body.appendChild(el); }
-  el.classList.toggle('guided',!VOY); el.classList.add('on'); document.body.classList.add('camopen'); try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content','#000000')); }catch(_){}
+  if(!el){ el=document.createElement('div'); el.id='camui'; el.innerHTML=`<video playsinline autoplay muted></video><canvas id="camcv"></canvas><div class="camglass top" aria-hidden="true"><span class="camgl"></span></div><div class="camglass bot" aria-hidden="true"></div><div class="camguide" aria-hidden="true"></div><div class="camtop"><button class="cambtn" data-cam="close" aria-label="Close camera">${ic('x')}</button><span class="sp"></span></div><div class="camzoom"><button data-cam="z" data-z="0.5" hidden>.5</button><button class="on" data-cam="z" data-z="1">1×</button><button data-cam="z" data-z="2">2</button></div><div class="cambar"><button class="camlib" data-cam="lib" aria-label="Choose from photos">${ic('image')}</button><button class="camshut" data-cam="snap" aria-label="Take photo"><i></i></button><span class="camright"><button class="cambtn" data-cam="torch" aria-label="Flash" hidden>${ic('bolt')}</button><button class="cambtn" data-cam="flip" aria-label="Flip camera">${ic('swap')}</button></span></div>`; document.body.appendChild(el); }
+  el.classList.toggle('guided',!VOY||target==='newpost'); { const gl=el.querySelector('.camgl'); if(gl) gl.textContent=target==='newpost'?'Feed post':'Feed post · full photo saves as a story'; } el.classList.add('on'); document.body.classList.add('camopen'); try{ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content','#000000')); }catch(_){}
   try{ await camStart(); }catch(e){ closeCam(); camFallback(target); } }
 async function camStart(){ camStop(); CAM.dz=1; CAM.z=1; CAM.torch=false; const v=document.querySelector('#camui video');
   CAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:CAM.face,width:{ideal:1920},height:{ideal:1080}}});
@@ -2014,7 +2036,7 @@ function camSnap(){ const v=document.querySelector('#camui video'); if(!v||!v.vi
   const cv=document.getElementById('camcv'), a=(cv&&cv.clientWidth&&cv.clientHeight)?cv.clientWidth/cv.clientHeight:innerWidth/innerHeight, c=document.createElement('canvas'); c.height=1920; c.width=Math.round(1920*a);
   const g=c.getContext('2d'); if(CAM.face==='user'){ g.translate(c.width,0); g.scale(-1,1); } camCover(g,v,c.width,c.height);
   const target=CAM.target; closeCam(); try{ popCue(); }catch(_){}
-  c.toBlob(b=>{ if(!b) return; try{ const f=new File([b],'boats-photo.jpg',{type:'image/jpeg'}), dt=new DataTransfer(); dt.items.add(f); const inp=document.getElementById('cam-in'); S.photoFor=target; inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){ toast('Could not use that photo. Try again.'); } },'image/jpeg',.92); }
+  c.toBlob(b=>{ if(!b) return; try{ const f=new File([b],'boats-photo.jpg',{type:'image/jpeg'}), dt=new DataTransfer(); dt.items.add(f); const inp=document.getElementById(target==='newpost'?'photo-in':'cam-in'); S.photoFor=target; if(target==='newpost'&&S.np) S.np.replaceAt=null; inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){ toast('Could not use that photo. Try again.'); } },'image/jpeg',.92); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cam]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const k=b.dataset.cam;
   if(k==='z'){ camZoom(+b.dataset.z); return; } if(k==='torch'){ const t=CAM.stream&&CAM.stream.getVideoTracks()[0]; CAM.torch=!CAM.torch; b.classList.toggle('on',CAM.torch); try{ t&&t.applyConstraints({advanced:[{torch:CAM.torch}]}); }catch(_){} return; }
   if(k==='close') closeCam(); else if(k==='snap') camSnap(); else if(k==='flip'){ CAM.face=CAM.face==='user'?'environment':'user'; camStart().catch(()=>{}); } else if(k==='lib'){ const inp=document.getElementById('photo-in'); S.photoFor=CAM.target; CAM.picking=true; inp.multiple=false; inp.value=''; inp.click(); } },true);
@@ -2599,8 +2621,14 @@ function scDrawNear(){ scDraw(SC.k); scDraw(SC.k+1); scDraw(SC.k-1); }
 function scPlace(anim,dx=0){ const t=document.getElementById('sctrack'); if(!t) return; t.style.transition=anim?'transform .36s cubic-bezier(.22,.8,.24,1)':'none'; t.style.transform=`translate3d(calc(${-SC.k*100}% + ${dx}px),0,0)`; }
 function scBlur(px,anim){ const b=document.getElementById('scbg'); if(!b) return; b.style.transition=anim?'filter .36s ease,transform .36s ease':'none'; b.style.filter=px?`blur(${px}px) brightness(${1-px/70})`:''; b.style.transform=px?`scale(${1+px/200})`:''; }
 function scGo(k){ k=Math.max(0,Math.min(SC.ovs.length-1,k)); const ch=k!==SC.k; SC.k=k; const sh=S.sheet; if(sh&&sh.kind==='story'){ sh.sov=k; Pf.lastSov=k; } scPlace(true); scBlur(0,true); scDrawNear();
-  const nm=document.getElementById('scname'); if(nm&&ch){ nm.textContent=SC.ovs[k].n; nm.classList.remove('pop'); void nm.offsetWidth; nm.classList.add('pop'); } document.querySelectorAll('#scdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); const cc=document.getElementById('sccount'); if(cc) cc.textContent=(k+1)+' / '+SC.ovs.length; }
+  const nm=document.getElementById('scname'); if(nm&&ch){ nm.innerHTML=esc(SC.ovs[k].n.replace(/^🔒 /,''))+(ovOnlyMe(SC.ovs[k].id)?'<em class="onlyme">Only you</em>':''); nm.classList.remove('pop'); void nm.offsetWidth; nm.classList.add('pop'); } document.querySelectorAll('#scdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); const cc=document.getElementById('sccount'); if(cc) cc.textContent=(k+1)+' / '+SC.ovs.length; }
 let SCG=null;
+let FPG=null;
+function fpStep(dir){ const sh=S.sheet; if(!sh||sh.kind!=='finish') return; const n=SCROP(sh)?storyOvsFor(ovWorkout(sh)).length:postOvs().length; if(n<2) return; const k=SCROP(sh)?'sov':'pov'; sh[k]=((sh[k]||0)+dir+n)%n; if(SCROP(sh)) Pf.lastSov=sh.sov; readTitle(); renderSheet(); const c=document.getElementById('ovc'); if(c){ c.style.transition='none'; c.style.transform=`translateX(${dir*100}%)`; c.style.filter='blur(6px)'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.transition='transform .34s cubic-bezier(.22,.8,.24,1),filter .34s ease'; c.style.transform=''; c.style.filter=''; })); } }
+document.addEventListener('pointerdown',e=>{ const ph=e.target.closest&&e.target.closest('.fpphoto'); if(!ph||e.target.closest('button')||!document.getElementById('ovc')) return; FPG={x:e.clientX,y:e.clientY,on:false}; },{passive:true});
+document.addEventListener('pointermove',e=>{ if(!FPG) return; const dx=e.clientX-FPG.x, dy=e.clientY-FPG.y; if(!FPG.on){ if(Math.abs(dx)<10) return; if(Math.abs(dy)>Math.abs(dx)){ FPG=null; return; } FPG.on=true; } const c=document.getElementById('ovc'); if(c){ c.style.transition='none'; c.style.transform=`translateX(${dx}px)`; c.style.filter=`blur(${Math.min(6,Math.abs(dx)/30)}px)`; } },{passive:true});
+document.addEventListener('pointerup',e=>{ if(!FPG) return; const g=FPG; FPG=null; const dx=e.clientX-g.x, c=document.getElementById('ovc'); if(!g.on) return; S.noClick=1; setTimeout(()=>{ S.noClick=0; },60); if(Math.abs(dx)>50){ if(c){ c.style.transition='transform .2s ease'; c.style.transform=`translateX(${dx<0?-110:110}%)`; } setTimeout(()=>fpStep(dx<0?1:-1),180); } else if(c){ c.style.transition='transform .25s ease,filter .25s ease'; c.style.transform=''; c.style.filter=''; } });
+document.addEventListener('pointercancel',()=>{ FPG=null; const c=document.getElementById('ovc'); if(c){ c.style.transform=''; c.style.filter=''; } });
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest||!e.target.closest('.storycomp')||e.target.closest('button')||SC.ovs.length<2) return; SCG={x:e.clientX,y:e.clientY,t:performance.now(),dx:0,lock:null}; },{passive:true});
 document.addEventListener('pointermove',e=>{ if(!SCG) return; const dx=e.clientX-SCG.x, dy=e.clientY-SCG.y; if(SCG.lock==null&&Math.hypot(dx,dy)>6) SCG.lock=Math.abs(dx)>=Math.abs(dy)?'x':'y'; if(SCG.lock!=='x') return;
   const n=SC.ovs.length, edge=(SC.k===0&&dx>0)||(SC.k===n-1&&dx<0), d=edge?dx*.25:dx; SCG.dx=d; scPlace(false,d); scBlur(Math.min(12,Math.abs(d)/22)); scDraw(SC.k+(d<0?1:-1)); },{passive:true});
@@ -2846,7 +2874,7 @@ function vChat(){ const u=S.chatWith, msgs=chatWith(u), req=dmThreads().find(t=>
 function npKeep(){ const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; }
 function npCur(){ const np=S.np; return np&&np.list&&np.list[np.i||0]; }
 function vNewPost(){ const np=S.np||{}, list=np.list||[], cur=npCur(), cr=cur&&cur.crop;
-  const photo=!list.length?`<button class="btn npick" data-a="np-pick">${ic('grid','sm')}Add up to 5 pictures<span class="muted small" style="font-weight:500">Camera or photo library</span></button>`
+  const photo=!list.length?`<div class="npicks"><button class="btn npick" data-a="np-cam">${ic('camera','sm')}Camera<span class="muted small" style="font-weight:500">Take a photo</span></button><button class="btn npick" data-a="np-pick">${ic('grid','sm')}Photo library<span class="muted small" style="font-weight:500">Up to 5 pictures</span></button></div>`
     :np.editing?`<div class="stack" style="gap:12px"><canvas class="cropcv" id="cropcv" width="800" height="1000" aria-label="Drag to move the photo"></canvas>
         <div class="rowx" style="gap:10px">${ic('search','sm')}<input type="range" id="np-zoom" min="1" max="3" step="0.01" value="${cr.z}" aria-label="Zoom" style="flex:1"></div>
         <span class="muted small" style="text-align:center">Drag to move · slide to zoom</span>
@@ -3403,18 +3431,18 @@ function vSheet(){
         ${sh.ctx.index!=null?`<button class="btn ghost danger" data-a="cfg-remove">${ic('trash','sm')}Remove from ${DAYN[sh.ctx.day]}</button>`:''}`);
   }
   if(sh.kind==='story'){ const ovs=storyOvsFor(ovWorkout(sh)), k=Math.max(0,Math.min(sh.sov||0,ovs.length-1)), wk=ovWorkout(sh);
-    return `<div class="scrim fullscrim storyscrim"><div class="storycomp" data-stop><canvas class="scbg" id="scbg" width="720" height="1280" aria-label="Pump picture"></canvas>${VOY?'':'<div class="scguide" aria-hidden="true"><span>Feed post</span></div>'}
+    return `<div class="scrim fullscrim storyscrim"><div class="storycomp" data-stop><canvas class="scbg" id="scbg" width="720" height="1280" aria-label="Pump picture"></canvas>${VOY?'':'<div class="scguide" aria-hidden="true"><span>Feed post · full photo saves as a story</span></div>'}
       <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="720" height="1280" aria-hidden="true"></canvas></div>`).join('')}</div>
       <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
       ${sh.link?'':`<div class="sctools"><button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>`}
-      ${ovs.length>1?`<div class="scname" id="scname">${esc(ovs[k].n)}</div><div class="scdots" id="scdots">${ovs.length>15?`<span id="sccount" style="font:800 11px var(--body);margin:0">${k+1} / ${ovs.length}</span>`:ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
+      ${ovs.length>1?`<div class="scname" id="scname">${esc(ovs[k].n.replace(/^🔒 /,''))}${ovOnlyMe(ovs[k].id)?'<em class="onlyme">Only you</em>':''}</div><div class="scdots" id="scdots">${ovs.length>15?`<span id="sccount" style="font:800 11px var(--body);margin:0">${k+1} / ${ovs.length}</span>`:ovs.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}
       <button class="sconebtn" data-a="story-post">${VOY?ic('plus','sm')+'Add to voyage':ic('check','sm')+'Save pump pic'}</button><div class="scsub">${sh.link?'Viewers can tap through to the post':!VOY?'Inside the frame posts to your feed · download saves the full story':ovs.length>1?'Swipe to change the overlay':''}</div></div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
     const v=a.items.reduce((t,it)=>it.cardio?t:t+it.sets.filter(s=>s.st).reduce((x,s)=>x+num(s.w)*num(s.r),0),0);
     const sc=streakCheck(a,elapsed(a)), pt=Social.postedToday(), hasPic=!!sh.pump;
     if(sh.toFeed===undefined) sh.toFeed=!pt; if(pt) sh.toFeed=false; sh.toStory=false;
-    const lbl=!hasPic?'End workout':sh.toFeed?'Post to feed':'Save, only me';
+    const lbl=!hasPic?'End workout':sh.toFeed?'Post':'Save privately';
     let od=null; try{ od=ovData(ovWorkout(sh)); }catch(e){}
     const mom=od&&od.pr?{k:'p-pr',i:'trophy',t:`New PR · ${od.pr.ex}`,s:`${od.pr.w} ${od.unit}${num(od.pr.gain)>0?` (+${od.pr.gain})`:''}. Share it with the PR overlay.`}:od&&MILES.includes(+od.streak)?{k:'p-mile',i:'flame',t:`${od.streak}-day streak`,s:'A milestone. Share it with the streak overlay.'}:null;
     const capSug=`${workoutLabel(a.day)} · ${fmtBig(v)} ${Pf.unit} lifted${od&&od.pr?` · New PR on ${od.pr.ex}`:''}`;
@@ -3424,20 +3452,18 @@ function vSheet(){
     const hasEx=a.items.some(it=>!it.cardio&&it.sets.some(s=>s.st));
     return `<div class="scrim fullscrim finscrim"><div class="finpage" id="sbody" data-stop>
       <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>Add a photo</b><span>Pick your pump pic from your photos</span></button>`}
-        <div class="fptop"><button class="fpglass fpx" data-a="close-sheet" aria-label="Keep going">${ic('x')}</button><span class="spacer"></span>${hasPic?`<button class="fpglass fpov" data-a="fin-ov">${esc(ovName||'No overlay')} ${ic('down','xs')}</button>`:''}</div>
-        ${hasPic?`<div class="fptools"><button class="fpglass" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button><button class="fpglass" data-a="fin-story" aria-label="Save as a story">${ic('dl','sm')}</button></div>`:''}</div>
-      ${hasPic?`<div class="fpnote">${ic('dl','xs')}Download saves the full photo as a story for Instagram or Snapchat</div>`:''}
+        <div class="fptop"><button class="fpglass fpx" data-a="close-sheet" aria-label="Keep going">${ic('x')}</button><span class="spacer"></span><button class="fpglass fpx" data-a="discard-ask" aria-label="Discard workout">${ic('trash','sm')}</button></div>
+        ${hasPic?`<button class="fpglass fpov" data-a="fin-ov" aria-label="Next overlay">${ic('layers','sm')}<span>${esc(ovName||'No overlay')}</span>${ovOnlyMe(ovIdOf(sh))?'<em>Only you</em>':''}</button><div class="fptools"><button class="fpglass" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:''}</div>
+      ${hasPic?`<div class="fpswipe">Swipe the photo to change the overlay</div><button class="fpstory" data-a="fin-story">${ic('dl','sm')}<span><b>Share as a story</b><small>Saves the full photo for Instagram or Snapchat</small></span>${ic('right','xs')}</button>`:''}
       <div class="fpbody">
       <div class="fphead"><div class="grow"><div class="fpt">${esc(workoutLabel(a.day))}</div><div class="fps num">${fmtDur(elapsed(a))} · ${marked.length} sets · ${fmtBig(v)} ${Pf.unit} · ~${workoutKcal(a,Date.now())} kcal</div></div><button class="sbadge ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button></div>
       ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge" data-a="fin-ov">${ic('layers','sm')}<span><b>Add your stats to the photo</b><span>Posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
       ${momOk&&!(hasPic&&ovIdOf(sh)===momK)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${momK}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
-      <div class="fpgrp"><div class="fprow"><input class="fpcap" id="f-cap" maxlength="200" placeholder="${esc(v>0?'e.g. '+capSug:'Write a caption…')}" value="${esc(sh.caption||'')}" aria-label="Caption"></div>
-        <button class="fprow" data-a="${!hasPic||pt?'pump-finish':'fin-tog'}" data-v="feed" aria-pressed="${!!(sh.toFeed&&hasPic)}"><span class="grow">${pt?'Post to feed · 3 posts today':'Post to feed'}${!hasPic?'<small>Add a photo to post</small>':''}</span><span class="toggle ${sh.toFeed&&hasPic&&!pt?'on':''}"></span></button></div>
-      ${!sh.caption&&v>0?`<button class="capsug" data-a="fin-capsug" data-v="${esc(capSug)}">${ic('edit','xs')}${esc(capSug)}</button>`:''}
+      <div class="fpgrp"><div class="fprow"><input class="fpcap" id="f-cap" maxlength="200" placeholder="Caption your workout" value="${esc(sh.caption||'')}" aria-label="Caption"></div></div>
+      <div class="fpgrp"><button class="fprow" data-a="${!hasPic||pt?'pump-finish':'fin-tog'}" data-v="feed" aria-pressed="${!!(sh.toFeed&&hasPic)}">${ic('grid','sm')}<span class="grow">${pt?'Post to feed · 3 posts today':'Post to feed'}${!hasPic?'<small>Add a photo to post</small>':!sh.toFeed?'<small>Off: saves privately to your history</small>':''}</span><span class="toggle ${sh.toFeed&&hasPic&&!pt?'on':''}"></span></button></div>
       <button class="ewdet" data-a="fin-det">${ic(sh.det?'down':'right','xs')}Exercises${hasEx?' · Edit weights':''}</button>
       ${sh.det?`<div class="card stack" style="gap:6px">${hasEx?`<div class="rowx"><span class="spacer"></span><button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button></div>`:''}
         ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st); return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div>`:''}
-      <button class="fpdiscard" data-a="discard-ask">Discard workout</button>
       </div>
       <div class="fpfoot"><button class="btn primary big fingo" data-a="${hasPic?'fin-go':'save-workout'}">${lbl}</button><button class="fpkeep" data-a="close-sheet">Keep going</button></div>
     </div></div>`;
@@ -4214,7 +4240,7 @@ const A = {
   async 'story-dl'(){ dlTrack(); const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
   async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; if(!VOY){ if(Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.sov=sh.sov||0; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); toast(Pf.active?'Pump picture saved. It goes with this workout when you end it.':'Saved'); return; } S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
-  'fin-ov'(){ const sh=S.sheet; if(!sh) return; readTitle(); if(ovMode(sh)==='story'||SCROP(sh)){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
+  'fin-ov'(){ const sh=S.sheet; if(!sh) return; if(sh.kind==='finish'&&document.getElementById('ovc')) return fpStep(1); readTitle(); if(ovMode(sh)==='story'||SCROP(sh)){ const n=storyOvsFor(ovWorkout(sh)).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
   'fin-view'(v){ const sh=S.sheet; if(!sh) return; readTitle(); sh.view=v; renderSheet(); },
   'fin-det'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.det=!sh.det; renderSheet(); },
   'fin-moment'(v){ const sh=S.sheet; if(!sh) return; readTitle(); if(SCROP(sh)){ const i=storyOvsFor(ovWorkout(sh)).findIndex(o=>o.id===v); if(i<0) return; sh.sov=i; renderSheet(); return; } const i=postOvs().findIndex(o=>o.id===v); if(i<0) return; sh.view='feed'; sh.pov=i; renderSheet(); },
@@ -4505,6 +4531,7 @@ const A = {
   'np-crop'(){ npKeep(); const c=npCur(); S.np.prevCrop={...c.crop}; S.np.editing=true; render(); setTimeout(npDraw,0); },
   'np-crop-cancel'(){ const c=npCur(); c.crop=S.np.prevCrop||c.crop; S.np.editing=false; render(); },
   'np-crop-done'(){ const c=npCur(); c.photo=npRender(c.im,c.crop,1440); S.np.editing=false; render(); },
+  'np-cam'(){ if(S.np&&(S.np.list||[]).length>=5){ toast('Max 5 photos per post.'); return; } const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; openCam('newpost'); },
   'np-pick'(){ if(S.np&&(S.np.list||[]).length>=5){ toast('Max 5 photos per post.'); return; } const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; S.np.replaceAt=null; S.photoFor='newpost'; const inp=document.getElementById('photo-in'); inp.multiple=true; inp.click(); },
   'np-story'(){ const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; S.np.toStory=!S.np.toStory; render(); },
   async 'np-share'(){ const np=S.np; if(!np||!(np.list||[]).length) return; if(textBlocked(document.getElementById('np-cap')?.value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } const cap=(document.getElementById('np-cap')?.value||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,300), id='u'+uid();
@@ -4682,6 +4709,7 @@ const ovShow=o=>{ const st=ovSt(o); return st==='pub'||(st==='own'&&ovOwner()); 
 function ovWatch(){ if(ovWatch.on||!window.boatsOverlays) return; ovWatch.on=1; window.boatsOverlays.watch(m=>{ OVCFG=m||{}; try{ localStorage.setItem('boats_ovcfg',JSON.stringify(OVCFG)); }catch(e){} try{ if(S.sheet&&S.sheet.kind==='ovman') renderSheet(); }catch(e){} }); }
 async function ovSetSt(id,st){ OVCFG={...OVCFG,[id]:st}; try{ localStorage.setItem('boats_ovcfg',JSON.stringify(OVCFG)); }catch(e){} if(window.boatsOverlays&&!PREVIEW){ try{ await window.boatsOverlays.save(OVCFG); }catch(e){ toast('Couldn’t save. Check your connection.'); } } renderSheet(); }
 const ovLab=o=>ovSt(o)==='own'?'🔒 '+o.n:o.n;
+const ovOnlyMe=id=>{ const o=[...POST_ALL,...STORY_ALL].find(x=>x.id===id); return !!o&&ovSt(o)==='own'; };
 function postOvs(){ let d; const dat=()=>{ if(d===undefined){ try{ const w=S.sheet?ovWorkout(S.sheet):null; d=w&&w.items&&w.items.length?ovData(w):null; }catch(e){ d=null; } } return d; }; return POST_ALL.filter(o=>ovShow(o)&&(!o.need||(dat()&&o.need(dat())))).map(o=>({...o,n:ovLab(o)})); }
 function storyBase(){ return STORY_ALL.filter(ovShow).map(o=>({...o,n:ovLab(o)})); }
 const OVC={or:'#FF6A2B',gd:'#F7C33B',bl:'#2F9BF0',gr:'#2FD07A',pk:'#FF4D8D',pu:'#8B6CFF',rd:'#FF4545'};
