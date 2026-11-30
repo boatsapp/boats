@@ -1285,6 +1285,24 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .fg .fpov,.fg .fpsw,.fg .fpadd{font-family:var(--display)}.fg .fpov{font-weight:800}
 .fg .fpdots{background:rgba(255,255,255,.08)!important}
 :root[data-theme="light"] .fgt,:root[data-theme="light"] .fgcap,:root[data-theme="light"] .fglock,:root[data-theme="light"] .fgcount{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}:root[data-theme="light"] .fgshare{border-color:rgba(0,0,0,.18)}:root[data-theme="light"] .fgpost{background:#141412;color:#fff}
+
+/* v201: normal app style for the end workout page */
+.fg{font-family:var(--body)}
+.finpage.fg{padding-top:env(safe-area-inset-top,0px)}
+.fghead{padding-top:14px}
+.fgtitle{font:800 28px var(--display);letter-spacing:-.02em}
+.fgcount{font:700 14px var(--body);background:var(--surface);border-color:var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.fgt,.fgglass{background:var(--surface);border:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.fgt b{font:800 19px var(--body);letter-spacing:-.01em}.fgt span{font:500 12px var(--body)}
+.fgcap{font:500 15.5px/1.35 var(--body);background:var(--surface);border-color:var(--line);box-shadow:none}
+.fgpost{background:var(--fg);color:var(--bg);font:700 17px var(--body);letter-spacing:0;box-shadow:none}
+.fglock{background:var(--surface);border-color:var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.fgshare{font:600 15px var(--body);border-color:var(--line)}
+.fgchip{font:700 13px var(--body);background:var(--surface);border-color:var(--line);box-shadow:none}.fgchip em{background:var(--surface-2)}
+.fgex{font:600 14px var(--body)!important}
+.fg .fpov,.fg .fpsw,.fg .fpadd{font-family:var(--body)}
+.fg .fpdots{background:var(--surface)!important;border-color:var(--line)!important}.fg .fpdots i{background:color-mix(in srgb,var(--fg) 35%,transparent)}.fg .fpdots i.on{background:var(--fg)}.fg .fpdots span{color:var(--fg)}
+.fgfoot{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1397,7 +1415,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v200';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v201';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3526,20 +3544,20 @@ function vSheet(){
     const L=ovListOf(sh), ok=Math.max(0,L.findIndex(o=>o.id===ovIdOf(sh)));
     const tile=(v,k)=>`<div class="fgt"><b class="num">${v}</b><span>${k}</span></div>`;
     return `<div class="scrim fullscrim finscrim"><div class="finpage fg" id="sbody" data-stop>
-      <div class="fgbar"><button class="fglink" data-a="close-sheet">${ic('back','sm')}keep going</button><span class="spacer"></span><button class="fglink del" data-a="discard-ask">${ic('trash','xs')}delete workout</button></div>
-      <div class="fghead"><div class="fgtitle">${esc(workoutLabel(a.day)).toLowerCase()}</div><button class="fgcount ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'counts':'doesn’t count'}</button></div>
-      <div class="fgtiles">${tile(fmtBig(v),Pf.unit)}${tile('~'+workoutKcal(a,Date.now()),'kcal')}${tile(marked.length,'sets')}${tile(fmtDur(elapsed(a)),'time')}</div>
-      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>add a photo</b><span>pick your pump pic from your photos</span></button>`}</div>
-      ${hasPic?`<div class="fgovrow"><button class="fgchip" data-a="fin-ov" aria-label="Next overlay">${ic('layers','sm')}<span>${esc((ovName||'no overlay').toLowerCase())}</span>${ovOnlyMe(ovIdOf(sh))?'<em>only you</em>':''}</button><div class="fpdots">${L.length>12?`<span>${ok+1} / ${L.length}</span>`:L.map((_,i)=>`<i class="${i===ok?'on':''}"></i>`).join('')}</div><button class="fgchip sq" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:''}
+      <div class="fghead"><div class="fgtitle">${esc(workoutLabel(a.day))}</div><button class="fgcount ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}${sc.ok?'Counts':'Doesn’t count'}</button></div>
+      <div class="fgtiles">${tile(fmtBig(v),Pf.unit)}${tile('~'+workoutKcal(a,Date.now()),'kcal')}${tile(marked.length,'Sets')}${tile(fmtDur(elapsed(a)),'Time')}</div>
+      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>Add a photo</b><span>Pick your pump pic from your photos</span></button>`}</div>
+      ${hasPic?`<div class="fgovrow"><button class="fgchip" data-a="fin-ov" aria-label="Next overlay">${ic('layers','sm')}<span>${esc(ovName||'No overlay')}</span>${ovOnlyMe(ovIdOf(sh))?'<em>Only you</em>':''}</button><div class="fpdots">${L.length>12?`<span>${ok+1} / ${L.length}</span>`:L.map((_,i)=>`<i class="${i===ok?'on':''}"></i>`).join('')}</div><button class="fgchip sq" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:''}
       <div class="fpbody">
-      ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge fgglass" data-a="fin-ov">${ic('layers','sm')}<span><b>add your stats to the photo</b><span>posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
+      ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge fgglass" data-a="fin-ov">${ic('layers','sm')}<span><b>Add your stats to the photo</b><span>Posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
       ${momOk&&!(hasPic&&ovIdOf(sh)===momK)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${momK}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
-      <textarea class="fgcap" id="f-cap" rows="2" maxlength="200" placeholder="caption your workout" aria-label="Caption">${esc(sh.caption||'')}</textarea>
-      <div class="fgacts">${hasPic&&!pt?`<button class="fgpost" data-a="fin-post-now">${ic('send','sm')}post</button><button class="fglock" data-a="fin-private" aria-label="Save privately">${ic('lock','sm')}</button>`:`<button class="fgpost" data-a="fin-private">${ic('check','sm')}${hasPic?'save · 3 posts today':'save workout'}</button>`}</div>
-      ${hasPic?`<button class="fgshare" data-a="fin-story">${ic('share','sm')}share story to instagram or snapchat</button>`:''}
-      <button class="ewdet fgex" data-a="fin-det">${ic(sh.det?'down':'right','xs')}exercises${hasEx?' · edit weights':''}</button>
+      <textarea class="fgcap" id="f-cap" rows="2" maxlength="200" placeholder="Caption your workout" aria-label="Caption">${esc(sh.caption||'')}</textarea>
+      <div class="fgacts">${hasPic&&!pt?`<button class="fgpost" data-a="fin-post-now">${ic('send','sm')}Post</button><button class="fglock" data-a="fin-private" aria-label="Save privately">${ic('lock','sm')}</button>`:`<button class="fgpost" data-a="fin-private">${ic('check','sm')}${hasPic?'Save · 3 posts today':'Save workout'}</button>`}</div>
+      ${hasPic?`<button class="fgshare" data-a="fin-story">${ic('share','sm')}Share story to Instagram or Snapchat</button>`:''}
+      <button class="ewdet fgex" data-a="fin-det">${ic(sh.det?'down':'right','xs')}Exercises${hasEx?' · Edit weights':''}</button>
       ${sh.det?`<div class="card stack fgglass" style="gap:6px">${hasEx?`<div class="rowx"><span class="spacer"></span><button class="link small finedit" data-a="fin-editw">${sh.editW?'Done':'Edit weights'}</button></div>`:''}
         ${sh.editW?finWeights(a):a.items.filter(it=>it.sets.some(s=>s.st)).map(it=>{ const d=it.sets.filter(s=>s.st); return `<div class="exline" style="padding:6px 0"><span>${esc(exOf(it.exId).n)}${it.hurt?` <span style="color:var(--bad)">${ic('bandage','xs')}</span>`:''}</span><span class="r num">${it.cardio?`${esc(d[0].w)} min · ~${it.kcal||0} kcal`:setDots(d)}</span></div>`; }).join('')||'<span class="muted small">Nothing logged yet.</span>'}</div>`:''}
+      <div class="fgfoot"><button class="fpkeep" data-a="close-sheet">Keep going</button><button class="fpdiscard" data-a="discard-ask">Delete workout</button></div>
       </div>
     </div></div>`;
   }
