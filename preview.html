@@ -1311,6 +1311,18 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 
 .achbar .achcam{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);margin-left:auto}
 .gymcard [data-a="gym-ask"][disabled]{opacity:.5}
+
+/* v209 new post: photo first, glass controls, pinch to zoom */
+.npstage{position:relative;margin:0 -16px;aspect-ratio:4/5;background:#111;overflow:hidden;touch-action:none}
+.npstage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.npg{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.38);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);z-index:2}
+.npg.tl{top:12px;right:12px}.npg.bl{left:12px;bottom:12px}.npg.br{right:12px;bottom:12px}
+.npcount{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:700 12px var(--body);color:#fff;background:rgba(0,0,0,.38);padding:4px 10px;border-radius:999px;z-index:2}
+.npslots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.npslots button{aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1.5px solid transparent;background:var(--surface);padding:0;display:grid;place-items:center;color:var(--muted)}
+.npslots button img{width:100%;height:100%;object-fit:cover;display:block}.npslots button.on{border-color:var(--fg)}.npslots button.empty{border:1.5px dashed var(--line)}
+.np2 .np2cap{margin-top:12px}
+.fbk.innp{display:none!important}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1422,7 +1434,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v208';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v209';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2986,27 +2998,32 @@ function npKeep(){ const c=document.getElementById('np-cap'); if(c&&S.np) S.np.c
 function npCur(){ const np=S.np; return np&&np.list&&np.list[np.i||0]; }
 function vNewPost(){ const np=S.np||{}, list=np.list||[], cur=npCur(), cr=cur&&cur.crop;
   const photo=!list.length?`<div class="npicks"><button class="btn npick" data-a="np-cam">${ic('camera','sm')}Camera<span class="muted small" style="font-weight:500">Take a photo</span></button><button class="btn npick" data-a="np-pick">${ic('grid','sm')}Photo library<span class="muted small" style="font-weight:500">Up to 5 pictures</span></button></div>`
-    :np.editing?`<div class="stack" style="gap:12px"><canvas class="cropcv" id="cropcv" width="800" height="1000" aria-label="Drag to move the photo"></canvas>
-        <div class="rowx" style="gap:10px">${ic('search','sm')}<input type="range" id="np-zoom" min="1" max="3" step="0.01" value="${cr.z}" aria-label="Zoom" style="flex:1"></div>
-        <span class="muted small" style="text-align:center">Drag to move · slide to zoom</span>
-        <div class="rowx" style="gap:8px"><button class="btn" style="flex:1" data-a="np-crop-cancel">Cancel</button><button class="btn primary" style="flex:1" data-a="np-crop-done">Done</button></div></div>`
-    :`<div class="stack" style="gap:10px"><img class="pump npimg" src="${esc(cur.photo)}" alt="Photo ${(np.i||0)+1}">
-        <div class="npthumbs" id="npthumbs">${list.map((x,k)=>`<button class="${k===(np.i||0)?'on':''}" data-a="np-sel" data-v="${k}" data-th="${k}" aria-label="Photo ${k+1}. Hold and drag to reorder"><img src="${esc(x.photo)}" alt=""></button>`).join('')}${list.length<5?`<button class="npadd" data-a="np-pick" aria-label="Add a photo">${ic('plus')}</button>`:''}</div>
-        ${list.length>1?'<span class="muted small" style="margin-top:-4px">Hold a photo and drag to change the order.</span>':''}
-        <div class="nptools"><button data-a="np-crop">${ic('crop','sm')}<span>Crop & zoom</span></button><button data-a="np-replace">${ic('swap','sm')}<span>Replace</span></button><button data-a="np-trash" aria-label="Remove this photo">${ic('trash','sm')}<span>Remove</span></button></div></div>`;
+    :`<div class="npstage"><canvas id="npcv" width="1080" height="1350" aria-label="Pinch to zoom, drag to move"></canvas>
+        <button class="npg tl" data-a="np-replace" aria-label="Replace photo">${ic('swap','sm')}</button>
+        <button class="npg bl" data-a="np-trash" aria-label="Remove this photo">${ic('trash','sm')}</button>
+        ${list.length<5?`<button class="npg br" data-a="np-plus" aria-label="Add another photo">${ic('plus','sm')}</button>`:''}
+        ${list.length>1?`<span class="npcount">${(np.i||0)+1} / ${list.length}</span>`:''}</div>
+      ${list.length>1||np.slots?`<div class="npslots" id="npthumbs">${Array.from({length:5},(_,k)=>list[k]?`<button class="${k===(np.i||0)?'on':''}" data-a="np-sel" data-v="${k}" data-th="${k}" aria-label="Photo ${k+1}"><img src="${esc(list[k].photo)}" alt=""></button>`:`<button class="empty" data-a="np-pick" aria-label="Add a photo">${k===list.length?ic('plus','sm'):''}</button>`).join('')}</div>`:''}`;
   const lim=Social.postedToday(), canShare=list.length&&!lim&&!np.editing;
   return `<div class="screen npage np2">
     <div class="np2h"><button class="iconbtn" data-a="np-close" aria-label="Back">${ic('back')}</button><b>New post</b><button class="np2share" data-a="np-share" ${canShare?'':'disabled'}>Share</button></div>
     ${photo}
     ${np.editing?'':`<div class="np2cap"><textarea class="input" id="np-cap" maxlength="300" rows="2" aria-label="Caption" placeholder="Caption your post · tag friends with @">${esc(np.cap||'')}</textarea></div>
     ${list.length?`<button class="np2post" data-a="np-share" ${canShare?'':'disabled'}>${ic('send','sm')}Post</button>`:''}
-    <div class="np2opts">${list.length?`<button class="np2row" data-a="np-pick" ${list.length>=5?'disabled':''}><span>Photos</span><span class="mu">${list.length} of 5 ${list.length<5?'· Add':''} ›</span></button>`:''}
-</div>
     ${lim?`<div class="card muted small">You’ve shared 3 posts today, the daily limit.</div>`:`<p class="np2fine">Up to 3 posts a day · fitness & lifestyle only</p>`}`}
   </div>`; }
 // 4:5 crop at zoom z (1 = fill), centred on x/y (0..1)
 function npRegion(img,cr){ const iw=img.width, ih=img.height, r=4/5; let sw=iw, sh=iw/r; if(sh>ih){ sh=ih; sw=ih*r; } sw/=cr.z; sh/=cr.z; return {sx:(iw-sw)*cr.x, sy:(ih-sh)*cr.y, sw, sh}; }
 function npRender(img,cr,maxW){ const g=npRegion(img,cr), ow=Math.min(maxW,Math.max(720,Math.round(g.sw))), oh=Math.round(ow*5/4), c=document.createElement('canvas'); c.width=ow; c.height=oh; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(img,g.sx,g.sy,g.sw,g.sh,0,0,ow,oh); let q=.92, u=c.toDataURL('image/jpeg',q); while(u.length>850000&&q>.6){ q-=.06; u=c.toDataURL('image/jpeg',q); } return u; }
+function npLive(){ const cv=document.getElementById('npcv'), cur=npCur(); if(!cv||!cur) return; const draw=()=>{ const g=npRegion(cur.im,cur.crop), x=cv.getContext('2d'); x.imageSmoothingQuality='high'; x.clearRect(0,0,cv.width,cv.height); x.drawImage(cur.im,g.sx,g.sy,g.sw,g.sh,0,0,cv.width,cv.height); }; if(cur.im&&cur.im.width) draw(); else loadImg(cur.photo).then(im=>{ cur.im=im; draw(); }); }
+let NPG=null;
+document.addEventListener('pointerdown',e=>{ const cv=e.target.closest&&e.target.closest('#npcv'); if(!cv) return; const cur=npCur(); if(!cur||!cur.im) return; NPG=NPG||{pts:{},cur}; NPG.pts[e.pointerId]={x:e.clientX,y:e.clientY}; NPG.start={crop:{...cur.crop},pts:JSON.parse(JSON.stringify(NPG.pts)),w:cv.clientWidth}; try{ cv.setPointerCapture(e.pointerId); }catch(_){} e.preventDefault(); });
+document.addEventListener('pointermove',e=>{ if(!NPG||!NPG.pts[e.pointerId]) return; NPG.pts[e.pointerId]={x:e.clientX,y:e.clientY}; const cur=NPG.cur, st=NPG.start, ids=Object.keys(NPG.pts); const im=cur.im, c0=st.crop;
+  if(ids.length>=2&&Object.keys(st.pts).length>=2){ const [a,b]=ids, d=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y), d0=d(st.pts[a],st.pts[b])||1; cur.crop.z=Math.max(1,Math.min(4,c0.z*d(NPG.pts[a],NPG.pts[b])/d0)); }
+  else { const id=ids[0], p0=st.pts[id]; if(!p0) return; const dx=e.clientX-p0.x, dy=e.clientY-p0.y; const g=npRegion(im,{...c0}); const k=g.sw/st.w; const fx=im.width-g.sw, fy=im.height-g.sh; cur.crop.x=fx>0?Math.max(0,Math.min(1,c0.x-dx*k/fx)):.5; cur.crop.y=fy>0?Math.max(0,Math.min(1,c0.y-dy*k/fy)):.5; }
+  npLive(); },{passive:true});
+const npEnd=e=>{ if(!NPG) return; delete NPG.pts[e.pointerId]; const cur=NPG.cur; if(!Object.keys(NPG.pts).length){ NPG=null; clearTimeout(npEnd.t); npEnd.t=setTimeout(()=>{ cur.photo=npRender(cur.im,cur.crop,1440); },200); } else { const cv=document.getElementById('npcv'); NPG.start={crop:{...cur.crop},pts:JSON.parse(JSON.stringify(NPG.pts)),w:cv?cv.clientWidth:1}; } };
+document.addEventListener('pointerup',npEnd); document.addEventListener('pointercancel',npEnd);
 function npDraw(){ const cv=document.getElementById('cropcv'), cur=npCur(); if(!cv||!cur) return; const NPIMG=cur.im, g=npRegion(NPIMG,cur.crop), x=cv.getContext('2d'); x.clearRect(0,0,cv.width,cv.height); x.drawImage(NPIMG,g.sx,g.sy,g.sw,g.sh,0,0,cv.width,cv.height); }
 let NPIMG=null, AVIMG=null, THD=null;
 document.addEventListener('pointerdown',e=>{ const b=e.target.closest('[data-th]'); if(!b||!S.np) return; const row=document.getElementById('npthumbs');
@@ -3048,7 +3065,7 @@ function vFriends(){
   if(S.fview==='activity') return vActivity();
   if(S.fview==='dms') return vDms();
   if(S.fview==='chat') return vChat();
-  if(S.fview==='newpost') return vNewPost();
+  if(S.fview==='newpost'){ setTimeout(npLive,0); return vNewPost(); }
   return `<div class="screen">
     <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button><button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button></div><span class="wordmark">BOATS<sup class="betatag sm">BETA</sup></span><div class="fhr"><button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('send')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
     ${storyRow()}
@@ -3898,7 +3915,7 @@ function render(){ if(document.body.classList.contains('swipeback')){ render._pe
   if(c2){ c2.scrollLeft = sl!=null ? sl : (Pf.active.idx||0)*(c2.querySelector('.ex-card').offsetWidth+10); c2.addEventListener('scroll',onCarScroll,{passive:true}); }
   window.scrollTo(0,wy);
   if(window.PTRHOLD){ const s2=app.querySelector('.screen'); if(s2){ s2.style.transition='none'; s2.style.transform='translateY(84px)'; } }
-  if(S.route!=='splash') app.insertAdjacentHTML('beforeend',`<button class="fbk ${S.route==='app'||S.route==='session'?'intab':''} ${S.route==='session'?'insess':''} ${S.fview==='chat'&&S.tab==='friends'?'inchat':''}" data-a="feedback" aria-label="Send beta feedback">${ic('chat','sm')}<span>Give feedback</span></button>`);
+  if(S.route!=='splash') app.insertAdjacentHTML('beforeend',`<button class="fbk ${S.fview==='newpost'&&S.tab==='friends'?'innp':''} ${S.route==='app'||S.route==='session'?'intab':''} ${S.route==='session'?'insess':''} ${S.fview==='chat'&&S.tab==='friends'?'inchat':''}" data-a="feedback" aria-label="Send beta feedback">${ic('chat','sm')}<span>Give feedback</span></button>`);
   if(PREVIEW) app.insertAdjacentHTML('beforeend',devPanel());
   if(!S.keepSheet) renderSheet();
   if(_keep){ const n=_keep.id?document.getElementById(_keep.id):app.querySelector(`[data-set="${_keep.set}"]`); if(n&&n.tagName&&/INPUT|TEXTAREA/.test(n.tagName)){ if(_keep.cl){ n.dataset.cleared='1'; if(_keep.prev!=null) n.dataset.prev=_keep.prev; if(_keep.ph!=null) n.dataset.ph=_keep.ph; n.placeholder=_keep.pph||''; } if(n.value!==_keep.val) n.value=_keep.val; try{ n.focus({preventScroll:true}); if(_keep.ss!=null) n.setSelectionRange(_keep.ss,_keep.se); }catch(e){} } }
@@ -4649,6 +4666,7 @@ const A = {
   'np-crop-cancel'(){ const c=npCur(); c.crop=S.np.prevCrop||c.crop; S.np.editing=false; render(); },
   'np-crop-done'(){ const c=npCur(); c.photo=npRender(c.im,c.crop,1440); S.np.editing=false; render(); },
   'np-cam'(){ if(S.np&&(S.np.list||[]).length>=5){ toast('Max 5 photos per post.'); return; } const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; openCam('newpost'); },
+  'np-plus'(){ if(!S.np) return; S.np.slots=true; return A['np-pick'](); },
   'np-pick'(){ if(S.np&&(S.np.list||[]).length>=5){ toast('Max 5 photos per post.'); return; } const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; S.np.replaceAt=null; S.photoFor='newpost'; const inp=document.getElementById('photo-in'); inp.multiple=true; inp.click(); },
   'np-story'(){ const c=document.getElementById('np-cap'); if(c&&S.np) S.np.cap=c.value; S.np.toStory=!S.np.toStory; render(); },
   async 'np-share'(){ const np=S.np; if(!np||!(np.list||[]).length) return; if(textBlocked(document.getElementById('np-cap')?.value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit.'); return; } const cap=(document.getElementById('np-cap')?.value||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,300), id='u'+uid();
