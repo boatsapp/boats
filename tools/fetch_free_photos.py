@@ -2,6 +2,13 @@ import urllib.request,urllib.parse,json,time,os,sys,io,re
 from PIL import Image
 sys.path.insert(0,'.')
 UA={'User-Agent':'BOATSFitnessApp/1.0 (https://github.com/boatsapp/boats)'}
+# Optional: path to an Openverse app registration (client_id / client_secret JSON, kept OUT of the repo) for higher limits
+if len(sys.argv)>2 and os.path.exists(sys.argv[2]):
+  _c=json.load(open(sys.argv[2]))
+  _b=urllib.parse.urlencode({'grant_type':'client_credentials','client_id':_c['client_id'],'client_secret':_c['client_secret']}).encode()
+  _t=json.load(urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/auth_tokens/token/',data=_b,headers={**UA,'Content-Type':'application/x-www-form-urlencoded'}),timeout=40))
+  UA={**UA,'Authorization':'Bearer '+_t['access_token']}
+  print('using Openverse app token',flush=True)
 OUT=sys.argv[1]
 src=open(os.path.join(os.path.dirname(__file__),'photo_queries.py')).read(); Q=eval(re.search(r"^Q=(\{.*?\})$",src,re.M).group(1))
 Q.update({'pil.hundred':'pilates hundred exercise','pil.rollup':'pilates roll up','pil.legcirc':'pilates leg circles','pil.rollball':'pilates rolling like a ball','pil.sls':'pilates single leg stretch','pil.dls':'pilates double leg stretch','pil.criss':'criss cross crunch','pil.spine':'pilates spine stretch','pil.saw':'pilates saw','pil.swan':'pilates swan','pil.sidekick':'pilates side kick','pil.teaser':'pilates teaser','pil.swim':'pilates swimming exercise','pil.plank':'plank exercise','pil.splank':'side plank','pil.bridge':'glute bridge exercise','pil.mermaid':'pilates mermaid stretch','pil.legpull':'pilates leg pull',
