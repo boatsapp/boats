@@ -43,6 +43,11 @@ gold coin, treasure chest, compass, pirate flag, lighthouse, sea chart, color ch
 script / era, gym rat stamp / caution tape. Overlay gallery: https://claude.ai/artifact/BjfDAgsHUpKLpAaUuH9d3v
 
 ## Reminders
+- **REMIND BEFORE LAUNCH: Profile trading card.** Tapping a profile picture pops up the person's card, like a
+  collectible trading card, with a cool entrance animation and a finish (flat, shiny/holo, or glowing). It shows their
+  profile picture big, plus stats: workouts, longest streak, highest leaderboard position (more to flesh out later).
+- **Sport, Pilates and Hyrox photos for the "?" demos** — Wikimedia Commons (public-domain / CC0 only) was rate-limiting
+  our cloud fetch on Dec 1 2026; retry from the `boats` cloud environment, which allows commons/upload.wikimedia.org.
 - **Redo the whole sound suite** (set done, rest timer, PRs, likes, etc.). Sound files update live after launch; only the
   "mix with the user's music" setting has to be in the first store build.
 - **Pick the post overlays** — choose favorites from the 24 post-overlay mockups on the design canvas (Strava-style,
