@@ -1400,6 +1400,24 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+.sring .srl{font-size:12px!important;font-weight:600!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* v238 sign-in: glass card (beta option A) */
+.splash{padding-block:12vh 70px!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+.spl-top{display:flex;flex-direction:column;gap:12px}.splboat{display:block;width:46px;height:46px;transform-origin:50% 80%;animation:bootrock 2.6s ease-in-out infinite}.splboat svg{width:46px;height:46px}
+.spl-top .mark-sub{margin:4px 0 0;color:var(--muted)}
+.ucount{display:flex;align-items:center;gap:8px;margin:auto 0 10px;padding-top:40px;font-size:12.5px;font-weight:600;color:var(--muted)}.ucount i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 8px rgba(79,194,131,.7)}
+.glassauth{padding:18px!important;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+:root[data-theme="light"] .glassauth{background:rgba(255,255,255,.75);border-color:rgba(0,0,0,.06);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.ucount+.glassauth{margin-top:0}.splstat{margin:14px 0 0}
+body:has(.splash){background:radial-gradient(120% 70% at 50% 0%,#1A2230 0%,#0A0A09 60%) fixed}
+:root[data-theme="light"] body:has(.splash){background:radial-gradient(120% 70% at 50% 0%,#E9EEF5 0%,#F2F2F0 60%) fixed}
+/* v238 boot loader: ripples */
+.bootrip{position:relative;width:150px;height:150px;display:grid;place-items:center}.bootrip>i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(244,243,239,.5);animation:bootripple 3s ease-out infinite}.bootrip>i:nth-child(2){animation-delay:1s}.bootrip>i:nth-child(3){animation-delay:2s}
+@keyframes bootripple{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.bootrip .bootboat{width:60px;height:60px;color:#F4F3EF}
+.bootfoot{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:10px;font:900 30px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.04em;color:#F4F3EF}.bootfoot em{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;font-style:normal;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#C9C8C3}
+@media (prefers-reduced-motion:reduce){.bootrip>i,.splboat{animation:none}}
+.extitle .exq.plain{border:0!important;background:none!important;width:auto;margin-left:6px;font-size:17px;color:var(--muted)}
 .cmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.cmode .btn{margin:0}
 .clockrow{display:flex;align-items:center;justify-content:center;gap:12px}.clocktap{background:none;border:0;padding:0;color:inherit;font-size:54px;line-height:1;font-weight:800;letter-spacing:-.02em}
 .copen.running .clocktap{color:var(--good)}.suite .clocktap{font-size:36px}
@@ -1593,7 +1611,7 @@ body.kbopen .tabbar,body.kbopen .fbk,body.kbopen .beginbar{opacity:0!important;p
 .wnbox .wnic{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.18)!important;color:var(--fg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
 </style>
 
-<div id="app"><div class="bootload silver" role="status" aria-label="Loading BOATS"><div class="bootin"><b class="bootwm">BOATS</b><span class="bootboat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" stroke-miterlimit="8"/></svg></span></div></div></div>
+<div id="app"><div class="bootload silver" role="status" aria-label="Loading BOATS"><div class="bootrip" aria-hidden="true"><i></i><i></i><i></i><span class="bootboat"><svg viewBox="0 0 24 24"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-miterlimit="8"/></svg></span></div><div class="bootfoot">BOATS<em>BETA</em></div></div></div>
 <p class="legal" id="sitefoot">BOATS is a workout tracker you use with friends, operated by Swole LLC. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
 
 <div id="sheet"></div><div id="ask"></div>
@@ -1614,7 +1632,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v237';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v238';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1837,7 +1855,7 @@ const P = {
   grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
   chat:'<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
-  dmchat:'<path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 2.5 1.2 4.7 3.1 6.2l-.4 3.3 3.1-1.7c.9.3 1.9.4 3 .4 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z"/><path d="M8 11.6h.01M12 11.6h.01M16 11.6h.01" stroke-width="2.6" stroke-linecap="round"/>',
+  dmchat:'<path d="M14.5 4.5h-9A2.5 2.5 0 0 0 3 7v5a2.5 2.5 0 0 0 2.5 2.5H6v3l3.6-3h4.9A2.5 2.5 0 0 0 17 12V7a2.5 2.5 0 0 0-2.5-2.5z"/><path d="M17 8.5h1.5A2.5 2.5 0 0 1 21 11v4.5A2.5 2.5 0 0 1 18.5 18H18v2.5l-3-2.5h-3.5a2.5 2.5 0 0 1-2.2-1.3"/>',
   send:'<path d="M21 3.5L10.5 13.5M21 3.5l-6.5 17-4-7-7-4z"/>',
   boat:'<path style="stroke-linejoin:miter;stroke-miterlimit:8" d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 5.5v2M12 16.5v2M5.5 12h2M16.5 12h2"/>',
@@ -2457,18 +2475,17 @@ function vSplash(){
   const status = !S.ready ? 'Connecting…' : Store.mode==='preview' ? 'Preview: nothing is saved' : Store.mode==='cloud' ? 'Signed in' : Store.note==='Not signed in' ? 'Not signed in' : `Offline${Store.note?' ('+Store.note+')':''}`;
   const picking = S.ready && S.picker && accts.length>1;
   return `<div class="splash">
-    <div class="fadein"><p class="acro">The Best Overload Application for Training Stimulus</p><h1 class="mark">BOATS<sup class="betatag">BETA</sup></h1><p class="mark-sub">because who else is going to carry them</p></div>
-    <div class="auth fadein" style="animation-delay:.1s">
+    <div class="fadein spl-top"><span class="splboat" aria-hidden="true">${ic('boat')}</span><h1 class="mark">BOATS<sup class="betatag">BETA</sup></h1><p class="mark-sub">because who else is going to carry them</p></div>
+    ${S.userCount?`<p class="ucount fadein"><i></i>${fmtN(S.userCount)} ${S.userCount===1?'person':'people'} on BOATS</p>`:''}
+    <div class="auth glassauth fadein" style="animation-delay:.1s">
       ${picking?`<span class="flabel">Choose an account</span>
         <div class="list">${accts.map(({id,p,n})=>`<button class="li" data-a="pick-acct" data-v="${esc(id)}">${avatar(p.username||'?',p.photo,null)}<span class="grow"><span class="t">${esc(p.username||'My account')}</span><br><span class="s">${p.onboarded?`${n} workout${n===1?'':'s'}`:'Setup not finished'}</span></span>${ic('right','sm')}</button>`).join('')}</div>
         ${real0.length?'':`<button class="btn" data-a="new-acct">${ic('plus','sm')}Create new account</button>`}`
       :`<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>
         ${Store.mode==='cloud'?`<button class="btn primary" data-a="login">Continue</button>`:`<button class="btn gbtn" data-a="g-in" ${S.signing||!S.ready?'disabled':''}><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${S.signing?'Signing in…':'Continue with Google'}</button>`}
         <p class="fine">Free to use. Sign in with Google to save your workouts and see your friends. Apple sign-in is coming soon.</p>`}
-      <div class="floatboat" aria-hidden="true"><span class="pboat">${ic('boat')}</span>${waveSvg()}</div>
-      <p class="fine rowx" style="justify-content:center;gap:6px;margin:0"><i class="dotst ${!S.ready?'':Store.mode==='cloud'?'ok':'warn'}"></i>${esc(status)}${S.bootMs?` · ready in ${(S.bootMs/1000).toFixed(1)}s`:''} · ${BUILD}</p>
-      ${S.userCount?`<p class="fine" style="text-align:center;margin:0">${S.userCount} ${S.userCount===1?'person':'people'} on BOATS</p>`:''}
-    </div>${document.getElementById('sitefoot')?'':`<p class="legal">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>`}</div>`;
+    </div>
+    <p class="fine rowx splstat" style="justify-content:center;gap:6px"><i class="dotst ${!S.ready?'':Store.mode==='cloud'?'ok':'warn'}"></i>${esc(status)}${S.bootMs?` · ready in ${(S.bootMs/1000).toFixed(1)}s`:''} · ${BUILD}</p>${document.getElementById('sitefoot')?'':`<p class="legal">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>`}</div>`;
 }
 function vOnboard(){
   const s=S.ob;
@@ -3402,7 +3419,7 @@ function ringSvg(n,sz,id){ const t=ringTier(n), next=t>=RING_M.length?n+365:RING
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true" class="rt${t}" style="${T.g?`filter:drop-shadow(0 0 ${(T.g*sz/72).toFixed(1)}px rgba(255,106,46,${Math.min(.9,.35+t*.11).toFixed(2)}))`:''}"><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--surface-2)" stroke-width="${sw}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--streak)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})" class="rfg"/>${dots}</svg>`; }
 function streakRing(uid,n,lines){ const t=ringTier(n), next=t>=RING_M.length?n+365:RING_M[t];
   const sz=60, lab=lines>=4?2:lines>=2?1:0; // one size for every bio; text lines only when the bio is tall enough
-  return `<button class="sring sl${lab}" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${n} day streak, ring ${t+1}, ${n} of ${next} days, ${next-n} left"><span class="srwrap" style="width:${sz}px;height:${sz}px">${ringSvg(n,sz,esc(uid).replace(/[^a-z0-9]/gi,''))}<span class="srin">${ic('flame','xs')}<b class="num" style="font-size:${Math.round(sz*.3)}px">${n}</b></span></span><span class="srl">day streak</span><span class="srs">${next-n} left</span></button>`; }
+  return `<button class="sring sl${lab}" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${n} day streak, ring ${t+1}, ${n} of ${next} days, ${next-n} left"><span class="srwrap" style="width:${sz}px;height:${sz}px">${ringSvg(n,sz,esc(uid).replace(/[^a-z0-9]/gi,''))}<span class="srin">${ic('flame','xs')}<b class="num" style="font-size:${Math.round(sz*.3)}px">${n}</b></span></span><span class="srl">Streak</span><span class="srs">${next-n} left</span></button>`; }
 // Ring celebration after a workout fills a ring: buzz, burst, then the next ring appears
 function checkRing(force){ const n=streak(), t=ringTier(n); if(Pf.ringTier==null&&!force){ Pf.ringTier=t; Store.save(); return; } if(!force&&t<=(Pf.ringTier||0)) return; const done=force?Math.max(1,t):t; Pf.ringTier=Math.max(Pf.ringTier||0,t); Store.save(); ringCelebrate(done,n); }
 function ringCelebrate(t,n){ try{ navigator.vibrate&&navigator.vibrate([40,60,40,60,220]); }catch(e){} try{ horn(); }catch(e){}
@@ -3719,7 +3736,8 @@ function exInfoHtml(key,name,equip){ const id=key.split('.')[0], img=EXIMG.has(k
     ${img?`<div class="exdemo" aria-hidden="true"><img src="/ex/${img}-0.jpg" alt=""><img class="f2" src="/ex/${img}-1.jpg" alt=""></div>`:''}
     <ul class="extips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-a="ask-no">Got it</button></div></div>`; }
 function cmodeBtns(i){ return `<div class="cmode"><button class="btn" data-a="c-go" data-v="${i}.t">${ic('clock','sm')}Timer</button><button class="btn primary" data-a="c-go" data-v="${i}.s">${ic('play','sm')}Stopwatch</button></div>`; }
-function clockBtn(i,el,run,extra){ return `<div class="stimer"><div class="clockrow"><button class="clock num clocktap" data-a="c-toggle" data-v="${i}" aria-label="${run?'Pause':'Resume'}" data-cup="${i}">${fmtUp(el)}</button><button class="cpause ${run?'':'paused'}" data-a="c-toggle" data-v="${i}" aria-label="${run?'Pause':'Resume'}">${ic(run?'pause':'play','sm')}</button></div><div class="muted small">${extra}${run?'':' · paused'}</div></div><button class="btn primary" style="width:100%;margin:0" data-a="c-done" data-v="${i}">${ic('check','sm')}End</button>`; }
+function clockBtn(i,el,run,extra){ return `<div class="stimer"><div class="clockrow"><button class="clock num clocktap" data-a="c-toggle" data-v="${i}" aria-label="${run?'Pause':'Resume'}" data-cup="${i}">${fmtUp(el)}</button><button class="cpause ${run?'':'paused'}" data-a="c-toggle" data-v="${i}" aria-label="${run?'Pause':'Resume'}">${ic(run?'pause':'play','sm')}</button></div><div class="muted small">${extra}${run?'':' · paused'}</div></div>`; }
+function endBtn(i){ return `<button class="btn primary" style="width:100%;margin:0" data-a="c-done" data-v="${i}">${ic('check','sm')}End</button>`; }
 function intSeg(it,i){ const c=it.cset||{}, cur=c.int||'mod', t=intensOf(it.exId); return `<div class="field"><span class="flabel">Intensity</span><div class="seg intseg" role="radiogroup">${INT_KEYS.map((v,j)=>`<button class="${cur===v?'on':''}" data-a="c-int" data-v="${i}.${v}" role="radio" aria-checked="${cur===v}">${esc(t[j][0])}</button>`).join('')}</div></div>`; }
 function runWhere(it,i){ if(it.exId!=='run') return ''; const w=(it.cset||{}).where==='tread'?'tread':'out'; return `<div class="seg" role="radiogroup" style="width:100%">${[['out','Outdoor'],['tread','Treadmill']].map(([v,l])=>`<button class="${w===v?'on':''}" data-a="c-where" data-v="${i}.${v}" role="radio" aria-checked="${w===v}">${l}</button>`).join('')}</div>`; }
 function openKcal(it){ if(suiteOf(it)) return suiteKcal(it); const el=cardioEl(it); return el>=60000?cardioKcal(it,el/60000):0; }
@@ -3727,7 +3745,7 @@ function cardioOpenCard(it,i){ const el=cardioEl(it), run=!!it.tRun, R=52, C=2*M
   return `<div class="cardio copen ${run?'running':''}">${runWhere(it,i)}
     ${!el&&!run?`<div class="stimer"><div class="clock num" data-cup="${i}">${fmtUp(el)}</div></div>${cmodeBtns(i)}`:clockBtn(i,el,run,`≈ <b data-ckcal="${i}">${openKcal(it)}</b> kcal`)}
     ${intSeg(it,i)}
-    ${el?'':`<button class="link small muted" data-a="c-done" data-v="${i}">Forgot to start? Log the time since your workout began</button>`}
+    ${el||run?endBtn(i):`<button class="link small muted" data-a="c-done" data-v="${i}">Forgot to start? Log the time since your workout began</button>`}
   </div>`; }
 
 /* ---------- v225 suites: Hyrox, Pilates, kettlebell circuit ----------
@@ -3787,6 +3805,7 @@ function suiteCard(it,i){ const su=suiteOf(it), el=cardioEl(it), run=!!it.tRun, 
       <div class="suq">${pick.q.map(q=>`<button class="btn sm" data-a="su-add" data-v="${i}.${pick.id}.${q}">+${fmtAmt(q,pick.u).replace(' reps','')}</button>`).join('')}</div></div>`:`<div class="muted small" style="text-align:center">Tap a move, then tap to add what you did</div>`}
     ${(it.log||[]).length?`<div class="sulog">${(it.log||[]).slice(-4).reverse().map(e=>{ const m=suiteMove(it,e.m); return m?`<span>${esc(m.n)} · ${fmtAmt(e.a,m.u)}${num(e.w)?` · ${fmtN(num(e.w))} ${Pf.unit}`:''}</span>`:''; }).join('')}<button class="link small" data-a="su-undo" data-v="${i}">Undo last</button></div>`:''}
     <div class="field"><span class="flabel">Intensity</span><div class="seg intseg" role="radiogroup">${INT_KEYS.map((v,j)=>`<button class="${cur===v?'on':''}" data-a="c-int" data-v="${i}.${v}" role="radio" aria-checked="${cur===v}">${esc(su.ints[j][0])}</button>`).join('')}</div></div>
+    ${el||run?endBtn(i):''}
   </div>`; }
 function suiteAdd(it,mid,amt,race){ const m=suiteMove(it,mid); if(!m) return; it.log=it.log||[]; const w=m.wt?num((Pf.suWt||{})[it.exId+'.'+mid]):0, last=it.log[it.log.length-1];
   if(!race&&last&&!last.race&&last.m===mid&&num(last.w)===w&&Date.now()-last.at<120000){ last.a=num(last.a)+amt; last.at=Date.now(); } else it.log.push({m:mid,a:amt,w:w||'',at:Date.now(),...(race?{race:1}:{})});
@@ -3817,7 +3836,7 @@ function vSession(){
       <div class="rowx" style="align-items:center"><span class="eyebrow" style="flex:1">${i+1} of ${a.items.length}</span>
         <button class="iconbtn hurtbtn ${it.hurt?'on':''}" data-a="s-hurt" data-v="${i}" aria-pressed="${!!it.hurt}" aria-label="${it.hurt?'Marked as felt pain':'Mark this exercise as felt pain'}">${ic('bandage','sm')}</button><button class="iconbtn" data-a="s-swap" data-v="${i}" aria-label="Swap exercise">${ic('swap','sm')}</button><button class="iconbtn" data-a="s-remove" data-v="${i}" aria-label="Remove exercise">${ic('x','sm')}</button></div>
         ${it.inj?`<div class="injbox">${ic('bandage','xs')} ${it.cardio?'Injury mode · take it easy this week':'Injury mode · weight lowered this week'}</div>`:''}
-        ${suiteOf(it)?'<span class="suitelbl">Suite</span>':''}<h2 class="extitle">${esc(e.n)}<button class="exq" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="How to do ${esc(e.n)}">?</button></h2>
+        ${suiteOf(it)?'<span class="suitelbl">Suite</span>':''}<h2 class="extitle">${esc(e.n)}<button class="exq ${it.cardio?'plain':''}" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="How to do ${esc(e.n)}">?</button></h2>
         <div class="rowx tagline sessline" style="gap:6px;margin-top:-6px;justify-content:center">${it.cardio?(suiteOf(it)?'':`<span class="tag">${cardioOpen(it)?'Stopwatch':'Cardio'}</span>`):`<button class="tag tagbtn" data-a="s-equip" data-v="${i}" aria-label="Change equipment, now ${it.equip}${it.attach?', '+it.attach:''}">${it.equip==='Plate'?'Plate loaded':it.equip}${it.attach?' · '+esc(it.attach):''}${ic('down','xs')}</button><button class="tag tagbtn" data-a="s-reps" data-v="${i}" aria-label="Change rep range, now ${it.repMin} to ${it.repMax}">Reps ${it.repMin}–${it.repMax}${ic('down','xs')}</button>${it.setting?`<span class="tag">Setting ${esc(it.setting)}</span>`:''}`}</div>
       ${it.swapped?`<div class="rowx" style="gap:6px;margin-top:-6px;justify-content:center"><span class="tag">Swapped for today</span></div>`:''}
       ${it.note?`<div class="small" style="margin-top:-6px">${esc(it.note)}</div>`:''}
@@ -3965,7 +3984,7 @@ function vSheet(){
     const where = sh.ctx.mode==='plan' ? DAYN[sh.ctx.day] : 'this workout';
     return wrap(`<div class="rowx cfghead">${sh.ctx.index==null?`<button class="iconbtn" data-a="cfg-back" aria-label="Back">${ic('back')}</button>`:''}<div class="cfgt"><b>${esc(e.n)}</b>${e.m&&e.m!=='Custom'?`<span>${esc(e.m)}</span>`:''}</div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `
-        ${cardio?`${d.free?`<div class="field timelock" role="button" tabindex="0" data-a="d-mode" data-v="timer" aria-label="Time is off for Stopwatch. Tap to use a timer"><span class="flabel">Time</span>${stepper('min',d.min).replace('<input ','<input disabled tabindex="-1" ')}</div>`:`<div class="field"><span class="flabel">Time</span>${stepper('min',d.min)}</div>`}<div class="tsw"><button class="${d.free?'':'on'}" data-a="d-mode" data-v="timer" aria-pressed="${!d.free}">${ic('clock','sm')}Timer</button><button class="${d.free?'on':''}" data-a="d-mode" data-v="sw" aria-pressed="${!!d.free}">${ic('play','sm')}Stopwatch</button></div>`
+        ${cardio?`${d.free&&!(sh.ctx.mode!=='plan'&&sh.ctx.index==null)?`<div class="field timelock" role="button" tabindex="0" data-a="d-mode" data-v="timer" aria-label="Time is off for Stopwatch. Tap to use a timer"><span class="flabel">Time</span>${stepper('min',d.min).replace('<input ','<input disabled tabindex="-1" ')}</div>`:`<div class="field"><span class="flabel">Time</span>${stepper('min',d.min)}</div>`}<div class="tsw">${sh.ctx.mode!=='plan'&&sh.ctx.index==null?`<button class="on" data-a="cfg-go" data-v="timer">${ic('clock','sm')}Start timer</button><button class="on" data-a="cfg-go" data-v="sw">${ic('play','sm')}Start stopwatch</button>`:`<button class="${d.free?'':'on'}" data-a="d-mode" data-v="timer" aria-pressed="${!d.free}">${ic('clock','sm')}Timer</button><button class="${d.free?'on':''}" data-a="d-mode" data-v="sw" aria-pressed="${!!d.free}">${ic('play','sm')}Stopwatch</button>`}</div>`
         :`<div class="field"><span class="flabel">Equipment</span><div class="equip" style="${eqGrid(equipFor(d.exId).length)}">${equipFor(d.exId).map(q=>eqBtn(q,d.equip===q,'equip')).join('')}</div></div>
         <div class="field" ${d.equip==='Bodyweight'?'hidden':''}><span class="flabel">Weight${d.equip==='Dumbbell'?' (per dumbbell)':''}</span><div class="stepper"><button data-a="dstep" data-f="weight" data-d="-1">−</button><div class="inwrap"><input class="input num" id="d-weight" inputmode="decimal" value="${esc(d.weight)}" placeholder="0" data-d="weight"><span class="suf">${Pf.unit}</span></div><button data-a="dstep" data-f="weight" data-d="1">+</button></div></div>
         ${isCableEq(d.equip)?`<div class="field"><span class="flabel">Attachment</span>${chipRow('d-att',d.attach||'',Object.fromEntries(ATTACH.map(x=>[x,x])))}</div>`:''}
@@ -3973,7 +3992,7 @@ function vSheet(){
         <div class="field"><label for="d-note">Load note</label><input class="input" id="d-note" maxlength="40" placeholder="e.g. 1 plate + 25/side" value="${esc(d.note||'')}" data-d="note"></div></div>
         <div class="field"><span class="flabel">Working sets</span>${stepper('sets',d.sets)}</div>
         <div class="field"><span class="flabel">Rep range</span><div class="grid2">${stepper('repMin',d.repMin,1)}${stepper('repMax',d.repMax,1)}</div></div>`}
-        <button class="btn primary" data-a="cfg-save">${sh.ctx.index!=null?'Save changes':'Add to '+where}</button>
+        ${cardio&&sh.ctx.mode!=='plan'&&sh.ctx.index==null?'':`<button class="btn primary" data-a="cfg-save">${sh.ctx.index!=null?'Save changes':'Add to '+where}</button>`}
         ${sh.ctx.index!=null?`<button class="btn ghost danger" data-a="cfg-remove">${ic('trash','sm')}Remove from ${DAYN[sh.ctx.day]}</button>`:''}`);
   }
   if(sh.kind==='story'){ const ovs=ovListOf(sh), k=Math.max(0,Math.min(sh.sov||0,ovs.length-1)), wk=ovWorkout(sh);
@@ -4685,6 +4704,7 @@ const A = {
   'cfg-back'(){ S.sheet.step='list'; renderSheet(); },
   equip(v){ readDraft(); S.sheet.draft.equip=v; const lt=lastTime(S.sheet.draft.exId,v); if(lt&&lt.set&&S.sheet.ctx.index==null) S.sheet.draft.weight=String(lt.set.w); renderSheet(); },
   'd-free'(){ readDraft(); const d=S.sheet&&S.sheet.draft; if(!d) return; d.free=!d.free; renderSheet(); },
+  'cfg-go'(v){ readDraft(); const sh=S.sheet, d=sh&&sh.draft; if(!d) return; d.free=v==='sw'; A['cfg-save'](); const a=Pf.active; if(!a) return; const i=a.items.length-1, it=a.items[i]; if(it&&it.cardio){ it.tEl=0; it.tRun=0; A['c-go'](i+'.'+(v==='sw'?'s':'t')); } },
   'd-mode'(v){ readDraft(); const d=S.sheet&&S.sheet.draft; if(!d) return; d.free=v==='sw'; renderSheet(); },
   dstep(_,el){ readDraft(); const d=S.sheet.draft,f=el.dataset.f,dd=+el.dataset.d; if(f==='min') d.free=false;
     if(f==='weight') d.weight=String(Math.max(0,Math.round((num(d.weight)+dd*stepAmt())*10)/10));
