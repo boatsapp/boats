@@ -1306,6 +1306,8 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .np2 .npimg{border-radius:0!important;margin:0 -16px;width:calc(100% + 32px);max-width:none;aspect-ratio:4/5;object-fit:cover}
 .np2 .np2cap textarea{min-height:68px;border-radius:16px;font:500 15.5px/1.35 var(--body)}
 .np2post{width:100%;height:54px;border-radius:16px;border:0;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font:700 17px var(--body);margin-top:4px}.np2post[disabled]{opacity:.4}.np2post svg{width:18px;height:18px}
+
+.achbar .achic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F6D58A;color:#2b1f00;flex:none}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1417,7 +1419,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v206';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v207';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1870,6 +1872,11 @@ function notifyCheck(){ if(!Social.loaded||!Pf||!Pf.onboarded||!Social.ok&&!PREV
     if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||!isUnread(a)) continue; if(a.kind!=='like'&&a.at<NOTE.since) continue; ev.push(a); }
   for(const t of dmThreads()){ for(const m of t.msgs){ if(m.me) continue; const id=`d|${t.u}|${m.at}`; if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||m.at<NOTE.since||t.req) continue; if(S.fview==='chat'&&S.chatWith===t.u) continue; ev.push({kind:'dm',uid:t.u,at:m.at,text:m.audio?'sent a voice note':m.photo||m.pimg?'sent a photo':m.text}); } }
   NOTE.ready=true; if(ev.length){ const dm=ev.filter(e=>e.kind==='dm').length; showNote(ev[ev.length-1],Math.max(ev.length,actUnreadList().length+dm)); } }
+/* achievement pop-ups during a workout: PRs only, once per exercise, at most 3 per workout, a couple of seconds after the set is logged */
+function prevBest(exId,equip){ let b=0; for(const o of Store.workouts){ const x=(o.items||[]).find(i=>i.exId===exId&&i.equip===equip&&!i.cardio); if(x) for(const st of x.sets) if(st.st!=='skip') b=Math.max(b,num(st.w)); } return b; }
+function checkPr(i,j){ const a=Pf.active; if(!a) return; const it=a.items[i], st=it&&it.sets[j]; if(!it||it.cardio||!st||st.st!=='ok') return; const w=num(st.w); if(!w) return; const k=it.exId+'|'+(it.equip||''); a.prs=a.prs||{}; if(a.prs[k]||Object.keys(a.prs).length>=3) return; const best=prevBest(it.exId,it.equip); if(!best||w<=best) return;
+  clearTimeout(checkPr.t); checkPr.t=setTimeout(()=>{ const a2=Pf.active; if(!a2||a2.id!==a.id) return; const s2=(a2.items[i]||{}).sets?.[j]; if(!s2||s2.st!=='ok'||num(s2.w)!==w) return; a2.prs=a2.prs||{}; if(a2.prs[k]) return; a2.prs[k]={w,at:Date.now()}; Store.save(); showAch('trophy','New PR · '+exOf(it.exId).n,`${fmtN(w)} ${Pf.unit} · up ${fmtN(w-best)} ${Pf.unit} from your best`); },2500); }
+function showAch(icn,title,sub){ document.getElementById('notebar')?.remove(); const el=document.createElement('div'); el.id='notebar'; el.className='notebar achbar'; el.setAttribute('role','status'); el.innerHTML=`<span class="achic">${ic(icn,'sm')}</span><span class="nb-t"><b>${esc(title)}</b><br><span class="muted">${esc(sub)}</span></span>`; document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('in')); clearTimeout(showNote.t); showNote.t=setTimeout(()=>{ el.classList.remove('in'); setTimeout(()=>el.remove(),300); },4500); try{ if(Pf.vibrate) buzz(); popCue(); }catch(_){} }
 function showNote(e,n){ const who=esc(Social.nameOf(e.uid)), txt=e.kind==='like'?'liked your post':e.kind==='comment'?`commented: ${esc(String(e.text||'').slice(0,60))}`:e.kind==='follow'?'joined your crew':`<span class="muted">${esc(String(e.text||'').slice(0,70))}</span>`;
   document.getElementById('notebar')?.remove(); const el=document.createElement('button'); el.id='notebar'; el.className='notebar'; el.dataset.a='note-open'; el.dataset.v=JSON.stringify({k:e.kind,u:e.uid,key:e.key||''});
   el.innerHTML=`${avatar(Social.nameOf(e.uid),Social.photoOf(e.uid),null)}<span class="nb-t"><b>${who}</b> ${e.kind==='dm'?'<br>':''}${txt}${n>1?` <span class="muted">· +${n-1} more</span>`:''}</span>${e.photo?`<img src="${esc(e.photo)}" alt="">`:''}`;
@@ -3559,7 +3566,7 @@ function vSheet(){
       
       <div class="fpbody">
       ${!momOk&&hasPic&&ovIdOf(sh)==='none'&&v>0?`<button class="ovnudge fgglass" data-a="fin-ov">${ic('layers','sm')}<span><b>Add your stats to the photo</b><span>Posts with an overlay show what you lifted</span></span>${ic('right','xs')}</button>`:''}
-      ${momOk&&!(hasPic&&ovIdOf(sh)===momK)?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${momK}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
+      ${false?`<div class="ewmoment"><span class="mi">${ic(mom.i,'sm')}</span><span class="mt"><b>${esc(mom.t)}</b><span>${esc(hasPic?mom.s:'Add a photo to share it.')}</span></span><button class="btn primary" data-a="${hasPic?'fin-moment':'pump-finish'}" data-v="${momK}">${hasPic?'Use it':'Add photo'}</button></div>`:''}
       <textarea class="fgcap" id="f-cap" rows="2" maxlength="200" placeholder="Caption your workout" aria-label="Caption">${esc(sh.caption||'')}</textarea>
       <div class="fgacts">${hasPic&&!pt?`<button class="fgpost" data-a="fin-post-now">${ic('send','sm')}Post</button>`:`<button class="fgpost" data-a="fin-private">${ic('check','sm')}${hasPic?'Save · 3 posts today':'Save workout'}</button>`}</div>
       ${hasPic?`<div class="fghalf"><button class="fgshare" data-a="fin-story" aria-label="Share story to Instagram or Snapchat">${ic('share','sm')}Share story</button>${!pt?`<button class="fgshare" data-a="fin-private" aria-label="Save privately">${ic('lock','sm')}Private</button>`:''}</div>`:''}
@@ -4267,7 +4274,7 @@ const A = {
     if(s.st==='ok'&&!it.cardio&&num(s.r)<it.repMin) s.r=String(it.repMin);
     Store.save();
     if(s.st){ kind==='ok'?setCue(it,s):anchorDrop(); if(!it.cardio){ S.rest={until:Date.now()+Pf.rest*1000,total:Pf.rest}; } }
-    render(); if(s.st) maybeCelebrate();
+    render(); if(s.st) maybeCelebrate(); if(s.st==='ok') checkPr(+i,+j);
   },
   's-addset'(v){ const it=Pf.active.items[+v], last=it.sets[it.sets.length-1]||{w:'',r:'',pr:String(it.repMax)}; it.sets.push({w:last.w,r:'',pr:last.r||last.pr||String(it.repMax),st:null}); Store.save(); render(); },
   's-delset'(v){ const it=Pf.active.items[+v]; if(it.sets.length>1){ it.sets.pop(); Store.save(); render(); } },
