@@ -1400,6 +1400,12 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+.tabav{width:25px;height:25px;border-radius:50%;object-fit:cover;display:block;flex:none;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tabav.ini{display:grid;place-items:center;background:var(--surface-2);color:var(--fg);font:800 12px/1 Inter,sans-serif}
+.tab.on .tabav{transform:scale(1.02)}
+.tab.mid .midic{background:linear-gradient(180deg,#ffffff 0%,#e4e4e0 55%,#c9c9c4 100%)!important;color:#111!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 6px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.25)!important;transform:translateY(-1px)}
+.tab.mid .midic svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -1px 0 rgba(0,0,0,.25))}
+.tab.mid:active .midic{transform:translateY(1px) scale(.96);box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.3)!important}
 /* v227: no "..." anywhere; short labels wrap instead of being cut */
 *,*::before,*::after{text-overflow:clip!important}
 .tagline1 .tag,.exline.one>span:first-child,.wkpick span,.fgchip span,.tgrid .tl,.fpov span{white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere}
@@ -1573,7 +1579,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v227';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v228';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1796,6 +1802,7 @@ const P = {
   grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
   chat:'<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
+  dmchat:'<path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 2.5 1.2 4.7 3.1 6.2l-.4 3.3 3.1-1.7c.9.3 1.9.4 3 .4 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z"/><path d="M8 11.6h.01M12 11.6h.01M16 11.6h.01" stroke-width="2.6" stroke-linecap="round"/>',
   send:'<path d="M21 3.5L10.5 13.5M21 3.5l-6.5 17-4-7-7-4z"/>',
   boat:'<path style="stroke-linejoin:miter;stroke-miterlimit:8" d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 5.5v2M12 16.5v2M5.5 12h2M16.5 12h2"/>',
@@ -2456,9 +2463,10 @@ setInterval(()=>{ if(document.hidden||!Pf||!Pf.onboarded||S.route==='splash'||S.
   const u=lsGet('boats.usage')||{}; u[k]=(u[k]||0)+15; lsSet('boats.usage',u); },15000);
 function liveBar(){ const a=Pf.active; if(!a||S.route==='session') return ''; const r=S.rest;
   return `<button class="livebar ${r?'resting':''}" data-a="resume">${r?`<span class="eyebrow" style="color:inherit">Rest</span><b class="num" data-rest>${fmtClock(r.until-Date.now())}</b>`:a.pausedAt?`<span class="eyebrow" style="color:inherit">Paused</span><b class="num">${fmtUp(elapsed(a))}</b>`:`<span class="eyebrow" style="color:inherit">Workout</span><b class="num" data-timer>${a.startedAt?fmtUp(elapsed(a)):'0:00'}</b>`}<span class="lbgo">${ic('right','sm')}</span></button>`; }
+function tabAvatar(){ const ph=Pf.photo||Social.photoOf(Social.me()); return ph?`<img class="tabav" src="${esc(ph)}" alt="" draggable="false">`:`<span class="tabav ini">${esc(((Pf.username||'?').trim()[0]||'?').toUpperCase())}</span>`; }
 function tabbar(){
   const t=[['friends','Feed','boat'],['plan','Plan','plan'],['today','Lift','dumbbell'],['progress','Progress','progress'],['me','Profile','me']];
-  return `<div class="tabbar">${liveBar()}<nav>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic">${ic(icn)}</span>`:ic(icn)}${l}</button>`).join('')}</nav></div>`;
+  return `<div class="tabbar">${liveBar()}<nav>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
 }
 function weekStrip(){
   const ws=weekStart(), today=dayKey(new Date());
@@ -3284,7 +3292,7 @@ function vFriends(){
   if(S.fview==='chat') return vChat();
   if(S.fview==='newpost'){ setTimeout(npLive,0); return vNewPost(); }
   return `<div class="screen">
-    <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button><button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button></div><span class="wordmark">BOATS<sup class="betatag sm">BETA</sup></span><div class="fhr"><button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('send')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
+    <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button><button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button></div><span class="wordmark">BOATS<sup class="betatag sm">BETA</sup></span><div class="fhr"><button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('dmchat')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
     ${storyRow()}
     <div class="stack" id="feed" style="gap:14px">${feedList()}</div>
 
