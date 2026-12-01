@@ -1,16 +1,262 @@
-# BOATS exercise demos (v225)
+# BOATS exercise demos (v242)
 
-Every exercise has a ? with 3 quick tips. These also have a demo (two-frame animation, public-domain images from Free Exercise DB).
+Every exercise has a ? with tips. The photo shown follows the equipment picked on the card.
 
-## With a demo (155 exercises + 19 suite moves)
-Ab Crunch Machine, Ab Wheel Rollout, Arnold Press, Assisted Pull-up, Back Extension, Bayesian Cable Curl, Belt Squat, Bench Dips, Bent-Over Row, Biceps Curl, Bicycle Crunch, Bike, Box Jump, Bulgarian Split Squat, Cable Crossover, Cable Crunch, Cable Curl, Cable Lateral Raise, Cable Pull-through, Cable Woodchopper, Calf Raise, Chest Fly, Chest Press, Chest-Supported Row, Chin-up, Clean and Jerk, Close-Grip Press, Close-Grip Pulldown, Concentration Curl, Crunch, Dead Bug, Deadlift, Decline Chest Press, Decline Sit-up, Diamond Push-up, Dips, EZ-Bar Curl, Elliptical, Face Pull, Farmer's Carry, Floor Press, French Press, Front Raise, Front Squat, GHD Sit-up, Glute Bridge, Glute Drive Machine, Glute Kickback, Goblet Squat, Good Morning, Hack Squat, Hammer Curl, Handstand Push-up, Hanging Knee Raise, Hanging Leg Raise, Hip Abduction, Hip Adduction, Hip Thrust, Ice Skating, Incline Chest Press, Incline Dumbbell Curl, Incline Fly, Incline Push-up, Incline Walk, Inverted Row, JM Press, Jump Rope, Jump Squat, Kettlebell Swing, Landmine Press, Lat Pulldown, Lateral Raise, Leg Curl, Leg Extension, Leg Press, Leg Press Calf Raise, Lunge, Lying Leg Curl, Machine Chest Press, Machine Curl, Machine Lateral Raise, Machine Row, Meadows Row, Mountain Climbers, Muscle-up, Nordic Curl, Outdoor Cycling, Overhead Triceps Extension, Pallof Press, Pec Deck, Pendlay Row, Pendulum Squat, Pike Push-up, Pistol Squat, Plank, Plate Squeeze Press, Power Clean, Preacher Curl, Pull-up, Pullover, Push Press, Push-up, Rack Pull, Rear Delt Fly, Reverse Curl, Reverse Lunge, Reverse Pec Deck, Ring Dips, Romanian Deadlift, Rope Climb, Rope Hammer Curl, Rope Pushdown, Row, Rowing Machine, Run, Russian Twist, Sandbag Lunge, Seated Cable Row, Seated Calf Raise, Seated Dip Machine, Seated Leg Curl, Shoulder Press, Shrug, Side Plank, Single-Arm Dumbbell Row, Single-Arm Pulldown, Single-Arm Pushdown, Sissy Squat, Sit-up, Skull Crusher, Sled Pull, Sled Push, Smith Machine Squat, Snatch, Spider Curl, Squat, Stair Climber, Standing Calf Raise Machine, Step-up, Straight-Arm Pulldown, Sumo Deadlift, T-Bar Row, Thruster, Toes-to-Bar, Torso Rotation Machine, Trail Running, Trap Bar Deadlift, Triceps Kickback, Triceps Pushdown, Upright Row, V-up, Walking Lunge, Weighted Dips, Wrist Curl, Z Press
+Lifts: 388 exercise + equipment combos. 247 have their own photo, 141 use the closest movement, 0 have none.
 
-Suite moves with demos: Hyrox: carry, Hyrox: lunge, Hyrox: pull, Hyrox: push, Hyrox: row, Hyrox: run, Kettlebell: carry, Kettlebell: clean, Kettlebell: cp, Kettlebell: dl, Kettlebell: goblet, Kettlebell: halo, Kettlebell: press, Kettlebell: row, Kettlebell: snatch, Kettlebell: swing, Kettlebell: tgu, Kettlebell: thruster, Kettlebell: windmill
+`✓` own photo · `≈ X` closest match (shows X) · `—` none
 
-## Lifts without a demo yet (3) - tips only
-Cossack Squat, Hollow Hold, Wall Balls
+## Push
 
-## Cardio and sports without a demo (72) - tips only
-30-Minute Circuit, Air Bike, Arc Trainer, Badminton, Barre, Baseball / Softball, Basketball, Battle Ropes, Bootcamp Class, Bouldering, Bowling, Boxing Class, Boxing Sparring, Burpees, Cross-Country Skiing, CrossFit WOD, Dance Fitness, Dancing (social / club), Disc Golf, Dodgeball, Downhill Skiing, Football (flag / touch), Golf (walking), HIIT Circuit, Handball, Heavy Bag, Hiking, Hot Yoga, Hyrox Workout, Ice Hockey, Inline Skating, Jacob's Ladder, Jiu-Jitsu / Grappling, Jumping Jacks, Kayaking, Kettlebell Circuit, Kickboxing, Lacrosse, Mountain Biking, Muay Thai, Paddleboarding, Pickleball, Pilates, Power Yoga, Racquetball, Reformer Pilates, Rock Climbing, Roller Hockey, Rucking, Rugby, Skateboarding, SkiErg, Snowboarding, Soccer, Spikeball, Spin Class, Squash, Stretching & Mobility, Surfing, Swimming, Table Tennis, Tai Chi, Tennis, Ultimate Frisbee, VersaClimber, Vinyasa Yoga, Volleyball, Walking, Water Aerobics, Wrestling, Yin / Restorative Yoga, Yoga
+- **Arnold Press**: Dumbbell ✓, Kettlebell ✓
+- **Bench Dips**: Bodyweight ✓, Weighted ✓
+- **Cable Crossover**: Cable ✓
+- **Cable Lateral Raise**: Cable ✓
+- **Chest Fly**: Cable ✓, Machine ✓, Dumbbell ✓
+- **Chest Press**: Dumbbell ✓, Machine ✓, Plate ✓, Smith ✓, Barbell ✓, Cable ✓, Kettlebell ≈ Dumbbell bench press
+- **Close-Grip Press**: Dumbbell ✓, Machine ✓, Plate ≈ Smith machine close grip bench press, Smith ✓, Barbell ✓, Cable ≈ Smith machine close grip bench press, Kettlebell ≈ Close grip dumbbell press
+- **Decline Chest Press**: Dumbbell ✓, Machine ≈ Decline smith press, Plate ≈ Decline smith press, Smith ✓, Barbell ✓, Cable ≈ Decline smith press, Kettlebell ≈ Decline dumbbell bench press
+- **Diamond Push-up**: Bodyweight ✓
+- **Dips**: Bodyweight ✓, Machine ✓
+- **Floor Press**: Barbell ✓, Dumbbell ✓, Kettlebell ✓
+- **French Press**: EZ bar ≈ Ez bar skullcrusher, Dumbbell ≈ Lying dumbbell tricep extension, Cable ✓, Kettlebell ✓
+- **Front Raise**: Dumbbell ✓, Machine ≈ Front plate raise, Plate ✓, Smith ≈ Standing front barbell raise over head, Barbell ✓, Cable ✓, Kettlebell ≈ Front Raise
+- **Handstand Push-up**: Bodyweight ✓
+- **Incline Chest Press**: Dumbbell ✓, Machine ✓, Plate ✓, Smith ✓, Barbell ✓, Cable ≈ Leverage incline chest press
+- **Incline Fly**: Dumbbell ✓, Cable ✓, Machine ≈ Incline cable flye
+- **Incline Push-up**: Bodyweight ✓
+- **JM Press**: Barbell ✓, Smith ≈ JM Press, EZ bar ≈ JM Press
+- **Landmine Press**: Landmine ✓
+- **Lateral Raise**: Dumbbell ✓, Machine ≈ Machine Lateral Raise, Plate ≈ Machine Lateral Raise, Smith ≈ Machine Lateral Raise, Barbell ≈ Machine Lateral Raise, Cable ✓
+- **Machine Chest Press**: Machine Â· Seated ✓, Machine Â· Plate-loaded ✓, Machine Â· Incline ✓
+- **Machine Lateral Raise**: Machine ≈ Machine Lateral Raise
+- **Overhead Triceps Extension**: Dumbbell ✓, Machine ≈ Machine triceps extension, Plate ≈ Machine triceps extension, Smith ≈ Standing overhead barbell triceps extension, Barbell ✓, Cable ✓
+- **Pec Deck**: Machine ✓
+- **Pike Push-up**: Bodyweight ✓
+- **Plate Squeeze Press**: Plate ✓, Dumbbell ≈ Svend press, Kettlebell ≈ Svend press
+- **Push Press**: Barbell ✓, Dumbbell ≈ One arm kettlebell push press, Kettlebell ✓
+- **Push-up**: Bodyweight ✓
+- **Ring Dips**: Rings ✓
+- **Rope Pushdown**: Cable ✓
+- **Seated Dip Machine**: Machine ✓
+- **Shoulder Press**: Dumbbell ✓, Machine ✓, Plate ✓, Smith ✓, Barbell ✓, Cable ✓, Kettlebell ✓
+- **Single-Arm Pushdown**: Cable ✓
+- **Skull Crusher**: Barbell ≈ Ez bar skullcrusher, Dumbbell ✓, Cable ✓
+- **Triceps Kickback**: Dumbbell ✓, Cable ≈ Triceps Kickback, Kettlebell ≈ Triceps Kickback
+- **Triceps Pushdown**: Cable ✓, Machine ✓
+- **Upright Row**: Barbell ✓, EZ bar ≈ Upright Row, Dumbbell ✓, Cable ✓, Smith ✓, Kettlebell ≈ Standing dumbbell upright row
+- **Weighted Dips**: Dip belt ✓, Dumbbell ≈ Weighted Dips, Machine ✓
+- **Z Press**: Barbell ✓, Dumbbell ≈ Z Press, Kettlebell ≈ Z Press
 
-Pilates and Reformer moves and Hyrox SkiErg / Burpee Broad Jumps / Wall Balls have tips only.
+## Pull
+
+- **Assisted Pull-up**: Machine ≈ Assisted Pull-up, Band ✓
+- **Bayesian Cable Curl**: Cable ✓
+- **Bent-Over Row**: Barbell ✓, Dumbbell ✓, Smith ✓, EZ bar ≈ Bent-Over Row, Kettlebell ≈ Bent over two dumbbell row
+- **Biceps Curl**: Dumbbell ✓, Machine ✓, Plate ≈ Machine bicep curl, Smith ≈ Barbell curl, Barbell ✓, Cable ✓, Kettlebell ≈ Biceps Curl
+- **Cable Curl**: Cable ✓
+- **Chest-Supported Row**: Dumbbell ✓, Machine ✓, Plate ✓, Kettlebell ≈ Dumbbell incline row
+- **Chin-up**: Bodyweight ✓, Weighted ✓, Assisted machine ≈ Assisted Pull-up, Band ≈ Assisted Pull-up
+- **Clean and Jerk**: Barbell ✓
+- **Close-Grip Pulldown**: Cable ✓, Machine ≈ Close-Grip Pulldown
+- **Concentration Curl**: Dumbbell ✓
+- **Deadlift**: Barbell ✓, Dumbbell ≈ Stiff legged dumbbell deadlift, Smith ≈ Deadlift, Kettlebell ≈ Stiff legged dumbbell deadlift
+- **EZ-Bar Curl**: EZ bar ✓, Cable ≈ Cable Curl
+- **Face Pull**: Cable ✓
+- **Farmerâ€™s Carry**: Dumbbell ≈ Farmerâ€™s Carry, Kettlebell ≈ Farmerâ€™s Carry, Trap bar ≈ Farmerâ€™s Carry
+- **Hammer Curl**: Dumbbell ✓, Machine ≈ Cable hammer curls rope attachment, Plate ≈ Cable hammer curls rope attachment, Smith ≈ Cable hammer curls rope attachment, Barbell ≈ Cable hammer curls rope attachment, Cable ✓, Kettlebell ≈ Hammer Curl
+- **Incline Dumbbell Curl**: Dumbbell ✓, Kettlebell ≈ Incline Dumbbell Curl
+- **Inverted Row**: Bodyweight ≈ Inverted Row, Smith ≈ Inverted Row, TRX ✓, Rings ≈ Inverted Row
+- **Lat Pulldown**: Cable ✓, Machine ✓
+- **Machine Curl**: Machine ✓
+- **Machine Row**: Machine Â· Seated ✓, Machine Â· Plate-loaded ✓, Machine Â· High row ✓, Machine Â· Low row ✓
+- **Meadows Row**: Landmine ≈ Meadows Row
+- **Muscle-up**: Bar ✓, Rings ≈ Muscle-up
+- **Pendlay Row**: Barbell ✓
+- **Power Clean**: Barbell ✓, Dumbbell ✓, Kettlebell ✓
+- **Preacher Curl**: Machine ✓, Dumbbell ✓, Barbell ✓, Cable ✓
+- **Pull-up**: Bodyweight ✓, Machine ≈ Assisted Pull-up
+- **Pullover**: Dumbbell ✓, Cable ≈ Straight-Arm Pulldown, Machine ≈ Straight-Arm Pulldown, Kettlebell ≈ Pullover
+- **Rack Pull**: Barbell ✓, Trap bar ≈ Rack Pull
+- **Rear Delt Fly**: Machine ≈ Reverse Pec Deck, Cable ✓, Dumbbell ✓
+- **Reverse Curl**: EZ bar ≈ Reverse Curl, Barbell ✓, Cable ✓, Dumbbell ✓, Kettlebell ≈ Standing dumbbell reverse curl
+- **Reverse Pec Deck**: Machine ✓
+- **Rope Climb**: Bodyweight ≈ Rope Climb
+- **Rope Hammer Curl**: Cable ✓
+- **Row**: Machine ✓, Plate ✓, Cable ✓, Dumbbell ✓, Barbell ✓, Kettlebell ✓
+- **Seated Cable Row**: Cable ✓
+- **Shrug**: Dumbbell ✓, Barbell ✓, Smith ✓, Machine ✓, Plate ✓, Kettlebell ≈ Shrug
+- **Single-Arm Dumbbell Row**: Dumbbell ✓, Kettlebell ✓, Cable ✓
+- **Single-Arm Pulldown**: Cable ✓, Machine ≈ Single-Arm Pulldown
+- **Sled Pull**: Sled ✓
+- **Snatch**: Barbell ✓, Dumbbell ≈ One arm kettlebell snatch, Kettlebell ✓
+- **Spider Curl**: Dumbbell ✓, EZ bar ✓, Barbell ≈ Spider Curl
+- **Straight-Arm Pulldown**: Cable ✓
+- **T-Bar Row**: Machine ✓, Plate ✓, Landmine ✓
+- **Wrist Curl**: Barbell ✓, Dumbbell ✓, Cable ✓, Kettlebell ≈ Wrist Curl
+
+## Legs
+
+- **Back Extension**: Bodyweight ≈ Back Extension, Plate ≈ Back Extension, Machine ≈ Back Extension
+- **Belt Squat**: Machine ≈ Belt Squat, Dip belt ✓
+- **Box Jump**: Bodyweight ✓, Weighted vest ✓
+- **Bulgarian Split Squat**: Bodyweight ✓, Dumbbell ✓, Smith ✓, Barbell ≈ Smith single leg split squat, Kettlebell ≈ Split squat with dumbbells
+- **Cable Pull-through**: Cable ✓
+- **Calf Raise**: Machine ✓, Plate ✓, Smith ✓, Dumbbell ✓, Bodyweight ≈ Standing dumbbell calf raise
+- **Cossack Squat**: Bodyweight ≈ Barbell side split squat, Kettlebell ≈ Barbell side split squat, Dumbbell ≈ Barbell side split squat
+- **Front Squat**: Barbell ✓, Smith ≈ Front Squat, Kettlebell ✓
+- **Glute Bridge**: Bodyweight ✓, Barbell ✓, Dumbbell ≈ Glute Bridge, Machine ≈ Glute Bridge, Kettlebell ≈ Glute Bridge
+- **Glute Drive Machine**: Machine ≈ Glute Drive Machine, Plate ≈ Glute Drive Machine
+- **Glute Kickback**: Cable ✓, Machine ≈ One legged cable kickback, Band ≈ One legged cable kickback
+- **Goblet Squat**: Dumbbell ≈ Goblet Squat, Kettlebell ✓
+- **Good Morning**: Barbell ✓, Smith ≈ Good Morning, Band ✓
+- **Hack Squat**: Machine ✓, Plate ✓, Smith ≈ Hack Squat
+- **Hip Abduction**: Machine ✓, Cable ≈ Hip Abduction
+- **Hip Adduction**: Machine ✓, Cable ✓
+- **Hip Thrust**: Barbell ✓, Machine ≈ Barbell hip thrust, Plate ≈ Barbell hip thrust, Smith ✓
+- **Jump Squat**: Bodyweight ✓, Dumbbell ≈ Jump Squat, Kettlebell ≈ Jump Squat
+- **Kettlebell Swing**: Kettlebell ✓, Dumbbell ≈ Kettlebell Swing
+- **Leg Curl**: Machine ✓
+- **Leg Extension**: Machine ✓
+- **Leg Press**: Machine ✓, Plate ✓
+- **Leg Press Calf Raise**: Machine ✓, Plate ✓
+- **Lunge**: Bodyweight ✓, Dumbbell ✓, Barbell ✓, Smith ≈ Barbell lunge, Kettlebell ≈ Lunge
+- **Lying Leg Curl**: Machine ✓, Dumbbell ≈ Lying Leg Curl, Kettlebell ≈ Lying Leg Curl
+- **Nordic Curl**: Bodyweight ≈ Nordic Curl, Band ≈ Nordic Curl
+- **Pendulum Squat**: Machine ✓
+- **Pistol Squat**: Bodyweight ≈ Pistol Squat, Kettlebell ✓
+- **Reverse Lunge**: Dumbbell ✓, Bodyweight ≈ Reverse Lunge, Barbell ✓, Smith ≈ Elevated back lunge, Kettlebell ≈ Reverse Lunge
+- **Romanian Deadlift**: Barbell ✓, Dumbbell ✓, Smith ✓, Kettlebell ✓
+- **Sandbag Lunge**: Sandbag ✓
+- **Seated Calf Raise**: Machine ✓, Plate ✓, Dumbbell ≈ Seated Calf Raise
+- **Seated Leg Curl**: Machine ✓
+- **Sissy Squat**: Bodyweight ≈ Sissy Squat, Machine ≈ Sissy Squat
+- **Sled Push**: Sled ✓
+- **Smith Machine Squat**: Smith ✓
+- **Squat**: Barbell ✓, Smith ✓, Dumbbell ✓, Machine ✓, Kettlebell ≈ Dumbbell squat
+- **Standing Calf Raise Machine**: Machine ✓, Smith ✓
+- **Step-up**: Dumbbell ✓, Bodyweight ≈ Step up with knee raise, Barbell ✓, Kettlebell ≈ Step-up
+- **Sumo Deadlift**: Barbell ✓, Kettlebell ≈ Sumo Deadlift, Dumbbell ≈ Sumo Deadlift
+- **Thruster**: Barbell ≈ Thruster, Dumbbell ≈ Thruster, Kettlebell ✓
+- **Trap Bar Deadlift**: Trap bar ✓
+- **Walking Lunge**: Dumbbell ≈ Barbell walking lunge, Bodyweight ✓, Barbell ✓, Kettlebell ≈ Barbell walking lunge
+- **Wall Balls**: Medicine ball ≈ Thruster
+
+## Core
+
+- **Ab Crunch Machine**: Machine ✓
+- **Ab Wheel Rollout**: Ab wheel ✓, Barbell ✓
+- **Bicycle Crunch**: Bodyweight ✓
+- **Cable Crunch**: Cable ✓, Machine ≈ Ab Crunch Machine
+- **Cable Woodchopper**: Cable ✓, Dumbbell ≈ Cable Woodchopper, Kettlebell ≈ Cable Woodchopper
+- **Crunch**: Bodyweight ✓, Machine ≈ Ab Crunch Machine
+- **Dead Bug**: Bodyweight ✓, Dumbbell ≈ Dead Bug
+- **Decline Sit-up**: Bodyweight ✓, Plate ≈ Decline Sit-up
+- **GHD Sit-up**: GHD ✓
+- **Hanging Knee Raise**: Bodyweight ✓, Captainâ€™s chair ✓
+- **Hanging Leg Raise**: Bodyweight ✓
+- **Hollow Hold**: Bodyweight ≈ V-up
+- **Mountain Climbers**: Bodyweight ≈ Mountain Climbers
+- **Pallof Press**: Cable ✓, Band ≈ Pallof Press
+- **Plank**: Bodyweight ✓
+- **Russian Twist**: Bodyweight ✓, Dumbbell ≈ Russian Twist, Kettlebell ≈ Russian Twist
+- **Side Plank**: Bodyweight ✓
+- **Sit-up**: Bodyweight ✓, Weighted ✓
+- **Toes-to-Bar**: Bodyweight ✓
+- **Torso Rotation Machine**: Machine ≈ Torso Rotation Machine
+- **V-up**: Bodyweight ✓, Dumbbell ≈ V-up
+
+## Cardio and sports
+
+- Air Bike: ✓
+- Arc Trainer: ✓
+- Badminton: —
+- Barre: —
+- Baseball / Softball: —
+- Basketball: —
+- Battle Ropes: ✓
+- Beach Volleyball: —
+- Bike: ✓
+- Bootcamp Class: —
+- Bouldering: —
+- Bowling: —
+- Boxing Class: —
+- Boxing Sparring: —
+- Burpees: —
+- Climbing Gym: —
+- Cross-Country Skiing: —
+- CrossFit WOD: —
+- Dance Fitness: —
+- Dancing (social / club): —
+- Disc Golf: —
+- Dodgeball: —
+- Downhill Skiing: —
+- Elliptical: ✓
+- Fencing: —
+- Football (flag / touch): —
+- Golf: —
+- HIIT Circuit: —
+- Handball: —
+- Heavy Bag: —
+- Hiking: —
+- Hot Yoga: —
+- Ice Hockey: —
+- Ice Skating: ✓
+- Incline Walk: ✓
+- Inline Skating: —
+- Jacobâ€™s Ladder: —
+- Jiu-Jitsu / Grappling: —
+- Jump Rope: ✓
+- Jumping Jacks: ✓
+- Kayaking: —
+- Kickball: —
+- Kickboxing: —
+- Lacrosse: —
+- Mountain Biking: —
+- Muay Thai: —
+- Outdoor Cycling: ✓
+- Paddleboarding: —
+- Padel: —
+- Pickleball: —
+- Platform / Paddle Tennis: —
+- Power Yoga: —
+- Racquetball: —
+- Rock Climbing: —
+- Roller Hockey: —
+- Rowing Machine: ✓
+- Rucking: —
+- Rugby: —
+- Run: ✓
+- Skateboarding: —
+- SkiErg: —
+- Snowboarding: —
+- Soccer: —
+- Spikeball: —
+- Spin Class: ✓
+- Squash: —
+- Stair Climber: ✓
+- Stretching & Mobility: —
+- Surfing: —
+- Swimming: —
+- Table Tennis: —
+- Tai Chi: —
+- Tennis: —
+- Trail Running: ✓
+- Ultimate Frisbee: —
+- VersaClimber: —
+- Vinyasa Yoga: —
+- Volleyball: —
+- Walking: ✓
+- Water Aerobics: —
+- Water Polo: —
+- Wrestling: —
+- Yin / Restorative Yoga: —
+- Yoga: —
+
+## Suites
+
+- **Pilates**: The Hundred —, Roll Up —, Leg Circles —, Rolling Like a Ball —, Single Leg Stretch —, Double Leg Stretch —, Criss Cross ≈ Bicycle Crunch, Spine Stretch —, Saw —, Swan —, Side Kicks —, Teaser ≈ V-up, Swimming —, Plank ≈ Plank, Side Plank ≈ Side Plank, Bridge ≈ Single leg glute bridge, Mermaid —, Leg Pull —
+- **Hyrox Workout**: Run ✓, SkiErg —, Sled Push ✓, Sled Pull ✓, Burpee Broad Jumps —, Row ✓, Farmers Carry ✓, Sandbag Lunges ✓, Wall Balls ≈ Thruster
+- **30-Minute Circuit**: Swing ≈ Kettlebell swing, Goblet Squat ≈ Kettlebell goblet, Clean & Press ≈ Kettlebell cp, Snatch ≈ Kettlebell snatch, Turkish Get-up ≈ Kettlebell tgu, Row ≈ Kettlebell row, Lunge ≈ Lunge, Deadlift ≈ Kettlebell dl, Thruster ≈ Kettlebell thruster, Halo ≈ Kettlebell press, Windmill ≈ Kettlebell windmill, Farmers Carry ≈ Kettlebell carry, Overhead Press ≈ Kettlebell press, Clean ≈ Kettlebell clean, Burpees —
+- **Kettlebell Circuit**: Swing ✓, Goblet Squat ✓, Clean & Press ✓, Snatch ✓, Turkish Get-up ✓, Row ✓, Lunge ≈ Lunge, Deadlift ✓, Thruster ✓, Halo ✓, Windmill ✓, Farmers Carry ✓, Overhead Press ✓, Clean ✓, Burpees —
+- **Reformer Pilates**: Footwork —, The Hundred —, Feet in Straps —, Long Stretch —, Elephant —, Knee Stretches —, Rowing Series —, Arm Series —, Standing Lunge —, Scooter —, Side Splits —, Jumpboard —, Plank on Carriage ≈ Plank, Teaser —
