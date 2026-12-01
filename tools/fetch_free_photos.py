@@ -4,9 +4,14 @@ sys.path.insert(0,'.')
 UA={'User-Agent':'BOATSFitnessApp/1.0 (https://github.com/boatsapp/boats)'}
 # Optional: path to an Openverse app registration (client_id / client_secret JSON, kept OUT of the repo) for higher limits
 if len(sys.argv)>2 and os.path.exists(sys.argv[2]):
-  _c=json.load(open(sys.argv[2]))
-  _b=urllib.parse.urlencode({'grant_type':'client_credentials','client_id':_c['client_id'],'client_secret':_c['client_secret']}).encode()
-  _t=json.load(urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/auth_tokens/token/',data=_b,headers={**UA,'Content-Type':'application/x-www-form-urlencoded'}),timeout=40))
+  _c=json.load(open(sys.argv[2])); _tf=sys.argv[2]+'.token'; _t=None
+  if os.path.exists(_tf):
+    _t=json.load(open(_tf))
+    if time.time()>_t.get('_at',0)+_t.get('expires_in',0)-300: _t=None
+  if not _t:
+    _b=urllib.parse.urlencode({'grant_type':'client_credentials','client_id':_c['client_id'],'client_secret':_c['client_secret']}).encode()
+    _t=json.load(urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/auth_tokens/token/',data=_b,headers={**UA,'Content-Type':'application/x-www-form-urlencoded'}),timeout=40))
+    _t['_at']=time.time(); json.dump(_t,open(_tf,'w'))
   UA={**UA,'Authorization':'Bearer '+_t['access_token']}
   print('using Openverse app token',flush=True)
 OUT=sys.argv[1]
