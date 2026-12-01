@@ -1378,6 +1378,11 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v234 profile ring matches the status bubble: gray = not yet today, green = at the gym, white = trained today */
+.avbtn.pst-none .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 0 6px color-mix(in srgb,var(--muted) 70%,transparent)!important}
+.avbtn.pst-gym .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--good),0 0 16px rgba(79,194,131,.45)!important}
+.avbtn.pst-done .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)!important}
+.avbtn.pst-none .av .st{background:color-mix(in srgb,var(--muted) 70%,transparent)}
 .suitelbl{align-self:center;margin:-6px 0 -10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* v232 suites: smaller timer + title so 3 rows of moves fit; last column peeks to show it scrolls */
 .ex-card:has(.suite) .extitle{font-size:21px}.ex-card:has(.suite) .sessline{margin-top:-10px!important}
@@ -1568,7 +1573,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v233';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v234';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3385,7 +3390,7 @@ function profileBlock(uid,c,me){
   const tagged=me?[]:taggedPosts(uid), tab=!me&&tagged.length&&S.ptabT===uid?'tagged':'posts';
   const tile=(u,p)=>`<button data-a="posts-open" data-v="${esc(u+':'+p.id)}" aria-label="${esc(dayWord(p.type))}, ${shortDate(p.at)}"><img src="${esc(p.photo)}" alt="" loading="lazy">${p.more?`<i class="multi">${ic('stack','xs')}</i>`:''}${u===uid?pinIco((c.pins||[]).includes(p.id)):''}</button>`;
   return `<div class="prof prof2">
-    <div class="rowx" style="gap:18px">${(()=>{ const ss=storyState(uid), has=storiesOf(uid).length; return `<button class="avbtn ${has?'sring big '+ss:''}" data-a="${has?'story-open':'av-view'}" data-v="${esc(uid)}" aria-label="${has?'Watch voyage':'View profile picture'}">`; })()}${avatar(c.username||'?',c.photo,c.status?st.cls:null,true)}</button>
+    <div class="rowx" style="gap:18px">${(()=>{ const ss=storyState(uid), has=storiesOf(uid).length; return `<button class="avbtn ${has?'sring big '+ss:'pst-'+((c.status&&st.cls)||'none')}" data-a="${has?'story-open':'av-view'}" data-v="${esc(uid)}" aria-label="${has?'Watch voyage':'View profile picture'}">`; })()}${avatar(c.username||'?',c.photo,c.status?st.cls:null,true)}</button>
       <div class="pstats">${me?`<button data-a="my-workouts" aria-label="See your ${wk} workouts"><b class="num">${wk}</b><span>workouts</span></button>`:`<div><b class="num">${wk}</b><span>workouts</span></div>`}${stat(fol,'crew')}${stat(fing,'following')}</div></div>
     <div class="pinforow"><div class="pinfo">
       ${c.name?`<b class="pname">${esc(c.name)}</b>`:''}
