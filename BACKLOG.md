@@ -62,3 +62,6 @@ script / era, gym rat stamp / caution tape. Overlay gallery: https://claude.ai/a
 ## Overlay ideas
 - Crew leaderboard overlays: Top 3 podium, Top 5 list, "#1 in my crew · Beat that" (concepts made Nov 30).
 - End workout full-page redesign: options A (summary first), B (photo first), C (Apple Fitness style).
+
+## New post photo filters (future)
+- Add an overlay/filter button on the New post photo that swipes through Instagram-style photo filters (looks, not gym stat overlays). Same swipe + dots feel as the end-workout overlays.
