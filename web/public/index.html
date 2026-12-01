@@ -1348,6 +1348,18 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 
 .npstage.empty{background:radial-gradient(80% 60% at 50% 40%,var(--surface-2),var(--surface))}
 .npempty{position:absolute;inset:0;width:100%;border:0;background:none;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit}.npempty svg{width:34px;height:34px}.npempty b{font-size:18px}.npempty span{font-size:13px;color:var(--muted)}
+
+/* v213: zoom buttons tappable, frame lines up exactly with the black bands */
+#camui.guided .camband{pointer-events:none}#camui.guided .camband .cambtn{pointer-events:auto}
+#camui.guided .camzoom{z-index:4!important}
+#camui.guided .camguide{transform:none!important;top:calc(env(safe-area-inset-top,0px) + (var(--ch) - var(--cw)*1.25)/2)!important;height:calc(var(--cw)*1.25)!important;aspect-ratio:auto!important}
+#camui.guided .camglass.top{height:calc((var(--ch) - var(--cw)*1.25)/2 + 1px)!important}
+#camui.guided .camglass.bot{top:calc(env(safe-area-inset-top,0px) + (var(--ch) + var(--cw)*1.25)/2 - 1px)!important;height:calc((var(--ch) - var(--cw)*1.25)/2 + 1px)!important}
+#camui.guided .camguide .gc{width:22px!important;height:22px!important}
+#camui.guided .gc.tl{-webkit-mask:radial-gradient(circle at 100% 100%,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 100% 100%,transparent 21.5px,#000 22px)!important}
+#camui.guided .gc.tr{-webkit-mask:radial-gradient(circle at 0 100%,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 0 100%,transparent 21.5px,#000 22px)!important}
+#camui.guided .gc.bl{-webkit-mask:radial-gradient(circle at 100% 0,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 100% 0,transparent 21.5px,#000 22px)!important}
+#camui.guided .gc.br{-webkit-mask:radial-gradient(circle at 0 0,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 0 0,transparent 21.5px,#000 22px)!important}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1460,7 +1472,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v212';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v213';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
