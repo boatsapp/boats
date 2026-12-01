@@ -1724,7 +1724,7 @@ var iv=setInterval(function(){c.classList.add("bt-hide");setTimeout(function(){k
 function hide(){if(done)return;done=true;setTimeout(function(){b.classList.add("bt-out");setTimeout(function(){clearInterval(iv);b.remove()},400)},Math.max(0,min-(Date.now()-t0)))}
 if(app.children.length)hide();else new MutationObserver(function(m,o){if(app.children.length){o.disconnect();hide()}}).observe(app,{childList:true});
 setTimeout(hide,15000)})();</script>
-<p class="legal" id="sitefoot">BOATS is a workout tracker you use with friends, operated by Swole LLC. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+<p class="legal" id="sitefoot">BOATS is a workout tracker you use with friends, operated by Josue Concepcion. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
 
 <div id="sheet"></div><div id="ask"></div>
 <div id="toast" class="toast" hidden></div>
@@ -1744,7 +1744,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v246';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v247';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
