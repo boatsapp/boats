@@ -1378,6 +1378,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+.suitelbl{align-self:center;margin:-6px 0 -10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* v232 suites: smaller timer + title so 3 rows of moves fit; last column peeks to show it scrolls */
 .ex-card:has(.suite) .extitle{font-size:21px}.ex-card:has(.suite) .sessline{margin-top:-10px!important}
 .suite .stimer{padding:0}.suite .stimer .clock{font-size:36px}.suite{gap:10px!important}
@@ -1568,7 +1569,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v232';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v233';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3774,8 +3775,8 @@ function vSession(){
       <div class="rowx" style="align-items:center"><span class="eyebrow" style="flex:1">${i+1} of ${a.items.length}</span>
         <button class="iconbtn hurtbtn ${it.hurt?'on':''}" data-a="s-hurt" data-v="${i}" aria-pressed="${!!it.hurt}" aria-label="${it.hurt?'Marked as felt pain':'Mark this exercise as felt pain'}">${ic('bandage','sm')}</button><button class="iconbtn" data-a="s-swap" data-v="${i}" aria-label="Swap exercise">${ic('swap','sm')}</button><button class="iconbtn" data-a="s-remove" data-v="${i}" aria-label="Remove exercise">${ic('x','sm')}</button></div>
         ${it.inj?`<div class="injbox">${ic('bandage','xs')} ${it.cardio?'Injury mode · take it easy this week':'Injury mode · weight lowered this week'}</div>`:''}
-        <h2 class="extitle">${esc(e.n)}<button class="exq" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="How to do ${esc(e.n)}">?</button></h2>
-        <div class="rowx tagline sessline" style="gap:6px;margin-top:-6px;justify-content:center">${it.cardio?`<span class="tag">${suiteOf(it)?'Suite':cardioOpen(it)?'Start and end':'Cardio'}</span>`:`<button class="tag tagbtn" data-a="s-equip" data-v="${i}" aria-label="Change equipment, now ${it.equip}${it.attach?', '+it.attach:''}">${it.equip==='Plate'?'Plate loaded':it.equip}${it.attach?' · '+esc(it.attach):''}${ic('down','xs')}</button><button class="tag tagbtn" data-a="s-reps" data-v="${i}" aria-label="Change rep range, now ${it.repMin} to ${it.repMax}">Reps ${it.repMin}–${it.repMax}${ic('down','xs')}</button>${it.setting?`<span class="tag">Setting ${esc(it.setting)}</span>`:''}`}</div>
+        ${suiteOf(it)?'<span class="suitelbl">Suite</span>':''}<h2 class="extitle">${esc(e.n)}<button class="exq" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="How to do ${esc(e.n)}">?</button></h2>
+        <div class="rowx tagline sessline" style="gap:6px;margin-top:-6px;justify-content:center">${it.cardio?(suiteOf(it)?'':`<span class="tag">${cardioOpen(it)?'Start and end':'Cardio'}</span>`):`<button class="tag tagbtn" data-a="s-equip" data-v="${i}" aria-label="Change equipment, now ${it.equip}${it.attach?', '+it.attach:''}">${it.equip==='Plate'?'Plate loaded':it.equip}${it.attach?' · '+esc(it.attach):''}${ic('down','xs')}</button><button class="tag tagbtn" data-a="s-reps" data-v="${i}" aria-label="Change rep range, now ${it.repMin} to ${it.repMax}">Reps ${it.repMin}–${it.repMax}${ic('down','xs')}</button>${it.setting?`<span class="tag">Setting ${esc(it.setting)}</span>`:''}`}</div>
       ${it.swapped?`<div class="rowx" style="gap:6px;margin-top:-6px;justify-content:center"><span class="tag">Swapped for today</span></div>`:''}
       ${it.note?`<div class="small" style="margin-top:-6px">${esc(it.note)}</div>`:''}
       ${it.injAsk?`<div class="injask"><b>Still feeling it?</b><span class="small">Last week you marked pain here. If it’s better, go back to your normal ${fmtN(((Pf.injured||{})[keyOf(it.exId,it.equip)]||{}).w||0)} ${Pf.unit}.</span><div class="rowx" style="gap:8px"><button class="btn sm" style="flex:1" data-a="inj-still" data-v="${i}">Still injured</button><button class="btn sm primary" style="flex:1" data-a="inj-ok" data-v="${i}">I’m good</button></div></div>`:''}
