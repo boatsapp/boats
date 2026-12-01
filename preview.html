@@ -1338,6 +1338,14 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 #camui.guided .gc.tr{-webkit-mask:radial-gradient(circle at 0 100%,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 0 100%,transparent 21.5px,#000 22px)!important}
 #camui.guided .gc.bl{-webkit-mask:radial-gradient(circle at 100% 0,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 100% 0,transparent 21.5px,#000 22px)!important}
 #camui.guided .gc.br{-webkit-mask:radial-gradient(circle at 0 0,transparent 21.5px,#000 22px)!important;mask:radial-gradient(circle at 0 0,transparent 21.5px,#000 22px)!important}
+
+/* v217 pump pic screen: Snapchat-style card, black around, only X / download / save */
+.storycomp.snap{--cav:calc(100dvh - env(safe-area-inset-top,0px) - 104px - env(safe-area-inset-bottom,0px));--cw:min(100vw,calc(var(--cav)*9/16));--ch:calc(var(--cw)*16/9);background:#000}
+.scclip{position:absolute;inset:0;overflow:hidden}
+.storycomp.snap .scclip{left:0;right:0;margin:0 auto;top:env(safe-area-inset-top,0px);bottom:auto;width:var(--cw);height:var(--ch);border-radius:24px}
+.storycomp.snap .scname,.storycomp.snap .scdots,.storycomp.snap .scsub,.storycomp.snap .scguide{display:none!important}
+.storycomp.snap .scx{left:calc((100vw - var(--cw))/2 + 14px)}.storycomp.snap .sctools{right:calc((100vw - var(--cw))/2 + 14px)}
+.scsave{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 0 0 4px #000,0 0 0 6px rgba(255,255,255,.9);z-index:4}.scsave svg{width:30px;height:30px}
 </style>
 <style id="glasslight">
 /* Liquid glass, light version: same layout and glass as dark, on near-white grays; blue/gold darkened for contrast */
@@ -1449,7 +1457,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v216';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v217';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3584,12 +3592,12 @@ function vSheet(){
         ${sh.ctx.index!=null?`<button class="btn ghost danger" data-a="cfg-remove">${ic('trash','sm')}Remove from ${DAYN[sh.ctx.day]}</button>`:''}`);
   }
   if(sh.kind==='story'){ const ovs=ovListOf(sh), k=Math.max(0,Math.min(sh.sov||0,ovs.length-1)), wk=ovWorkout(sh);
-    return `<div class="scrim fullscrim storyscrim"><div class="storycomp" data-stop><canvas class="scbg" id="scbg" width="720" height="1280" aria-label="Pump picture"></canvas>${VOY?'':'<div class="scguide" aria-hidden="true"></div>'}
-      <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="720" height="1280" aria-hidden="true"></canvas></div>`).join('')}</div>
+    return `<div class="scrim fullscrim storyscrim"><div class="storycomp ${VOY?'':'snap'}" data-stop><div class="scclip"><canvas class="scbg" id="scbg" width="720" height="1280" aria-label="Pump picture"></canvas>
+      <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="720" height="1280" aria-hidden="true"></canvas></div>`).join('')}</div></div>
       <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
-      ${sh.link?'':`<div class="sctools"><button class="sct" data-a="story-dl" aria-label="Save image">${ic('dl')}</button></div>`}
+      ${sh.link?'':`<div class="sctools"><button class="sct" data-a="${VOY?'story-dl':'dl-choose'}" aria-label="Download">${ic('dl')}</button></div>`}
       ${ovs.length>1?`<div class="scname" id="scname">${esc(ovs[k].n.replace(/^🔒 /,''))}${ovOnlyMe(ovs[k].id)?'<em class="onlyme">Only you</em>':''}</div><div class="scdots" id="scdots">${ovDots(ovs.length,k)}</div>`:''}
-      <button class="sconebtn" data-a="story-post">${VOY?ic('plus','sm')+'Add to voyage':ic('check','sm')+'Save pump pic'}</button><div class="scsub">${sh.link?'Viewers can tap through to the post':!VOY?'Feed size posts to your feed · download saves the story size':ovs.length>1?'Swipe to change the overlay':''}</div></div></div>`; }
+      ${VOY?`<button class="sconebtn" data-a="story-post">${ic('plus','sm')}Add to voyage</button><div class="scsub">${sh.link?'Viewers can tap through to the post':ovs.length>1?'Swipe to change the overlay':''}</div>`:`<button class="scsave" data-a="story-post" aria-label="Save pump pic">${ic('check')}</button>`}</div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
     const v=a.items.reduce((t,it)=>it.cardio?t:t+it.sets.filter(s=>s.st).reduce((x,s)=>x+num(s.w)*num(s.r),0),0);
@@ -4393,6 +4401,9 @@ const A = {
   async 'post-to-story'(v){ S.sheet=null; renderSheet(); boatLoading(true,'Making your voyage…'); let data=null; try{ data=await postStoryImage(v); }catch(e){} boatLoading(false); if(!data){ toast('That post can’t be added to a voyage.'); return; } S.sheet={kind:'story',pump:data,link:v,sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); },
   'story-open'(v){ openStories(v); },
   'story-ov'(v){ storyOv(+v); },
+  'dl-choose'(){ askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="dialog" aria-label="Download"><b class="h2" style="font-size:18px">Download</b><div class="stack" style="gap:8px;margin-top:12px"><button class="btn primary" data-a="dl-photo">${ic('image','sm')}Photo with overlay</button><button class="btn" data-a="dl-solo">${ic('layers','sm')}Overlay only · see-through</button><span class="muted small" style="text-align:center">Overlay only is a see-through image you can put on any photo, like a Strava sticker.</span><button class="btn ghost" data-a="ask-no">Cancel</button></div></div></div>`; },
+  'dl-photo'(){ askEl.innerHTML=''; return A['story-dl'](); },
+  async 'dl-solo'(){ askEl.innerHTML=''; dlTrack(); try{ const sh=S.sheet, w=ovWorkout(sh), id=ovIdOf(sh); if(!w||!id||id==='none'){ toast('Pick an overlay first.'); return; } await ovFonts(); const c=document.createElement('canvas'); c.width=1080; c.height=1920; drawOvAny(c.getContext('2d'),1080,1920,id,ovData(w),'light'); const b=await new Promise(r=>c.toBlob(r,'image/png')); await shareOrSave(b,false); }catch(e){ toast('Could not save that overlay.'); } },
   async 'story-dl'(){ dlTrack(); const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
   async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; if(!VOY){ if(Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.sov=sh.sov||0; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); toast(Pf.active?'Pump picture saved. It goes with this workout when you end it.':'Saved'); return; } S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
@@ -4950,7 +4961,7 @@ function drawOv(x,W,H,id,d,tone){
   case 'st-min2': { icon('boat',150,404,22); sh(true,6); x.fillStyle=fg; x.fillRect(90,424,120,1.5); T(`${d.mins} MIN   ·   ${d.kw} ${d.unit.toUpperCase()}`,150,446,13,{a:'center',f:I,w:800,ls:1.5}); dd(150,464,'center',{s:10}); break; }
   case 'st-min3': { sh(true,10); x.font=`900 92px ${D}`; try{ x.letterSpacing='-5px'; }catch(e){} x.textAlign='center'; x.lineWidth=2; x.strokeStyle=fg; x.strokeText('BOATS',150,330); try{ x.letterSpacing='0px'; }catch(e){} T(`${d.type} · ${d.mins} min · ${d.kw} ${d.unit}`,150,360,12,{a:'center',f:I,w:800,ls:0}); dd(150,378,'center',{s:10}); break; }
   // ===== gallery round: 15 feed (q*) + 15 new story (r*) designs =====
-  case 'q2': { sh(true,8); x.strokeStyle=fg; x.lineWidth=2; x.setLineDash([7,5]); x.beginPath(); x.roundRect(14,14,292,372,22); x.stroke(); x.setLineDash([]); icon('anchor',160,52,30); ['I carried','the boats','today.'].forEach((t,k)=>T(t,160,150+k*44,44,{a:'center'})); T(`${d.wfull} ${d.unit}  ·  ${d.mins} min  ·  ${d.streak}d streak`,160,306,13,{a:'center',f:I,w:800,ls:0}); dd(160,328,'center'); mark(160,370,'center'); break; }
+  case 'q2': { sh(true,8); x.strokeStyle=fg; x.lineWidth=2; x.setLineDash([7,5]); x.beginPath(); x.roundRect(14,14,292,372,22); x.stroke(); x.setLineDash([]); icon('boat',160,52,30); ['I carried','the boats','today.'].forEach((t,k)=>T(t,160,150+k*44,44,{a:'center'})); T(`${d.wfull} ${d.unit}  ·  ${d.mins} min  ·  ${d.streak}d streak`,160,306,13,{a:'center',f:I,w:800,ls:0}); dd(160,328,'center'); mark(160,370,'center'); break; }
   case 'q3': { L('Boats carried today',160,92,{a:'center',s:10,ls:3}); T(fmtN(d.boats),160,196,104,{a:'center'}); for(let k=0;k<7;k++) icon('boat',160+(k-3)*30,236,22,'#7CC4FF'); T(`${d.wfull} ${d.unit} · ${d.mins} min`,160,284,15,{a:'center',f:I,w:800,ls:0}); dd(160,304); mark(160,386,'center'); break; }
   case 'q5': { x.save(); x.shadowColor='rgba(247,195,59,.5)'; x.shadowBlur=16*u; chest(160,96,62); x.restore(); L('Treasure hauled',160,168,{a:'center',s:10,ls:3,c:OVC.gd}); const w1=T(d.wfull,160,236,d.wfull.length>5?62:74,{a:'center'}); T(d.unit,160+w1/2+4,236,20,{}); T(`of gold in ${d.mins} min`,160,268,18,{a:'center',w:800,ls:-.3}); dd(160,292); mark(160,386,'center'); break; }
   case 'q6': { icon('boat',160,48,26); L('I lifted',160,160,{a:'center'}); { const sz=d.wfull.length>5?58:70; const tw=T(d.wfull,156,250,sz,{a:'center'}); T(d.unit,156+tw/2+4,250,20,{}); } T(`in ${d.mins} min · ${d.day} · ${d.dateS}`,160,282,13,{a:'center',f:I,w:700,ls:0}); mark(160,346,'center'); break; }
