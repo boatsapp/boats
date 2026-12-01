@@ -1448,7 +1448,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v214';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v215';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1805,7 +1805,7 @@ const Store = {
     this.trash=[t,...this.trash.filter(x=>x.doc!==docId)].slice(0,40); if(this.col){ try{ await this.col.doc(docId).set({kind:'trash',type,id:item.id,at:t.at,acct:t.acct,item:t.item}); }catch(e){ try{ const lite=clone(item); delete lite.pump; delete lite.photo; await this.col.doc(docId).set({kind:'trash',type,id:item.id,at:t.at,acct:t.acct,item:lite}); }catch(_){} } } },
   async fromTrash(doc){ this.trash=this.trash.filter(x=>x.doc!==doc); if(this.col){ try{ await this.col.doc(doc).delete(); }catch(e){} } },
   async removeWorkout(id){
-    { const w=this.all.find(x=>x.id===id); if(w) await this.toTrash('workout',w); }
+    { const w=this.all.find(x=>x.id===id); if(w){ try{ if(countsForStreak(w)){ Pf.streakKeep=[...new Set([...(Pf.streakKeep||[]),new Date(w.startedAt).toDateString()])].slice(-800); } }catch(e){} await this.toTrash('workout',w); } }
     this.all=this.all.filter(w=>w.id!==id); this.workouts=this.workouts.filter(w=>w.id!==id); this.cache();
     if(this.col){ try{ await this.col.doc(id).delete(); }catch(e){} }
     Social.publish();
@@ -1828,7 +1828,7 @@ const Social = {
     this.col.onSnapshot(s=>{ clearTimeout(timer); this.loaded=true; const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.people=m; refreshSocial(); },
       ()=>{ clearTimeout(timer); this.loaded=true; refreshSocial(); });
     this.publish();
-    Store.db.collection('posts').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.posts=m; refreshSocial(); },()=>{});
+    Store.db.collection('posts').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.posts=m; refreshSocial(); try{ healPhotos(); }catch(e){} },()=>{});
     Store.db.collection('dms').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.dms=m; refreshSocial(); },()=>{});
     try{ Store.db.collection('founders').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.n) m[d.id]=x.n; }); this.founders=m; refreshSocial(); },()=>{}); }catch(e){}
     if(window.boatsWatchOfficial) window.boatsWatchOfficial(id=>{ this.officialUid=id; refreshSocial(); }); try{ ovWatch(); }catch(e){}
@@ -1858,7 +1858,7 @@ const Social = {
   postedToday(){ return this.postsToday()>=3; },
   async savePosts(items){ const doc={items:clone(items),stories:clone(this.myStories())}; this.posts={...this.posts,[this.me()]:doc}; refreshSocial();
     if(this.ok&&Store.db){ try{ await retry(()=>Store.db.collection('posts').doc(Store.uid).set(doc)); }catch(e){ toast(`Couldn't share your post (${errText(e)}).`); } } },
-  async addPost(p){ Pf.postLog=[...(Pf.postLog||[]).filter(x=>Date.now()-x.at<3*864e5),{id:p.id,at:Date.now()}]; Store.save(); const items=[p,...this.myPosts().filter(x=>x.id!==p.id)].slice(0,12); let size=0; items.forEach(x=>{ size+=(x.photo||'').length; if(size>600000) delete x.photo; }); await this.savePosts(items); },
+  async addPost(p){ Pf.postLog=[...(Pf.postLog||[]).filter(x=>Date.now()-x.at<3*864e5),{id:p.id,at:Date.now()}]; Store.save(); const items=[p,...this.myPosts().filter(x=>x.id!==p.id)].slice(0,40); await fitPosts(items); await this.savePosts(items); },
   async delPost(id,keep){ const old=this.myPosts().find(p=>p.id===id); if(old&&!keep) Store.toTrash('post',old); if(old&&old.more&&Store.db&&Store.uid) for(let k=1;k<=old.more;k++) try{ Store.db.collection('photos').doc(`${Store.uid}_${id}_${k}`).delete(); }catch(e){} const e=(Pf.postLog||[]).find(x=>x.id===id); if(e&&Date.now()-e.at<5*60000){ Pf.postLog=Pf.postLog.filter(x=>x!==e); Store.save(); } await this.savePosts(this.myPosts().filter(p=>p.id!==id)); if(Store.db&&Store.uid) try{ await Store.db.collection('photos').doc(Store.uid+'_'+id).delete(); }catch(e){} },
   myDms(){ const d=this.dms[this.me()]||{}; return {out:clone(d.out||{})}; },
   saveDms(d){ const now=Date.now(); for(const k of Object.keys((d&&d.out)||{})) d.out[k]=(d.out[k]||[]).map(m=>m&&m.sr&&m.sr.img&&m.sr.exp<now?{...m,sr:{...m.sr,img:''}}:m); this.dms={...this.dms,[this.me()]:d}; if(!this.ok||!Store.db) return; this.rq=this.rq.then(()=>retry(()=>Store.db.collection('dms').doc(Store.uid).set(clone(d)))).catch(e=>toast(`Couldn't send that (${errText(e)}).`)); },
@@ -1904,6 +1904,14 @@ function notifyCheck(){ if(!Social.loaded||!Pf||!Pf.onboarded||!Social.ok&&!PREV
 /* achievement pop-ups during a workout: PRs only, once per exercise, at most 3 per workout, a couple of seconds after the set is logged */
 const HYPE_GAP=30*60000;
 const HYPES=['🔥 Let’s go, get after it!','🚣 Carry those boats, baby!','🏴‍☠️ Ahoy! Lift like a pirate today','⚓ Drop anchor and move some weight','🌊 Full steam ahead, captain!','💪 Row, row, row that boat!','🧭 Stay the course, you got this','🏝️ No days off on this ship'];
+/* keep every post's photo: older posts get a smaller thumbnail so the posts doc stays under the size limit */
+async function fitPosts(items){ const tot=()=>items.reduce((t,x)=>t+(x.photo||'').length,0); for(let i=items.length-1;i>=4&&tot()>600000;i--){ const x=items[i]; if(x.photo&&x.photo.length>20000){ try{ x.photo=await shrinkData(x.photo,240,.62); }catch(e){} } } for(let i=items.length-1;i>=4&&tot()>850000;i--){ if(items[i].hq) delete items[i].photo; } }
+/* posts that lost their small photo (older bug) get it back from the full-quality copy; your own are saved back */
+const HEALED=new Set();
+async function healPhotos(){ if(!Store.db) return; const me=Social.me(); let mine=false;
+  for(const [uid,doc] of Object.entries(Social.posts||{})) for(const p of (doc.items||[])){ if(p.photo||!p.hq) continue; const k=uid+'_'+p.id; if(HEALED.has(k)) continue; HEALED.add(k);
+    try{ let src=HQ[k]; if(!src){ const g=await Store.db.collection('photos').doc(k).get(); const d=g&&g.data&&g.data(); if(d&&d.d) src=HQ[k]=d.d; } if(src){ p.photo=await shrinkData(src,uid===me?320:480,.7); if(uid===me) mine=true; } }catch(e){} }
+  if(mine){ const items=clone(Social.myPosts()); await fitPosts(items); await Social.savePosts(items); } else refreshSocial(); }
 function prevBest(exId,equip){ let b=0; for(const o of Store.workouts){ const x=(o.items||[]).find(i=>i.exId===exId&&i.equip===equip&&!i.cardio); if(x) for(const st of x.sets) if(st.st!=='skip') b=Math.max(b,num(st.w)); } return b; }
 function checkPr(i,j){ const a=Pf.active; if(!a) return; const it=a.items[i], st=it&&it.sets[j]; if(!it||it.cardio||!st||st.st!=='ok') return; const w=num(st.w); if(!w) return; const k=it.exId+'|'+(it.equip||''); a.prs=a.prs||{}; if(a.prs[k]||Object.keys(a.prs).length>=3) return; const best=prevBest(it.exId,it.equip); if(!best||w<=best) return;
   clearTimeout(checkPr.t); checkPr.t=setTimeout(()=>{ const a2=Pf.active; if(!a2||a2.id!==a.id) return; const s2=(a2.items[i]||{}).sets?.[j]; if(!s2||s2.st!=='ok'||num(s2.w)!==w) return; a2.prs=a2.prs||{}; if(a2.prs[k]) return; a2.prs[k]={w,at:Date.now()}; Store.save(); showAch('trophy','New PR · '+exOf(it.exId).n,`${fmtN(w)} ${Pf.unit} · up ${fmtN(w-best)} ${Pf.unit} from your best`); },2500); }
@@ -2044,9 +2052,9 @@ function streakDaysLeft(){ const l=lastQualDay(); if(!l) return null; const toda
 function streakGrace(){ const left=streakDaysLeft(); return left!=null&&left<=2&&left>0&&streak()>0; }
 function streak(){
   const qual=Store.workouts.filter(countsForStreak);
-  const done=new Set(qual.map(w=>new Date(w.startedAt).toDateString()));
+  const done=new Set([...qual.map(w=>new Date(w.startedAt).toDateString()),...(Pf.streakKeep||[])]);
   if(!done.size) return 0;
-  const first=Math.min(...qual.map(w=>w.startedAt));
+  const first=Math.min(...qual.map(w=>w.startedAt),...(Pf.streakKeep||[]).map(x=>+new Date(x)));
   let n=0, gap=0; const d=new Date(); d.setHours(12,0,0,0);
   for(let i=0;i<2000;i++){
     if(done.has(d.toDateString())){ n++; gap=0; } else if(i>0&&++gap>STREAK_GAP) break;
