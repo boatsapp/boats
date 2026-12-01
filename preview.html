@@ -1378,6 +1378,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+.timelock{opacity:.35;cursor:pointer}.timelock *{pointer-events:none}
 .tsw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:-4px}.tsw button{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font:700 15px Inter,sans-serif}
 .tsw button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 /* v234 profile ring matches the status bubble: gray = not yet today, green = at the gym, white = trained today */
@@ -1576,7 +1577,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v235';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v236';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3930,7 +3931,7 @@ function vSheet(){
     const where = sh.ctx.mode==='plan' ? DAYN[sh.ctx.day] : 'this workout';
     return wrap(`<div class="rowx cfghead">${sh.ctx.index==null?`<button class="iconbtn" data-a="cfg-back" aria-label="Back">${ic('back')}</button>`:''}<div class="cfgt"><b>${esc(e.n)}</b>${e.m&&e.m!=='Custom'?`<span>${esc(e.m)}</span>`:''}</div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `
-        ${cardio?`${d.free?'':`<div class="field"><span class="flabel">Time</span>${stepper('min',d.min)}</div>`}<div class="tsw"><button class="${d.free?'':'on'}" data-a="d-mode" data-v="timer" aria-pressed="${!d.free}">${ic('clock','sm')}Timer</button><button class="${d.free?'on':''}" data-a="d-mode" data-v="sw" aria-pressed="${!!d.free}">${ic('play','sm')}Stopwatch</button></div>`
+        ${cardio?`${d.free?`<div class="field timelock" role="button" tabindex="0" data-a="d-mode" data-v="timer" aria-label="Time is off for Stopwatch. Tap to use a timer"><span class="flabel">Time</span>${stepper('min',d.min).replace('<input ','<input disabled tabindex="-1" ')}</div>`:`<div class="field"><span class="flabel">Time</span>${stepper('min',d.min)}</div>`}<div class="tsw"><button class="${d.free?'':'on'}" data-a="d-mode" data-v="timer" aria-pressed="${!d.free}">${ic('clock','sm')}Timer</button><button class="${d.free?'on':''}" data-a="d-mode" data-v="sw" aria-pressed="${!!d.free}">${ic('play','sm')}Stopwatch</button></div>`
         :`<div class="field"><span class="flabel">Equipment</span><div class="equip" style="${eqGrid(equipFor(d.exId).length)}">${equipFor(d.exId).map(q=>eqBtn(q,d.equip===q,'equip')).join('')}</div></div>
         <div class="field" ${d.equip==='Bodyweight'?'hidden':''}><span class="flabel">Weight${d.equip==='Dumbbell'?' (per dumbbell)':''}</span><div class="stepper"><button data-a="dstep" data-f="weight" data-d="-1">−</button><div class="inwrap"><input class="input num" id="d-weight" inputmode="decimal" value="${esc(d.weight)}" placeholder="0" data-d="weight"><span class="suf">${Pf.unit}</span></div><button data-a="dstep" data-f="weight" data-d="1">+</button></div></div>
         ${isCableEq(d.equip)?`<div class="field"><span class="flabel">Attachment</span>${chipRow('d-att',d.attach||'',Object.fromEntries(ATTACH.map(x=>[x,x])))}</div>`:''}
