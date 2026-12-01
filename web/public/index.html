@@ -1400,6 +1400,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+.wnq{font:800 26px/1 Inter,sans-serif}
 .tabav{width:25px;height:25px;border-radius:50%;object-fit:cover;display:block;flex:none;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tabav.ini{display:grid;place-items:center;background:var(--surface-2);color:var(--fg);font:800 12px/1 Inter,sans-serif}
 .tab.on .tabav{transform:scale(1.02)}
@@ -1579,7 +1580,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v228';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v229';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2165,10 +2166,10 @@ let EDITFN=null;
 function savedNote(t){ const el=document.createElement('div'); el.className='savednote'; el.setAttribute('role','status'); el.innerHTML=`${ic('check','sm')}${esc(t)}`; document.body.appendChild(el); setTimeout(()=>el.classList.add('out'),1400); setTimeout(()=>el.remove(),1900); }
 function askInfo(title,sub){ ASKFN=null; askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="alertdialog" aria-label="${esc(title)}"><b>${esc(title)}</b>${sub?`<span class="muted small">${esc(sub)}</span>`:''}<div class="askbtns"><button class="btn primary" data-a="ask-no">OK</button></div></div></div>`; }
 function fmtTime12(t){ const [h,m]=String(t||'0:0').split(':').map(Number); return `${((h+11)%12)+1}:${String(m||0).padStart(2,'0')} ${h<12?'AM':'PM'}`; }
-const WHATS_NEW=!VOY?null:{id:'voyages1',icon:'camera',title:'Voyages (Stories)',text:'Add a pump pic mid-workout. Your crew sees it for 24 hours, then it’s gone.',cta:'Try it',act:'story-new'};
+const WHATS_NEW=!VOY?{id:'howto1',q:true,title:'How-tos for every exercise',text:'During a workout, tap the ? next to the exercise name for quick tips. Most lifts also show a demo for the equipment you picked.',cta:'Got it'}:{id:'voyages1',icon:'camera',title:'Voyages (Stories)',text:'Add a pump pic mid-workout. Your crew sees it for 24 hours, then it’s gone.',cta:'Try it',act:'story-new'};
 function whatsNew(force){ const w=WHATS_NEW; if(!w||!Pf||!Pf.onboarded) return; if(!force&&((Pf.seenNew||{})[w.id]||Date.now()-(Pf.createdAt||0)<864e5||S.route!=='app'||S.sheet||askEl.innerHTML)) return;
   ASKFN=()=>{ A[w.act]&&A[w.act](); }; Pf.seenNew={...(Pf.seenNew||{}),[w.id]:Date.now()}; Store.save();
-  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox wnbox" data-stop role="dialog" aria-label="What’s new in BOATS: ${esc(w.title)}"><span class="wnic">${ic(w.icon)}</span><span class="wneb">WHAT’S NEW IN BOATS</span><b class="wnt">${esc(w.title)}</b><span class="wnx">${esc(w.text)}</span><div class="askbtns"><button class="btn" data-a="ask-no">Later</button><button class="btn primary" data-a="ask-yes">${esc(w.cta)}</button></div></div></div>`; }
+  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox wnbox" data-stop role="dialog" aria-label="What’s new in BOATS: ${esc(w.title)}"><span class="wnic">${w.q?'<b class="wnq">?</b>':ic(w.icon)}</span><span class="wneb">WHAT’S NEW IN BOATS</span><b class="wnt">${esc(w.title)}</b><span class="wnx">${esc(w.text)}</span>${w.act?`<div class="askbtns"><button class="btn" data-a="ask-no">Later</button><button class="btn primary" data-a="ask-yes">${esc(w.cta)}</button></div>`:`<button class="btn primary" data-a="ask-no" style="width:100%;margin-top:6px">${esc(w.cta)}</button>`}</div></div>`; }
 function undoToast(msg,act){ document.getElementById('undobar')?.remove(); const el=document.createElement('div'); el.id='undobar'; el.innerHTML=`<span>${esc(msg)}</span><button data-a="${act}">Undo</button>`; document.body.appendChild(el); clearTimeout(undoToast.t); undoToast.t=setTimeout(()=>el.remove(),4500); }
 function askConfirm(title,sub,yes,fn,no){ ASKFN=fn; askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="alertdialog" aria-label="${esc(title)}"><b>${esc(title)}</b>${sub?`<span class="muted small">${esc(sub)}</span>`:''}<div class="askbtns"><button class="btn" data-a="ask-no">${esc(no||'Cancel')}</button><button class="btn ${askConfirm.safe?'primary':'danger'}" data-a="ask-yes">${esc(yes)}</button></div></div></div>`; }
 let rootTheme = document.documentElement.getAttribute('data-theme');
