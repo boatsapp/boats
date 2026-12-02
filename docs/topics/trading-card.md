@@ -68,3 +68,4 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Random 1-5 knocks; open lid framed; aged brass + weathered wood + etched logo. Preview toggle: unlimited vs real balance (purchases count up over ~2.5s with coins flying to the pill).
 - Still open: native website patch for the apps (iPhone session) + push decision (recommend Firebase Messaging) waiting on owner OK.
 - v269: synthesized SFX (SFX.knock/creak/coins/tick/rip/aah); respects Pf.sound and the iPhone silent switch.
+- v272: random-jag 3D tear, physical coin sounds, glass buttons, 20 finishes, 7 card backs (Pf.tcBack), loot icon in header, owned sorted last.
