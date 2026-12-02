@@ -63,3 +63,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Original Legendary finish restored (dark + holo shimmer + faint monogram); the gold sunburst one is "Gold Legendary".
 - Old coin look + balance pill (no plus). App-wide buttons are iOS style (blue primary, gray secondary).
 - Hype tally back as a bubble at the top of the chat; post drag reverted to the v255 behavior.
+
+## v268
+- Random 1-5 knocks; open lid framed; aged brass + weathered wood + etched logo. Preview toggle: unlimited vs real balance (purchases count up over ~2.5s with coins flying to the pill).
+- Still open: native website patch for the apps (iPhone session) + push decision (recommend Firebase Messaging) waiting on owner OK.
