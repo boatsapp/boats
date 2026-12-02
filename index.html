@@ -1378,6 +1378,8 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v275: sign-in screen runs edge to edge under the clock (no solid strip over the blue glow) */
+body:has(.splash)::after{display:none}
 /* v274: card text always inside the frame on every finish (photo flexes, text scales with the card) */
 .tcf,.tcb{container-type:inline-size}
 .tcf.paper:not(.bkface){padding:max(14px,4.6%) max(13px,4.4%) max(12px,4%)!important;gap:5px!important}
@@ -2265,7 +2267,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v274';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v275';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
