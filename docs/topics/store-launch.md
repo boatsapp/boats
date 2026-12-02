@@ -30,6 +30,14 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   Apple seller name = legal name; keep carrytheboats.app on auto-renew (Cloudflare Registrar, BOATS Gmail's Cloudflare account,
   bought 2026-11-21, auto-renew was OFF, expires ~2027-11-21; owner turning auto-renew ON Dec 2; reminder still set for Dec 3 to double-check); Firebase project `boats-40d0f`.
 
+## What changes need after launch (owner asked, Dec 2)
+- Instant, no review (native shell loads the live site): all screens, features, photos, in-app logo, text, Stories,
+  cards, doubloons, overlay shop (earned only).
+- Store update (1-2 day review, not locked): home-screen icon, launch screen, name under the icon, new native features
+  or permissions (widgets, Health, etc.).
+- Listing: Google editable anytime; Apple screenshots/description change with the next version (promo text anytime).
+- Keep in sync: privacy label / data safety if new data is collected; anything sold for money must use in-app purchase.
+
 ## Plan agreed
 Native shell loads the live site (web features keep shipping without review). Build order: Android shell into closed
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
