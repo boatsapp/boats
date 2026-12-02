@@ -25,7 +25,7 @@ After launch: **HYROX suite** and **Pilates suite** (picking one adds quick-add 
   (`boat-8c.svg` solid, `boat-8c-outline.svg` for in-app line icons).
 - **Dec 2, 2026:** previewed going back to a solid one-piece 8C boat everywhere (plus boat app icons). Owner declined:
   **keep the paper boat in the app and the BOATS word as the app icon.** The preview is saved on branch `logo-8c-preview`.
-- **App icon:** still the "BOATS" word. Paper-boat app icon options: https://claude.ai/artifact/VfnDxmF9oGJ4yryZNtfCcg.
+- **App icon:** the "BOATS" word, bigger (locked Dec 2, 2026; files in `brand-kit/app-icon/`). Paper-boat app icon options: https://claude.ai/artifact/VfnDxmF9oGJ4yryZNtfCcg.
 - **Next:** streetwear / Depop-style look for the whole app (mockups first).
 
 ## Idea: Doubloons (in-app currency) — proposed, not built
