@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOATS Packs &amp; Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e10;--panel:#16171a;--line:rgba(255,255,255,.08);--fg:#ECE9E2;--muted:#9a978f;--gold:#E8B84A;--gold2:#FFE08A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1{font:900 34px/1.05 'Inter Tight';letter-spacing:-.03em;margin:0 0 6px}h2{font:900 24px/1.1 'Inter Tight';letter-spacing:-.02em;margin:46px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.opt b{font:800 16px Inter}.opt p{margin:0;color:var(--muted);font-size:13px;text-align:center;min-height:38px}
+.btn{border:0;border-radius:999px;background:var(--fg);color:#111;font:700 14px Inter;padding:9px 18px;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--fg)}
+/* ---------- stage + card ---------- */
+.stage{position:relative;width:180px;height:260px;perspective:900px;margin:14px 0 6px}
+.card{position:absolute;left:12px;top:16px;width:156px;height:218px;border-radius:12px;background:linear-gradient(180deg,#F1EFE9,#E4E1D9);box-shadow:inset 0 0 0 1.5px rgba(60,58,54,.55),0 14px 30px rgba(0,0,0,.5);color:#2C2B28;padding:9px;display:flex;flex-direction:column;gap:6px;opacity:0}
+.card:before{content:"";position:absolute;inset:4px;border-radius:9px;border:1px solid rgba(70,68,63,.38)}
+.card .hd{display:flex;justify-content:space-between;align-items:flex-start;font:900 13px 'Inter Tight'}.card .hd small{display:block;font:700 5px Inter;letter-spacing:.1em;color:#6A675F;text-align:right}
+.card .ph{flex:0 0 42%;border-radius:6px;background:linear-gradient(160deg,#cfc9bd,#b9b2a4)}
+.card .ln{height:5px;border-radius:3px;background:rgba(44,43,40,.18)}.card .ln.s{width:60%}
+/* foil pack */
+.pack{position:absolute;inset:0;border-radius:6px;overflow:visible}
+.foil{position:absolute;inset:0;border-radius:4px;background:linear-gradient(155deg,#e6e8ec 0%,#aab0b9 30%,#f3f4f6 48%,#9aa1aa 70%,#d6d9de 100%);box-shadow:0 18px 40px rgba(0,0,0,.6);overflow:hidden}
+.foil:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='200' height='300' filter='url(%23c)'/%3E%3C/svg%3E") center/cover;mix-blend-mode:overlay;opacity:.9}
+.sheen{position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 40%,rgba(255,154,154,.55) 45%,rgba(255,224,138,.55) 48%,rgba(166,255,191,.55) 51%,rgba(143,214,255,.55) 54%,rgba(201,164,255,.55) 57%,transparent 62%);mix-blend-mode:color-dodge;animation:sh 3.2s ease-in-out infinite alternate}
+@keyframes sh{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
+.crimp{position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,rgba(255,255,255,.35) 2px 4px);z-index:2}
+.crimp.t{top:0;-webkit-mask:linear-gradient(#000,#000);clip-path:polygon(0 0,100% 0,100% 100%,95% 80%,90% 100%,85% 80%,80% 100%,75% 80%,70% 100%,65% 80%,60% 100%,55% 80%,50% 100%,45% 80%,40% 100%,35% 80%,30% 100%,25% 80%,20% 100%,15% 80%,10% 100%,5% 80%,0 100%)}
+.crimp.b{bottom:0;clip-path:polygon(0 0,5% 20%,10% 0,15% 20%,20% 0,25% 20%,30% 0,35% 20%,40% 0,45% 20%,50% 0,55% 20%,60% 0,65% 20%,70% 0,75% 20%,80% 0,85% 20%,90% 0,95% 20%,100% 0,100% 100%,0 100%)}
+.logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#2E2F31;z-index:1}
+.logo svg{width:52px;fill:none;stroke:#2E2F31;stroke-width:1.5;stroke-linejoin:miter}.logo b{font:900 22px 'Inter Tight';letter-spacing:-.04em}.logo span{font:800 7px Inter;letter-spacing:.3em}
+.notch{position:absolute;right:-1px;top:22px;width:7px;height:9px;background:var(--panel);clip-path:polygon(100% 0,0 50%,100% 100%);z-index:3}
+/* ---- A: realistic tear (strip rips along a ragged line and curls away) ---- */
+.A .strip{position:absolute;left:0;right:0;top:0;height:34px;z-index:4;transform-origin:100% 50%}
+.A .strip .foil{border-radius:4px 4px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,92% 86%,84% 100%,76% 84%,68% 100%,60% 88%,52% 100%,44% 84%,36% 100%,28% 86%,20% 100%,12% 85%,4% 100%,0 90%)}
+.A .body{position:absolute;left:0;right:0;top:26px;bottom:0;z-index:3}
+.A .body .foil{clip-path:polygon(0 5px,4% 0,12% 6px,20% 0,28% 5px,36% 0,44% 6px,52% 0,60% 5px,68% 0,76% 6px,84% 0,92% 5px,100% 0,100% 100%,0 100%)}
+.A .body .foil{background-position:0 -26px}
+.A .shade{position:absolute;left:0;right:0;top:26px;height:22px;z-index:3;background:linear-gradient(rgba(0,0,0,.35),transparent);opacity:0}
+.A.go .strip{animation:Arip 1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes Arip{0%{transform:none}25%{transform:translate(4px,-2px) rotate(-3deg)}100%{transform:translate(140px,-90px) rotate(38deg);opacity:0}}
+.A.go .shade{animation:fadeIn .3s .5s forwards,fadeOut .3s 1.5s forwards}@keyframes fadeOut{to{opacity:0}}
+.A.go .card{animation:Apull 1.4s .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes Apull{0%{opacity:1;transform:translateY(40px)}55%{opacity:1;transform:translateY(-70px)}100%{opacity:1;transform:translateY(-6px) scale(1.04)}}
+.A.go .body{animation:Adrop .7s 1.6s ease-in forwards}
+@keyframes Adrop{to{transform:translateY(120%);opacity:0}}
+.A .card{z-index:2}
+/* ---- B: split (pack rips down the middle, halves fall away with jagged edges) ---- */
+.B .half{position:absolute;top:0;bottom:0;width:50%;z-index:3}
+.B .half.l{left:0}.B .half.r{right:0}
+.B .half .foil{width:200%}.B .half.r .foil{left:-100%}
+.B .half.l .foil{clip-path:polygon(0 0,100% 0,94% 10%,100% 20%,93% 30%,100% 40%,94% 50%,100% 60%,93% 70%,100% 80%,94% 90%,100% 100%,0 100%);width:200%;clip-path:polygon(0 0,50% 0,47% 10%,50% 20%,46.5% 30%,50% 40%,47% 50%,50% 60%,46.5% 70%,50% 80%,47% 90%,50% 100%,0 100%)}
+.B .half.r .foil{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%,47% 90%,50% 80%,46.5% 70%,50% 60%,47% 50%,50% 40%,46.5% 30%,50% 20%,47% 10%)}
+.B .half .logo{width:200%}.B .half.r .logo{left:-100%}
+.B .glow{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;filter:blur(6px);opacity:0;z-index:4}
+.B.go .glow{animation:Bglow .5s forwards}
+@keyframes Bglow{0%{opacity:0}60%{opacity:1;width:30px;margin-left:-15px}100%{opacity:0;width:60px;margin-left:-30px}}
+.B.go .half.l{animation:Bl 1s .35s cubic-bezier(.5,0,.6,1) forwards}.B.go .half.r{animation:Br 1s .35s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes Bl{to{transform:translate(-90px,140px) rotate(-28deg);opacity:0}}@keyframes Br{to{transform:translate(90px,140px) rotate(28deg);opacity:0}}
+.B.go .card{animation:Brise 1.2s .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes Brise{0%{opacity:0;transform:scale(.9)}40%{opacity:1}100%{opacity:1;transform:scale(1.05)}}
+/* ---- C: wrapper peel (foil peels down from the top corner like a wrapper) ---- */
+.C .peel{position:absolute;inset:0;z-index:3;transform-origin:50% 100%}
+.C .flap{position:absolute;left:0;right:0;top:0;height:100%;z-index:4;transform-origin:50% 100%;backface-visibility:visible}
+.C .flap .back{position:absolute;inset:0;z-index:6;border-radius:4px;background:linear-gradient(180deg,#7d838c,#c2c6cc);opacity:0}
+.C.go .flap{animation:Cpeel 1.1s cubic-bezier(.55,0,.35,1) forwards}
+@keyframes Cpeel{0%{transform:rotateX(0)}100%{transform:rotateX(-178deg)}}
+.C.go .flap .back{animation:fadeIn .01s .55s forwards}
+.C.go .card{animation:Cin .9s .6s ease-out forwards}
+@keyframes Cin{0%{opacity:1;transform:translateY(10px)}100%{opacity:1;transform:translateY(-4px) scale(1.04)}}
+.C.go .peel{animation:Adrop .6s 1.5s ease-in forwards}
+/* ---- D: tear + burst (rip strip, light rays, card shoots up and spins once) ---- */
+.D .strip{position:absolute;left:0;right:0;top:0;height:34px;z-index:4}
+.D .strip .foil{clip-path:polygon(0 0,100% 0,100% 100%,92% 86%,84% 100%,76% 84%,68% 100%,60% 88%,52% 100%,44% 84%,36% 100%,28% 86%,20% 100%,12% 85%,4% 100%,0 90%)}
+.D .body{position:absolute;left:0;right:0;top:26px;bottom:0;z-index:3}
+.D .body .foil{clip-path:polygon(0 5px,4% 0,12% 6px,20% 0,28% 5px,36% 0,44% 6px,52% 0,60% 5px,68% 0,76% 6px,84% 0,92% 5px,100% 0,100% 100%,0 100%)}
+.D .rays{position:absolute;left:50%;top:40%;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(rgba(255,240,200,.28) 0 8deg,transparent 8deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);opacity:0;z-index:1}
+.D.go .strip{animation:Arip .7s cubic-bezier(.5,0,.3,1) forwards}
+.D.go .rays{animation:Drays 2.2s .55s ease-out forwards}
+@keyframes Drays{0%{opacity:0;transform:scale(.4) rotate(0)}30%{opacity:1}100%{opacity:.0;transform:scale(1.1) rotate(60deg)}}
+.D.go .card{animation:Dshoot 1.6s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes Dshoot{0%{opacity:1;transform:translateY(60px)}45%{opacity:1;transform:translateY(-90px) rotateY(180deg)}100%{opacity:1;transform:translateY(-6px) rotateY(360deg) scale(1.05)}}
+.D.go .body{animation:Adrop .6s .9s ease-in forwards}
+@keyframes fadeIn{to{opacity:1}}
+/* ---------- store ---------- */
+.storeRow{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:330px;max-width:100%;border-radius:38px;background:#0b0b0c;border:1px solid var(--line);padding:14px 14px 18px;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.ph-top{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 12px}
+.ph-top .wm{font:900 22px 'Inter Tight';letter-spacing:-.04em}
+.chestbtn{position:relative;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(232,184,74,.12);border:1px solid rgba(232,184,74,.35);cursor:pointer}
+.chestbtn svg{width:22px}.chestbtn i{position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold)}
+.callout{position:absolute;right:62px;top:20px;background:var(--gold);color:#1a1405;font:800 11px Inter;padding:4px 8px;border-radius:8px}
+.feedph{height:150px;border-radius:16px;background:linear-gradient(160deg,#25272b,#17181b);margin:6px 2px;display:grid;place-items:center;color:#55575c;font-weight:700}
+.tabs{display:flex;justify-content:space-around;padding:10px 0 0;color:#55575c;font:700 10px Inter}
+.store{background:radial-gradient(120% 60% at 50% 0%,#2a2111 0%,#121108 45%,#0b0b0c 100%)}
+.st-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 10px}
+.st-head b{font:900 22px 'Inter Tight';letter-spacing:-.02em}
+.bal{display:flex;align-items:center;gap:6px;background:rgba(232,184,74,.14);border:1px solid rgba(232,184,74,.4);border-radius:999px;padding:5px 10px 5px 6px;font:800 13px Inter;color:var(--gold2)}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#E8B84A 45%,#9a6d14);box-shadow:inset 0 0 0 1.5px rgba(120,80,10,.6);display:inline-block}
+.chestHero{display:flex;flex-direction:column;align-items:center;padding:6px 0 14px}
+.chest{width:120px;height:96px;position:relative;cursor:pointer}
+.chest .base{position:absolute;left:0;right:0;bottom:0;height:56px;border-radius:8px;background:linear-gradient(#7a4a1f,#4b2b10);box-shadow:inset 0 0 0 3px #c99a3c,0 10px 24px rgba(0,0,0,.6)}
+.chest .lid{position:absolute;left:0;right:0;top:4px;height:42px;border-radius:40px 40px 6px 6px;background:linear-gradient(#8a5524,#5a3313);box-shadow:inset 0 0 0 3px #c99a3c;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.chest .lock{position:absolute;left:50%;top:40px;width:16px;height:20px;margin-left:-8px;border-radius:4px;background:linear-gradient(#ffe08a,#c99a3c);z-index:2}
+.chest .glow{position:absolute;left:10px;right:10px;top:30px;height:30px;background:radial-gradient(closest-side,rgba(255,224,138,.9),transparent);opacity:0;transition:opacity .4s}
+.chest.open .lid{transform:rotateX(-100deg) translateY(-6px)}.chest.open .glow{opacity:1}
+.chestHero small{color:var(--muted);margin-top:8px;font-size:12px}
+.sec{margin:12px 2px 6px;display:flex;justify-content:space-between;align-items:baseline}.sec b{font:800 14px Inter}.sec span{color:var(--muted);font-size:11px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.item{flex:0 0 112px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:6px}
+.item .art{height:96px;border-radius:9px;position:relative;overflow:hidden;display:grid;place-items:center}
+.item b{font:700 12px Inter}.price{display:flex;align-items:center;gap:4px;font:800 12px Inter;color:var(--gold2)}.price.usd{color:var(--fg)}
+.tag{position:absolute;top:6px;left:6px;font:800 8px Inter;letter-spacing:.06em;background:#000a;color:#fff;padding:2px 5px;border-radius:5px}
+.mini{width:52px;height:72px;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.f-paper{background:linear-gradient(180deg,#F1EFE9,#E4E1D9)}
+.f-shiny{background:linear-gradient(135deg,#f6f7f9,#c9ced6 40%,#ffffff 52%,#aeb4bd 75%,#eef0f3)}
+.f-foil{background:linear-gradient(135deg,#9aa1aa,#e9ebee 35%,#8d949d 55%,#d6d9de 80%)}
+.f-holo{background:linear-gradient(120deg,#ff9a9a,#ffe08a,#a6ffbf,#8fd6ff,#c9a4ff,#ff9a9a);filter:saturate(.8)}
+.f-gold{background:linear-gradient(135deg,#7a5410,#ffe08a 35%,#b8861f 55%,#fff1c2 75%,#9a6d14)}
+.f-black{background:linear-gradient(135deg,#1b1b1c,#3a3a3c 45%,#121213 60%,#2a2a2b)}
+.ov{width:56px;height:80px;border-radius:6px;background:#2a2c30;position:relative;overflow:hidden}
+.ov:after{content:attr(data-t);position:absolute;inset:auto 0 6px;text-align:center;font:900 8px 'Inter Tight';color:#fff;letter-spacing:.04em}
+.gold-art{background:radial-gradient(circle at 50% 70%,#3a2a0a,#120d04)}
+.stack{position:relative;width:60px;height:50px}.stack .coin{position:absolute;width:26px;height:26px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;flex:1;min-width:260px;max-width:520px}
+.note h3{margin:0 0 8px;font:800 16px Inter}.note ul{margin:0;padding-left:18px;color:#cfccc4}.note li{margin:5px 0}.note .warn{color:var(--gold2)}
+</style></head><body><div class="wrap">
+<h1>Crew card packs &amp; the Treasure Chest store</h1>
+<p class="sub">Mockups only, nothing here is live. Tap a pack to open it, tap again to reset. The real version opens with your finger (swipe to tear or pull apart).</p>
+
+<h2>How the pack opens</h2>
+<p class="sub">All four use a real foil wrapper: crimped seals top and bottom, crinkle texture, a tear notch on the side, and the same rainbow shine running across the whole pack.</p>
+<div class="grid" id="opts"></div>
+
+<h2>Treasure Chest store</h2>
+<p class="sub">Where it lives: a small gold chest at the top right of the Feed, next to the + (it glows when something new drops). Tapping it opens the store. Tap the chest inside the store to see it open.</p>
+<div class="storeRow">
+  <div class="phone"><div class="ph-top"><span class="wm">BOATS</span><div style="display:flex;gap:8px;align-items:center"><span class="chestbtn" title="Store">${CHEST}<i></i></span><span class="chestbtn" style="background:rgba(255,255,255,.06);border-color:var(--line);color:#fff;font:800 20px Inter">+</span></div></div>
+    <span class="callout">Store lives here →</span>
+    <div class="feedph">Feed</div><div class="feedph" style="height:110px">Feed</div>
+    <div class="tabs"><span>Feed</span><span>Plan</span><span>Lift</span><span>Progress</span><span>Profile</span></div></div>
+
+  <div class="phone store"><div class="st-head"><b>Treasure Chest</b><span class="bal"><i class="coin"></i>1,250</span></div>
+    <div class="chestHero"><div class="chest" id="chest"><div class="glow"></div><div class="lid"></div><div class="base"></div><div class="lock"></div></div><small>Daily chest: open for free gold</small></div>
+    <div class="sec"><b>Gold</b><span>Buy gold, spend it on anything here</span></div>
+    <div class="row">
+      <div class="item"><div class="art gold-art"><div class="stack"><i class="coin" style="left:17px;top:12px"></i></div></div><b>Pouch · 500</b><span class="price usd">$1.99</span></div>
+      <div class="item"><div class="art gold-art"><span class="tag">POPULAR</span><div class="stack"><i class="coin" style="left:6px;top:18px"></i><i class="coin" style="left:28px;top:18px"></i><i class="coin" style="left:17px;top:4px"></i></div></div><b>Chest · 1,500</b><span class="price usd">$4.99</span></div>
+      <div class="item"><div class="art gold-art"><span class="tag">BEST VALUE</span><div class="stack"><i class="coin" style="left:0;top:22px"></i><i class="coin" style="left:17px;top:22px"></i><i class="coin" style="left:34px;top:22px"></i><i class="coin" style="left:8px;top:6px"></i><i class="coin" style="left:26px;top:6px"></i></div></div><b>Vault · 4,000</b><span class="price usd">$9.99</span></div>
+    </div>
+    <div class="sec"><b>Card finishes</b><span>Your crew card, upgraded</span></div>
+    <div class="row">
+      <div class="item"><div class="art" style="background:#1d1e21"><span class="tag">OWNED</span><i class="mini f-paper"></i></div><b>Paper</b><span class="price" style="color:var(--muted)">Free</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="mini f-shiny"></i></div><b>Shiny</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>400</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="mini f-foil"></i></div><b>Flat metal foil</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>700</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="mini f-holo"></i></div><b>Holo</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>900</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><span class="tag">LEGENDARY</span><i class="mini f-gold"></i></div><b>Gold</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>1,500</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="mini f-black"></i></div><b>Black ops</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>1,200</span></div>
+    </div>
+    <div class="sec"><b>Overlay packs</b><span>For posts and stories</span></div>
+    <div class="row">
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="ov" data-t="PIRATE" style="background:linear-gradient(#3b2a14,#120c05)"></i></div><b>Pirate pack · 6</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>600</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="ov" data-t="TREASURE" style="background:linear-gradient(#5a4210,#1a1204)"></i></div><b>Treasure · 5</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>500</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="ov" data-t="DEEP SEA" style="background:linear-gradient(#123049,#050b12)"></i></div><b>Deep sea · 6</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>600</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="ov" data-t="GYM RAT" style="background:linear-gradient(#333,#111)"></i></div><b>Gym rat · 4</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>400</span></div>
+    </div>
+    <div class="sec"><b>More loot</b><span>Ideas</span></div>
+    <div class="row">
+      <div class="item"><div class="art" style="background:radial-gradient(#3a1a10,#140806)"><svg width="40" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#FF6A2E" stroke-width="2.5"/></svg></div><b>Ring colors</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>300</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21;font:900 26px 'Inter Tight'">🛡️</div><b>Streak shield</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>250</span></div>
+      <div class="item"><div class="art" style="background:linear-gradient(135deg,#0f2233,#2a1a33)"></div><b>App themes</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>800</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21;font:900 13px 'Inter Tight';color:var(--gold2)">⚓ CAPTAIN</div><b>Profile badges</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>350</span></div>
+      <div class="item"><div class="art" style="background:#1d1e21"><i class="mini f-paper" style="transform:rotate(-8deg)"></i></div><b>Card backs</b><span class="price"><i class="coin" style="width:13px;height:13px"></i>300</span></div>
+    </div>
+  </div>
+
+  <div class="note"><h3>What you could sell</h3><ul>
+    <li><b>Gold</b> (pouch, chest, vault): the store's currency.</li>
+    <li><b>Card finishes</b>: Shiny, flat-metal Foil, Holo, Gold (Legendary), Black.</li>
+    <li><b>Overlay packs</b>: Pirate, Treasure, Deep Sea, Gym Rat, seasonal drops.</li>
+    <li><b>Card backs</b>: radar, compass, map, monogram.</li>
+    <li><b>Ring colors</b> and <b>flame styles</b> for the profile streak ring.</li>
+    <li><b>Streak shield</b>: saves your streak once if you miss a day (one per month).</li>
+    <li><b>App themes</b>: deep sea, sunset, all-gold.</li>
+    <li><b>Profile badges</b>: Captain, First Mate, Deckhand.</li>
+    <li><b>Daily chest</b>: free gold for opening the app on workout days. It brings people back without paying.</li>
+    <li><b>BOATS Gold</b> subscription: monthly gold, every finish, early overlay drops.</li>
+  </ul>
+  <h3 style="margin-top:14px">Store rules to know</h3><ul>
+    <li class="warn">Gold bought with real money must go through Apple and Google in-app purchase (they keep 15% at your size).</li>
+    <li>Packs should show exactly what's inside. Random "mystery" packs for money need posted odds, and some countries restrict them.</li>
+    <li>Earned gold (workouts, streaks) and bought gold can share one balance.</li>
+  </ul></div>
+</div>
+</div>
+<script>
+const BOAT='<svg viewBox="0 0 24 24"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/></svg>';
+const CHEST='<svg viewBox="0 0 24 24" fill="none"><path d="M3 11h18v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19z" fill="#7a4a1f" stroke="#E8B84A" stroke-width="1.4"/><path d="M3 11a9 6 0 0 1 18 0z" fill="#8a5524" stroke="#E8B84A" stroke-width="1.4"/><rect x="10.5" y="10" width="3" height="4" rx=".8" fill="#FFE08A"/></svg>';
+document.querySelectorAll('.chestbtn').forEach(b=>{ if(b.innerHTML.includes('${CHEST}')) b.innerHTML=b.innerHTML.replace('${CHEST}',CHEST); });
+const logo='<div class="logo">'+BOAT+'<b>BOATS</b><span>CREW CARD</span></div>';
+const foil=(extra='')=>`<div class="foil">${extra}<i class="sheen"></i></div>`;
+const cardHtml='<div class="card"><div class="hd">swaizy<span>184K<small>EXP · TOTAL LIFTED</small></span></div><div class="ph"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>';
+const full=`${foil(logo)}<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>`;
+const O=[
+ ['A','Realistic tear','Rip the top strip off along a ragged line. It curls away, then you pull the card out of the pack.',
+  `${cardHtml}<div class="body">${foil(logo.replace('class="logo"','class="logo" style="top:-26px"'))}<i class="crimp b"></i></div><i class="shade"></i><div class="strip">${foil()}<i class="crimp t"></i><i class="notch" style="top:12px"></i></div>`],
+ ['B','Split','Pull the pack apart down the middle. It rips with a flash of light and both halves fall away.',
+  `${cardHtml}<div class="half l">${full}</div><div class="half r">${full}</div><i class="glow"></i>`],
+ ['C','Wrapper peel','The foil peels down from the top like a wrapper, showing the card sitting inside.',
+  `${cardHtml}<div class="peel"><div class="flap">${full}<i class="back"></i></div></div>`],
+ ['D','Tear + burst','Rip the strip off, light rays burst out, and the card shoots up and spins once. The most hype.',
+  `<i class="rays"></i>${cardHtml}<div class="body">${foil(logo.replace('class="logo"','class="logo" style="top:-26px"'))}<i class="crimp b"></i></div><div class="strip">${foil()}<i class="crimp t"></i></div>`]];
+const box=document.getElementById('opts');
+O.forEach(([k,t,d,h])=>{ const el=document.createElement('div'); el.className='opt'; el.innerHTML=`<b>${k} · ${t}</b><div class="stage ${k}" data-k="${k}"><div class="pack">${h}</div></div><p>${d}</p><button class="btn ghost">Open</button>`; box.appendChild(el);
+  const st=el.querySelector('.stage'), go=()=>{ if(st.classList.contains('go')){ st.classList.remove('go'); el.querySelector('button').textContent='Open'; return; } st.classList.add('go'); el.querySelector('button').textContent='Reset'; };
+  st.onclick=go; el.querySelector('button').onclick=go; });
+document.getElementById('chest').onclick=e=>e.currentTarget.classList.toggle('open');
+</script></body></html>

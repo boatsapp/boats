@@ -12,17 +12,22 @@ Tap a profile photo → a paper trading card of that lifter, with a tilt/flip, r
 `tcStats()` (stats from workouts), `tcFront(uid)`, `tcBack()`, `openTradingCard(uid)`, `tcWire(uid, reveal)` (drag,
 tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx()` (60000 → "60k").
 
-## Stats on the card (v259)
-- Streak: top right, lowercase "streak" wordmark (same as the workout overview).
-- Special: heaviest lift.
-- EXP: lifetime volume (weight × reps, non-failed sets) in thousands, e.g. "60k lb".
-- Days aboard.
+## Stats on the card (v261)
+- Top right: **EXP · TOTAL LIFTED**, lifetime weight x reps in thousands with a capital K (e.g. 184K), no unit.
+- Special (heaviest lift), Longest streak, Days aboard. Home Port in the strip.
+- Numbers convert to the viewer's unit (lb/kg).
+- Back says **CREW CARD** (not trading card).
 
-## Status
-Shipped through v259. Owner did **not** like the current tear animation. A design canvas with tear options exists.
+## Status (Dec 2, 2026, v261, live for the owner only)
+- Dark-gray ink (no pure black), gray frame on front and back, paper grain on both faces.
+- No gyro, no ripples, no "drag to tilt" hint. Share + X at the top right.
+- Opening: swipe to tear (lid foil and shine continuous, ragged edge), then the sleeve slides off and the card pulls up.
+- Share: makes a 4.5s looping 720x1280 video ("Work out with me" / card floating / "Copy my split on BOATS"), Save video + Copy link.
+- Owner liked the tear and split best; wants it to feel like a realistic pack opening.
+- Pack-opening options + Treasure Chest store mockup: `docs/mockups/packs-and-store.html` (A tear, B split, C peel, D tear + burst).
 
 ## Next
-- Better tear animation: show options, ask which is closest.
-- Downloadable looping story video of the card tilting, with "Save video" and "Copy link".
-- Foil should look like flat metal, not lines.
-- Later: Gold store tiers, "Copy my split on BOATS" share.
+- Owner picks a pack-opening option (A-D) to build into the app.
+- Treasure Chest store: gold chest button top right of the Feed; gold packs, card finishes, overlay packs, card backs,
+  ring colors, streak shield, themes, badges, daily chest, BOATS Gold subscription. Real-money gold must use in-app purchase.
+- Foil finish = flat metal, not lines.
