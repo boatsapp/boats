@@ -69,3 +69,22 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Still open: native website patch for the apps (iPhone session) + push decision (recommend Firebase Messaging) waiting on owner OK.
 - v269: synthesized SFX (SFX.knock/creak/coins/tick/rip/aah); respects Pf.sound and the iPhone silent switch.
 - v272: random-jag 3D tear, physical coin sounds, glass buttons, 20 finishes, 7 card backs (Pf.tcBack), loot icon in header, owned sorted last.
+
+## v274 (Dec 2, 2026, owner only)
+- Card text always sits inside the gray frame on every finish and size (photo shrinks to make room, text scales with the card). Checked all 20 finishes + matching backs at 220-300px wide.
+- Flip bug fixed: the card now hides the face that should be away from you (iPhone Safari ignored backface hiding on animated layers).
+- Tear: same dense perforations; "Swipe to tear" sits lower. After the tear the strip flies off and is gone, the pack is open at the top,
+  the card's top peeks up, then slides out slowly (crew card) while the pack drops away. Shared code: `tcSleeveHtml()` + `tcTear()`.
+- Buying a finish or a back: sealed pack, you tear it yourself, card comes out, flips to show the new front/back, glows, then Equip / Done (`chPackFx(kind,k)`).
+- Previews (finishes, backs, overlay packs, single overlays, themes) swipe left/right with the next one sliding in (`chPager`). Arrows + keys on desktop.
+- My loot: Cards / Backs / Overlays / Themes, each a horizontal slider; loot icon always in the store header.
+- Mockup of the store inside the app: `docs/mockups/store-in-app.html` (published privately: https://claude.ai/artifact/XRCtjhKKCzk8wiUkW2QRhy).
+  Daily chest = chest icon with gold dot in the Feed top bar -> small sheet. Overlay picker = small white circle chest icon next to the overlay name on the photo/story screens (no floating chest).
+
+## Status
+- v274 live for the owner only. Mockup waiting on the owner's OK.
+
+## Next
+- Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,
+  pack overlays become real overlays in the swipe list, and the Feed top-bar daily chest icon + sheet.
+- Gold Legendary / Chrome / Rose Gold rows are low contrast (not changed this round).

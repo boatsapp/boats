@@ -1,0 +1,255 @@
+<meta charset="utf-8">
+<title>BOATS Store Placement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Inter+Tight:wght@800;900&display=swap">
+<style>
+/* Layout: three live phone screens side by side (stacked on phones), each with a short note under it */
+:root{
+  --bg:#0b0c0e; --phone:#0f1012; --line:rgba(255,255,255,.1); --ink:#ECE9E2; --mute:#8d897f;
+  --gold:#E8B84A; --gold2:#FFE08A; --blue:#0A84FF; --chip:rgba(255,255,255,.14);
+  --body:Inter,system-ui,-apple-system,sans-serif; --disp:'Inter Tight',Inter,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+header{max-width:1180px;margin:0 auto 26px}
+h1{font:900 30px/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:62ch}
+.row{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media (max-width:1000px){.row{grid-template-columns:minmax(0,1fr);max-width:400px}}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.col h2{font:800 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0}
+.note{color:var(--mute);font-size:14px;margin:0}.note b{color:var(--ink)}
+.note ol{margin:6px 0 0;padding-left:18px}.note li{margin:3px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* phone */
+.phone{position:relative;width:100%;max-width:360px;aspect-ratio:9/19;margin:0 auto;border-radius:44px;background:var(--phone);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.notch{position:absolute;top:10px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#000;z-index:20}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+
+/* feed */
+.top{display:flex;align-items:center;gap:14px;padding:48px 16px 10px}
+.top .logo{flex:1;text-align:center;font:900 22px var(--disp);letter-spacing:-.03em}
+.ib{position:relative;width:30px;height:30px;display:grid;place-items:center;border:0;background:none;padding:0}
+.ib svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dot{position:absolute;top:1px;right:0;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--phone),0 0 10px var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.ib.hi{outline:2px dashed var(--gold);outline-offset:4px;border-radius:10px}
+.stories{display:flex;gap:12px;padding:6px 16px 12px}.stories i{width:56px;height:56px;border-radius:50%;background:#2a2c30;flex:none}
+.post{margin:0 0 0;flex:1;background:linear-gradient(160deg,#3a4250,#1b1e24);position:relative}
+.post:after{content:"jordan.lifts · Pull day";position:absolute;left:14px;top:12px;font:700 13px var(--body)}
+.tabs{display:flex;justify-content:space-around;padding:12px 10px 26px;border-top:1px solid var(--line)}.tabs i{width:22px;height:22px;border-radius:6px;background:#2a2c30}
+
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:10;background:#16171a;border-radius:26px 26px 0 0;padding:10px 16px 28px;transform:translateY(105%);transition:transform .38s cubic-bezier(.22,.9,.24,1);box-shadow:0 -20px 40px rgba(0,0,0,.5)}
+.sheet.on{transform:none}
+.grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sh b{font:900 18px var(--disp)}.sh span{color:var(--mute);font-size:12px}
+.scrimx{position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}.scrimx.on{opacity:1;pointer-events:auto}
+
+/* chest */
+.chest{width:120px;height:96px;margin:6px auto 10px;position:relative}
+.chest .lid{position:absolute;left:6px;right:6px;top:4px;height:40px;border-radius:60px 60px 6px 6px;background:linear-gradient(#8a5524,#6b3f1b);border:2px solid var(--gold);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.chest .box{position:absolute;left:6px;right:6px;bottom:0;height:52px;border-radius:6px;background:linear-gradient(#6b3f1b,#4a2a10);border:2px solid var(--gold)}
+.chest .lock{position:absolute;left:50%;top:36px;width:16px;height:20px;margin-left:-8px;border-radius:4px;background:var(--gold2);z-index:2}
+.chest.open .lid{transform:translateY(-14px) rotateX(70deg)}
+.chest .glow{position:absolute;left:10%;right:10%;top:20px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,224,138,.9),transparent);opacity:0;transition:opacity .5s .2s}
+.chest.open .glow{opacity:1}
+.win{text-align:center;font:900 26px var(--disp);color:var(--gold2);min-height:32px}
+.cta{display:block;width:100%;height:48px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:700;margin-top:10px}
+.cta.gray{background:var(--chip)}
+.muted{color:var(--mute);font-size:12.5px;text-align:center;margin:8px 0 0}
+
+/* story / photo screen */
+.photo{position:absolute;inset:0;background:linear-gradient(170deg,#5b4636,#22170f 70%);overflow:hidden;touch-action:pan-y}
+.photo:before{content:"";position:absolute;left:22%;right:22%;top:28%;height:36%;border-radius:50% 50% 40% 40%;background:rgba(0,0,0,.25)}
+.ovl{position:absolute;inset:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.22,.9,.24,1)}
+.ovl .st{position:absolute;left:0;right:0;bottom:22%;text-align:center}
+.ovl .st b{display:block;font:900 58px/1 var(--disp);letter-spacing:-.04em;color:var(--ac,#fff);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.ovl .st span{font:800 12px var(--body);letter-spacing:.22em;color:#fff}
+.ovl .st em{display:block;font:italic 800 14px var(--body);margin-top:6px;color:var(--ac)}
+.ovl .mk{position:absolute;right:14px;bottom:16%;font:900 11px var(--disp);letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.lbl{position:absolute;top:46px;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lblrow{display:flex;align-items:center;gap:8px;font:700 14px var(--body);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.cico{width:26px;height:26px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.cico svg{width:15px;height:15px;fill:none;stroke:#3a3b3f;stroke-width:1.8;stroke-linejoin:round}
+.cico.hi{outline:2px dashed var(--gold);outline-offset:4px}
+.dots{display:flex;gap:4px}.dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.45);transition:width .25s}.dots i.on{width:14px;background:#fff}
+.xbtn{position:absolute;top:44px;left:14px;z-index:5;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);border:0;display:grid;place-items:center}
+.xbtn:before,.xbtn:after{content:"";position:absolute;width:14px;height:2px;background:#fff;transform:rotate(45deg)}.xbtn:after{transform:rotate(-45deg)}
+.add{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:5;height:46px;padding:0 22px;border-radius:999px;border:0;background:#F4F3EF;color:#111;font-weight:700;white-space:nowrap}
+.hint{position:absolute;left:0;right:0;bottom:22px;z-index:5;text-align:center;font-size:11.5px;color:rgba(255,255,255,.75)}
+.packs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.packs::-webkit-scrollbar{display:none}
+.pk{flex:none;width:92px;scroll-snap-align:start;border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.pk .art{height:120px;border-radius:12px;display:grid;place-items:end center;padding-bottom:10px;font:900 11px var(--disp);letter-spacing:.14em;border:1px solid rgba(255,255,255,.12)}
+.pk b{font-size:12.5px}.pk span{font-size:11px;color:var(--mute)}
+.pk.sel .art{outline:2px solid var(--gold);outline-offset:2px}
+.ovs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;scrollbar-width:none}.ovs::-webkit-scrollbar{display:none}
+.ov{flex:none;width:64px;height:100px;scroll-snap-align:start;border-radius:10px;border:1px solid rgba(255,255,255,.14);padding:0;position:relative;overflow:hidden;background:linear-gradient(170deg,#5b4636,#22170f)}
+.ov small{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:900 13px var(--disp);color:var(--ac)}
+.ov.on{outline:2px solid #fff;outline-offset:2px}
+.ov.none{display:grid;place-items:center;font-size:11px;color:var(--mute);background:#222}
+
+/* store header */
+.chtop{display:flex;align-items:center;gap:10px;padding:48px 14px 10px}
+.chtop b{flex:1;font:900 20px var(--disp)}
+.rb{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);display:grid;place-items:center;position:relative}
+.rb svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.rb.hi{outline:2px dashed var(--gold);outline-offset:3px}
+.bal{height:34px;padding:0 12px;border-radius:999px;border:0;background:rgba(232,184,74,.16);color:var(--gold2);font-weight:800;display:flex;align-items:center;gap:6px}
+.coin{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 45%,#9a6a14)}
+.hero{margin:8px 14px;border-radius:20px;height:190px;background:radial-gradient(ellipse at 50% 70%,rgba(232,184,74,.22),transparent 60%),#121316;display:grid;place-items:center;text-align:center}
+.hero .chest{margin:0 auto}
+.lrow{padding:0 14px}.lrow h3{font:800 13px var(--body);margin:14px 0 8px;display:flex;justify-content:space-between}.lrow h3 span{font-weight:600;color:var(--mute);font-size:11px}
+.tiles{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}.tiles i{flex:none;width:66px;height:92px;border-radius:8px;background:linear-gradient(160deg,#e9e6de,#cfcbc1)}
+.tiles i.d{background:linear-gradient(160deg,#2a2a28,#121211)}.tiles i.g{background:linear-gradient(160deg,#f3d27a,#a7781e)}.tiles i.p{background:linear-gradient(160deg,#4a3418,#140d05)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header>
+  <h1>Treasure Chest in the real app</h1>
+  <p>Tap the gold-outlined spots on each phone to try it. Nothing here is live; it shows where things would sit before we build them.</p>
+</header>
+
+<div class="row">
+  <!-- 1. FEED: daily chest -->
+  <section class="col">
+    <h2>1 · Daily chest on the Feed</h2>
+    <div class="phone"><i class="notch"></i><div class="scr">
+      <div class="top">
+        <button class="ib" aria-label="New post"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="ib hi" id="feedChest" aria-label="Treasure Chest, daily chest ready"><svg viewBox="0 0 24 24"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10a8 5.5 0 0 1 16 0"/><path d="M10.5 12.5h3v3h-3z"/></svg><i class="dot" id="feedDot"></i></button>
+        <span class="logo">BOATS</span>
+        <button class="ib" aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+        <button class="ib" aria-label="Activity"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      </div>
+      <div class="stories"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="post"></div>
+      <div class="tabs"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="scrimx" id="feedScrim"></div>
+    <div class="sheet" id="feedSheet" role="dialog" aria-label="Daily chest">
+      <div class="grab"></div>
+      <div class="sh"><b>Daily chest</b><span id="chestState">Ready</span></div>
+      <div class="chest" id="dailyChest"><i class="glow"></i><i class="lid"></i><i class="box"></i><i class="lock"></i></div>
+      <div class="win" id="win"></div>
+      <button class="cta" id="openDaily">Knock to open</button>
+      <button class="cta gray" id="toStore">Open Treasure Chest</button>
+      <p class="muted">10–50 gold, once every 24 hours</p>
+    </div>
+    </div>
+    <div class="note"><b>Where it lives:</b> a small chest icon in the Feed's top bar, same line style as the other icons.
+      <ol><li>A gold dot means today's chest is ready.</li><li>Tapping it opens a short sheet: knock, it opens, gold counts up.</li><li>After that the dot is gone and the sheet shows the countdown. "Open Treasure Chest" goes to the full store.</li></ol></div>
+  </section>
+
+  <!-- 2. PHOTO / STORY: overlays -->
+  <section class="col">
+    <h2>2 · Overlays on the photo</h2>
+    <div class="phone"><i class="notch"></i><div class="scr">
+      <div class="photo" id="photo">
+        <div class="ovl" id="ovl"></div>
+      </div>
+      <button class="xbtn" aria-label="Close"></button>
+      <div class="lbl">
+        <div class="lblrow"><span id="ovName">No overlay</span><button class="cico hi" id="packBtn" aria-label="My overlay packs"><svg viewBox="0 0 24 24"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10a8 5.5 0 0 1 16 0"/><path d="M10.5 12.5h3v3h-3z"/></svg></button></div>
+        <div class="dots" id="dots"></div>
+      </div>
+      <button class="add">+ Add to voyage</button>
+      <div class="hint">Swipe the photo to change the overlay</div>
+    </div>
+    <div class="scrimx" id="ovScrim"></div>
+    <div class="sheet" id="ovSheet" role="dialog" aria-label="My overlay packs">
+      <div class="grab"></div>
+      <div class="sh"><b>My packs</b><span>Tap an overlay to put it on</span></div>
+      <div class="packs" id="packs"></div>
+      <div class="ovs" id="ovs"></div>
+    </div>
+    </div>
+    <div class="note"><b>No chest floating on the photo.</b> A small white circle with a chest sits right next to the overlay name at the top.
+      <ol><li>Tap it: your packs slide up.</li><li>Tap a pack, then an overlay: it goes on the photo and the name updates.</li><li>Swipe the photo left or right to move through that pack's overlays.</li></ol>Same icon on the end-workout photo screen, next to its overlay name.</div>
+  </section>
+
+  <!-- 3. STORE + LOOT -->
+  <section class="col">
+    <h2>3 · Store and My loot</h2>
+    <div class="phone"><i class="notch"></i><div class="scr" id="storeScr">
+      <div class="chtop">
+        <button class="rb" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <b id="storeTitle">Treasure Chest</b>
+        <button class="rb hi" id="lootBtn" aria-label="My loot"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button>
+        <button class="bal"><i class="coin"></i>1,240</button>
+      </div>
+      <div id="storeBody">
+        <div class="hero"><div><div class="chest"><i class="glow"></i><i class="lid"></i><i class="box"></i><i class="lock"></i></div><div class="muted">Next chest in 18:42:10</div></div></div>
+        <div class="lrow"><h3>Card finishes <span>Swipe in a preview</span></h3><div class="tiles"><i></i><i class="g"></i><i class="d"></i><i></i><i class="g"></i></div></div>
+        <div class="lrow"><h3>Overlay packs <span>5 each</span></h3><div class="tiles"><i class="p"></i><i class="d"></i><i class="p"></i><i class="d"></i></div></div>
+      </div>
+    </div></div>
+    <div class="note"><b>Loot icon:</b> top right of the Treasure Chest, next to your gold. It opens My loot with four sliders: Cards, Backs, Overlays, Themes (already built in v274).
+      <ol><li>Also reachable from the overlay chest icon on the photo screen.</li><li>Your crew card stays on your profile photo tap.</li></ol></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1. daily chest
+  const fs = $('#feedSheet'), fsc = $('#feedScrim');
+  const showFeed = on => { fs.classList.toggle('on', on); fsc.classList.toggle('on', on); };
+  $('#feedChest').onclick = () => showFeed(true); fsc.onclick = () => showFeed(false);
+  let opened = false;
+  $('#openDaily').onclick = () => {
+    if (opened) { showFeed(false); return; }
+    opened = true; $('#dailyChest').classList.add('open'); $('#feedDot').remove(); $('#feedChest').setAttribute('aria-label', 'Treasure Chest');
+    const amt = 10 + Math.floor(Math.random() * 41), t0 = performance.now();
+    const tick = () => { const f = RM ? 1 : Math.min(1, (performance.now() - t0 - 400) / 900); $('#win').textContent = '+' + Math.max(0, Math.round(amt * f)) + ' gold'; if (f < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    $('#chestState').textContent = 'Next one in 24:00:00'; $('#openDaily').textContent = 'Done';
+  };
+  $('#toStore').onclick = () => { showFeed(false); $('#storeScr').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); };
+
+  // 2. overlays
+  const PACKS = [
+    { k: 'Pirate', bg: 'linear-gradient(160deg,#4a3418,#140d05)', ac: '#E8B84A', o: [['275', 'LB BENCH', 'Jolly Roger PR'], ['48', 'MIN', "Captain's Log"], ['12', 'DAY STREAK', 'Walk the Plank'], ['18.4K', 'LB MOVED', 'Skull & Barbell'], ['6', 'PRS', 'Black Flag Streak']] },
+    { k: 'Deep Sea', bg: 'linear-gradient(160deg,#14405f,#04101a)', ac: '#8fd6ff', o: [['275', 'LB BENCH', 'Abyss PR'], ['48', 'MIN', 'Dive Time'], ['12', 'DAY STREAK', 'Current'], ['18.4K', 'LB MOVED', 'Pressure'], ['6', 'PRS', 'Kraken']] }
+  ];
+  let pack = 0, idx = -1; // -1 = no overlay
+  const os = $('#ovSheet'), osc = $('#ovScrim');
+  const showOv = on => { os.classList.toggle('on', on); osc.classList.toggle('on', on); };
+  const paint = dir => {
+    const P = PACKS[pack], o = idx >= 0 ? P.o[idx] : null, el = $('#ovl');
+    $('#ovName').textContent = o ? `${P.k} · ${o[2]}` : 'No overlay';
+    $('#dots').innerHTML = [-1, 0, 1, 2, 3, 4].map(j => `<i class="${j === idx ? 'on' : ''}"></i>`).join('');
+    el.style.setProperty('--ac', P.ac);
+    if (!RM && dir) { el.style.transition = 'none'; el.style.opacity = 0; el.style.transform = `translateX(${dir * 30}%)`; void el.offsetWidth; el.style.transition = ''; }
+    el.innerHTML = o ? `<div class="st"><b>${o[0]}</b><span>${o[1]}</span><em>${o[2]}</em></div><i class="mk">BOATS</i>` : '';
+    el.style.opacity = 1; el.style.transform = 'none';
+    $('#ovs').querySelectorAll('.ov').forEach((b, j) => b.classList.toggle('on', j - 1 === idx));
+  };
+  const renderSheet = () => {
+    $('#packs').innerHTML = PACKS.map((p, i) => `<button class="pk ${i === pack ? 'sel' : ''}" data-p="${i}"><span class="art" style="background:${p.bg};color:${p.ac}">${p.k.toUpperCase()}</span><b>${p.k}</b><span>5 overlays</span></button>`).join('');
+    const P = PACKS[pack];
+    $('#ovs').innerHTML = `<button class="ov none" data-o="-1">None</button>` + P.o.map((o, j) => `<button class="ov" data-o="${j}" style="--ac:${P.ac}" aria-label="${o[2]}"><small>${o[0]}</small></button>`).join('');
+    $('#packs').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pack = +b.dataset.p; renderSheet(); });
+    $('#ovs').querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const n = +b.dataset.o; const d = Math.sign(n - idx); idx = n; paint(d); setTimeout(() => showOv(false), 250); });
+    paint(0);
+  };
+  $('#packBtn').onclick = () => { renderSheet(); showOv(true); }; osc.onclick = () => showOv(false);
+  const step = d => { const n = Math.max(-1, Math.min(4, idx + d)); if (n !== idx) { idx = n; paint(d); } };
+  let sx = null; const ph = $('#photo');
+  ph.addEventListener('pointerdown', e => { sx = e.clientX; });
+  ph.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 30) step(dx < 0 ? 1 : -1); });
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  paint(0);
+
+  // 3. loot
+  let loot = false;
+  const storeHTML = $('#storeBody').innerHTML;
+  const lootHTML = ['Cards|3 finishes|<i></i><i class="g"></i><i class="d"></i>', 'Backs|2 backs|<i class="d"></i><i class="d"></i>', 'Overlays|2 packs|<i class="p"></i><i class="d"></i>', 'Themes|None yet|']
+    .map(r => { const [a, b, c] = r.split('|'); return `<div class="lrow"><h3>${a} <span>${b}</span></h3><div class="tiles">${c || '<span class="muted" style="margin:0">Find themes in the Treasure Chest</span>'}</div></div>`; }).join('');
+  $('#lootBtn').onclick = () => { loot = !loot; $('#storeTitle').textContent = loot ? 'My loot' : 'Treasure Chest'; $('#storeBody').innerHTML = loot ? lootHTML : storeHTML; };
+})();
+</script>
