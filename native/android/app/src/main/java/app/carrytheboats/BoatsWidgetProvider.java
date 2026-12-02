@@ -57,7 +57,7 @@ public class BoatsWidgetProvider extends AppWidgetProvider {
         v.setTextColor(R.id.w_next, i < n - 1 ? 0xFFFFFFFF : 0x55FFFFFF);
 
         boolean canLog = set >= 0 && !cardio;
-        v.setTextViewText(R.id.w_log, canLog ? "✓  Log set " + (set + 1) : (cardio ? "Open" : "Done"));
+        v.setTextViewText(R.id.w_log, canLog ? "Log" : (cardio ? "Open" : "Done"));
         v.setOnClickPendingIntent(R.id.w_log, canLog ? BoatsState.tapIntent(c, BoatsState.ACTION_LOG) : BoatsState.openIntent(c));
 
         long until = BoatsState.restUntil(s);

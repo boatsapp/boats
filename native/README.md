@@ -45,7 +45,7 @@ GitHub Actions `.github/workflows/android.yml` (runs on pushes to `native-androi
 - `BoatsWidgetPlugin` (JS name `BoatsWidget`) has the **same interface as the iPhone plugin**: `sync({json})`,
   `drainActions()` → `{actions:[{t:'log'|'go'|'rest-skip'|'rest-add', wid, ex, set, at}]}`, event `widgetAction`.
   The iPhone web bridge (`ios-extras/web/native-bridge.js`) drives both phones.
-- `BoatsWidgetProvider` "BOATS workout" (4×2): workout · n/N, exercise, "Set 2 of 4 · 135 lb × 8", ✓ Log set, ‹ ›,
+- `BoatsWidgetProvider` "BOATS workout" (4×2, "Compass" look like the iPhone: brown-black, brass #E8B84A): workout · n/N, exercise, "Set 2 of 4 · 135 lb × 8", Log, ‹ ›,
   rest countdown + Skip. `BoatsRestWidgetProvider` "BOATS rest timer" (2×2): big countdown, +15s, Skip.
 - Taps update the widget instantly (optimistic) and queue an action; the website applies queued actions when it runs
   (`drain()` on resume / `widgetAction`), counting rest from the tap time.

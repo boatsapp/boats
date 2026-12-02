@@ -14,7 +14,7 @@
         android:ellipsize="end"
         android:singleLine="true"
         android:text="BOATS"
-        android:textColor="#9A9A94"
+        android:textColor="#C9A55A"
         android:textSize="12sp" />
 
     <TextView
@@ -52,7 +52,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Rest "
-            android:textColor="#9A9A94"
+            android:textColor="#C9A55A"
             android:textSize="14sp" />
 
         <Chronometer
@@ -108,8 +108,8 @@
             android:background="@drawable/widget_btn"
             android:gravity="center"
             android:singleLine="true"
-            android:text="Log set"
-            android:textColor="#0E0E0D"
+            android:text="Log"
+            android:textColor="#1A1208"
             android:textSize="15sp"
             android:textStyle="bold" />
 
