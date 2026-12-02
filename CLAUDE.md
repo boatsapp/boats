@@ -21,7 +21,8 @@ If a topic isn't listed and grows past one message, add a new file in `docs/topi
 
 ## Standing rules from the owner
 - **Pushing to `main` deploys live.** Only push when the change is wanted live; hold if the owner says to.
-- **Don't start the native app** (Capacitor, Sign in with Apple, widgets) until the owner says "go".
+- **Native app: GO.** The owner said go on Dec 2, 2026 ("start creating the Android version ... and the Apple version").
+  Build on branches `native-android` / `native-ios` only, never push native work to main.
 - Exercise photos: **exact, accurate photos of the move only**, matching the equipment. No generic gym/sport photos.
   Never replace the original gym demos. Two-frame demos preferred; faces are fine.
 - Trading card stays **private to the owner** (`tcAllowed()`) until they say otherwise.
