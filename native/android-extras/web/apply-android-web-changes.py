@@ -10,7 +10,7 @@ Run from the repo root ON MAIN, only when the owner says to ship (pushing main d
 What it does (index.html AND preview.html, plus web/shim.js and web/firestore.rules):
   1. IS_ANDROID_APP flag. (The step card / Health Connect toggle for Android comes from the iPhone script, which uses
      @capgo/capacitor-health on both phones.)
-  2. No "Continue with Apple · Coming soon" placeholder inside the Android app (Google sign-in only there).
+  2. (The "Continue with Apple · Coming soon" placeholder is hidden in all native apps by the iPhone script.)
   3. Android bridge: back button/gesture closes pop-ups and sheets and steps back instead of quitting;
      notification permission asked once at the first workout; rest-over local notification when BOATS is in the
      background; push token saved to devices/{uid}.
@@ -37,8 +37,6 @@ IOS_FLAG = "const IS_IOS_APP = IS_NATIVE && Capacitor.getPlatform() === 'ios';"
 def app_pairs():
     return [
         (IOS_FLAG, IOS_FLAG + "\nconst IS_ANDROID_APP = IS_NATIVE && Capacitor.getPlatform() === 'android';"),
-        ("${IS_IOS_APP?'':`<button class=\"btn soonbtn\" data-a=\"soon\" data-v=\"Apple\">",
-         "${IS_NATIVE?'':`<button class=\"btn soonbtn\" data-a=\"soon\" data-v=\"Apple\">"),
     ]
 
 
