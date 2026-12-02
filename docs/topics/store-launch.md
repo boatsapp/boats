@@ -45,6 +45,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **Widgets round 2 built (Dec 2, owner picks):** Current set (small + medium: ‹ › arrows, big Log), Workout (large:
+  −/+ reps + Log, Next/Then), Rest timer on every widget, "Log" buttons, Lock Screen Live Activity with the BOATS logo,
+  Dynamic Island boat + timer (compact) / ring (minimal). Dropped: Rest-only small, Exercises medium, Lock Screen
+  accessory widgets. Style: **Compass** (brass #E8B84A); all six styles (classic, night, waves, boatLine, radar, compass)
+  stay in code; switch with `BoatsStyle.current` in BoatsWidgets.swift. v279 applies widget reps. Widgets still need the
+  paid team (App Group) to show live data.
 - **v278 (Dec 2, owner's native checklist), apps only:** Apple Health one sheet (read steps + body weight, write
   workouts + active calories; Swift BoatsHealth plugin), weight syncs into weigh-ins, finished workouts saved to Health;
   heavier rest-end vibration; workout reminders = weekly local notifications (ids 7101-7107) with Turn off; iPhone asks
