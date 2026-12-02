@@ -25,6 +25,15 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Sign-in inside the app: native Apple/Google sheets via `@capacitor-firebase/authentication` (skipNativeAuth) →
   Firebase `signInWithCredential`. Website pop-ups don't work inside app web views.
 - Push sender needs a decision: Firebase Cloud Function (Blaze plan) or a GitHub Action every few minutes.
+- Done (Dec 2, part 2, owner: "do everything you can without verification, make sure it's compliant"):
+  full compliance + HIG check and App Store pack in `native/ios-extras/APP-STORE.md` (listing text, keywords, privacy
+  answers incl. push token = Device ID, age rating 13+, review notes, owner-only steps). Privacy manifests for app +
+  widgets, offline screen, App-Bound Domains so offline workout logging works in the app. Website patch script
+  `native/ios-extras/web/apply-native-web-changes.py` (tested in a copy, not shipped): removes BETA labels in the app
+  (Apple 2.2), real Continue with Apple button on top (4.8), Apple Health step card (2.5.1), hides Android mention and
+  "Download App to Phone" in the app. Ships to the website only with owner OK.
+- Owner decisions open: reviewer demo account (recommend one email/password account just for Apple), push sender,
+  confirm no tracking-prompt text until ads exist.
 
 ## Open questions for the owner
 - **GO for the native apps on Dec 3, 2026** (owner): finish Google + Apple verifications in the morning, then build

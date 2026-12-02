@@ -17,6 +17,17 @@ the Android session on branch `native-android`. This folder holds what only the 
 | `config/*.entitlements` | reference | What Signing & Capabilities should produce |
 | `web/native-bridge.js` | end of main script in `index.html` + `preview.html` | Sends the workout to widgets every second (only on change), applies widget taps, haptics, `boats://session` |
 | `web/shim-native-signin.js` | `web/shim.js` | Native Apple / Google sign-in → Firebase |
+| `web/apply-native-web-changes.py` | run on main (owner OK) | Applies all website changes the app needs: no beta labels in the app, Apple sign-in button, Apple Health step card, bridge, native sign-in. Tested: applies cleanly, syntax OK, screenshots checked |
+| `config/PrivacyInfo.app.xcprivacy` / `PrivacyInfo.widgets.xcprivacy` | App / BoatsWidgets, named `PrivacyInfo.xcprivacy` | Apple privacy manifests (match the App Privacy answers) |
+| `offline.html` | shared Capacitor web folder | Friendly "You're offline" screen instead of a blank page |
+| `APP-STORE.md` | — | Listing text, privacy answers, age rating, review notes, compliance + HIG check, owner-only steps |
+
+**Capacitor config the iPhone build needs** (in the shared `capacitor.config`, coordinate with the Android session):
+`appId: 'app.carrytheboats'`, `appName: 'BOATS'`, `server: { url: 'https://carrytheboats.app', errorPath: 'offline.html' }`,
+`ios: { limitsNavigationsToAppBoundDomains: true, contentInset: 'never', backgroundColor: '#0E0E0D' }`,
+`plugins: { FirebaseAuthentication: { skipNativeAuth: true, providers: ['apple.com', 'google.com'] },
+SplashScreen: { backgroundColor: '#0E0E0D' } }`. npm plugins: `@capacitor/app`, `@capacitor/haptics`, `@capacitor/camera`,
+`@capacitor/splash-screen`, `@capacitor-firebase/authentication`, `@capacitor-firebase/messaging`.
 
 Minimum iOS: **17.0** for both targets (interactive widget buttons need it; covers ~95% of iPhones in use).
 

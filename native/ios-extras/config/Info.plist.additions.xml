@@ -43,6 +43,15 @@
        (looks like com.googleusercontent.apps.355163071345-xxxx). Add it as a second <string> above. -->
 </array>
 
+<!-- App-Bound Domains: lets the website's offline support (service worker) run inside the app, so workouts
+     can be logged with bad gym signal like the Home Screen web app. Pair with capacitor.config
+     ios.limitsNavigationsToAppBoundDomains = true. Test: airplane mode after one normal launch. -->
+<key>WKAppBoundDomains</key>
+<array>
+  <string>carrytheboats.app</string>
+  <string>boats-40d0f.firebaseapp.com</string>
+</array>
+
 <!-- No encryption beyond Apple's HTTPS: answers the export question automatically on every upload -->
 <key>ITSAppUsesNonExemptEncryption</key>
 <false/>
