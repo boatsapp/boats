@@ -17,8 +17,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 ## Open questions for the owner
 - Is it "go" on the native app? Owner **has a Mac** (build/test iOS locally with Xcode).
 - Stories: **not at launch**; ship once BOATS has ~3,000 active users (owner, Dec 2).
-- App icon: **keep the BOATS word** (owner, Dec 2). Store name: recommended **"BOATS: Workout Tracker"** with subtitle
-  "Lift with your crew" (owner considering "BOATS", "BOATS Workout Logger", "BOATS Fitness Social App").
+- App icon: **keep the BOATS word** (owner, Dec 2). Name under the icon: **BOATS**. Store name on both stores:
+  **BOATS: Workout Tracker** (owner, Dec 2), subtitle suggestion "Lift with your crew".
 
 ## Permanent choices (can't change after first upload)
 - App ID, same on both stores: **`app.carrytheboats`** (owner confirmed Dec 2, 2026). Final.
