@@ -1,7 +1,7 @@
 // Boats web: Firebase-backed stand-in for the Claude artifact runtime (db, user, downloads).
 // The app keeps calling claude.use(...); this file answers with Firebase Auth + Firestore.
 import { initializeApp } from "firebase/app";
-import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, signOut, setPersistence, browserLocalPersistence, deleteUser, reauthenticateWithPopup } from "firebase/auth";
+import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, signOut, setPersistence, browserLocalPersistence, deleteUser, reauthenticateWithPopup, reauthenticateWithCredential } from "firebase/auth";
 import { initializeFirestore, connectFirestoreEmulator, persistentLocalCache, memoryLocalCache, collection, doc, getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, limit, runTransaction, documentId } from "firebase/firestore";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -105,7 +105,7 @@ window.boatsDeleteMe = async (onStep) => {
   try { const s = await getDocs(query(collection(fs, "usernames"), where("uid", "==", uid))); for(const d of s.docs) await del(d.ref); } catch(e) {}
   step("Closing your account…");
   try { await deleteUser(u); }
-  catch(e) { if(e && e.code === "auth/requires-recent-login"){ const p = (u.providerData[0] || {}).providerId === "apple.com" ? new OAuthProvider("apple.com") : new GoogleAuthProvider(); await reauthenticateWithPopup(u, p); await deleteUser(auth.currentUser); } else throw e; }
+  catch(e) { if(e && e.code === "auth/requires-recent-login"){ const p = (u.providerData[0] || {}).providerId === "apple.com" ? new OAuthProvider("apple.com") : new GoogleAuthProvider(); if(nativeAuth()) await reauthenticateWithCredential(u, await nativeCredential((u.providerData[0] || {}).providerId === "apple.com" ? "apple" : "google")); else await reauthenticateWithPopup(u, p); await deleteUser(auth.currentUser); } else throw e; }
   try { localStorage.clear(); } catch(e) {}
   return true;
 };
@@ -119,8 +119,33 @@ window.boatsDmPhoto = {
   save: async (to, at, dataUrl) => { const me = auth.currentUser.uid, id = `${me}_${to}_${at}`; await setDoc(doc(fs, "dmphotos", id), { from: me, to, d: dataUrl, at }); return id; },
   get: async id => { const g = await getDoc(doc(fs, "dmphotos", id)); return g.exists() ? g.data().d : null; },
 };
+const nativeAuth = () => {
+  const C = window.Capacitor;
+  return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication || null;
+};
+const nativeCredential = async kind => {
+  const N = nativeAuth();
+  if(kind === "apple"){
+    // The plugin creates the nonce for us and returns the raw value Firebase needs to check it.
+    const r = await N.signInWithApple({ skipNativeAuth: true });
+    return new OAuthProvider("apple.com").credential({ idToken: r.credential.idToken, rawNonce: r.credential.nonce });
+  }
+  const r = await N.signInWithGoogle({ skipNativeAuth: true });
+  return GoogleAuthProvider.credential(r.credential.idToken);
+};
+const nativeSignIn = async kind => {
+  try { await signInWithCredential(auth, await nativeCredential(kind)); location.reload(); }
+  catch(e){
+    const m = String((e && (e.code || e.message)) || "");
+    if(/cancel|1001|12501/i.test(m)) return;          // person closed the sheet (Apple 1001, Google 12501)
+    if(e && e.code === "auth/account-exists-with-different-credential")
+      return window.toast && window.toast("This email already uses another sign-in. Try the other button.");
+    window.toast && window.toast("Sign-in failed. Try again.");
+  }
+};
 // ---- sign-in ----
 window.boatsSignIn = async kind => {
+  if(nativeAuth()) return nativeSignIn(kind);
   const p = kind === "apple" ? new OAuthProvider("apple.com") : new GoogleAuthProvider();
   if(kind === "google") p.setCustomParameters({ prompt: "select_account" });
   try { await signInWithPopup(auth, p); location.reload(); }

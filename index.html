@@ -1377,7 +1377,12 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .np2post{border-radius:999px!important;background:#fff!important;color:#000!important}
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
-/* v223: end workout matches the New post style *//* v269: more room for the chest to open */
+/* v223: end workout matches the New post style */
+/* native app: Apple Health steps, Apple sign-in */
+.stepbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.stepbar i{display:block;height:100%;border-radius:inherit;background:var(--ink,currentColor);transition:width .5s ease}.stepbar.hit i{background:var(--good)}
+.stepadj{font-size:20px;font-weight:600;line-height:1}
+.btn.abtn{gap:10px;background:#fff;color:#000;border-color:#fff}
+/* v269: more room for the chest to open */
 .glwrap{width:300px!important;height:300px!important}
 .chhero{padding-top:10px!important}
 /* v268: store polish - full-width gold cards, purchase preview + count-up, iOS buttons, chest headroom */
@@ -2155,6 +2160,9 @@ body.kbopen .tabbar,body.kbopen .fbk,body.kbopen .beginbar{opacity:0!important;p
 <script>
 const ARTIFACT_URL = 'https://claude.ai/artifact/XT3jUXgKFiYGwmpihToXXv';
 const PREVIEW = !!window.BOATS_PREVIEW;
+const IS_NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const IS_IOS_APP = IS_NATIVE && Capacitor.getPlatform() === 'ios';
+if(IS_NATIVE) document.documentElement.classList.add('native');
 let VOY = PREVIEW; /* voyages (stories): off in the live app for now, on in Preview */
 // US towns (city, state) for the Town field; largest cities ranked first
 const PLACES_TOP="New York, NY|Los Angeles, CA|Chicago, IL|Houston, TX|Philadelphia, PA|Phoenix, AZ|San Antonio, TX|San Diego, CA|Dallas, TX|San Jose, CA|Austin, TX|Indianapolis, IN|Jacksonville, FL|San Francisco, CA|Columbus, OH|Charlotte, NC|Fort Worth, TX|Detroit, MI|El Paso, TX|Memphis, TN|Seattle, WA|Denver, CO|Washington, DC|Boston, MA|Nashville, TN|Baltimore, MD|Oklahoma City, OK|Louisville, KY|Portland, OR|Las Vegas, NV|Milwaukee, WI|Albuquerque, NM|Tucson, AZ|Fresno, CA|Sacramento, CA|Long Beach, CA|Kansas City, MO|Mesa, AZ|Virginia Beach, VA|Atlanta, GA|Colorado Springs, CO|Omaha, NE|Raleigh, NC|Miami, FL|Oakland, CA|Minneapolis, MN|Tulsa, OK|Cleveland, OH|Wichita, KS|Arlington, TX|New Orleans, LA|Bakersfield, CA|Tampa, FL|Honolulu, HI|Aurora, CO|Anaheim, CA|Santa Ana, CA|St. Louis, MO|Riverside, CA|Corpus Christi, TX|Lexington-Fayette, KY|Pittsburgh, PA|Anchorage, AK|Stockton, CA|Cincinnati, OH|St. Paul, MN|Toledo, OH|Greensboro, NC|Newark, NJ|Plano, TX|Henderson, NV|Lincoln, NE|Buffalo, NY|Jersey City, NJ|Chula Vista, CA|Fort Wayne, IN|Orlando, FL|St. Petersburg, FL|Chandler, AZ|Laredo, TX|Norfolk, VA|Durham, NC|Madison, WI|Lubbock, TX|Irvine, CA|Winston-Salem, NC|Glendale, AZ|Garland, TX|Hialeah, FL|Reno, NV|Chesapeake, VA|Gilbert, AZ|Baton Rouge, LA|Irving, TX|Scottsdale, AZ|North Las Vegas, NV|Fremont, CA|Boise City, ID|Richmond, VA|San Bernardino, CA|Birmingham, AL|Spokane, WA|Rochester, NY|Des Moines, IA|Modesto, CA|Fayetteville, NC|Tacoma, WA|Oxnard, CA|Fontana, CA|Columbus, GA|Montgomery, AL|Moreno Valley, CA|Shreveport, LA|Aurora, IL|Yonkers, NY|Akron, OH|Huntington Beach, CA|Little Rock, AR|Augusta-Richmond County, GA|Amarillo, TX|Glendale, CA|Mobile, AL|Grand Rapids, MI|Salt Lake City, UT|Tallahassee, FL|Huntsville, AL|Grand Prairie, TX|Knoxville, TN|Worcester, MA|Newport News, VA|Brownsville, TX|Overland Park, KS|Santa Clarita, CA|Providence, RI|Garden Grove, CA|Chattanooga, TN|Oceanside, CA|Jackson, MS|Fort Lauderdale, FL|Santa Rosa, CA|Rancho Cucamonga, CA|Port St. Lucie, FL|Tempe, AZ|Ontario, CA|Vancouver, WA|Cape Coral, FL|Sioux Falls, SD|Springfield, MO|Peoria, AZ|Pembroke Pines, FL|Elk Grove, CA|Salem, OR|Lancaster, CA|Corona, CA|Eugene, OR|Palmdale, CA|Salinas, CA|Springfield, MA|Pasadena, TX|Fort Collins, CO|Hayward, CA|Pomona, CA|Cary, NC|Rockford, IL|Alexandria, VA|Escondido, CA|McKinney, TX|Kansas City, KS|Joliet, IL|Sunnyvale, CA|Torrance, CA|Bridgeport, CT|Lakewood, CO|Hollywood, FL|Paterson, NJ|Naperville, IL|Syracuse, NY|Mesquite, TX|Dayton, OH|Savannah, GA|Clarksville, TN|Orange, CA|Pasadena, CA|Fullerton, CA|Killeen, TX|Frisco, TX|Hampton, VA|McAllen, TX|Warren, MI|Bellevue, WA|West Valley City, UT|Columbia, SC|Olathe, KS|Sterling Heights, MI|New Haven, CT|Miramar, FL|Waco, TX|Thousand Oaks, CA|Cedar Rapids, IA|Charleston, SC|Visalia, CA|Topeka, KS|Elizabeth, NJ|Gainesville, FL|Thornton, CO|Roseville, CA|Carrollton, TX|Coral Springs, FL|Stamford, CT|Simi Valley, CA|Concord, CA|Hartford, CT|Kent, WA|Lafayette, LA|Midland, TX|Surprise, AZ|Denton, TX|Victorville, CA|Evansville, IN|Santa Clara, CA|Abilene, TX|Athens-Clarke County, GA|Vallejo, CA|Allentown, PA|Norman, OK|Beaumont, TX|Independence, MO|Murfreesboro, TN|Ann Arbor, MI|Springfield, IL|Berkeley, CA|Peoria, IL|Provo, UT|El Monte, CA|Columbia, MO|Lansing, MI|Fargo, ND|Downey, CA|Costa Mesa, CA|Wilmington, NC|Arvada, CO|Inglewood, CA|Miami Gardens, FL|Carlsbad, CA|Westminster, CO|Rochester, MN|Odessa, TX|Manchester, NH|Elgin, IL|West Jordan, UT|Round Rock, TX|Clearwater, FL|Waterbury, CT|Gresham, OR|Fairfield, CA|Billings, MT|Lowell, MA|San Buenaventura (Ventura), CA|Pueblo, CO|High Point, NC|West Covina, CA|Richmond, CA|Murrieta, CA|Cambridge, MA|Antioch, CA|Temecula, CA|Norwalk, CA|Centennial, CO|Everett, WA|Wichita Falls, TX|Palm Bay, FL|Green Bay, WI|Daly City, CA|Burbank, CA|Richardson, TX|Pompano Beach, FL|North Charleston, SC|Broken Arrow, OK|Boulder, CO|West Palm Beach, FL|Santa Maria, CA|El Cajon, CA|Davenport, IA|Rialto, CA|Las Cruces, NM|San Mateo, CA|Lewisville, TX|South Bend, IN|Lakeland, FL|Erie, PA|Tyler, TX|Pearland, TX|College Station, TX|Kenosha, WI|Sandy Springs, GA|Clovis, CA|Flint, MI|Roanoke, VA|Albany, NY|Jurupa Valley, CA|Compton, CA|San Angelo, TX|Hillsboro, OR|Lawton, OK|Renton, WA|Vista, CA|Davie, FL|Greeley, CO|Mission Viejo, CA|Portsmouth, VA|Dearborn, MI|South Gate, CA|Tuscaloosa, AL|Livonia, MI|New Bedford, MA|Vacaville, CA|Brockton, MA|Roswell, GA|Beaverton, OR|Quincy, MA|Sparks, NV|Yakima, WA|Lee's Summit, MO|Federal Way, WA|Carson, CA|Santa Monica, CA|Hesperia, CA|Allen, TX|Rio Rancho, NM|Yuma, AZ|Westminster, CA|Orem, UT|Lynn, MA|Redding, CA|Spokane Valley, WA|Miami Beach, FL|League City, TX|Lawrence, KS|Santa Barbara, CA|Plantation, FL|Sandy, UT|Sunrise, FL|Macon, GA|Longmont, CO|Boca Raton, FL|San Marcos, CA|Greenville, NC|Waukegan, IL|Fall River, MA|Chico, CA|Newton, MA|San Leandro, CA|Reading, PA|Norwalk, CT|Fort Smith, AR|Newport Beach, CA|Asheville, NC|Nashua, NH|Edmond, OK|Whittier, CA|Nampa, ID|Bloomington, MN|Deltona, FL|Hawthorne, CA|Duluth, MN|Carmel, IN|Suffolk, VA|Clifton, NJ|Citrus Heights, CA|Livermore, CA|Tracy, CA|Alhambra, CA|Kirkland, WA|Trenton, NJ|Ogden, UT|Hoover, AL|Cicero, IL|Fishers, IN|Sugar Land, TX|Danbury, CT|Meridian, ID|Indio, CA|Concord, NC|Menifee, CA|Champaign, IL|Buena Park, CA|Troy, MI|O'Fallon, MO|Johns Creek, GA|Bellingham, WA|Westland, MI|Bloomington, IN|Sioux City, IA|Warwick, RI|Hemet, CA|Longview, TX|Farmington Hills, MI|Bend, OR|Lakewood, CA|Merced, CA|Mission, TX|Chino, CA|Redwood City, CA|Edinburg, TX|Cranston, RI|Parma, OH|New Rochelle, NY|Lake Forest, CA|Napa, CA|Hammond, IN|Fayetteville, AR|Bloomington, IL|Avondale, AZ|Somerville, MA|Palm Coast, FL|Bryan, TX|Gary, IN|Largo, FL|Brooklyn Park, MN|Tustin, CA|Racine, WI|Deerfield Beach, FL|Lynchburg, VA|Mountain View, CA|Medford, OR|Lawrence, MA|Bellflower, CA|Melbourne, FL|St. Joseph, MO|Camden, NJ|St. George, UT|Kennewick, WA|Baldwin Park, CA|Chino Hills, CA|Alameda, CA|Albany, GA|Arlington Heights, IL|Scranton, PA|Evanston, IL|Kalamazoo, MI|Baytown, TX|Upland, CA|Springdale, AR|Bethlehem, PA|Schaumburg, IL|Mount Pleasant, SC|Auburn, WA|Decatur, IL|San Ramon, CA|Pleasanton, CA|Wyoming, MI|Lake Charles, LA|Plymouth, MN|Bolingbrook, IL|Pharr, TX|Appleton, WI|Gastonia, NC|Folsom, CA|Southfield, MI|Rochester Hills, MI|New Britain, CT|Goodyear, AZ|Canton, OH|Warner Robins, GA|Union City, CA|Perris, CA|Manteca, CA|Iowa City, IA|Jonesboro, AR|Wilmington, DE|Lynwood, CA|Loveland, CO|Pawtucket, RI|Boynton Beach, FL|Waukesha, WI|Gulfport, MS|Apple Valley, CA|Passaic, NJ|Rapid City, SD|Layton, UT|Lafayette, IN|Turlock, CA|Muncie, IN|Temple, TX|Missouri City, TX|Redlands, CA|Santa Fe, NM|Lauderhill, FL|Milpitas, CA|Palatine, IL|Missoula, MT|Rock Hill, SC|Jacksonville, NC|Franklin, TN|Flagstaff, AZ|Flower Mound, TX|Weston, FL|Waterloo, IA|Union City, NJ|Mount Vernon, NY|Fort Myers, FL|Dothan, AL|Rancho Cordova, CA|Redondo Beach, CA|Jackson, TN|Pasco, WA|St. Charles, MO|Eau Claire, WI|North Richland Hills, TX|Bismarck, ND|Yorba Linda, CA|Kenner, LA|Walnut Creek, CA|Frederick, MD|Oshkosh, WI|Pittsburg, CA|Palo Alto, CA|Bossier City, LA|Portland, ME|St. Cloud, MN|Davis, CA|South San Francisco, CA|Camarillo, CA|North Little Rock, AR|Schenectady, NY|Gaithersburg, MD|Harlingen, TX|Woodbury, MN|Eagan, MN|Yuba City, CA|Maple Grove, MN|Youngstown, OH|Skokie, IL|Kissimmee, FL|Johnson City, TN|Victoria, TX|San Clemente, CA|Bayonne, NJ|Laguna Niguel, CA|East Orange, NJ|Shawnee, KS|Homestead, FL|Rockville, MD|Delray Beach, FL|Janesville, WI|Conway, AR|Pico Rivera, CA|Lorain, OH|Montebello, CA|Lodi, CA|New Braunfels, TX|Marysville, WA|Tamarac, FL|Madera, CA|Conroe, TX|Santa Cruz, CA|Eden Prairie, MN|Cheyenne, WY|Daytona Beach, FL|Alpharetta, GA|Hamilton, OH|Waltham, MA|Coon Rapids, MN|Haverhill, MA|Council Bluffs, IA|Taylor, MI|Utica, NY|Ames, IA|La Habra, CA|Encinitas, CA|Bowling Green, KY|Burnsville, MN|Greenville, SC|West Des Moines, IA|Cedar Park, TX|Tulare, CA|Monterey Park, CA|Vineland, NJ|Terre Haute, IN|North Miami, FL|Mansfield, TX|West Allis, WI|Bristol, CT|Taylorsville, UT|Malden, MA|Meriden, CT|Blaine, MN|Wellington, FL|Cupertino, CA|Springfield, OR|Rogers, AR|St. Clair Shores, MI|Gardena, CA|Pontiac, MI|National City, CA|Grand Junction, CO|Rocklin, CA|Chapel Hill, NC|Casper, WY|Broomfield, CO|Petaluma, CA|South Jordan, UT|Springfield, OH|Great Falls, MT|Lancaster, PA|North Port, FL|Lakewood, WA|Marietta, GA|San Rafael, CA|Royal Oak, MI|Des Plaines, IL|Huntington Park, CA|La Mesa, CA|Orland Park, IL|Auburn, AL|Lakeville, MN|Owensboro, KY|Moore, OK|Jupiter, FL|Idaho Falls, ID|Dubuque, IA|Bartlett, TN|Rowlett, TX|Novi, MI|White Plains, NY|Arcadia, CA|Redmond, WA|Lake Elsinore, CA|Ocala, FL|Tinley Park, IL|Port Orange, FL|Medford, MA|Oak Lawn, IL|Rocky Mount, NC|Kokomo, IN|Coconut Creek, FL|Bowie, MD|Berwyn, IL|Midwest City, OK|Fountain Valley, CA|Buckeye, AZ|Dearborn Heights, MI|Woodland, CA|Noblesville, IN|Valdosta, GA|Diamond Bar, CA|Manhattan, KS|Santee, CA|Taunton, MA|Sanford, FL|Kettering, OH|New Brunswick, NJ|Decatur, AL|Chicopee, MA|Anderson, IN|Margate, FL|Weymouth Town, MA|Hempstead, NY|Corvallis, OR|Eastvale, CA|Porterville, CA|West Haven, CT|Brentwood, CA|Paramount, CA|Grand Forks, ND|Georgetown, TX|St. Peters, MO|Shoreline, WA|Mount Prospect, IL|Hanford, CA|Normal, IL|Rosemead, CA|Lehi, UT|Pocatello, ID|Highland, CA|Novato, CA|Port Arthur, TX|Carson City, NV|San Marcos, TX|Hendersonville, TN|Elyria, OH|Revere, MA|Pflugerville, TX|Greenwood, IN|Bellevue, NE|Wheaton, IL|Smyrna, GA|Sarasota, FL|Blue Springs, MO|Colton, CA|Euless, TX|Castle Rock, CO|Cathedral City, CA|Kingsport, TN|Lake Havasu City, AZ|Pensacola, FL|Hoboken, NJ|Yucaipa, CA|Watsonville, CA|Richland, WA|Delano, CA|Hoffman Estates, IL|Florissant, MO|Placentia, CA|West New York, NJ|Dublin, CA|Oak Park, IL|Peabody, MA|Perth Amboy, NJ|Battle Creek, MI|Bradenton, FL|Gilroy, CA|Milford, CT|Albany, OR|Ankeny, IA|La Crosse, WI|Burlington, NC|DeSoto, TX|Harrisonburg, VA|Minnetonka, MN|Elkhart, IN|Lakewood, OH|Glendora, CA|Southaven, MS|Charleston, WV|Joplin, MO|Enid, OK|Palm Beach Gardens, FL|Brookhaven, GA|Plainfield, NJ|Grand Island, NE|Palm Desert, CA|Huntersville, NC|Tigard, OR|Lenexa, KS|Saginaw, MI|Kentwood, MI|Doral, FL|Apple Valley, MN|Grapevine, TX|Aliso Viejo, CA|Sammamish, WA|Casa Grande, AZ|Pinellas Park, FL|Troy, NY|West Sacramento, CA|Burien, WA|Commerce City, CO|Monroe, LA|Cerritos, CA|Downers Grove, IL|Coral Gables, FL|Wilson, NC|Niagara Falls, NY|Poway, CA|Edina, MN|Cuyahoga Falls, OH|Rancho Santa Margarita, CA|Harrisburg, PA|Huntington, WV|La Mirada, CA|Cypress, CA|Caldwell, ID|Logan, UT|Galveston, TX|Sheboygan, WI|Middletown, OH|Murray, UT|Roswell, NM|Parker, CO|Bedford, TX|East Lansing, MI|Methuen, MA|Covina, CA|Alexandria, LA|Olympia, WA|Euclid, OH|Mishawaka, IN|Salina, KS|Azusa, CA|Newark, OH|Chesterfield, MO|Leesburg, VA|Dunwoody, GA|Hattiesburg, MS|Roseville, MI|Bonita Springs, FL|Portage, MI|St. Louis Park, MN|Middletown, CT|Collierville, TN|Stillwater, OK|East Providence, RI|Lawrence, IN|Wauwatosa, WI|Mentor, OH|Ceres, CA|Cedar Hill, TX|Mansfield, OH|Binghamton, NY|Coeur d'Alene, ID|San Luis Obispo, CA|Minot, ND|Palm Springs, CA|Pine Bluff, AR|Texas City, TX|Summerville, SC|Twin Falls, ID|Jeffersonville, IN|San Jacinto, CA|Madison, AL|Altoona, PA|Columbus, IN|Beavercreek, OH|Apopka, FL|Elmhurst, IL|Maricopa, AZ|Farmington, NM|Glenview, IL|Cleveland Heights, OH|Draper, UT|Lincoln, CA|Sierra Vista, AZ|Lacey, WA|Biloxi, MS|Strongsville, OH|Barnstable Town, MA|Wylie, TX|Sayreville, NJ|Kannapolis, NC|Charlottesville, VA|Littleton, CO|Titusville, FL|Hackensack, NJ|Newark, CA|Pittsfield, MA|York, PA|Lombard, IL|Attleboro, MA|DeKalb, IL|Blacksburg, VA|Dublin, OH|Haltom City, TX|Lompoc, CA|El Centro, CA|Danville, CA|Jefferson City, MO|Cutler Bay, FL|Oakland Park, FL|North Miami Beach, FL|Freeport, NY|Moline, IL|Coachella, CA|Fort Pierce, FL|Smyrna, TN|Bountiful, UT|Fond du Lac, WI|Everett, MA|Keller, TX|Danville, VA|Belleville, IL|Bell Gardens, CA|Cleveland, TN|North Lauderdale, FL|Fairfield, OH|Salem, MA|Rancho Palos Verdes, CA|San Bruno, CA|Concord, NH|Burlington, VT|Apex, NC|Midland, MI|Altamonte Springs, FL|Hutchinson, KS|Buffalo Grove, IL|Urbandale, IA|State College, PA|Urbana, IL|Plainfield, IL|Manassas, VA|Bartlett, IL|Kearny, NJ|Oro Valley, AZ|Findlay, OH|Rohnert Park, CA|Westfield, MA|Linden, NJ|Sumter, SC|Wilkes-Barre, PA|Woonsocket, RI|Leominster, MA|Shelton, CT|Brea, CA|Covington, KY|Rockwall, TX|Riverton, UT|Meridian, MS|St. Cloud, FL|Quincy, IL|Morgan Hill, CA|Warren, OH|Edmonds, WA|Burleson, TX|Beverly, MA|Mankato, MN|Hagerstown, MD|Prescott, AZ|Campbell, CA|Cedar Falls, IA|Beaumont, CA|La Puente, CA|Crystal Lake, IL|Fitchburg, MA|Carol Stream, IL|Hickory, NC|Streamwood, IL|Norwich, CT|Coppell, TX|San Gabriel, CA|Holyoke, MA|Bentonville, AR|Peachtree Corners, GA|Florence, AL|Brentwood, TN|Bozeman, MT|New Berlin, WI|Goose Creek, SC|Huntsville, TX|Prescott Valley, AZ|Maplewood, MN|Romeoville, IL|Duncanville, TX|Atlantic City, NJ|Clovis, NM|The Colony, TX|Culver City, CA|Marlborough, MA|Hilton Head Island, SC|Moorhead, MN|Calexico, CA|Bullhead City, AZ|Germantown, TN|La Quinta, CA|Lancaster, OH|Wausau, WI|Sherman, TX|Ocoee, FL|Shakopee, MN|Woburn, MA|Bremerton, WA|Rock Island, IL|Muskogee, OK|Cape Girardeau, MO|Annapolis, MD|Greenacres, FL|Ormond Beach, FL|Hallandale Beach, FL|Stanton, CA|Puyallup, WA|Pacifica, CA|Hanover Park, IL|Hurst, TX|Lima, OH|Marana, AZ|Carpentersville, IL|Oakley, CA|Huber Heights, OH|Lancaster, TX|Montclair, CA|Wheeling, IL|Brookfield, WI|Park Ridge, IL|Florence, SC|Roy, UT|Winter Garden, FL|Chelsea, MA|Valley Stream, NY|Spartanburg, SC|Lake Oswego, OR|Friendswood, TX|Westerville, OH|Northglenn, CO|Phenix City, AL|Grove City, OH|Texarkana, TX|Addison, IL|Dover, DE|Lincoln Park, MI|Calumet City, IL|Muskegon, MI|Aventura, FL|Martinez, CA|Greenfield, WI|Apache Junction, AZ|Monrovia, CA|Weslaco, TX|Keizer, OR|Spanish Fork, UT|Beloit, WI|Panama City, FL";
@@ -2166,7 +2174,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v270';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v271';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3025,7 +3033,7 @@ function vSplash(){
       ${picking?`<span class="flabel">Choose an account</span>
         <div class="list">${accts.map(({id,p,n})=>`<button class="li" data-a="pick-acct" data-v="${esc(id)}">${avatar(p.username||'?',p.photo,null)}<span class="grow"><span class="t">${esc(p.username||'My account')}</span><br><span class="s">${p.onboarded?`${n} workout${n===1?'':'s'}`:'Setup not finished'}</span></span>${ic('right','sm')}</button>`).join('')}</div>
         ${real0.length?'':`<button class="btn" data-a="new-acct">${ic('plus','sm')}Create new account</button>`}`
-      :`<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>
+      :`${IS_NATIVE?'':`<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>`}
         <button class="btn soonbtn" data-a="soon" data-v="Google">Continue with Google<span class="soontag">Coming soon</span></button>
         <button class="btn primary" data-a="login">${S.waiting?'Connecting…':'Continue as guest'}</button>
         <p class="fine">Free to use. Apple and Google sign-in arrive with the phone app. Until then you continue as a guest.</p>`}
@@ -3425,6 +3433,31 @@ function targetTags_old(){ const t=Pf.targets, a=[]; if(t.steps) a.push(t.steps+
 // One weigh-in per day: logging again replaces that day's number
 function bwDedupe(log){ const by=new Map(); for(const x of (log||[])){ if(!x||!x.t) continue; const k=dateKey(new Date(x.t)), o=by.get(k); if(!o||x.t>=o.t) by.set(k,x); } return [...by.values()].sort((a,b)=>a.t-b.t); }
 function logWeighIn(v){ const now=Date.now(); Pf.bwLog=bwDedupe([...(Pf.bwLog||[]).filter(x=>!sameDay(x.t,now)),{t:now,w:v}]); }
+// ---- Apple Health steps (iPhone app only). Counts stay on the phone; only the goal and on/off are saved. ----
+const HEALTH_NAME = IS_IOS_APP ? 'Apple Health' : 'Health Connect';
+function healthAPI(){ const H=IS_NATIVE&&window.Capacitor.Plugins.Health; if(!H) return null;
+  return { request:()=>H.requestAuthorization({read:['steps']}),
+    today:()=>{ const s=new Date(); s.setHours(0,0,0,0); return H.queryAggregated({dataType:'steps',startDate:s.toISOString(),endDate:new Date().toISOString(),bucket:'day',aggregation:'sum'}).then(r=>Math.round(((r&&r.samples)||[]).reduce((t,x)=>t+(+x.value||0),0))); } }; }
+function healthRows(){
+  if(IS_NATIVE&&healthAPI()) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('heart')}</span><span class="grow"><span class="t">${HEALTH_NAME}</span><br><span class="s">Reads your steps for your daily step goal</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
+  return `<div class="list">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].filter(r=>!IS_NATIVE||r[1]!=='Apple Health').map(([i,n,d])=>`<div class="li"><span class="ico">${ic(i)}</span><span class="grow"><span class="t">${n}</span><br><span class="s">${d}</span></span><span class="tag">Soon</span></div>`).join('')}</div>`;
+}
+function stepsRefresh(force){
+  const H=healthAPI(); if(!H||!Pf.stepsOn) return;
+  if(!force&&S.steps&&Date.now()-S.steps.at<60000) return;
+  S.steps={n:(S.steps&&S.steps.n)||0,at:Date.now()};
+  H.today().then(v=>{ const n=v|0, was=S.steps.n, g=Pf.stepGoal||10000; S.steps={n,at:Date.now()};
+    if(n>=g){ const k=dayKey(new Date()); let seen=''; try{ seen=localStorage.getItem('boatsStepsHit')||''; }catch(e){}
+      if(seen!==k){ try{ localStorage.setItem('boatsStepsHit',k); }catch(e){} if(was<g&&was>0){ toast('Step goal hit. Nice.'); if(Pf.vibrate) buzz(); } } }
+    if(n!==was&&S.route==='app'&&S.tab==='today'&&!S.sheet) render(); }).catch(()=>{});
+}
+function stepsCard(){
+  if(!Pf.onboarded||!healthAPI()) return '';
+  if(!Pf.stepsOn) return Pf.stepsAskOff?'':`<section class="card rowx stepcard" style="gap:10px;padding:12px 14px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b>Daily steps</b><div class="muted small">Connect ${HEALTH_NAME} to see your steps and set a goal.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="steps-toggle">Connect</button><button class="iconbtn" data-a="steps-later" aria-label="Hide the steps card">${ic('x','sm')}</button></section>`;
+  stepsRefresh();
+  const n=(S.steps&&S.steps.n)||0, g=Pf.stepGoal||10000, pct=Math.min(100,Math.round(100*n/g));
+  return `<section class="card stack stepcard" style="gap:8px;padding:12px 14px"><div class="rowx" style="gap:10px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b class="num">${n.toLocaleString()}</b> <span class="muted small">of ${g.toLocaleString()} steps</span></div><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div><div class="stepbar ${n>=g?'hit':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><span class="muted small">${n>=g?'Goal hit today.':'Steps from '+HEALTH_NAME}</span></section>`;
+}
 function weighCard(){ const last=Pf.bwLog[Pf.bwLog.length-1], today=last&&sameDay(last.t,Date.now());
   return `<section class="card rowx weigh" style="gap:10px;padding:12px 14px"><span class="ico">${ic('scale','sm')}</span>
     ${today&&!S.bwEdit?`<span style="color:var(--good);display:inline-flex">${ic('check','sm')}</span><div style="flex:1;min-width:0"><b>${fmtN(last.w)} ${Pf.unit}</b> <span class="muted small">logged today</span></div><button class="btn" style="width:auto;flex:none" data-a="bw-edit">Update</button>`
@@ -3471,6 +3504,7 @@ function vToday(){
     </section>
     ${nameAsk()}${sexAsk()}
     ${weighCard()}
+    ${stepsCard()}
     ${vChecklist()}
     ${vProgramCard()}
     ${a?'':`<div class="beginbar"><button class="btn primary" data-a="start-at" data-v="0">${ic('play','sm')}Start workout</button></div>`}
@@ -4445,7 +4479,7 @@ function bioHtml(b){ let done=false; return esc(b).replace(/@([A-Za-z0-9._]{3,20
 // ---------- Install BOATS on your phone ----------
 const APP_URL='https://carrytheboats.app/';
 const INSTALL_VIDEO={ios:'',android:''};   // optional walkthrough video URLs per platform
-const isStandalone=()=>!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const isStandalone=()=>IS_NATIVE||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const onAppSite=()=>/(^|\.)carrytheboats\.app$|boats-40d0f\.(web|firebaseapp)\.(app|com)$/.test(location.hostname);
 const uaIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const inIOSSafari=()=>uaIOS()&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line|Snapchat/.test(navigator.userAgent);
@@ -4529,7 +4563,7 @@ function vSettings(){
       ${repPicker()}</div>
     <div class="field"><span class="flabel">Appearance</span>${seg('theme',Pf.theme==='light'?'light':'dark',{light:'Light',dark:'Dark'})}</div>
     <div class="stack" style="gap:8px"><span class="flabel">Connections</span>
-      <div class="list">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].map(([i,n,d])=>`<div class="li"><span class="ico">${ic(i)}</span><span class="grow"><span class="t">${n}</span><br><span class="s">${d}</span></span><span class="tag">Soon</span></div>`).join('')}</div>
+      ${healthRows()}
     <div class="list">
       <button class="li" data-a="sound"><span class="ico">${ic('sound')}</span><span class="grow"><span class="t">Sounds</span><br><span class="s">Workout and app sounds</span></span><span class="toggle ${Pf.sound?'on':''}"></span></button>
       <button class="li" data-a="flash"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flash screen when rest ends</span><br><span class="s">A quick screen flash you can see without sound</span></span><span class="toggle ${Pf.flash?'on':''}"></span></button>
@@ -5761,6 +5795,12 @@ const A = {
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
   'rest-add'(){ if(S.rest){ S.rest.until+=15000; S.rest.total+=15; tick(); } },
   'rest-skip'(){ S.rest=null; render(); },
+  'steps-toggle'(){ const H=healthAPI(); if(!H) return;
+    if(Pf.stepsOn){ Pf.stepsOn=false; Store.save(); render(); toast(IS_IOS_APP?'Steps off. To remove access: iPhone Settings → Health → Data Access & Devices → BOATS.':'Steps off. To remove access, open Health Connect → App permissions → BOATS.'); return; }
+    H.request().then(r=>{ if(r&&(r.readDenied||[]).includes('steps')) throw 0; Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(IS_IOS_APP?'Apple Health isn’t available on this device.':'Allow steps in Health Connect, or install Health Connect from Google Play.')); },
+  'steps-later'(){ Pf.stepsAskOff=true; Store.save(); render(); toast('You can connect '+HEALTH_NAME+' later in Settings.'); },
+  'steps-goal'(v){ Pf.stepGoal=Math.max(1000,Math.min(50000,(Pf.stepGoal||10000)+(+v||0))); Store.save(); render(); },
+  'a-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('apple').finally(()=>{ S.signing=false; render(); }); },
   finish(){ const a=Pf.active; if(a&&!a.startedAt&&a.items.length){ a.startedAt=Date.now()-Math.max(60000,...a.items.map(x=>cardioEl(x)||0)); } S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:a.pov||0,sov:a.sov||0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
   'fin-editw'(){ if(!S.sheet) return; readTitle(); S.sheet.editW=!S.sheet.editW; Store.save(); renderSheet(); },
   'fin-noweight'(v){ const a=Pf.active, it=a&&a.items[+v]; if(!it||!S.sheet) return; readTitle(); const all=it.sets.filter(s=>s.st).every(s=>!num(s.w)); it.sets.forEach(s=>{ if(s.st){ if(all) s.w=s.w0||s.w; else { s.w0=s.w0||s.w; s.w='0'; } } }); Store.save(); renderSheet(); },
@@ -6434,4 +6474,71 @@ Store.init().catch(()=>{}).then(()=>{
 });
 window.addEventListener('error',e=>reportErr('page',e.error||e.message));
 window.addEventListener('unhandledrejection',e=>reportErr('background',e.reason));
+// ===== BOATS native bridge (iPhone widgets, Live Activity, haptics, deep links) =====
+// Goes at the very END of the main <script> in index.html AND preview.html (same scope as S, Pf, A).
+// On the website (no Capacitor) the first line returns, so this is safe to ship to the web any time.
+(function nativeBridge(){
+  const C = window.Capacitor;
+  if(!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  const P = C.Plugins || {}, W = P.BoatsWidget;
+
+  // Haptics instead of navigator.vibrate (iPhone ignores vibrate in web views).
+  if(P.Haptics){ buzz = function(){ try{ P.Haptics.notification({ type: 'SUCCESS' }); }catch(e){} }; }
+
+  // Widget / Live Activity tap opens the workout.
+  if(P.App) P.App.addListener('appUrlOpen', ev => {
+    try{ if(String(ev.url||'').startsWith('boats://session') && Pf && Pf.active) go('session'); }catch(e){}
+  });
+
+  if(!W) return;
+
+  // --- 1. Send the workout in progress to the widgets (only when something changed) ---
+  let last = '';
+  function snapshot(){
+    const a = (typeof Pf !== 'undefined' && Pf) ? Pf.active : null;
+    const base = { v: 1, restDefault: (Pf && Pf.rest) || 90, unit: (Pf && Pf.unit) || 'lb' };
+    if(!a || !(a.items || []).length) return { ...base, active: false, idx: 0, exercises: [] };
+    return { ...base, active: true, id: String(a.id), title: TYPES[a.type] || 'Workout', startedAt: a.startedAt || null,
+      idx: Math.max(0, Math.min(a.idx || 0, a.items.length - 1)),
+      exercises: a.items.map(it => ({ name: exOf(it.exId).n, equip: it.equip || '', cardio: !!it.cardio,
+        sets: (it.sets || []).map(s => ({ w: String(s.w ?? ''), r: String(s.r || s.pr || ''), done: !!s.st })) })),
+      rest: S.rest ? { until: S.rest.until, total: S.rest.total } : null };
+  }
+  function nativeSync(){
+    try{
+      const body = JSON.stringify(snapshot());
+      if(body === last) return;
+      last = body;
+      W.sync({ json: body.replace(/^\{/, `{"updatedAt":${Date.now()},`) });
+    }catch(e){}
+  }
+  setInterval(nativeSync, 1000);
+
+  // --- 2. Apply taps made on widgets / the Live Activity while BOATS was in the background ---
+  let draining = false;
+  async function drain(){
+    if(draining) return; draining = true;
+    try{
+      const r = await W.drainActions(), list = (r && r.actions) || [];
+      const a = Pf && Pf.active; let restFrom = null, changed = false;
+      for(const x of list){
+        if(!a || (x.wid && x.wid !== String(a.id))) continue;          // tap was for a workout that's over
+        if(x.t === 'log'){
+          const it = a.items[x.ex], s = it && it.sets[x.set];
+          if(s && !s.st){ A['s-mark'](`${x.ex}.${x.set}.ok`); restFrom = x.at; changed = true; }
+        } else if(x.t === 'go'){
+          a.idx = Math.max(0, Math.min(a.items.length - 1, x.ex)); changed = true;
+        } else if(x.t === 'rest-skip'){ S.rest = null; restFrom = null; changed = true; }
+        else if(x.t === 'rest-add' && S.rest){ S.rest.until += 15000; S.rest.total += 15; changed = true; }
+      }
+      // The set was logged at tap time, so the rest timer counts from then (not from now).
+      if(restFrom && S.rest){ S.rest.until = restFrom + Pf.rest * 1000; if(S.rest.until <= Date.now()) S.rest = null; }
+      if(changed){ Store.save(); render(); if(S.route === 'session'){ const c = document.getElementById('car'); if(c) c.scrollLeft = a.idx * cardW(); } }
+    }catch(e){}
+    draining = false; nativeSync();
+  }
+  W.addListener('widgetAction', drain);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') drain(); else nativeSync(); });
+  setTimeout(drain, 1500);
+})();
 </script>
