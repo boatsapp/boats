@@ -15,8 +15,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## Open questions for the owner
-- Is it "go" on the native app? Do they have a Mac (else build iOS via GitHub macOS runners + TestFlight)?
-- Stories: still required at launch, or OK after (it's a web feature, can go live anytime)?
+- Is it "go" on the native app? Owner **has a Mac** (build/test iOS locally with Xcode).
+- Stories: **not at launch**; ship once BOATS has ~3,000 active users (owner, Dec 2).
 - Final app icon (currently the BOATS word) and store name ("BOATS" alone may be taken; e.g. "BOATS: Workout Crew").
 
 ## Permanent choices (can't change after first upload)

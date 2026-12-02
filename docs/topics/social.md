@@ -16,5 +16,5 @@
 Shipped through v259. **Stories** are built on the `stories-preview` branch but not live yet.
 
 ## Next
-- Ship Stories when the owner approves (add the 8 new story overlay designs first, see `BACKLOG.md`).
+- Stories wait until ~3,000 active users (owner, Dec 2). Then ship (add the 8 new story overlay designs first, see `BACKLOG.md`).
 - Moderation queue for reports (owner must act on reports within 24h for Apple).
