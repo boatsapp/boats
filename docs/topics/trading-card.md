@@ -49,3 +49,11 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - No profile badges. Membership: BOATS Gold $7.77/mo, 777 gold monthly.
 - Preview toggle: unlimited vs 0 gold (shows the Not enough gold -> bundles flow).
 - Next: wire owned overlay packs into the post/story overlay picker; real app theme switching; owner feedback round.
+
+## v265 (Dec 2, 2026 night, owner only)
+- Real 3D chest (three.js self-hosted in web/public/vendor/three, loaded only on the chest page; CSS chest is the fallback). Owner can replay the opening every time.
+- Gold balance pill opens "Get gold". My loot is a collapsible at the bottom. Overlay packs = 5 each (3 + 2 centered).
+- 17 finishes incl. Black Marble (gold veins), Legendary Prism, Monogram Tilt, Galaxy, Ice, Lava. Finish tiles = card inside one box.
+- Chest icon next to overlay controls (story composer + end-workout photo) only once overlay packs are owned; opens My loot.
+- Recommendation given: finish previews use the viewer's own card/photo (fallback sample card if no photo).
+- Next: real overlay pack designs + wiring into the overlay picker; themes actually recolor the app; owner notes.

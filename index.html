@@ -1377,7 +1377,55 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .np2post{border-radius:999px!important;background:#fff!important;color:#000!important}
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
-/* v223: end workout matches the New post style *//* v264: realistic foil sleeve - serrated crimps, punched perforation, embossed crinkles, peeling strip, card slides out */
+/* v223: end workout matches the New post style *//* v266: freer post dragging */
+.pgrid3 [data-ppin].dragging{box-shadow:0 14px 30px rgba(0,0,0,.55)!important;opacity:.95!important;border-radius:6px;will-change:transform}
+/* v265: store polish */
+.chitem{contain:none!important;overflow:visible}
+.chitem.fin{flex:0 0 124px;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.08)!important;padding:10px!important;align-items:center;text-align:center;gap:7px}
+.chitem.fin .chmini{width:100px!important;height:140px!important;border-radius:7px}.chitem.fin .chmini-in{transform:scale(.3333)!important}
+.chitem.fin b,.chitem b{white-space:normal;line-height:1.2}
+.chitem .chprice{flex-wrap:wrap;justify-content:inherit}
+.chflag{top:12px!important;left:12px!important}
+.chbal{border:1px solid rgba(232,184,74,.4);cursor:pointer;font:inherit}.chplus{margin-left:2px;width:16px;height:16px;border-radius:50%;background:#E8B84A;color:#2a1a04;display:grid;place-items:center;font:900 12px/1 Inter}
+.chgoldbig{display:flex;gap:10px;justify-content:center;width:min(360px,92vw)}
+.chgb{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:16px;background:linear-gradient(180deg,rgba(232,184,74,.14),rgba(232,184,74,.03));border:1px solid rgba(232,184,74,.35);color:#ECE9E2;font:inherit}
+.chgb em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font:900 8px/1 Inter;letter-spacing:.06em;font-style:normal;background:#E8B84A;color:#2a1a04;padding:4px 6px;border-radius:6px;white-space:nowrap}
+.chgbart{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:1px;width:72px;min-height:62px;align-content:flex-start}.chgbart .chcoin{width:20px;height:20px;margin:-3px -2px}
+.chgbp{font:900 15px var(--display,'Inter Tight')}
+.chloot{margin:20px 0 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:10px 12px}
+.chloot summary{display:flex;justify-content:space-between;align-items:baseline;list-style:none;cursor:pointer}.chloot summary::-webkit-details-marker{display:none}
+.chloot summary b:after{content:" ▾";color:#8d897f;font-size:11px}.chloot[open] summary b:after{content:" ▴"}.chloot summary span{font-size:11.5px;color:#8d897f}.chloot .chrow{margin-top:10px}
+.chovgrid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px}.chovgrid .chovt{width:calc((100% - 20px)/3)}
+.lootgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.lootgrid .chovt{width:calc((100% - 20px)/3)}
+.lootempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 0;color:#a9a59b}.lootempty svg{width:56px}.lootempty b{color:#ECE9E2;font:900 18px var(--display,'Inter Tight')}
+.ovchest svg{width:20px;height:20px}
+.ovchest.sc{position:absolute;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,184,74,.5);background:rgba(20,16,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center}
+.ovchest.sc svg{width:24px;height:24px}
+/* realistic gold coins */
+.chcoin{background:radial-gradient(circle at 50% 50%,transparent 55%,rgba(110,72,8,.55) 58%,transparent 63%),radial-gradient(circle at 34% 28%,rgba(255,250,225,.95),rgba(255,250,225,0) 38%),conic-gradient(from 210deg,#fff0b0,#d9a63e,#8a5f12,#e9bf55,#b8862a,#fff0b0)!important;box-shadow:inset 0 0 0 1.2px rgba(120,78,10,.8),inset 0 -1px 2px rgba(80,50,5,.6),0 1px 2px rgba(0,0,0,.45)!important}
+/* 3D chest */
+.glwrap{cursor:pointer}.glbox{position:absolute;inset:0;z-index:1}.glbox canvas{width:100%!important;height:100%!important;display:block}
+.glwrap .glfallback{display:none}.glwrap.nogl .glfallback,.glwrap:has(.glbox.nogl) .glfallback{display:block}.glwrap .glfallback .c3wrap{width:100%;height:100%}
+.glwrap .c3shadow{display:none}.glwrap .chx-coins{z-index:3;top:40%!important}.glwrap .chx-rays{z-index:0}
+.chhero.ready .glwrap .chx-halo{opacity:.6}
+/* new finishes */
+.tcf.paper.fin-marble{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .018' numOctaves='5' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .66 0 0 0 0 .3 0 0 0 -12 5.2'/%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23m)'/%3E%3C/svg%3E") center/cover,radial-gradient(120% 80% at 30% 20%,#2a2a2c,#0d0d0e)!important}
+.tcf.fin-marble .tclight{background-image:linear-gradient(115deg,transparent 34%,rgba(255,240,200,.14) 46%,transparent 58%)!important}
+.tcf.paper.fin-gold{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.04) 1px 3px),linear-gradient(160deg,#fbe7a6 0%,#d9a63e 22%,#8a5f12 38%,#f3d27a 52%,#b8862a 68%,#fff0b8 82%,#a87412 100%)!important;box-shadow:inset 0 0 0 1.5px rgba(90,60,10,.6),inset 0 0 18px rgba(80,50,5,.35)!important}
+.tcf.paper.fin-prism{background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,255,255,.22) 0 5deg,transparent 5deg 14deg),linear-gradient(135deg,#ff8aa8,#ffd27a 20%,#9cffb8 40%,#7ad7ff 60%,#b79cff 80%,#ff8aa8)!important;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px rgba(120,90,200,.5)!important}
+.tcf.fin-prism .tclight,.tcf.fin-monotilt .tclight,.tcf.fin-galaxy .tclight,.tcf.fin-ice .tclight,.tcf.fin-lava .tclight{z-index:3;background-size:260% 260%!important;animation:tcsweep 3.6s ease-in-out infinite alternate!important;mix-blend-mode:normal!important}
+.tcf.fin-prism .tclight{background-image:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%)!important}
+.tcf.fin-prism .tcname,.tcf.fin-prism .tcexp b,.tcf.fin-prism .tcspec b,.tcf.fin-prism .tcrows b{color:#2a2140!important}
+.tcf.paper.fin-monotilt{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='rotate(-35 20 20)' fill='none' stroke='%23e9d8b4' stroke-opacity='.4' stroke-width='1.2'%3E%3Cpath d='M6 18h5.5l2.2-6.5 2.2 6.5h5.5l-2.7 5H8.7z'/%3E%3C/g%3E%3Cpath d='M30 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z' fill='%23e9d8b4' fill-opacity='.4'/%3E%3C/svg%3E"),linear-gradient(160deg,#5a3a24,#2c1a0e)!important;box-shadow:inset 0 0 0 1.5px #e9d8b4!important}
+.tcf.fin-monotilt .tclight{background-image:linear-gradient(115deg,transparent 34%,rgba(255,235,200,.16) 46%,transparent 58%)!important}
+.tcf.paper.fin-galaxy{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 12% 85%,#fff,transparent),radial-gradient(60% 40% at 70% 30%,rgba(190,90,255,.45),transparent),radial-gradient(50% 40% at 25% 75%,rgba(80,140,255,.4),transparent),linear-gradient(160deg,#160a2e,#06040f)!important}
+.tcf.fin-galaxy .tclight{background-image:linear-gradient(115deg,transparent 32%,rgba(220,190,255,.22) 46%,transparent 60%)!important}
+.tcf.paper.fin-ice{background:radial-gradient(80% 50% at 30% 10%,rgba(255,255,255,.8),transparent 60%),linear-gradient(160deg,#e9f6ff,#b9dcf2 45%,#d9efff 60%,#9cc8e6)!important;box-shadow:inset 0 0 0 1.5px rgba(80,130,170,.5)!important}
+.tcf.fin-ice .tclight{background-image:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 45%,transparent 60%)!important}
+.tcf.fin-ice .tcname,.tcf.fin-ice .tcexp b,.tcf.fin-ice .tcspec b,.tcf.fin-ice .tcrows b{color:#163246!important}
+.tcf.paper.fin-lava{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .016' numOctaves='5' seed='44'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .45 0 0 0 0 .08 0 0 0 -12 5.2'/%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23l)'/%3E%3C/svg%3E") center/cover,linear-gradient(160deg,#1c1412,#0b0807)!important}
+.tcf.fin-lava .tclight{background-image:linear-gradient(115deg,transparent 32%,rgba(255,140,60,.22) 46%,transparent 60%)!important}
+/* v264: realistic foil sleeve - serrated crimps, punched perforation, embossed crinkles, peeling strip, card slides out */
 .tcsleeve{border-radius:2px!important;box-shadow:none!important;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/7px 6px repeat-x,linear-gradient(#000 0 0) 0 6px/100% calc(100% - 12px) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/7px 6px repeat-x;
   mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/7px 6px repeat-x,linear-gradient(#000 0 0) 0 6px/100% calc(100% - 12px) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/7px 6px repeat-x}
@@ -1646,7 +1694,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .chpage>*{flex-shrink:0}
 .chscrim{background:#0b0a08!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .chpage{background:radial-gradient(120% 50% at 50% 0%,#2a2111,#0e0d0a 55%,#090908)}
-.chmodal{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;color:#ECE9E2}
+.chmodal{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;color:#ECE9E2}
 .chmx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
 .chm-card{width:min(250px,64vw);aspect-ratio:5/7;perspective:1000px}
 .chm-card .tcface{border-radius:16px;overflow:hidden}
@@ -2085,7 +2133,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v264';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v266';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3095,23 +3143,82 @@ async function tcShare(uid){ const wrap=document.querySelector('.tcwrap'); if(!w
     const a=document.createElement('a'); a.href=src; a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); toast('Saved'); }; }
 // ---- Treasure Chest (owner-only preview): 3D daily chest, gold, card finishes, overlay packs, themes, membership ----
 // [key, name, gold, ink ('d' dark text / 'l' light text), description]
-const TC_FIN=[['paper','Paper',0,'d','The classic matte paper card.'],['chrome','Chrome',600,'d','Mirror-polished silver with dark reflections.'],['holo','Holo',900,'d','Rainbow holographic sheen that shifts as it moves.'],['gold','Gold',1200,'d','Solid gold stock with a warm glow.'],['legendary','Legendary',2500,'d','Gold sunburst with a double gold frame. The rarest.'],['black','Black',1000,'l','Matte black with soft light ink.'],['monogram','Monogram',1500,'l','Luxury BOATS boat monogram pattern.'],['carbon','Carbon',1100,'l','Woven carbon fiber with a satin shine.'],['marble','Marble',1300,'d','White marble with gray veins.'],['rosegold','Rose Gold',1200,'d','Soft pink metal with a warm sheen.'],['deepsea','Deep Sea',1000,'l','Deep ocean blue with light rippling across.'],['emerald','Emerald',1400,'l','Dark green gemstone with a gold edge.']];
+const TC_FIN=[['paper','Paper',0,'d','The classic matte paper card.'],['chrome','Chrome',600,'d','Mirror-polished silver with dark reflections.'],['holo','Holo',900,'d','Rainbow holographic sheen that shifts as it moves.'],['gold','Gold',1200,'d','Solid gold stock with a warm glow.'],['legendary','Legendary',2500,'d','Gold sunburst with a double gold frame. The rarest.'],['black','Black',1000,'l','Matte black with soft light ink.'],['monogram','Monogram',1500,'l','Luxury BOATS boat monogram pattern.'],['carbon','Carbon',1100,'l','Woven carbon fiber with a satin shine.'],['marble','Black Marble',1300,'l','Black marble with gold veins.'],['rosegold','Rose Gold',1200,'d','Soft pink metal with a warm sheen.'],['deepsea','Deep Sea',1000,'l','Deep ocean blue with light rippling across.'],['emerald','Emerald',1400,'l','Dark green gemstone with a gold edge.'],['prism','Legendary Prism',3000,'d','Full-spectrum rainbow legendary with a prism shine.'],['monotilt','Monogram Tilt',1600,'l','Sideways BOATS monogram in cream on chocolate.'],['galaxy','Galaxy',1500,'l','Deep space purple with stars.'],['ice','Ice',1100,'d','Frosted glacier blue with a cold shine.'],['lava','Lava',1300,'l','Black rock with glowing orange cracks.']];
 const TC_FINK=Object.fromEntries(TC_FIN.map(f=>[f[0],f]));
 const CH_GOLD=[['Pouch',500,'$4.99',''],['Chest',1200,'$9.99','POPULAR'],['Vault',3000,'$19.99','BEST VALUE']];
 const CH_OV=[['pirate','Pirate',600,'linear-gradient(160deg,#4a3418,#140d05)','#E8B84A'],['treasure','Treasure',500,'linear-gradient(160deg,#6b4e12,#1d1404)','#FFE08A'],['deepsea','Deep Sea',600,'linear-gradient(160deg,#14405f,#04101a)','#8fd6ff'],['gymrat','Gym Rat',500,'linear-gradient(160deg,#3a3a3c,#111112)','#ECE9E2'],['gymbaddie','Gym Baddie',500,'linear-gradient(160deg,#7a2a55,#1e0a16)','#ffb3d6']];
-const CH_OV_ITEMS={pirate:['Jolly Roger PR','Captain’s Log','Walk the Plank','Skull & Barbell','Black Flag Streak','Pirate King'],treasure:['Treasure Hauled','X Marks the PR','Gold Bar Stack','Doubloon Day','Loot Count','Golden Vault'],deepsea:['Deep Dive','Kraken Mode','Sonar Streak','Anchored','Below Deck','Leviathan'],gymrat:['Gym Rat','5AM Club','Plate Hoarder','Rat Race','Cheese Day','King Rat'],gymbaddie:['Gym Baddie','Glute Day','Pump Cover','Hot Girl Walk','Pilates Princess','Main Character']};
+const CH_OV_ITEMS={pirate:['Jolly Roger PR','Captain’s Log','Walk the Plank','Skull & Barbell','Black Flag Streak'],treasure:['Treasure Hauled','X Marks the PR','Gold Bar Stack','Doubloon Day','Loot Count'],deepsea:['Deep Dive','Kraken Mode','Sonar Streak','Anchored','Below Deck'],gymrat:['Gym Rat','5AM Club','Plate Hoarder','Rat Race','Cheese Day'],gymbaddie:['Gym Baddie','Glute Day','Pump Cover','Hot Girl Walk','Pilates Princess']};
 const CH_TH=[['deep','Deep Sea',['#06131d','#0d2536','#8fd6ff']],['sunset','Sunset',['#1a0c10','#3a1820','#ff8a5c']],['allgold','All Gold',['#0f0c05','#2a210c','#E8B84A']],['midnight','Midnight',['#07070d','#15152a','#a59bff']],['jungle','Jungle',['#06110a','#123222','#7be0a0']],['ivory','Ivory',['#f4f1ea','#ffffff','#2C2B28']]];
 const CH_DAY=24*3600e3;
 function chOwned(k){ return (Pf.mockOwn||[]).includes(k)||k==='fin:paper'; }
+function chHasLoot(){ return CH_OV.some(o=>chOwned('ov:'+o[0])); }
 function chBroke(){ return !!Pf.chBroke; }
 function chCoin(s=14){ return `<i class="chcoin" style="width:${s}px;height:${s}px"></i>`; }
-function chLeft(){ const t=CH_DAY-(Date.now()-(Pf.chestAt||0)); return t>0?t:0; }
+function chLeft(){ if(tcAllowed()) return 0; const t=CH_DAY-(Date.now()-(Pf.chestAt||0)); return t>0?t:0; }
 function chMini(fin){ return `<span class="chmini"><span class="chmini-in">${tcFront(Social.me(),fin)}</span></span>`; }
-function ch3D(){ const slats=Array.from({length:9},(_,i)=>`<i class="c3-slat" style="transform:rotateX(${10+i*20}deg) translateZ(55px)"></i>`).join('');
+function ch3DOld(){ const slats=Array.from({length:9},(_,i)=>`<i class="c3-slat" style="transform:rotateX(${10+i*20}deg) translateZ(55px)"></i>`).join('');
   return `<div class="c3wrap" id="chx"><i class="chx-rays"></i><i class="chx-halo"></i><i class="c3shadow"></i>
   <div class="c3" id="c3"><div class="c3-base"><i class="c3f front"><i class="c3lock"></i></i><i class="c3f back"></i><i class="c3f left"></i><i class="c3f right"></i><i class="c3f bottom"></i><i class="c3gold"></i><i class="c3inglow"></i></div>
     <div class="c3-lid" id="c3lid">${slats}<i class="c3cap l"></i><i class="c3cap r"></i><i class="c3hasp"></i></div></div>
   <div class="chx-coins" id="chxcoins"></div></div>`; }
+function ch3D(){ return `<div class="c3wrap glwrap" id="chx"><i class="chx-rays"></i><i class="chx-halo"></i><div class="glbox" id="glbox"></div><div class="glfallback">${ch3DOld()}</div><div class="chx-coins" id="chxcoins"></div></div>`; }
+// realistic 3D chest (three.js, self-hosted, loaded only on the owner's Treasure Chest page)
+const CH3={};
+function chVendor(){ return (location.pathname.endsWith('preview.html')?'./web/public/':'/')+'vendor/three/'; }
+async function chMount3D(holder){ try{
+  const base=chVendor(), T=await import(base+'three.module.min.js'), {RoundedBoxGeometry}=await import(base+'RoundedBoxGeometry.js'), {RoomEnvironment}=await import(base+'RoomEnvironment.js');
+  if(!holder.isConnected) return; holder.classList.add('gl');
+  const W=holder.clientWidth||260, H=holder.clientHeight||230, r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.setSize(W,H); r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.outputColorSpace=T.SRGBColorSpace; holder.appendChild(r.domElement);
+  const sc=new T.Scene(), pm=new T.PMREMGenerator(r); sc.environment=pm.fromScene(new RoomEnvironment(r),.04).texture;
+  const cam=new T.PerspectiveCamera(30,W/H,.1,50); cam.position.set(2.6,1.9,4.1); cam.lookAt(0,.42,0);
+  // wood texture (planks + grain), drawn once
+  const wc=document.createElement('canvas'); wc.width=wc.height=512; const g=wc.getContext('2d'); g.fillStyle='#6a3c1a'; g.fillRect(0,0,512,512);
+  for(let p=0;p<6;p++){ const y0=p*85; g.fillStyle=`hsl(24,${48+p%3*6}%,${22+((p*37)%9)}%)`; g.fillRect(0,y0,512,85);
+    for(let i=0;i<70;i++){ const y=y0+Math.random()*85, a=.05+Math.random()*.12; g.strokeStyle=`rgba(${Math.random()<.5?'25,12,4':'150,95,50'},${a})`; g.lineWidth=.6+Math.random()*1.6; g.beginPath(); g.moveTo(0,y); for(let x=0;x<=512;x+=16) g.lineTo(x,y+Math.sin(x*.02+i)*1.6+Math.sin(x*.004+p)*3); g.stroke(); }
+    for(let k=0;k<2;k++){ const kx=Math.random()*512, ky=y0+20+Math.random()*45; const rg=g.createRadialGradient(kx,ky,1,kx,ky,9); rg.addColorStop(0,'rgba(30,14,4,.7)'); rg.addColorStop(1,'rgba(30,14,4,0)'); g.fillStyle=rg; g.beginPath(); g.ellipse(kx,ky,12,6,0,0,7); g.fill(); }
+    g.fillStyle='rgba(10,5,2,.75)'; g.fillRect(0,y0+83,512,2); g.fillStyle='rgba(255,210,160,.12)'; g.fillRect(0,y0+85,512,1); }
+  const wood=new T.CanvasTexture(wc); wood.colorSpace=T.SRGBColorSpace; wood.wrapS=wood.wrapT=T.RepeatWrapping; wood.anisotropy=8;
+  const mWood=new T.MeshStandardMaterial({map:wood,roughness:.72,metalness:0,bumpMap:wood,bumpScale:.6}), mGold=new T.MeshStandardMaterial({color:0xd8a843,metalness:1,roughness:.26,envMapIntensity:1.25}), mGoldD=new T.MeshStandardMaterial({color:0xb88a2c,metalness:1,roughness:.34}), mDark=new T.MeshStandardMaterial({color:0x140b05,roughness:.95}), mCoin=new T.MeshStandardMaterial({color:0xf0c04a,metalness:1,roughness:.22,emissive:0x3a2600,emissiveIntensity:.25});
+  const chest=new T.Group(); sc.add(chest); const BW=2.1, BH=1.05, BD=1.3, R=BD/2;
+  const baseM=new T.Mesh(new RoundedBoxGeometry(BW,BH,BD,5,.05),mWood); baseM.position.y=BH/2; chest.add(baseM);
+  const inner=new T.Mesh(new T.BoxGeometry(BW-.14,.04,BD-.14),mDark); inner.position.y=BH-.02; chest.add(inner);
+  const coinG=new T.CylinderGeometry(.075,.075,.018,20), coins=new T.InstancedMesh(coinG,mCoin,260), q=new T.Object3D();
+  for(let i=0;i<260;i++){ const x=(Math.random()-.5)*(BW-.3), z=(Math.random()-.5)*(BD-.3), h=Math.max(0,.18*(1-(x*x)/1.1-(z*z)/.5)); q.position.set(x,BH-.04+Math.random()*h,z); q.rotation.set((Math.random()-.5)*1.2,Math.random()*6,(Math.random()-.5)*1.2); q.updateMatrix(); coins.setMatrixAt(i,q.matrix); }
+  coins.visible=false; chest.add(coins);
+  const strap=(w,h,d,x,y,z,m=mGold)=>{ const s=new T.Mesh(new RoundedBoxGeometry(w,h,d,2,Math.min(w,h,d)/3),m); s.position.set(x,y,z); chest.add(s); return s; };
+  for(const sx of [-.62,.62]){ strap(.16,BH+.02,BD+.04,sx,BH/2,0); }
+  strap(BW+.04,.1,BD+.04,0,.06,0,mGoldD); strap(BW+.04,.08,BD+.04,0,BH-.03,0);
+  for(const cx of [-1,1]) for(const cz of [-1,1]){ const c=strap(.2,.2,.2,cx*(BW/2-.06),.1,cz*(BD/2-.06),mGoldD); }
+  const riv=new T.SphereGeometry(.028,12,8); for(const sx of [-.62,.62]) for(const yy of [.28,.52,.76]){ const m=new T.Mesh(riv,mGold); m.position.set(sx,yy,BD/2+.035); chest.add(m); }
+  const plate=new T.Mesh(new RoundedBoxGeometry(.3,.38,.06,3,.03),mGold); plate.position.set(0,BH-.2,BD/2+.03); chest.add(plate);
+  const hole=new T.Mesh(new T.CylinderGeometry(.035,.035,.02,16),mDark); hole.rotation.x=Math.PI/2; hole.position.set(0,BH-.17,BD/2+.065); chest.add(hole);
+  const slot=new T.Mesh(new T.BoxGeometry(.03,.08,.02),mDark); slot.position.set(0,BH-.23,BD/2+.065); chest.add(slot);
+  // lid: curved top + end caps, hinged at the back edge
+  const hinge=new T.Group(); hinge.position.set(0,BH,-R); chest.add(hinge); const lid=new T.Group(); lid.position.set(0,0,R); hinge.add(lid);
+  const top=new T.Mesh(new T.CylinderGeometry(R,R,BW,48,1,true,0,Math.PI),mWood); top.rotation.z=Math.PI/2; top.rotation.y=Math.PI/2; lid.add(top);
+  const capS=new T.Shape(); capS.absarc(0,0,R,0,Math.PI,false); capS.lineTo(-R,0); const capG=new T.ExtrudeGeometry(capS,{depth:.04,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:32});
+  for(const sx of [-1,1]){ const c=new T.Mesh(capG,mWood); c.rotation.y=Math.PI/2; c.position.x=sx*(BW/2)-(sx>0?.04:0); lid.add(c); }
+  const under=new T.Mesh(new T.PlaneGeometry(BW,BD),mDark); under.rotation.x=Math.PI/2; under.position.y=.002; lid.add(under);
+  for(const sx of [-.62,.62]){ const a=new T.Mesh(new T.TorusGeometry(R+.012,.05,10,48,Math.PI),mGold); a.rotation.y=Math.PI/2; a.position.x=sx; a.scale.set(1,1,1.9); lid.add(a); }
+  const rim=new T.Mesh(new T.TorusGeometry(R+.01,.035,8,48,Math.PI),mGoldD); rim.rotation.y=Math.PI/2; rim.position.x=-BW/2+.03; lid.add(rim); const rim2=rim.clone(); rim2.position.x=BW/2-.03; lid.add(rim2);
+  const lrim=new T.Mesh(new RoundedBoxGeometry(BW+.04,.07,.1,2,.03),mGold); lrim.position.set(0,.03,R-.02); lid.add(lrim);
+  const hasp=new T.Mesh(new RoundedBoxGeometry(.18,.24,.05,3,.02),mGold); hasp.position.set(0,-.08,R+.03); lid.add(hasp);
+  // light
+  sc.add(new T.AmbientLight(0xffffff,.25)); const key=new T.DirectionalLight(0xffe2b8,2.4); key.position.set(3,5,4); sc.add(key); const rimL=new T.DirectionalLight(0x9fc4ff,1.1); rimL.position.set(-4,3,-3); sc.add(rimL);
+  const glow=new T.PointLight(0xffc860,0,4,1.6); glow.position.set(0,BH+.3,0); chest.add(glow);
+  const gc=document.createElement('canvas'); gc.width=gc.height=128; const gg=gc.getContext('2d'), rg=gg.createRadialGradient(64,64,4,64,64,64); rg.addColorStop(0,'rgba(255,236,170,1)'); rg.addColorStop(.4,'rgba(255,190,80,.55)'); rg.addColorStop(1,'rgba(255,160,40,0)'); gg.fillStyle=rg; gg.fillRect(0,0,128,128);
+  const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gc),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0})); halo.scale.set(3.2,2.2,1); halo.position.set(0,BH+.35,0); chest.add(halo);
+  const shadow=new T.Mesh(new T.CircleGeometry(1.6,40),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45})); shadow.rotation.x=-Math.PI/2; shadow.scale.set(1,.55,1); shadow.position.y=.001; sc.add(shadow);
+  chest.rotation.y=-.42;
+  const st={open:0,target:0,t0:performance.now(),ready:false}; CH3.st=st; CH3.coins=coins;
+  const ease=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
+  let last=performance.now(), raf=0; const tick=now=>{ if(!holder.isConnected){ cancelAnimationFrame(raf); r.dispose(); pm.dispose(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; const t=(now-st.t0)/1000;
+    chest.rotation.y=-.42+Math.sin(t*.6)*.08; chest.position.y=Math.sin(t*1.3)*.025;
+    if(st.target>st.open) st.open=Math.min(st.target,st.open+dt/0.9); else if(st.target<st.open) st.open=Math.max(st.target,st.open-dt/0.5);
+    let lidA=-ease(Math.min(1,st.open))*1.95; if(st.ready&&!st.target){ const j=(t%3.4); lidA=j>2.9?-Math.abs(Math.sin((j-2.9)*18))*.08:0; }
+    hinge.rotation.x=lidA; const o=Math.min(1,st.open*1.4); coins.visible=st.open>.05; glow.intensity=o*9; halo.material.opacity=o*.9; key.intensity=2.4-o*.4;
+    r.render(sc,cam); raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick);
+  return st; }catch(e){ console.warn('3D chest unavailable',e); holder.classList.add('nogl'); return null; } }
 function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k), n=(CH_OV_ITEMS[k]||[])[i]||'', ac=o[4], bonus=i===5, L=i%5;
   const stat=[['275','LB BENCH'],['48','MIN'],['12','DAY STREAK'],['18.4K','LB MOVED'],['6','PRS']][L];
   return `<div class="ovart l${L} ${bonus?'bonus':''} ${big?'big':''}" style="--ac:${ac};--bg:${o[3]}"><i class="ovphoto"></i>
@@ -3122,18 +3229,18 @@ function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k), n=(CH_OV_ITEMS[k]||[
     ${L===4?`<div class="ovrib"><em>${esc(n)}</em></div><div class="ovc sm"><b>${stat[0]}</b><span>${stat[1]}</span></div>`:''}
     <i class="ovmark">BOATS</i>${bonus?'<i class="ovbonus">BONUS</i>':''}</div>`; }
 function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
-  return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b><span class="chbal">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?'0':'∞'}</span></span></div>
+  return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b><button class="chbal" id="chbalbtn" aria-label="Get gold">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?'0':'∞'}</span><b class="chplus">+</b></button></div>
   <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: 0 gold':'Showing: unlimited'}</button></div>
-  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<button class="btn primary" id="chopen">Open daily chest</button><span class="muted small">Drag to spin it · 10–50 gold every 24 hours</span>`}</div></div>
-  ${owned.length?`<div class="chsec"><b>My loot</b><span>Shows up in your overlay picker</span></div><div class="chrow">${owned.map(o=>`<button class="chitem pack" data-chov="${o[0]}"><span class="chart pk" style="background:${o[3]}"><span class="chovl">${o[1].toUpperCase()}</span><em>6 OVERLAYS</em></span><b>${o[1]}</b><span class="chprice" style="color:#8d897f">Owned</span></button>`).join('')}</div>`:''}
+  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<button class="btn primary" id="chopen">Open daily chest</button><span class="muted small">10–50 gold every 24 hours${tcAllowed()?' · replay anytime (only you)':''}</span>`}</div></div>
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
   <div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div>
   <div class="chsec"><b>Card finishes</b><span>Tap to see it on your card</span></div>
   <div class="chrow">${TC_FIN.map(([k,n,c])=>{ const own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k; return `<button class="chitem fin" data-chfin="${k}">${chMini(k)}${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
-  <div class="chsec"><b>Overlay packs</b><span>5 overlays + 1 bonus</span></div>
+  <div class="chsec"><b>Overlay packs</b><span>5 overlays per pack</span></div>
   <div class="chrow">${CH_OV.map(([k,n,c,bg])=>{ const own=chOwned('ov:'+k); return `<button class="chitem pack" data-chov="${k}"><span class="chart pk" style="background:${bg}"><span class="chpkfan">${[0,1,2].map(i=>chOvArt(k,i)).join('')}</span><span class="chovl">${n.toUpperCase()}</span>${own?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${own?'Owned':`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
   <div class="chsec"><b>App themes</b><span>Recolor the whole app</span></div>
   <div class="chrow">${CH_TH.map(([k,n,c])=>`<button class="chitem th" data-chth="${k}"><span class="chart th" style="background:${c[0]}"><span class="thph" style="--b:${c[0]};--s:${c[1]};--a:${c[2]}"><i class="thh"></i><i class="thc"></i><i class="thc s"></i><i class="thb"></i></span>${chOwned('th:'+k)?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${chOwned('th:'+k)?'Owned':`${chCoin()}800`}</span></button>`).join('')}</div>
+  ${owned.length?`<details class="chloot"><summary><b>My loot</b><span>${owned.length} pack${owned.length>1?'s':''} · also in your overlay picker</span></summary><div class="chrow">${owned.map(o=>`<button class="chitem pack" data-chov="${o[0]}"><span class="chart pk" style="background:${o[3]}"><span class="chovl">${o[1].toUpperCase()}</span><em>5 OVERLAYS</em></span><b>${o[1]}</b><span class="chprice" style="color:#8d897f">Owned</span></button>`).join('')}</div></details>`:''}
   <div class="chsec"><b>Membership</b><span>Optional</span></div>
   <div class="chmember"><div><b>BOATS Gold</b><span>777 gold every month, every card finish, early overlay drops and a gold name ring.</span></div><span class="chprice usd">$7.77/mo</span></div>
   <button class="btn" id="chcard" style="margin:18px 0 6px">${ic('me','sm')}Open my crew card</button>`; }
@@ -3142,13 +3249,14 @@ function chRefresh(){ const p=askEl.querySelector('.chpage'); if(!p) return; con
 function chModal(inner){ const m=document.createElement('div'); m.className='chmodal'; m.innerHTML=`<button class="tcbtn chmx" aria-label="Close">${ic('x','sm')}</button>${inner}`; askEl.querySelector('.chscrim').appendChild(m); m.querySelector('.chmx').onclick=()=>m.remove(); return m; }
 function chNeedGold(cost,then){ const m=chModal(`<div class="chm-txt"><div class="chneed">${chCoin(34)}</div><b>Not enough gold</b><span>You need ${fmtN(cost)} gold. You have 0.</span></div><div class="chrow center" style="margin:0">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chg="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div><span class="muted small">Or open the daily chest for free gold.</span>`);
   m.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{ const [n,a,p]=CH_GOLD[+b.dataset.chg]; m.remove(); toast(`Apple / Google pay sheet for ${p} would open here. Preview: purchase goes through.`); then&&then(); }); }
+function chGetGold(){ const m=chModal(`<div class="chm-txt"><b>Get gold</b><span>Spend it on finishes, overlay packs and themes.</span></div><div class="chgoldbig">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chgb" data-chg="${i}">${t?`<em>${t}</em>`:''}<span class="chgbart g${i}">${'<i class="chcoin"></i>'.repeat([3,7,12][i])}</span><b>${n}</b><span class="chamt">${chCoin(13)}${fmtN(a)}</span><span class="chgbp">${p}</span></button>`).join('')}</div><span class="muted small">Opens the Apple / Google payment sheet. Preview only.</span>`); m.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{ const [n,a,p]=CH_GOLD[+b.dataset.chg]; toast(`${n}: ${fmtN(a)} gold for ${p}. The payment sheet opens here.`); }); }
 function chBuy(k,cost,then){ if(chOwned(k)) return then(true); if(chBroke()) return chNeedGold(cost,()=>{ Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),k])]; Store.save(); then(false); }); Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),k])]; Store.save(); then(false); }
 function chFinPreview(k){ const f=TC_FINK[k], own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k;
   const m=chModal(`<div class="chm-card"><div class="tcard floating" style="width:100%;height:100%"><div class="tcface front">${tcFront(Social.me(),k)}</div></div></div><div class="chm-txt"><b>${f[1]}</b><span>${f[4]}</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary" id="chmgo">Equip</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock · ${fmtN(f[2])}</button>`}</div>`);
   const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>{ m.remove(); chBuy('fin:'+k,f[2],owned=>{ if(owned){ Pf.tcFinish=k; Store.save(); toast(f[1]+' equipped'); chRefresh(); return; } chPackFx(k); }); }; }
-function chOvBig(k,i){ const m=chModal(`<div class="ovbigwrap">${chOvArt(k,i,true)}</div><div class="chm-txt"><b>${esc((CH_OV_ITEMS[k]||[])[i]||'')}</b><span>${i===5?'Bonus overlay':'Overlay '+(i+1)+' of 5'}</span></div>`); }
+function chOvBig(k,i){ const m=chModal(`<div class="ovbigwrap">${chOvArt(k,i,true)}</div><div class="chm-txt"><b>${esc((CH_OV_ITEMS[k]||[])[i]||'')}</b><span>Overlay ${i+1} of 5</span></div>`); }
 function chOvPreview(k){ const o=CH_OV.find(x=>x[0]===k), own=chOwned('ov:'+k), items=CH_OV_ITEMS[k]||[];
-  const m=chModal(`<div class="chm-txt"><b>${o[1]} pack</b><span>5 overlays + 1 bonus for posts and stories${own?' · tap one to see it full size':''}</span></div><div class="chovgrid ${own?'shown':''}">${items.map((n,i)=>`<button class="chovt" data-ovi="${i}" style="animation-delay:${i*.09}s">${chOvArt(k,i)}</button>`).join('')}</div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock pack · ${fmtN(o[2])}</button>`}</div>`);
+  const m=chModal(`<div class="chm-txt"><b>${o[1]} pack</b><span>5 overlays for posts and stories${own?' · tap one to see it full size':''}</span></div><div class="chovgrid ${own?'shown':''}">${items.map((n,i)=>`<button class="chovt" data-ovi="${i}" style="animation-delay:${i*.09}s">${chOvArt(k,i)}</button>`).join('')}</div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock pack · ${fmtN(o[2])}</button>`}</div>`);
   const wire=()=>m.querySelectorAll('[data-ovi]').forEach(b=>b.onclick=()=>{ if(!m.querySelector('.chovgrid').classList.contains('shown')) return; chOvBig(k,+b.dataset.ovi); });
   wire(); const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>chBuy('ov:'+k,o[2],()=>{ const g=m.querySelector('.chovgrid'); g.classList.remove('shown'); void g.offsetWidth; g.classList.add('shown','pop'); go.outerHTML='<button class="btn" disabled>Unlocked · tap one to see it big</button>'; try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){} chRefresh(); }); }
 function chThPreview(k){ const t=CH_TH.find(x=>x[0]===k), c=t[2], own=chOwned('th:'+k);
@@ -3160,21 +3268,27 @@ function ch3DWire(){ const w=document.getElementById('chx'), c=document.getEleme
   w.addEventListener('pointermove',e=>{ if(!d) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; if(Math.abs(dx)+Math.abs(dy)>5) d.m=true; ry=d.ry+dx*.6; rx=Math.max(-40,Math.min(10,d.rx-dy*.35)); paint(false); });
   const up=()=>{ if(!d) return; const tap=!d.m; d=null; w.classList.remove('held'); if(tap&&!chLeft()&&!w.classList.contains('open')) chOpenDaily(); else { ry=Math.round(ry/360)*360-24; rx=-14; paint(true); } };
   w.addEventListener('pointerup',up); w.addEventListener('pointercancel',up); w.addEventListener('touchmove',e=>{ if(e.cancelable) e.preventDefault(); },{passive:false}); }
-function chWire(){ const p=askEl.querySelector('.chpage'); if(!p) return; clearInterval(chWire.t); ch3DWire();
+function chWire(){ const p=askEl.querySelector('.chpage'); if(!p) return; clearInterval(chWire.t); const gb0=document.getElementById('glbox'); if(gb0) chMount3D(gb0).then(st=>{ if(st) st.ready=!chLeft(); }); else ch3DWire(); const cx=document.getElementById('chx'); if(cx) cx.addEventListener('click',()=>{ if(!chLeft()&&!cx.classList.contains('open')) chOpenDaily(); });
   chWire.t=setInterval(()=>{ const el=document.getElementById('chtimer'); if(!el){ if(!askEl.querySelector('.chpage')) clearInterval(chWire.t); return; } const l=chLeft(); if(!l){ clearInterval(chWire.t); chRefresh(); return; } el.textContent=fmtClock(l); },1000);
   const ob=document.getElementById('chopen'); if(ob) ob.onclick=chOpenDaily;
-  const bk=document.getElementById('chbroke'); if(bk) bk.onclick=()=>{ Pf.chBroke=!Pf.chBroke; Store.save(); chRefresh(); };
+  const gb=document.getElementById('chbalbtn'); if(gb) gb.onclick=()=>chGetGold(); const bk=document.getElementById('chbroke'); if(bk) bk.onclick=()=>{ Pf.chBroke=!Pf.chBroke; Store.save(); chRefresh(); };
   const cc=document.getElementById('chcard'); if(cc) cc.onclick=()=>openTradingCard(Social.me());
   p.querySelectorAll('[data-chbuy]').forEach(b=>b.onclick=()=>{ const [n,a,pr]=CH_GOLD[+b.dataset.chbuy]; toast(`${n}: ${fmtN(a)} gold for ${pr}. The Apple / Google pay sheet opens here.`); });
   p.querySelectorAll('[data-chfin]').forEach(b=>b.onclick=()=>chFinPreview(b.dataset.chfin));
   p.querySelectorAll('[data-chov]').forEach(b=>b.onclick=()=>chOvPreview(b.dataset.chov));
   p.querySelectorAll('[data-chth]').forEach(b=>b.onclick=()=>chThPreview(b.dataset.chth)); }
+function openLoot(){ const owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
+  askEl.innerHTML=`<div class="scrim askscrim chscrim lootscrim"><div class="chpage" data-stop><div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>My loot</b><span style="width:40px"></span></div><p class="chpv">Your overlay packs. Tap one to see it big.</p>
+  ${owned.length?owned.map(o=>`<div class="chsec"><b>${o[1]}</b><span>5 overlays</span></div><div class="lootgrid">${(CH_OV_ITEMS[o[0]]||[]).map((n,i)=>`<button class="chovt" data-lk="${o[0]}" data-li="${i}">${chOvArt(o[0],i)}</button>`).join('')}</div>`).join(''):`<div class="lootempty">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17v7.5A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5z" fill="#6b3f1b" stroke="#E8B84A" stroke-width="1.4"/><path d="M3.5 11a8.5 6.2 0 0 1 17 0z" fill="#8a5524" stroke="#E8B84A" stroke-width="1.4"/><path d="M8 5.6v14.4M16 5.6v14.4" stroke="#E8B84A" stroke-width="1.2"/><rect x="10.6" y="9.8" width="2.8" height="3.8" rx=".8" fill="#FFE08A"/></svg>'}<b>No packs yet</b><span>Unlock overlay packs in the Treasure Chest.</span></div>`}
+  <button class="btn primary" id="lootstore" style="margin-top:18px">Open Treasure Chest</button></div></div>`;
+  askEl.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{ const k=b.dataset.lk,i=+b.dataset.li; const m=chModal(`<div class="ovbigwrap">${chOvArt(k,i,true)}</div><div class="chm-txt"><b>${esc((CH_OV_ITEMS[k]||[])[i])}</b><span>Using pack overlays on posts and stories comes when packs go live.</span></div>`); });
+  const ls=document.getElementById('lootstore'); if(ls) ls.onclick=()=>openChest(); }
 function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('chx'), box=document.getElementById('chxcoins'), amt=10+Math.floor(Math.random()*41), c=document.getElementById('c3');
-  x.classList.add('open'); if(c){ c.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)'; c.style.transform='rotateX(-22deg) rotateY(-8deg)'; } try{ navigator.vibrate&&navigator.vibrate([15,60,25]); }catch(_){}
+  x.classList.add('open'); if(CH3.st&&document.getElementById('glbox')?.classList.contains('gl')){ CH3.st.target=1; } else if(c){ c.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)'; c.style.transform='rotateX(-22deg) rotateY(-8deg)'; } try{ navigator.vibrate&&navigator.vibrate([15,60,25]); }catch(_){}
   for(let i=0;i<12;i++){ const k=document.createElement('i'); k.className='chcoin fly'; k.style.setProperty('--dx',(Math.random()*220-110)+'px'); k.style.setProperty('--dy',(-130-Math.random()*110)+'px'); k.style.animationDelay=(.55+i*.05)+'s'; box.appendChild(k); }
-  const cta=x.parentElement.querySelector('.chcta'); cta.innerHTML=`<b class="chwin">+<span id="chwin">0</span>${chCoin(22)}</b><span class="muted small">Come back in 24 hours</span>`;
+  const cta=x.parentElement.querySelector('.chcta'); cta.innerHTML=`<b class="chwin">+<span id="chwin">0</span>${chCoin(22)}</b><span class="muted small">${tcAllowed()?'Everyone else waits 24 hours. You can replay it.':'Come back in 24 hours'}</span>`;
   const t0=performance.now(); const tick=()=>{ const f=Math.min(1,(performance.now()-t0-650)/800); const el=document.getElementById('chwin'); if(el) el.textContent=Math.max(0,Math.round(amt*Math.max(0,f))); if(f<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  Pf.chestAt=Date.now(); Store.save(); setTimeout(chRefresh,4200); }
+  Pf.chestAt=Date.now(); Store.save(); setTimeout(chRefresh,tcAllowed()?5200:4200); }
 function chPackFx(fin){ const fx=document.createElement('div'); fx.className='packfx';
   fx.innerHTML=`<div class="pfx-stage"><i class="pfx-rays"></i><div class="pfx-card"><div class="tcface front">${tcFront(Social.me(),fin)}</div><div class="tcface back">${tcBack()}</div></div><div class="pfx-body"><i class="tcsheen"></i><i class="pfx-crimp b"></i><div class="tcsl"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><b>BOATS</b><span>${(TC_FINK[fin]||[])[1].toUpperCase()} FINISH</span></div></div><div class="pfx-strip"><i class="tcsheen"></i><i class="pfx-crimp t"></i></div></div><div class="pfx-btns"><button class="btn primary" id="pfxeq">Equip</button><button class="btn" id="pfxdone">Done</button></div>`;
   askEl.querySelector('.chscrim').appendChild(fx); requestAnimationFrame(()=>fx.classList.add('go')); try{ setTimeout(()=>navigator.vibrate&&navigator.vibrate([25,50,40]),550); }catch(_){}
@@ -3186,10 +3300,24 @@ document.addEventListener('touchmove',e=>{ if(!SDN) return; const dy=e.touches[0
 ['touchend','touchcancel'].forEach(k=>document.addEventListener(k,()=>{ if(!SDN) return; const go2=SDN.dy>110, s=document.querySelector('.session'); SDN=null; if(s){ s.style.transition='transform .25s ease'; s.style.transform=''; } if(go2&&S.route==='session'){ try{ navigator.vibrate&&navigator.vibrate(8); }catch(_){} go('app',{tab:'today'}); } },{passive:true}));
 // hold a post on your profile grid and drag it to reorder (hold without moving still pins)
 let PDR=null;
-document.addEventListener('pointerdown',e=>{ const t=e.target.closest&&e.target.closest('[data-ppin]'); if(!t) return; const g=t.parentElement; PDR={t,g,x0:e.clientX,y0:e.clientY,on:false,moved:false}; PDR.timer=setTimeout(()=>{ if(!PDR) return; PDR.on=true; t.classList.add('dragging'); S.noClick=Date.now()+6e4; try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} },450); },true);
+// hold a post on your profile grid, then drag it anywhere: it follows your finger and the others slide out of the way.
+// Pinned posts stay on the top row and can't be moved or displaced.
+function pdrPinned(id){ return (Pf.pinnedPosts||[]).slice(0,3).includes(id); }
+function pdrFlip(g,fn){ const kids=[...g.children], r0=new Map(kids.map(k=>[k,k.getBoundingClientRect()])); fn(); kids.forEach(k=>{ if(PDR&&k===PDR.t) return; const a=r0.get(k), b=k.getBoundingClientRect(); const dx=a.left-b.left, dy=a.top-b.top; if(!dx&&!dy) return; k.style.transition='none'; k.style.transform=`translate(${dx}px,${dy}px)`; k.offsetWidth; k.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)'; k.style.transform=''; }); }
+function pdrPlace(e){ const p=PDR; const r=p.t.getBoundingClientRect(), cur=p.t.style.transform.match(/translate\(([-\d.]+)px, ?([-\d.]+)px\)/), tx=cur?+cur[1]:0, ty=cur?+cur[2]:0; const baseL=r.left-tx, baseT=r.top-ty; p.t.style.transform=`translate(${e.clientX-p.ox-baseL}px,${e.clientY-p.oy-baseT}px) scale(1.08)`; }
+document.addEventListener('pointerdown',e=>{ const t=e.target.closest&&e.target.closest('[data-ppin]'); if(!t) return; const g=t.parentElement, r=t.getBoundingClientRect(); PDR={t,g,x0:e.clientX,y0:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,on:false,moved:false,pinned:pdrPinned(t.dataset.ppin)};
+  PDR.timer=setTimeout(()=>{ if(!PDR) return; PDR.on=true; t.classList.add('dragging'); t.style.transition='transform .15s'; t.style.transform='scale(1.08)'; t.style.zIndex='5'; S.noClick=Date.now()+6e4; try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} },420); },true);
 document.addEventListener('touchmove',e=>{ if(PDR&&PDR.on) e.preventDefault(); },{passive:false});
-document.addEventListener('pointermove',e=>{ if(!PDR) return; if(!PDR.on){ if(Math.hypot(e.clientX-PDR.x0,e.clientY-PDR.y0)>10){ clearTimeout(PDR.timer); PDR=null; } return; } PDR.moved=true; const el=document.elementFromPoint(e.clientX,e.clientY), o=el&&el.closest&&el.closest('[data-ppin]'); if(o&&o!==PDR.t&&o.parentElement===PDR.g){ const kids=[...PDR.g.children], a=kids.indexOf(PDR.t), b=kids.indexOf(o); PDR.g.insertBefore(PDR.t,a<b?o.nextSibling:o); } },true);
-['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>{ if(!PDR) return; clearTimeout(PDR.timer); const p=PDR; PDR=null; if(!p.on) return; p.t.classList.remove('dragging'); S.noClick=Date.now()+400; if(p.moved){ Pf.postOrder=[...p.g.querySelectorAll('[data-ppin]')].map(b=>b.dataset.ppin); Store.save(); savedNote('Post order saved'); } else A['post-pin'](p.t.dataset.ppin); },true));
+document.addEventListener('pointermove',e=>{ if(!PDR) return; const p=PDR; if(!p.on){ if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>10){ clearTimeout(p.timer); PDR=null; } return; }
+  if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>8) p.moved=true; if(!p.moved) return;
+  if(p.pinned){ if(!p.warned){ p.warned=1; askInfo('Pinned posts stay on top','Unpin this post first if you want to move it.'); } return; }
+  p.t.style.transition='none'; pdrPlace(e);
+  p.t.style.pointerEvents='none'; const el=document.elementFromPoint(e.clientX,e.clientY); p.t.style.pointerEvents=''; const o=el&&el.closest&&el.closest('[data-ppin]');
+  if(!o||o===p.t||o.parentElement!==p.g) return;
+  if(pdrPinned(o.dataset.ppin)){ if(!p.warnedTop){ p.warnedTop=1; askInfo('Top row is for pins','You must unpin one of your posts to place it on the top row.'); } return; }
+  const kids=[...p.g.children], a=kids.indexOf(p.t), b=kids.indexOf(o); pdrFlip(p.g,()=>p.g.insertBefore(p.t,a<b?o.nextSibling:o)); pdrPlace(e); },true);
+['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>{ if(!PDR) return; clearTimeout(PDR.timer); const p=PDR; PDR=null; if(!p.on) return; p.t.classList.remove('dragging'); p.t.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)'; p.t.style.transform=''; setTimeout(()=>{ p.t.style.zIndex=''; p.t.style.transition=''; },260); S.noClick=Date.now()+400;
+  if(p.moved){ if(p.pinned) return; Pf.postOrder=[...p.g.querySelectorAll('[data-ppin]')].map(b=>b.dataset.ppin); Store.save(); savedNote('Post order saved'); } else A['post-pin'](p.t.dataset.ppin); },true));
 function tabbar(){ setTimeout(fixOwnerStreak,0);
   const t=[['friends','Feed','boat'],['plan','Plan','plan'],['today','Lift','dumbbell'],['progress','Progress','progress'],['me','Profile','me']];
   return `<div class="tabbar">${liveBar()}<nav>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic ${S.midPulse&&Date.now()-S.midPulse<650?'pulse':''}">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
@@ -4063,9 +4191,10 @@ function vMyWorkouts(){ const ws=[...visW()].sort((a,b)=>b.startedAt-a.startedAt
 function ownGrid(){
   const view=S.pview||'grid', mine=(()=>{ const l=pinSort(Social.myPosts().filter(p=>p.photo),Pf.pinnedPosts), pins=new Set((Pf.pinnedPosts||[]).slice(0,3)), ord=Pf.postOrder||[]; if(!ord.length) return l; const ix=id=>{ const i=ord.indexOf(id); return i<0?-1:i; }; return [...l.filter(p=>pins.has(p.id)),...l.filter(p=>!pins.has(p.id)).sort((a,b)=>{ const ia=ix(a.id), ib=ix(b.id); if(ia<0&&ib<0) return 0; if(ia<0) return -1; if(ib<0) return 1; return ia-ib; })]; })();
   const tabs=`<div class="itabs" role="tablist"><button role="tab" aria-selected="${view==='grid'}" aria-label="Public posts" class="${view==='grid'?'on':''}" data-a="pview" data-v="grid">${ic('grid')}</button><button role="tab" aria-selected="${view==='list'}" aria-label="Private workout history" class="${view==='list'?'on':''}" data-a="pview" data-v="list">${ic('lock')}</button></div>`;
-  if(view==='list') return tabs+`<p class="muted small rowx" style="margin:0;gap:6px">${ic('lock','xs')} Only you can see your workout history. Tap one to open it.</p>`+(visW().length?`<div class="pgrid3">${visW().map(w=>{ const pub=isShared(w.id), {v}=volume(w);
+  const privW=visW().filter(w=>!isShared(w.id));
+  if(view==='list') return tabs+`<p class="muted small rowx" style="margin:0;gap:6px">${ic('lock','xs')} Only you can see these. Posted workouts live on your grid.</p>`+(privW.length?`<div class="pgrid3">${privW.map(w=>{ const pub=isShared(w.id), {v}=volume(w);
       return `<button data-a="wk-open" data-v="${esc(w.id)}" aria-label="${esc(dayWord(w.type))}, ${shortDate(w.startedAt)}, ${pub?'public':'private'}">${w.pump?`<img src="${esc(w.pump)}" alt="" loading="lazy">`:`<div class="tilefill">${ic(typeIcon(w.type),'sm')}<b class="num">${fmtN(Math.round(v))}</b><small>${w.unit||Pf.unit} · ${fmtDur(durOf(w))}</small></div>`}<i class="vis">${ic(pub?'eye':'lock','xs')}</i></button>`; }).join('')}</div>`
-      :`<div class="card empty" style="padding:28px 16px">${ic('lock')}<div style="margin-top:6px">Finish a workout and it shows up here.</div></div>`);
+      :`<div class="card empty" style="padding:28px 16px">${ic('lock')}<div style="margin-top:6px">No private workouts. Workouts you don’t post show up here.</div></div>`);
   return tabs+(mine.length?`<div class="pgrid3">${mine.map(p=>{ const key=Social.me()+':'+p.id, l=Social.likes(key), cm=Social.comments(key).length; return `<button data-a="posts-open" data-v="${esc(key)}" data-ppin="${esc(p.id)}" aria-label="${esc(dayWord(p.type))}, ${l} likes, ${cm} comments. Hold to ${(Pf.pinnedPosts||[]).includes(p.id)?'unpin':'pin'}"><img src="${esc(p.photo)}" alt="" loading="lazy">${p.more?`<i class="multi">${ic('stack','xs')}</i>`:''}${pinIco((Pf.pinnedPosts||[]).includes(p.id))}</button>`; }).join('')}</div>${mine.length>1&&!(Pf.pinnedPosts||[]).length?'<p class="muted small" style="margin:6px 0 0;text-align:center">Hold a post to pin it, or hold and drag to move it.</p>':''}`
     :`<div class="card empty" style="padding:28px 16px">${ic('camera')}<div style="margin-top:6px">Share a workout and make it public. Others can like and comment.</div></div>`);
 }
@@ -4703,7 +4832,7 @@ function vSheet(){
       <div class="sctrack" id="sctrack" style="transform:translate3d(${-k*100}%,0,0)">${ovs.map((o,i)=>`<div class="scslot" data-i="${i}"><canvas width="720" height="1280" aria-hidden="true"></canvas></div>`).join('')}</div></div>
       <button class="scx" data-a="close-sheet" aria-label="Close">${ic('x')}</button>
       ${sh.link?'':`<div class="sctools"><button class="sct" data-a="${VOY?'story-dl':'dl-choose'}" aria-label="Download">${ic('dl')}</button></div>`}
-      ${ovs.length>1?`<div class="scname" id="scname">${esc(ovLabel(ovs[k]))}${ovOnlyMe(ovs[k].id)?'<em class="onlyme">Only you</em>':''}</div><div class="scdots" id="scdots">${ovDots(ovs.length,k)}</div>`:''}
+      ${ovs.length>1?`<div class="scname" id="scname">${esc(ovLabel(ovs[k]))}${ovOnlyMe(ovs[k].id)?'<em class="onlyme">Only you</em>':''}</div><div class="scdots" id="scdots">${ovDots(ovs.length,k)}</div>`:''}${tcAllowed()&&chHasLoot()?`<button class="ovchest sc" data-a="loot-open" aria-label="My overlay packs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17v7.5A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5z" fill="#6b3f1b" stroke="#E8B84A" stroke-width="1.4"/><path d="M3.5 11a8.5 6.2 0 0 1 17 0z" fill="#8a5524" stroke="#E8B84A" stroke-width="1.4"/><path d="M8 5.6v14.4M16 5.6v14.4" stroke="#E8B84A" stroke-width="1.2"/><rect x="10.6" y="9.8" width="2.8" height="3.8" rx=".8" fill="#FFE08A"/></svg></button>`:''}
       ${VOY?`<button class="sconebtn" data-a="story-post">${ic('plus','sm')}Add to voyage</button><div class="scsub">${sh.link?'Viewers can tap through to the post':ovs.length>1?'Swipe to change the overlay':''}</div>`:`<button class="scsave" data-a="story-post" aria-label="Save pump pic">${ic('check')}</button>`}</div></div>`; }
   if(sh.kind==='finish'){
     const a=Pf.active, marked=a.items.flatMap(it=>it.sets.filter(s=>s.st));
@@ -4724,7 +4853,7 @@ function vSheet(){
     return `<div class="scrim fullscrim finscrim"><div class="finpage fg fgs" id="sbody" data-stop>
       <div class="fghd"><button class="fghb" data-a="close-sheet" aria-label="Keep going">${ic('back','sm')}</button><div class="fgtitle">${esc(workoutLabel(a.day))}</div><button class="fghb fgfl ${sc.ok?'on':''}" data-a="streak-info" aria-label="${sc.ok?'Counts toward your streak':'Does not count toward your streak yet'}. Tap for details">${ic('flame','sm')}</button></div>
       <button class="fgstats num" data-a="fin-ex"><span class="fgsl">Workout stats</span><span class="fgsr"><b>${fmtBig(v)}</b> ${Pf.unit}<i>·</i><b>~${workoutKcal(a,Date.now())}</b> kcal<i>·</i><b>${marked.length}</b> sets<i>·</i><b>${fmtDur(elapsed(a))}</b>${ic('right','xs')}</span></button>
-      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovbg" width="1080" height="1350" aria-hidden="true"></canvas><canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas><div class="fgovrow">${ovOnlyMe(ovIdOf(sh))?'<span class="fgonly">Only you</span>':''}<div class="fpdots">${ovDots(L.length,ok)}</div><button class="fgchip sq" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>Add a photo</b><span>Pick your pump pic from your photos</span></button>`}</div>
+      <div class="fpphoto ${hasPic?'':'empty'}">${hasPic?`<canvas id="ovbg" width="1080" height="1350" aria-hidden="true"></canvas><canvas id="ovc" width="1080" height="1350" aria-label="Feed post preview"></canvas><div class="fgovrow">${ovOnlyMe(ovIdOf(sh))?'<span class="fgonly">Only you</span>':''}<div class="fpdots">${ovDots(L.length,ok)}</div>${tcAllowed()&&chHasLoot()?`<button class="fgchip sq ovchest" data-a="loot-open" aria-label="My overlay packs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17v7.5A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5z" fill="#6b3f1b" stroke="#E8B84A" stroke-width="1.4"/><path d="M3.5 11a8.5 6.2 0 0 1 17 0z" fill="#8a5524" stroke="#E8B84A" stroke-width="1.4"/><path d="M8 5.6v14.4M16 5.6v14.4" stroke="#E8B84A" stroke-width="1.2"/><rect x="10.6" y="9.8" width="2.8" height="3.8" rx=".8" fill="#FFE08A"/></svg></button>`:''}<button class="fgchip sq" data-a="pump-finish" aria-label="Change photo">${ic('image','sm')}</button></div>`:`<button class="fpadd" data-a="pump-finish">${ic('image')}<b>Add a photo</b><span>Pick your pump pic from your photos</span></button>`}</div>
       <div class="fpbody">
       <textarea class="fgcap" id="f-cap" rows="1" maxlength="200" placeholder="Caption your workout" aria-label="Caption">${esc(sh.caption||'')}</textarea>
       <div class="fgacts">${hasPic&&!pt?`<button class="fgpost" data-a="fin-post-now">${ic('send','sm')}Post</button>`:`<button class="fgpost" data-a="fin-private">${ic('check','sm')}${hasPic?'Save · 3 posts today':'Save workout'}</button>`}</div>
@@ -5188,7 +5317,7 @@ async function buildPdf(){ const M=50, W=612, H=792; const pages=[[]]; let y=H-M
   return makePdf(pages); }
 function boatLoading(on,label){ let el=document.getElementById('boatload'); if(on){ if(!el){ el=document.createElement('div'); el.id='boatload'; document.body.appendChild(el); } el.setAttribute('role','status'); el.innerHTML=`<div class="bl"><span class="pboat">${ic('boat')}</span>${waveSvg()}<span class="small">${esc(label||'Uploading…')}</span></div>`; el.hidden=false; } else if(el) el.hidden=true; }
 function ptrEl(){ let el=document.getElementById('ptr'); if(!el){ el=document.createElement('div'); el.id='ptr'; el.innerHTML=`<span class="pboat">${ic('boat')}</span>${waveSvg()}`; document.body.appendChild(el); } return el; }
-document.addEventListener('touchstart',e=>{ if(S.route!=='app'||S.sheet||window.scrollY>2||e.target.closest('.sheet,.tabbar,.invitebar,.chips,.npthumbs,#cropcv,#npcv,.npstage,#avcv')) return; PTR={x0:e.touches[0].clientX,y0:e.touches[0].clientY,dy:0,scr:document.querySelector('#app .screen')}; },{passive:true});
+document.addEventListener('touchstart',e=>{ if(S.route!=='app'||S.sheet||askEl.innerHTML||window.scrollY>2||e.target.closest('.sheet,.tabbar,.invitebar,.chips,.npthumbs,#cropcv,#npcv,.npstage,#avcv')) return; PTR={x0:e.touches[0].clientX,y0:e.touches[0].clientY,dy:0,scr:document.querySelector('#app .screen')}; },{passive:true});
 document.addEventListener('touchmove',e=>{ if(!PTR) return; const dy=e.touches[0].clientY-PTR.y0, dx=e.touches[0].clientX-PTR.x0; if(!PTR.dy&&Math.abs(dx)>Math.abs(dy)){ PTR=null; return; } if(dy<=0||window.scrollY>2){ if(PTR.dy) { PTR.scr.style.transform=''; ptrEl().style.opacity=0; } PTR.dy=0; return; }
   const d=Math.min(110,dy*0.45); PTR.dy=d; PTR.scr=document.querySelector('#app .screen')||PTR.scr; PTR.scr.style.transition='none'; PTR.scr.style.transform=`translateY(${d}px)`; const el=ptrEl(); el.style.transition='none'; el.classList.remove('spin'); el.style.top=`calc(env(safe-area-inset-top,0px) + ${Math.max(4,d/2-20)}px)`; el.style.transform=`translate(-50%,0) rotate(${Math.sin(d/8)*8}deg)`; el.style.opacity=Math.max(0,Math.min(1,(d-56)/24)); if(e.cancelable) e.preventDefault(); },{passive:false});
 document.addEventListener('touchend',()=>{ if(!PTR) return; const {dy}=PTR; PTR=null; const scr=document.querySelector('#app .screen'); if(!scr) return; const el=ptrEl(); scr.style.transition='transform .35s cubic-bezier(.2,.8,.2,1)';
@@ -5600,6 +5729,7 @@ const A = {
   async 'ov-share'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,true); },
   async 'ov-save'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,false); },
   'post-menu'(v){ S.menu=v||null; render(); },
+  'loot-open'(){ if(tcAllowed()) openLoot(); },
   'chest-open'(){ if(tcAllowed()) openChest(); },
   'hidden-open'(){ S.sheet={kind:'hidden'}; renderSheet(); },
   async 'wk-hide'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; Pf.hiddenW=[...new Set([...(Pf.hiddenW||[]),v])]; if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(); if(mine.some(x=>x.wid===v)){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } Store.save(); S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); render(); savedNote('Hidden · Settings → Hidden workouts'); },

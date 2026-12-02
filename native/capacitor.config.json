@@ -1,0 +1,55 @@
+{
+  "appId": "app.carrytheboats",
+  "appName": "BOATS",
+  "webDir": "www",
+  "server": {
+    "url": "https://carrytheboats.app",
+    "hostname": "carrytheboats.app",
+    "androidScheme": "https",
+    "cleartext": false,
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "carrytheboats.app",
+      "*.carrytheboats.app",
+      "boats-40d0f.web.app",
+      "boats-40d0f.firebaseapp.com"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#000000",
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "appendUserAgent": "BOATSApp/1"
+  },
+  "ios": {
+    "backgroundColor": "#000000",
+    "contentInset": "never",
+    "appendUserAgent": "BOATSApp/1"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#000000",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_INSIDE"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#000000",
+      "overlaysWebView": false
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_boats",
+      "iconColor": "#FFFFFF"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com", "apple.com"]
+    }
+  }
+}

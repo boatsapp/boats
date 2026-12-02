@@ -12,6 +12,9 @@
 - `hypeCounts`, `hypeN`, `isHype`, `mutualFollow` (~3420). Action `A['gym-ask']` sends a hype.
 - DMs: messages / requests with a pull bar; search bar opens full width only after tapping the magnifying glass.
 
+- Profile: a posted workout shows only on the public grid; the lock tab lists only private (unposted) workouts (v266).
+- Hold-and-drag posts follow the finger; pinned posts stay on the top row (popup if you try to drop there) (v266).
+
 ## Status
 Shipped through v259. **Stories** are built on the `stories-preview` branch but not live yet.
 
