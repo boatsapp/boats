@@ -15,7 +15,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## Open questions for the owner
-- Is it "go" on the native app? Owner **has a Mac** (build/test iOS locally with Xcode).
+- **GO for the native apps on Dec 3, 2026** (owner): finish Google + Apple verifications in the morning, then build
+  Android first, then iPhone. Owner **has a Mac** (build/test iOS locally with Xcode).
 - Stories: **not at launch**; ship once BOATS has ~3,000 active users (owner, Dec 2).
 - App icon: **LOCKED** (owner, Dec 2): bigger white BOATS wordmark on black. Master files in `brand-kit/app-icon/`
   (`app-icon-1024.png` for both stores, `app-icon-maskable-1024.png` for Android round masks). Live on the web app too. Name under the icon: **BOATS**. Store name on both stores:
