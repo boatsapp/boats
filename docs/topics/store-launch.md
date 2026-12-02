@@ -29,6 +29,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Widgets + lock-screen rest timer (Android): "BOATS workout" widget (current set, tap to log, previous/next
   exercise, rest countdown) and "BOATS rest timer" widget; silent lock-screen countdown with +15s/Skip while resting.
   Same JS interface as the iPhone widgets, so the iPhone web bridge drives both. Needs the native web changes live.
+- **v271 live (Dec 2):** the shared native website patch (native Google sign-in, step card for Health Connect, widget
+  bridge, haptics, no Download App) is on main. Still waiting for the owner's OK: the Android extras script
+  (`native/android-extras/web/apply-android-web-changes.py`: back button, rest-over alert, push token + `devices` rule).
+  Tested: it applies cleanly on v271.
 - Store paperwork ready: `native/store/google-play/listing.md`, `app-content.md` (Data safety, Health Connect declaration,
   content rating, target audience, permissions), `screenshots-plan.md`, graphics (512 icon, 1024×500 feature graphic).
 - Owner's click-by-click list: `native/ANDROID-OWNER-STEPS.md` (Firebase Android app + SHA-1, upload key on the Mac,
