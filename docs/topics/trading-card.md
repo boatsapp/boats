@@ -31,3 +31,13 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Treasure Chest store: gold chest button top right of the Feed; gold packs, card finishes, overlay packs, card backs,
   ring colors, streak shield, themes, badges, daily chest, BOATS Gold subscription. Real-money gold must use in-app purchase.
 - Foil finish = flat metal, not lines.
+
+## Treasure Chest decisions (owner, Dec 2, 2026; v262 preview live for the owner only, Settings -> Treasure Chest)
+- First open of your own crew card = realistic tear. Every purchased item opens with the tear + burst (option D).
+- Card stats: EXP (total lifted, K) top right; Special, Longest streak, Days aboard, Crew. Trophy chip on the photo when top 5 in the state.
+- Daily chest: random 25-150 gold every 24h with a countdown. Owner preview has unlimited gold.
+- No pay-to-win: no streak shield. Yes: card finishes (Paper, Shiny, Flat metal, Holo, Gold, Black), overlay packs
+  (Pirate, Treasure, Deep Sea, Gym Rat, Gym Baddie; 5 overlays each), app themes, profile badges, maybe a membership.
+- Gold bundles under discussion: owner suggested $5 / $10 / $20-25; preview shows $4.99 / $9.99 / $19.99.
+- Gold cannot be transferred between users or cashed out (keeps it a simple in-app purchase, avoids money-transmitter rules).
+- Share video: BOATS / CREW CARD on top, card floating, @name + carrytheboats.app under it. Share button under the card.
