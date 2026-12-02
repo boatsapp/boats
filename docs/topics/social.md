@@ -13,10 +13,19 @@
 - DMs: messages / requests with a pull bar; search bar opens full width only after tapping the magnifying glass.
 
 - Profile: a posted workout shows only on the public grid; the lock tab lists only private (unposted) workouts (v266).
-- Hold-and-drag posts follow the finger; pinned posts stay on the top row (popup if you try to drop there) (v266).
+- Hold-and-drag posts (v277): once held (450ms) the page swipe, swipe-back and pull-to-refresh are switched off for that
+  touch; the post follows the finger, the others glide out of the way, pinned posts can't be dropped above/among pins
+  ("Pinned posts stay on the top row" note) and pinned ones only reorder among pins (updates `Pf.pinnedPosts` order).
+  Buzz on drop into a new spot via `hap()` (Capacitor Haptics in the app, vibrate on Android web). Code: `PDR`, `pdrStep()`.
+- Profile grids (yours + other people's) swap the 240px preview for a sharper copy made from the full-quality photo
+  (shrunk to ~640px, cached in `GHQ`) as tiles scroll into view: `gridSrc/gridAttr/gridHqScan` (v277).
+- Tapping the Feed tab while already on the feed: scrolls to top if scrolled, else refreshes in place (no full redraw,
+  so no flash), at most once every 4s. Same tab re-tap on other main pages just scrolls to top (v277).
+- Pull to refresh (v277): rubber-band curve, one paint per frame, light buzz at the trigger point, feed refreshes in
+  place and slides back up with the boat fading at the same time. Code: `PTR`, `ptrPaint()`.
 
 ## Status
-Shipped through v259. **Stories** are built on the `stories-preview` branch but not live yet.
+Shipped through v277 (feed tab cooldown, sharper grid photos, smoother pull to refresh, post drag fixes). **Stories** are built on the `stories-preview` branch but not live yet.
 
 ## Next
 - Stories wait until ~3,000 active users (owner, Dec 2). Then ship (add the 8 new story overlay designs first, see `BACKLOG.md`).
