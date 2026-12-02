@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Website changes the Android app needs. Safe on the website: everything sits behind IS_ANDROID_APP / platform checks.
 
-ORDER: run the iPhone script FIRST (it adds IS_NATIVE, native sign-in, the steps card, beta-label removal), then this:
+ORDER: run the iPhone script FIRST (it adds IS_NATIVE, native sign-in, the steps card), then this:
     python3 native/ios-extras/web/apply-native-web-changes.py vNNN
     python3 native/android-extras/web/apply-android-web-changes.py
 Run from the repo root ON MAIN, only when the owner says to ship (pushing main deploys live), then the normal ship flow
