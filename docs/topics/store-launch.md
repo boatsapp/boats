@@ -26,7 +26,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - In-app purchase / subscription product IDs (for Gold later): permanent, can't be reused.
 - Apple SKU (internal), widget App Group ID (`group.app.carrytheboats.boats`).
 - Hard to change: the Google account / Apple ID that owns each developer account; Google Personal account type;
-  Apple seller name = legal name; keep carrytheboats.app on auto-renew; Firebase project `boats-40d0f`.
+  Apple seller name = legal name; keep carrytheboats.app on auto-renew (Cloudflare Registrar, BOATS Gmail's Cloudflare account,
+  bought 2026-11-21, auto-renew was OFF, expires ~2027-11-21; reminder set for Dec 3); Firebase project `boats-40d0f`.
 
 ## Plan agreed
 Native shell loads the live site (web features keep shipping without review). Build order: Android shell into closed
