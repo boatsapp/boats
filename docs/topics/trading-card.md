@@ -81,8 +81,16 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Mockup of the store inside the app: `docs/mockups/store-in-app.html` (published privately: https://claude.ai/artifact/XRCtjhKKCzk8wiUkW2QRhy).
   Daily chest = chest icon with gold dot in the Feed top bar -> small sheet. Overlay picker = small white circle chest icon next to the overlay name on the photo/story screens (no floating chest).
 
+## v276 (Dec 2, 2026, owner only)
+- Chest: stationary (no float), rougher grain, red boat logo moved from the front onto the lid.
+- One "Card backs" section (28, all purchasable; Matching backs merged in). New **Live Radar** back (green sweep + blips that light as the sweep passes).
+- Animated: Compass (needle swings opposite to how you tilt the card, sways when idle), Treasure Map (dotted path draws itself to the X),
+  Waves (boat bobs on moving waves), Chrome / Gold / Rose Gold wheel turns with tilt. Constellation glows more. Paper and Flame kept as is.
+- No stars outside the Constellation back: Holo, Legendary, Orig Legendary, Prism, Galaxy, Starlight matching backs now use the boat logo.
+- Tilt drives `--tilt` on `.tcard` (set in `tcWire` paint); store tiles stay still, previews and the real card animate.
+
 ## Status
-- v274 live for the owner only. Mockup waiting on the owner's OK.
+- v276 live for the owner only. Store-in-app mockup waiting on the owner's OK.
 
 ## Next
 - Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,

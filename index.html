@@ -1380,6 +1380,36 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 /* v223: end workout matches the New post style */
 /* v275: sign-in screen runs edge to edge under the clock (no solid strip over the blue glow) */
 body:has(.splash)::after{display:none}
+/* v276: chest sits still */
+.chhero .chx,.chhero.ready .chx{animation:none!important}
+/* v276: animated card backs */
+.tcradar.live{background:#04100a!important;box-shadow:0 0 0 1.5px rgba(93,255,154,.55),0 0 34px rgba(93,255,154,.14)!important}
+.tcradar.live .r1,.tcradar.live .r2{border-color:rgba(93,255,154,.22)!important}.tcradar.live .cx,.tcradar.live .cy{background:rgba(93,255,154,.16)!important}
+.tcradar.live .sw{background:conic-gradient(from 0deg,transparent 0deg 220deg,rgba(93,255,154,.05) 235deg,rgba(93,255,154,.5) 299deg,transparent 300deg)!important;animation:tcspin 3.2s linear infinite}
+@keyframes tcspin{to{transform:rotate(360deg)}}
+.tcradar.live .bl{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#5dff9a!important;box-shadow:0 0 9px 3px rgba(93,255,154,.75)!important;opacity:.12;animation:tcblip 3.2s linear infinite}
+@keyframes tcblip{0%{opacity:1;transform:scale(1.5)}12%{opacity:1;transform:scale(1)}75%{opacity:.12}100%{opacity:.12}}
+.tcradar.live .hub{background:#04100a!important;box-shadow:0 0 0 1px rgba(93,255,154,.35)!important}.tcradar.live .hub svg{stroke:#9dffc0!important}
+.tcb.bk-sonar{background:linear-gradient(170deg,#0c1a12,#050a07)!important}.tcb.bk-sonar .tcbs{color:#6fcf95!important}
+.bk-compass .ndl{transform-origin:50px 50px;transform:rotate(calc(var(--tilt,0) * -1.6deg));transition:transform 1.2s cubic-bezier(.25,1.7,.45,1)}
+.bk-compass .ndl2{transform-origin:50px 50px;animation:ndlsway 6s ease-in-out infinite}
+@keyframes ndlsway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}}
+.bk-map .mpd{stroke-dasharray:100;stroke-dashoffset:100;animation:mapdraw 5s linear infinite}
+@keyframes mapdraw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.bk-map .mpp{animation:mapfade 5s linear infinite}@keyframes mapfade{0%,92%{opacity:1}100%{opacity:0}}
+.bk-map .mpx{transform-origin:74px 30px;animation:mapx 5s linear infinite}
+@keyframes mapx{0%,58%{opacity:0;transform:scale(.3)}64%{opacity:1;transform:scale(1.25)}70%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.bk-waves .wv{animation:tcwave 3s linear infinite}.bk-waves .w1{animation-duration:4.4s}.bk-waves .w2{animation-duration:5.6s;animation-direction:reverse}
+@keyframes tcwave{to{transform:translateX(50px)}}
+.bk-waves .bob{transform-origin:50px 54px;animation:tcbob 3.2s ease-in-out infinite}
+@keyframes tcbob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+.tcb.bk-stars .bkart{filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px rgba(150,180,255,.9)) drop-shadow(0 0 16px rgba(110,140,255,.55))}
+.tcb.bk-stars .bkart g{stroke:rgba(210,222,255,.75)!important;stroke-width:.8}
+.bkface .bkem.em-wheel{transform:rotate(calc(var(--tilt,0) * 2.4deg));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bkem .whl{transform-origin:12px 12px;animation:whlidle 9s ease-in-out infinite}
+@keyframes whlidle{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.tcb *,.bkface *{animation:none!important}}
+
 /* v274: card text always inside the frame on every finish (photo flexes, text scales with the card) */
 .tcf,.tcb{container-type:inline-size}
 .tcf.paper:not(.bkface){padding:max(14px,4.6%) max(13px,4.4%) max(12px,4%)!important;gap:5px!important}
@@ -2267,7 +2297,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v275';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v276';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3195,16 +3225,18 @@ function tcFront(uid,fin){ const d=tcData(uid), c=d.c; fin=fin||(uid===Social.me
     ${d.rows.length?`<div class="tcrows">${d.rows.map(([l,v])=>`<div><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>`:''}
     <div class="tcfoot"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><span>BOATS</span><em>·</em><span>${(typeof TC_FINK!=='undefined'&&TC_FINK[fin]?TC_FINK[fin][1]:'Paper').toUpperCase()}</span><svg class="tcdot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></div>
     <i class="tcgrain"></i><i class="tclight"></i></div>`; }
-const CH_BK=[['radar','Radar',0],['monogram','Monogram',500],['compass','Compass',600],['map','Treasure Map',700],['stars','Constellation',700],['waves','Waves',500],['goldback','Gold',900]];
+const CH_BK=[['radar','Radar',0],['sonar','Live Radar',800],['monogram','Monogram',500],['compass','Compass',600],['map','Treasure Map',700],['stars','Constellation',700],['waves','Waves',500],['goldback','Gold',900]];
 function tcBack(k){ k=k||(tcAllowed()?Pf.tcBack:'')||'radar'; if(String(k).startsWith('f:')) return tcBackMatch(k.slice(2));
+  if(k==='sonar'){ const bl=[[70,26],[27,62],[63,72],[34,31],[80,55]].map(([x,y])=>{ const th=(Math.atan2(x-50,-(y-50))*180/Math.PI+360)%360, hit=((th-299+360)%360)/360*3.2; return `<i class="bl" style="left:${x}%;top:${y}%;animation-delay:${(hit-3.2).toFixed(2)}s"></i>`; }).join('');
+    return `<div class="tcb bk-sonar"><i class="tcframe"></i><div class="tcradar live"><i class="r1"></i><i class="r2"></i><i class="cx"></i><i class="cy"></i><i class="sw"></i>${bl}<span class="hub"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg></span></div><b class="tcbw">BOATS</b><span class="tcbs">CREW CARD</span><i class="tcgrain"></i></div>`; }
   if(k==='radar') return `<div class="tcb"><i class="tcframe"></i><div class="tcradar"><i class="r1"></i><i class="r2"></i><i class="cx"></i><i class="cy"></i><i class="sw"></i><i class="bl b1"></i><i class="bl b2"></i><span class="hub"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg></span></div><b class="tcbw">BOATS</b><span class="tcbs">CREW CARD</span><i class="tcgrain"></i></div>`;
   const B='M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z';
   const art={
     monogram:`<svg class="bkart" viewBox="0 0 24 24"><path d="${B}"/></svg>`,
-    compass:`<svg class="bkart big" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/><path d="M50 8 57 50 50 92 43 50Z" fill="currentColor" opacity=".9"/><path d="M8 50 50 43 92 50 50 57Z" fill="currentColor" opacity=".55"/><path d="M22 22 52 48 78 78 48 52Z" fill="currentColor" opacity=".3"/><path d="M78 22 52 52 22 78 48 48Z" fill="currentColor" opacity=".3"/><text x="50" y="6.5" font-size="6" text-anchor="middle" fill="currentColor" font-weight="800">N</text></svg>`,
-    map:`<svg class="bkart big" viewBox="0 0 100 120"><path d="M18 22c10-6 18 4 26-2s10-10 20-4 8 10 16 8" fill="none" stroke="#7a5a32" stroke-width="1.2"/><path d="M14 70c6-10 18-8 22 0s-6 16-14 14-12-6-8-14z" fill="#b89a66" opacity=".6"/><path d="M62 30c8-6 22-2 24 8s-8 14-16 12-14-12-8-20z" fill="#b89a66" opacity=".6"/><path d="M28 78 C40 60 50 66 58 52 S72 40 74 38" fill="none" stroke="#7a1b12" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M70 34l8 8M78 34l-8 8" stroke="#7a1b12" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(20 92) scale(1.4)" fill="none" stroke="#5a3e1e" stroke-width="1"><path d="${B}"/></g></svg>`,
+    compass:`<svg class="bkart big" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M50 7v${a%90?3:5}" stroke="currentColor" stroke-width="1" transform="rotate(${a} 50 50)"/>`).join('')}<text x="50" y="21" font-size="7" text-anchor="middle" fill="currentColor" font-weight="800">N</text><g class="ndl"><g class="ndl2"><path d="M50 15 55.5 50 50 85 44.5 50Z" fill="currentColor" opacity=".22"/><path d="M50 15 55.5 50H44.5Z" fill="#c8463a"/><path d="M50 85 55.5 50H44.5Z" fill="currentColor" opacity=".9"/><circle cx="50" cy="50" r="3.2" fill="currentColor"/></g></g></svg>`,
+    map:(()=>{ const id='tcmp'+(tcBack.n=(tcBack.n||0)+1), D='M24 84 C30 72 40 74 44 64 S40 50 50 46 S66 48 68 40 S70 32 74 30'; return `<svg class="bkart big" viewBox="0 0 100 120"><path d="M18 22c10-6 18 4 26-2s10-10 20-4 8 10 16 8" fill="none" stroke="#7a5a32" stroke-width="1.2"/><path d="M14 70c6-10 18-8 22 0s-6 16-14 14-12-6-8-14z" fill="#b89a66" opacity=".6"/><path d="M62 30c8-6 22-2 24 8s-8 14-16 12-14-12-8-20z" fill="#b89a66" opacity=".6"/><mask id="${id}"><path class="mpd" d="${D}" fill="none" stroke="#fff" stroke-width="5" pathLength="100"/></mask><g class="mpp"><path d="${D}" fill="none" stroke="#7a1b12" stroke-width="1.6" stroke-dasharray="2.4 3" stroke-linecap="round" mask="url(#${id})"/><circle r="1.7" fill="#7a1b12"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear" path="${D}"/></circle></g><g class="mpx"><path d="M70 26l8 8M78 26l-8 8" stroke="#7a1b12" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(20 92) scale(1.4)" fill="none" stroke="#5a3e1e" stroke-width="1"><path d="${B}"/></g></svg>`; })(),
     stars:`<svg class="bkart big" viewBox="0 0 100 100"><g stroke="rgba(200,215,255,.45)" stroke-width=".6" fill="none"><path d="M12 56 40 56 52 22 64 56 88 56 74 78 26 78Z"/></g>${[[12,56],[40,56],[52,22],[64,56],[88,56],[74,78],[26,78],[30,18],[80,20],[18,32],[86,36],[50,90],[8,88],[94,86],[62,10]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i<7?1.6:.8}" fill="#fff" class="bkstar" style="animation-delay:${(i*.37)%3}s"/>`).join('')}</svg>`,
-    waves:`<svg class="bkart big" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55">${[0,1,2,3,4,5].map(i=>`<path d="M0 ${60+i*7}c8-5 17-5 25 0s17 5 25 0 17-5 25 0 17 5 25 0"/>`).join('')}</g><g transform="translate(32 26) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.4"><path d="${B}"/></g></svg>`,
+    waves:`<svg class="bkart big" viewBox="0 0 100 100"><g class="bob"><g transform="translate(32 35) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="${B}"/></g></g><path class="wv w0" d="M-50 61${'c8-5 17-5 25 0s17 5 25 0'.repeat(4)}V100H-50Z" fill="#0c2234" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.1">${[0,1,2,3,4,5].map(i=>`<path class="wv w${i%3}" opacity="${(.75-i*.09).toFixed(2)}" d="M-50 ${61+i*7}${'c8-5 17-5 25 0s17 5 25 0'.repeat(4)}"/>`).join('')}</g></svg>`,
     goldback:`<svg class="bkart big" viewBox="0 0 24 24"><path d="${B}"/></svg>`};
   return `<div class="tcb bk-${k}"><i class="tcframe"></i>${art[k]||''}<b class="tcbw">BOATS</b><span class="tcbs">CREW CARD</span><i class="tcgrain"></i></div>`; }
 function openTradingCard(uid){ const mine=uid===Social.me(), reveal=mine, c=cardOf(uid)||{};
@@ -3219,7 +3251,7 @@ function tcWire(uid,reveal){ const card=document.getElementById('tcard'); if(!ca
   { const sy=window.scrollY, b=document.body; b.style.position='fixed'; b.style.top=(-sy)+'px'; b.style.left='0'; b.style.right='0'; const sc=document.querySelector('.tcscrim'); if(sc) sc.addEventListener('touchmove',e=>{ if(e.cancelable) e.preventDefault(); },{passive:false});
     const ob=new MutationObserver(()=>{ if(!document.getElementById('tcard')){ ob.disconnect(); b.style.position=''; b.style.top=''; b.style.left=''; b.style.right=''; window.scrollTo(0,sy); } }); ob.observe(askEl,{childList:true}); }
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; let rx=0, ry=0, drag=null, flipped=false;
-  const paint=(anim)=>{ tcFlipFace(card,ry+(flipped?180:0),anim); card.style.transition=anim?'transform .55s cubic-bezier(.2,.8,.2,1)':'none'; card.style.transform=`rotateX(${rx}deg) rotateY(${ry+(flipped?180:0)}deg)`; const t=Math.max(-60,Math.min(60,ry)); card.style.setProperty('--lx',(50+t*.8)+'%'); card.style.setProperty('--ly',(30-rx*.6)+'%'); const sh=document.querySelector('.tcshadow'); if(sh) sh.style.transform=`translateX(${-t*.5}px) scaleX(${1-Math.min(.35,Math.abs(t)/180)})`; };
+  const paint=(anim)=>{ tcFlipFace(card,ry+(flipped?180:0),anim); card.style.setProperty('--tilt',ry.toFixed(1)); card.style.transition=anim?'transform .55s cubic-bezier(.2,.8,.2,1)':'none'; card.style.transform=`rotateX(${rx}deg) rotateY(${ry+(flipped?180:0)}deg)`; const t=Math.max(-60,Math.min(60,ry)); card.style.setProperty('--lx',(50+t*.8)+'%'); card.style.setProperty('--ly',(30-rx*.6)+'%'); const sh=document.querySelector('.tcshadow'); if(sh) sh.style.transform=`translateX(${-t*.5}px) scaleX(${1-Math.min(.35,Math.abs(t)/180)})`; };
   card.addEventListener('pointerdown',e=>{ if(card.classList.contains('sealed')) return; try{ card.setPointerCapture(e.pointerId); }catch(_){} drag={x:e.clientX,y:e.clientY,moved:false}; card.classList.remove('floating'); });
   card.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true; ry=Math.max(-70,Math.min(70,dx*.45)); rx=Math.max(-50,Math.min(50,-dy*.4)); paint(false); });
   const up=()=>{ if(!drag) return; if(!drag.moved){ flipped=!flipped; try{ navigator.vibrate&&navigator.vibrate(8); }catch(_){} } drag=null; rx=0; ry=0; paint(true); if(!RM) setTimeout(()=>{ if(!drag&&!flipped) card.classList.add('floating'); },600); };
@@ -3351,9 +3383,11 @@ async function chMount3D(holder){ try{
   for(let i=0;i<40;i++){ g.strokeStyle=`rgba(${Math.random()<.5?'20,10,4':'215,175,120'},${.15+Math.random()*.25})`; g.lineWidth=.5+Math.random(); g.beginPath(); const sx=Math.random()*512, sy=Math.random()*512; g.moveTo(sx,sy); g.lineTo(sx+(Math.random()-.5)*60,sy+(Math.random()-.5)*14); g.stroke(); }
   for(let i=0;i<2600;i++){ g.fillStyle=`rgba(${200+Math.random()*40|0},${185+Math.random()*30|0},${160+Math.random()*30|0},${Math.random()*.1})`; g.fillRect(Math.random()*512,Math.random()*512,Math.random()*2.5,Math.random()*2.5); }
   g.fillStyle='rgba(170,150,120,.08)'; g.fillRect(0,0,512,512); for(let k=0;k<6;k++){ const dx=Math.random()*512, dy=Math.random()*512, dg=g.createRadialGradient(dx,dy,2,dx,dy,60+Math.random()*80); dg.addColorStop(0,'rgba(190,175,150,.16)'); dg.addColorStop(1,'rgba(190,175,150,0)'); g.fillStyle=dg; g.fillRect(0,0,512,512); }
+  for(let i=0;i<14000;i++){ const lt=Math.random()<.3; g.fillStyle=lt?`rgba(200,160,115,${Math.random()*.05})`:`rgba(12,6,2,${Math.random()*.18})`; g.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*1.2,1+Math.random()*1.2); }
+  for(let i=0;i<60;i++){ g.strokeStyle=`rgba(12,6,2,${.25+Math.random()*.3})`; g.lineWidth=.4+Math.random()*.8; g.beginPath(); let x=Math.random()*512, y=Math.random()*512; g.moveTo(x,y); for(let k=0;k<4;k++){ x+=(Math.random()-.5)*40; y+=(Math.random()-.5)*6; g.lineTo(x,y); } g.stroke(); }
   const vg=g.createRadialGradient(256,256,120,256,256,380); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(10,5,2,.45)'); g.fillStyle=vg; g.fillRect(0,0,512,512);
   const wood=new T.CanvasTexture(wc); wood.colorSpace=T.SRGBColorSpace; wood.wrapS=wood.wrapT=T.RepeatWrapping; wood.anisotropy=8;
-  const mWood=new T.MeshStandardMaterial({map:wood,roughness:.72,metalness:0,bumpMap:wood,bumpScale:.6}), mGold=new T.MeshStandardMaterial({color:0xa98035,metalness:.95,roughness:.55,envMapIntensity:.95}), mGoldD=new T.MeshStandardMaterial({color:0x8a6527,metalness:1,roughness:.55}), mDark=new T.MeshStandardMaterial({color:0x140b05,roughness:.95}), mCoin=new T.MeshStandardMaterial({color:0xf0c04a,metalness:1,roughness:.22,emissive:0x3a2600,emissiveIntensity:.25});
+  const mWood=new T.MeshStandardMaterial({map:wood,roughness:.9,metalness:0,bumpMap:wood,bumpScale:1.25}), mGold=new T.MeshStandardMaterial({color:0xa98035,metalness:.95,roughness:.55,envMapIntensity:.95}), mGoldD=new T.MeshStandardMaterial({color:0x8a6527,metalness:1,roughness:.55}), mDark=new T.MeshStandardMaterial({color:0x140b05,roughness:.95}), mCoin=new T.MeshStandardMaterial({color:0xf0c04a,metalness:1,roughness:.22,emissive:0x3a2600,emissiveIntensity:.25});
   const chest=new T.Group(); sc.add(chest); const BW=2.1, BH=1.05, BD=1.3, R=BD/2;
   const baseM=new T.Mesh(new RoundedBoxGeometry(BW,BH,BD,5,.05),mWood); baseM.position.y=BH/2; chest.add(baseM);
   const inner=new T.Mesh(new T.BoxGeometry(BW-.14,.04,BD-.14),mDark); inner.position.y=BH-.02; chest.add(inner);
@@ -3367,13 +3401,13 @@ async function chMount3D(holder){ try{
   const riv=new T.SphereGeometry(.028,12,8); for(const sx of [-.62,.62]) for(const yy of [.28,.52,.76]){ const m=new T.Mesh(riv,mGold); m.position.set(sx,yy,BD/2+.035); chest.add(m); }
   { const lc=document.createElement('canvas'); lc.width=lc.height=256; const lg=lc.getContext('2d'); lg.lineJoin='miter'; lg.miterLimit=8; const P=new Path2D('M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z'); lg.translate(28,40); lg.scale(8.3,8.3);
     for(let k=0;k<5;k++){ lg.save(); lg.translate((Math.random()-.5)*.25,(Math.random()-.5)*.25); lg.lineWidth=1.1+Math.random()*.5; lg.strokeStyle=`rgba(${120+Math.random()*25|0},${18+Math.random()*12|0},${12},${.35+Math.random()*.25})`; lg.stroke(P); lg.restore(); } lg.setTransform(1,0,0,1,0,0); for(let k=0;k<60;k++){ lg.fillStyle='rgba(120,20,12,.35)'; lg.fillRect(20+Math.random()*216,30+Math.random()*190,Math.random()*2,Math.random()*2); }
-    const lt=new T.CanvasTexture(lc); lt.colorSpace=T.SRGBColorSpace; const logo=new T.Mesh(new T.PlaneGeometry(.54,.54),new T.MeshStandardMaterial({map:lt,transparent:true,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2})); logo.position.set(0,.36,BD/2+.002); chest.add(logo); }
+    const lt=new T.CanvasTexture(lc); lt.colorSpace=T.SRGBColorSpace; const lgG=new T.PlaneGeometry(.46,.46,1,14), lp=lgG.attributes.position; for(let i=0;i<lp.count;i++){ const a=.52+lp.getY(i)/R; lp.setXYZ(i,lp.getX(i),(R+.007)*Math.sin(a),(R+.007)*Math.cos(a)); } lgG.computeVertexNormals(); const logo=new T.Mesh(lgG,new T.MeshStandardMaterial({map:lt,transparent:true,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2})); chest.userData.logo=logo; }
   const plate=new T.Mesh(new RoundedBoxGeometry(.3,.38,.06,3,.03),mGold); plate.position.set(0,BH-.2,BD/2+.03); chest.add(plate);
   const hole=new T.Mesh(new T.CylinderGeometry(.035,.035,.02,16),mDark); hole.rotation.x=Math.PI/2; hole.position.set(0,BH-.17,BD/2+.065); chest.add(hole);
   const slot=new T.Mesh(new T.BoxGeometry(.03,.08,.02),mDark); slot.position.set(0,BH-.23,BD/2+.065); chest.add(slot);
   // lid: curved top + end caps, hinged at the back edge
   const hinge=new T.Group(); hinge.position.set(0,BH,-R); chest.add(hinge); const lid=new T.Group(); lid.position.set(0,0,R); hinge.add(lid);
-  const top=new T.Mesh(new T.CylinderGeometry(R,R,BW,48,1,true,0,Math.PI),mWood); top.rotation.z=Math.PI/2; lid.add(top);
+  const top=new T.Mesh(new T.CylinderGeometry(R,R,BW,48,1,true,0,Math.PI),mWood); top.rotation.z=Math.PI/2; lid.add(top); if(chest.userData.logo) lid.add(chest.userData.logo);
   const capS=new T.Shape(); capS.absarc(0,0,R,0,Math.PI,false); capS.lineTo(-R,0); const capG=new T.ExtrudeGeometry(capS,{depth:.04,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:32});
   for(const sx of [-1,1]){ const c=new T.Mesh(capG,mWood); c.rotation.y=Math.PI/2; c.position.x=sx*(BW/2)-(sx>0?.04:0); lid.add(c); }
   const under=new T.Mesh(new T.PlaneGeometry(BW,BD),mDark); under.rotation.x=Math.PI/2; under.position.y=.002; lid.add(under);
@@ -3391,7 +3425,7 @@ async function chMount3D(holder){ try{
   const st={open:0,target:0,t0:performance.now(),ready:false}; CH3.st=st; CH3.coins=coins;
   const ease=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
   let last=performance.now(), raf=0; const tick=now=>{ if(!holder.isConnected){ cancelAnimationFrame(raf); r.dispose(); pm.dispose(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; const t=(now-st.t0)/1000;
-    chest.position.y=Math.sin(t*1.3)*.02; chest.position.x=0; let shk=0; if(st.shake){ const s=(now-st.shake)/1000; if(s<.4){ shk=1-s/.4; chest.position.x=Math.sin(s*70)*.05*shk; chest.rotation.z=Math.sin(s*55)*.025*shk; } else chest.rotation.z=0; }
+    chest.position.y=0; chest.position.x=0; let shk=0; if(st.shake){ const s=(now-st.shake)/1000; if(s<.4){ shk=1-s/.4; chest.position.x=Math.sin(s*70)*.05*shk; chest.rotation.z=Math.sin(s*55)*.025*shk; } else chest.rotation.z=0; }
     if(st.target>st.open) st.open=Math.min(st.target,st.open+dt/0.9); else if(st.target<st.open) st.open=Math.max(st.target,st.open-dt/0.5);
     let lidA=-ease(Math.min(1,st.open))*1.95; if(st.ready&&!st.target&&shk) lidA=-Math.abs(Math.sin(shk*20))*.07*shk;
     hinge.rotation.x=lidA; const o=Math.min(1,st.open*1.4); coins.visible=st.open>.05; glow.intensity=o*9; halo.material.opacity=Math.max(o*.9,st.target?0:(.2+Math.sin(t*1.5)*.08+Math.sin(t*4.7)*.025+(shk*.35))); halo.scale.set(3.2+Math.sin(t*1.5)*.15,2.2+Math.sin(t*1.5)*.1,1); key.intensity=2.4-o*.4;
@@ -3416,10 +3450,8 @@ function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>c
   <div class="chrow">${[...TC_FIN].sort((a,b)=>chOwned('fin:'+a[0])-chOwned('fin:'+b[0])).map(([k,n,c])=>{ const own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k; return `<button class="chitem fin" data-chfin="${k}">${chMini(k)}${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
   <div class="chsec"><b>Overlay packs</b><span>5 overlays per pack</span></div>
   <div class="chrow">${[...CH_OV].sort((a,b)=>chOwned('ov:'+a[0])-chOwned('ov:'+b[0])).map(([k,n,c,bg])=>{ const own=chOwned('ov:'+k); return `<button class="chitem pack" data-chov="${k}"><span class="chart pk" style="background:${bg}"><span class="chpkfan">${[0,1,2].map(i=>chOvArt(k,i)).join('')}</span><span class="chovl">${n.toUpperCase()}</span>${own?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${own?'Owned':`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
-  <div class="chsec"><b>Card backs</b><span>Tap to preview</span></div>
-  <div class="chrow">${[...CH_BK].sort((a,b)=>chOwned('bk:'+a[0])-chOwned('bk:'+b[0])).map(([k,n,c])=>{ const own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<button class="chitem fin" data-chbk="${k}"><span class="chmini"><span class="chmini-in">${tcBack(k)}</span></span>${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
-  <div class="chsec"><b>Matching backs</b><span>Same material as each front</span></div>
-  <div class="chrow">${chMatchBacks().sort((a,b)=>chOwned('bk:'+a[0])-chOwned('bk:'+b[0])).map(([k,n,c])=>{ const own=chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<button class="chitem fin" data-chbk="${k}"><span class="chmini"><span class="chmini-in">${tcBack(k)}</span></span>${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
+  <div class="chsec"><b>Card backs</b><span>Tap to preview · some move</span></div>
+  <div class="chrow">${[...CH_BK,...chMatchBacks()].sort((a,b)=>chOwned('bk:'+a[0])-chOwned('bk:'+b[0])).map(([k,n,c])=>{ const own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<button class="chitem fin" data-chbk="${k}"><span class="chmini"><span class="chmini-in">${tcBack(k)}</span></span>${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
   <div class="chsec"><b>App themes</b><span>Recolor the whole app</span></div>
   <div class="chrow">${[...CH_TH].sort((a,b)=>chOwned('th:'+a[0])-chOwned('th:'+b[0])).map(([k,n,c])=>`<button class="chitem th" data-chth="${k}"><span class="chart th" style="background:${c[0]}"><span class="thph" style="--b:${c[0]};--s:${c[1]};--a:${c[2]}"><i class="thh"></i><i class="thc"></i><i class="thc s"></i><i class="thb"></i></span>${chOwned('th:'+k)?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${chOwned('th:'+k)?'Owned':`${chCoin()}800`}</span></button>`).join('')}</div>
   <div class="chsec"><b>Membership</b><span>Optional</span></div>
@@ -3435,7 +3467,7 @@ function chBuy(k,cost,then){ if(chOwned(k)) return then(true); if(chBroke()){ if
 // ---- v274: previews you can swipe through (left / right to the next option) ----
 function chSortOwn(list,pre){ return [...list].sort((a,b)=>chOwned(pre+a[0])-chOwned(pre+b[0])); }
 function chFinKeys(){ return chSortOwn(TC_FIN,'fin:').map(f=>f[0]); }
-function chBkKeys(){ return [...chSortOwn(CH_BK,'bk:'),...chSortOwn(chMatchBacks(),'bk:')].map(b=>b[0]); }
+function chBkKeys(){ return chSortOwn([...CH_BK,...chMatchBacks()],'bk:').map(b=>b[0]); }
 function chOvKeys(){ return chSortOwn(CH_OV,'ov:').map(o=>o[0]); }
 function chThKeys(){ return chSortOwn(CH_TH,'th:').map(t=>t[0]); }
 function chBkItem(k){ return [...CH_BK,...chMatchBacks()].find(x=>x[0]===k); }
@@ -3473,10 +3505,10 @@ const BK_EM={ boat:`<path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>`,
   star:`<path d="M12 2.5l2.4 6.9 7.1.2-5.6 4.4 2 7-5.9-4.1-5.9 4.1 2-7-5.6-4.4 7.1-.2z"/>`,
   wheel:`<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1.5v8.3M12 14.2v8.3M1.5 12h8.3M14.2 12h8.3M4.6 4.6l5.8 5.8M13.6 13.6l5.8 5.8M19.4 4.6l-5.8 5.8M10.4 13.6l-5.8 5.8"/>`,
   flame:`<path d="M12 2.5c.6 3.2 2.6 4.9 4.3 6.8 1.6 1.8 2.7 3.8 2.7 6.2a7 7 0 0 1-14 0c0-2.4 1-4.3 2.5-5.9.3 1.6 1.1 2.7 2.3 3.3-.4-3.9.6-7.4 2.2-10.4z"/>` };
-const BK_FOR={paper:'boat',chrome:'wheel',holo:'star',gold:'wheel',origleg:'star',legendary:'star',black:'ring',monogram:'ring',carbon:'anchor',marble:'ring',rosegold:'wheel',deepsea:'anchor',emerald:'ring',prism:'star',monotilt:'ring',galaxy:'star',starlight:'star',fire:'flame',ice:'anchor',lava:'flame'};
+const BK_FOR={paper:'boat',chrome:'wheel',holo:'boat',gold:'wheel',origleg:'boat',legendary:'boat',black:'ring',monogram:'ring',carbon:'anchor',marble:'ring',rosegold:'wheel',deepsea:'anchor',emerald:'ring',prism:'boat',monotilt:'ring',galaxy:'boat',starlight:'boat',fire:'flame',ice:'anchor',lava:'flame'};
 function chMatchBacks(){ return TC_FIN.map(([k,n,c])=>['f:'+k,n,k==='paper'?200:Math.max(200,Math.round(c*.5/50)*50)]); }
 function tcBackMatch(fin){ const f=TC_FINK[fin]; if(!f) return ''; const ink=f[3]==='l'?'ink-l':'';
-  return `<div class="tcf paper fin-${fin} ${ink} bkface"><i class="tcframe"></i><svg class="bkem" viewBox="0 0 24 24" aria-hidden="true">${BK_EM[BK_FOR[fin]||'boat']}</svg><b class="bkw">BOATS</b><span class="bks">CREW CARD</span><i class="tcgrain"></i><i class="tclight"></i></div>`; }
+  return `<div class="tcf paper fin-${fin} ${ink} bkface"><i class="tcframe"></i><svg class="bkem em-${BK_FOR[fin]||'boat'}" viewBox="0 0 24 24" aria-hidden="true">${(BK_FOR[fin]||'boat')==='wheel'?`<g class="whl">${BK_EM.wheel}</g>`:BK_EM[BK_FOR[fin]||'boat']}</svg><b class="bkw">BOATS</b><span class="bks">CREW CARD</span><i class="tcgrain"></i><i class="tclight"></i></div>`; }
 function chThPreview(k,keys){ keys=keys||chThKeys();
   chPager(keys,keys.indexOf(k),k=>{ const t=CH_TH.find(x=>x[0]===k), c=t[2], own=chOwned('th:'+k); return `<span class="thbig" style="--b:${c[0]};--s:${c[1]};--a:${c[2]}"><i class="thh"></i><i class="thc"></i><i class="thc s"></i><i class="thc"></i><i class="thb"></i></span><div class="chm-txt"><b>${t[1]}</b><span>Changes the background, cards and accent color across BOATS.</span></div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock · 800</button>`}</div>`; },
   (k,el,m)=>{ const t=CH_TH.find(x=>x[0]===k), go=el.querySelector('[data-go]'); if(go) go.onclick=()=>chBuy('th:'+k,800,()=>{ m.remove(); toast(t[1]+' theme unlocked (preview)'); chRefresh(); }); }); }
