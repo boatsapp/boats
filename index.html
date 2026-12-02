@@ -1377,7 +1377,44 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .np2post{border-radius:999px!important;background:#fff!important;color:#000!important}
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
-/* v223: end workout matches the New post style *//* v262: message previews end with ... ; hint sits under Chats / Requests */
+/* v223: end workout matches the New post style *//* v264: realistic foil sleeve - serrated crimps, punched perforation, embossed crinkles, peeling strip, card slides out */
+.tcsleeve{border-radius:2px!important;box-shadow:none!important;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/7px 6px repeat-x,linear-gradient(#000 0 0) 0 6px/100% calc(100% - 12px) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/7px 6px repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/7px 6px repeat-x,linear-gradient(#000 0 0) 0 6px/100% calc(100% - 12px) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/7px 6px repeat-x}
+.tcsleeve,.tcsleeve *,.tcstage,.tcstage *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.tcslvshadow{position:absolute;inset:-1% 0 -5%;border-radius:6px;background:rgba(0,0,0,.6);filter:blur(18px);transform:translateY(16px)}
+.tcsleeve:after{background:linear-gradient(118deg,transparent 46%,rgba(255,255,255,.55) 46.6%,rgba(0,0,0,.18) 47.3%,transparent 48%),linear-gradient(64deg,transparent 70%,rgba(255,255,255,.45) 70.5%,rgba(0,0,0,.16) 71.2%,transparent 72%),linear-gradient(160deg,transparent 22%,rgba(255,255,255,.35) 22.4%,rgba(0,0,0,.14) 23%,transparent 23.6%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='4' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23c)'/%3E%3C/svg%3E") center/cover!important;mix-blend-mode:soft-light!important;opacity:.85!important}
+.tcsleeve:before{height:7%!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 1px,rgba(150,155,165,.5) 1px 2px,rgba(0,0,0,.32) 2px 3px,rgba(255,255,255,.18) 3px 4px),linear-gradient(0deg,rgba(0,0,0,.18),transparent)!important;background-blend-mode:normal!important}
+.tcsleeve .tclid{--tear:inherit;border-bottom:0!important;border-radius:0!important}
+.tcsleeve .tclid:before{height:44%!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 1px,rgba(150,155,165,.5) 1px 2px,rgba(0,0,0,.32) 2px 3px,rgba(255,255,255,.18) 3px 4px),linear-gradient(180deg,rgba(0,0,0,.2),transparent)!important}
+.tcsleeve .tclid:after{display:none}
+.tcperf{position:absolute;left:0;right:0;bottom:0;height:7px;z-index:2;background:radial-gradient(circle at 3.5px 3.5px,rgba(8,8,10,.92) 1.3px,rgba(255,255,255,.55) 1.8px,transparent 2.3px) 0 0/7px 7px repeat-x,linear-gradient(transparent 45%,rgba(0,0,0,.18) 50%,rgba(255,255,255,.35) 56%,transparent 62%)}
+.tcnotch{position:absolute;top:calc(13% - 7px);width:9px;height:12px;z-index:4;background:#0b0c0e;pointer-events:none}
+.tcnotch.l{left:-1px;clip-path:polygon(0 0,100% 50%,0 100%)}.tcnotch.r{right:-1px;clip-path:polygon(100% 0,0 50%,100% 100%)}
+/* the torn-off part peels up and curls away, hinged at the tear */
+.tcpeel{position:absolute;left:0;right:0;top:0;height:13%;z-index:5;pointer-events:none;overflow:hidden;
+  background:linear-gradient(155deg,#e3e5e9 0%,#b9bec6 38%,#eef0f2 55%,#a8adb5 78%,#d3d6db 100%);background-size:100% 769.2%;
+  clip-path:polygon(0 0,calc(var(--tear)*100% + 5px) 0,calc(var(--tear)*100% - 3px) 12%,calc(var(--tear)*100% + 4px) 28%,calc(var(--tear)*100% - 5px) 46%,calc(var(--tear)*100% + 5px) 64%,calc(var(--tear)*100% - 4px) 82%,calc(var(--tear)*100% + 3px) 100%,0 100%);
+  transform-origin:calc(var(--tear)*100%) 100%;transform:rotate(calc(var(--tear)*-16deg)) translateY(calc(var(--tear)*-10px));filter:drop-shadow(0 6px 5px rgba(0,0,0,.45));opacity:calc(var(--tear)*40)}
+.tcpeel:before{content:"";position:absolute;inset:0 0 auto 0;height:44%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 1px,rgba(150,155,165,.5) 1px 2px,rgba(0,0,0,.32) 2px 3px,rgba(255,255,255,.18) 3px 4px)}
+.tcpeel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='4' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23c)'/%3E%3C/svg%3E") center/300% 900%;mix-blend-mode:soft-light}
+.tcpeel .tcsheen{height:769.2%!important}
+/* white torn foil edge at the tear front */
+.tcfray{position:absolute;top:0;height:13%;width:7px;z-index:4;pointer-events:none;left:calc(var(--tear)*100% - 4px);opacity:calc(var(--tear)*40);
+  background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(235,236,238,.8) 50%,rgba(0,0,0,.25));clip-path:polygon(30% 0,100% 0,70% 14%,100% 30%,60% 48%,100% 66%,65% 84%,100% 100%,20% 100%,0 82%,35% 64%,0 46%,40% 30%,5% 12%)}
+.tcmouth{position:absolute;left:3%;right:3%;top:12%;height:3%;z-index:3;border-radius:50%/0 0 100% 100%;background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,0));opacity:0;pointer-events:none}
+.tcsleeve.ripped .tcmouth{opacity:1;transition:opacity .2s}
+.tcsleeve.ripped .tcpeel{animation:tcpeeloff .65s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes tcpeeloff{0%{}100%{transform:translate(55%,-240%) rotate(-38deg);opacity:0}}
+.tcsleeve.ripped .tclid,.tcsleeve.ripped .tcfray{visibility:hidden}
+.tcsleeve.slideoff{animation:tcslide2 1s .1s cubic-bezier(.55,0,.8,.2) forwards!important}
+@keyframes tcslide2{0%{transform:none;opacity:1}30%{transform:translateY(6%) rotate(.6deg)}85%{opacity:1}100%{transform:translateY(112%) rotate(3deg);opacity:0}}
+.tcard.pull{animation:tcpull2 1.35s .05s cubic-bezier(.25,.8,.25,1) both!important}
+@keyframes tcpull2{0%{transform:translateY(0)}40%{transform:translateY(-17%) rotateX(4deg)}70%{transform:translateY(-6%) rotateX(-2deg)}100%{transform:translateY(0)}}
+.tcsleeve.shake{animation:tcshake .25s linear}@keyframes tcshake{25%{transform:translateX(-2px) rotate(-.4deg)}75%{transform:translateX(2px) rotate(.4deg)}}
+/* purchase packs get the same crinkle relief */
+.pfx-body:after,.pfx-strip:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 46%,rgba(255,255,255,.55) 46.6%,rgba(0,0,0,.18) 47.3%,transparent 48%),linear-gradient(64deg,transparent 70%,rgba(255,255,255,.45) 70.5%,rgba(0,0,0,.16) 71.2%,transparent 72%),linear-gradient(160deg,transparent 22%,rgba(255,255,255,.35) 22.4%,rgba(0,0,0,.14) 23%,transparent 23.6%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='4' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23c)'/%3E%3C/svg%3E") center/cover;mix-blend-mode:soft-light;opacity:.85;pointer-events:none}
+/* v262: message previews end with ... ; hint sits under Chats / Requests */
 .dmrow .acttxt{min-width:0;flex:1;overflow:hidden}
 .dmrow .acttxt>span{display:block;max-width:min(100%,28ch);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dmhint{text-align:center;margin:-4px 0 2px!important}
@@ -2048,7 +2085,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v263';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v264';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2981,7 +3018,7 @@ function openTradingCard(uid){ const mine=uid===Social.me(), reveal=mine, c=card
   askEl.innerHTML=`<div class="scrim askscrim tcscrim" data-a="ask-no"><div class="tcwrap" data-stop role="dialog" aria-label="${esc(c.username||'')} crew card">
     <div class="tctop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button></div>
     <div class="tcstage"><div class="tcshadow"></div><div class="tcard ${reveal?'sealed':'floating'}" id="tcard"><div class="tcface front">${tcFront(uid)}</div><div class="tcface back">${tcBack()}</div></div>
-      ${reveal?`<div class="tcsleeve" id="tcsleeve"><i class="tcsheen"></i><div class="tcsl"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><b>BOATS</b><span>YOUR CREW CARD</span></div><div class="tclid" id="tclid" role="button" tabindex="0" aria-label="Swipe to tear open"><i class="tcsheen"></i><span>SWIPE TO TEAR ${ic('right','xs')}</span></div></div>`:''}</div>
+      ${reveal?`<i class="tcslvshadow" id="tcslvshadow"></i><div class="tcsleeve" id="tcsleeve"><i class="tcsheen"></i><i class="tcmouth"></i><div class="tcsl"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><b>BOATS</b><span>YOUR CREW CARD</span></div><div class="tclid" id="tclid" role="button" tabindex="0" aria-label="Swipe to tear open"><i class="tcsheen"></i><i class="tcperf"></i><span>SWIPE TO TEAR ${ic('right','xs')}</span></div><i class="tcfray"></i><div class="tcpeel"><i class="tcsheen"></i></div><i class="tcnotch l"></i><i class="tcnotch r"></i></div>`:''}</div>
     <div class="tcbar2 ${reveal?'hide':''}" id="tcbar2"><button class="btn" id="tcshare">${ic('share','sm')}Share</button></div>
   </div></div>`;
   tcWire(uid,reveal); }
@@ -2998,12 +3035,12 @@ function tcWire(uid,reveal){ const card=document.getElementById('tcard'); if(!ca
   if(!reveal) return;
   const sleeve=document.getElementById('tcsleeve'), lid=document.getElementById('tclid');
   const open=()=>{ if(!sleeve||sleeve.dataset.open) return; sleeve.dataset.open=1; Pf.tcSeen={...(Pf.tcSeen||{}),paper:Date.now()}; Store.save();  try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){}
-    const done=()=>{ sleeve.remove(); card.classList.remove('sealed','pull'); card.classList.add('floating'); const tb=document.getElementById('tcbar2'); if(tb) tb.classList.remove('hide'); };
+    const done=()=>{ sleeve.remove(); document.getElementById('tcslvshadow')?.remove(); card.classList.remove('sealed','pull'); card.classList.add('floating'); const tb=document.getElementById('tcbar2'); if(tb) tb.classList.remove('hide'); };
     if(RM){ done(); return; }
-    sleeve.classList.add('ripped'); setTimeout(()=>{ sleeve.classList.add('slideoff'); card.classList.add('pull'); },380); setTimeout(done,1550); };
+    sleeve.style.setProperty('--tear','1'); sleeve.classList.add('ripped','shake'); setTimeout(()=>{ sleeve.classList.remove('shake'); sleeve.classList.add('slideoff'); card.classList.add('pull'); const sh=document.getElementById('tcslvshadow'); if(sh){ sh.style.transition='opacity .6s'; sh.style.opacity='0'; } },420); setTimeout(done,1600); };
   let t0=null; lid.addEventListener('pointerdown',e=>{ try{ lid.setPointerCapture(e.pointerId); }catch(_){} const r=lid.getBoundingClientRect(); t0={l:r.left,w:r.width}; lid.classList.add('tearing'); });
-  lid.addEventListener('pointermove',e=>{ if(!t0) return; const f=Math.max(0,Math.min(1,(e.clientX-t0.l)/t0.w)); lid.style.setProperty('--tear',f.toFixed(3)); if(f>.85){ t0=null; open(); } });
-  const lup=()=>{ if(t0){ lid.classList.remove('tearing'); lid.style.setProperty('--tear','0'); } t0=null; }; lid.addEventListener('pointerup',lup); lid.addEventListener('pointercancel',lup);
+  lid.addEventListener('pointermove',e=>{ if(!t0) return; const f=Math.max(0,Math.min(1,(e.clientX-t0.l)/t0.w)); sleeve.style.setProperty('--tear',f.toFixed(3)); if(f>.08&&!t0.buzz){ t0.buzz=1; try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} } if(f>.85){ t0=null; open(); } });
+  const lup=()=>{ if(t0){ lid.classList.remove('tearing'); sleeve.style.setProperty('--tear','0'); } t0=null; }; lid.addEventListener('pointerup',lup); lid.addEventListener('pointercancel',lup);
   lid.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } }); }
 // ---- share: a looping video of the card floating, with "Work out with me" / "Copy my split on BOATS" ----
 function tcRR(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
