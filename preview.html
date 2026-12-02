@@ -2167,7 +2167,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v269';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v270';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2868,7 +2868,7 @@ const NAME_BOAT_OK=['boatgoat'];
 const NAME_RESERVED=['admin','administrator','boats','boatsapp','official','support','moderator','mod','staff','help','team','security','root','system'];
 // One-time setup for the official BOATS account: username, name, bio, link and logo, no onboarding, no Founding Crew number
 async function setupOfficial(){ boatLoading(true,'Setting up the official BOATS account…');
-  try{ Pf.username='boats'; Pf.realName='BOATS'; Pf.bio='The official BOATS account 🚣\nBecause who else is going to carry them.'; Pf.link='carrytheboats.app/beta'; Pf.official=true; Pf.nameSkip=true;
+  try{ Pf.username='boats'; Pf.realName='BOATS'; Pf.bio='The official BOATS account 🚣\nBecause who else is going to carry them.'; Pf.link='carrytheboats.app'; Pf.official=true; Pf.nameSkip=true;
     Pf.show={...Pf.show,status:false,town:false,goal:false,height:false,weight:false}; Pf.shareSplit=false; for(const [d] of DAYS) Pf.split[d]='rest';
     try{ const im=await loadImg('/icon-512.png'); const c=document.createElement('canvas'); c.width=c.height=320; c.getContext('2d').drawImage(im,0,0,320,320); Pf.photo=c.toDataURL('image/jpeg',.9); }catch(e){}
     if(window.boatsClaimName){ const r=await window.boatsClaimName('boats',Pf.nameClaimed); if(r==='ok') Pf.nameClaimed='boats'; }
@@ -3020,7 +3020,7 @@ function vSplash(){
   const status = !S.ready ? 'Connecting…' : Store.mode==='preview' ? 'Preview: nothing is saved' : Store.mode==='cloud' ? 'Connected to your Claude account' : `Saving on this device only${Store.note?' ('+Store.note+')':''}`;
   const picking = S.ready && S.picker && accts.length>1;
   return `<div class="splash">
-    <div class="fadein spl-top"><span class="splboat" aria-hidden="true">${ic('boat')}</span><h1 class="mark">BOATS<sup class="betatag">BETA</sup></h1><p class="mark-sub">because who else is going to carry them</p></div>
+    <div class="fadein spl-top"><span class="splboat" aria-hidden="true">${ic('boat')}</span><h1 class="mark">BOATS</h1><p class="mark-sub">because who else is going to carry them</p></div>
     ${S.userCount?`<p class="ucount fadein"><i></i>${fmtN(S.userCount)} ${S.userCount===1?'person':'people'} on BOATS</p>`:''}
     <div class="auth glassauth fadein" style="animation-delay:.1s">
       ${picking?`<span class="flabel">Choose an account</span>
@@ -4227,7 +4227,7 @@ function vFriends(){
   if(S.fview==='chat') return vChat();
   if(S.fview==='newpost'){ setTimeout(npLive,0); return vNewPost(); }
   return `<div class="screen">
-    <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button><button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button></div><span class="wordmark">BOATS<sup class="betatag sm">BETA</sup></span><div class="fhr"><button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('send')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
+    <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button><button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button></div><span class="wordmark">BOATS</span><div class="fhr"><button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('send')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
     ${storyRow()}
     <div class="stack" id="feed" style="gap:14px">${feedList()}</div>
 
@@ -4458,17 +4458,17 @@ const INSTALL_STEPS={
     {t:'Open the menu, then Share',b:'Look for the <b>3 bars</b> (☰) or the <b>•••</b> button at the bottom of Safari and tap it, then tap <b>Share</b>.',note:'Safari just updated, so this can look a little different from phone to phone.'},
     {t:'Add to Home Screen',b:'Scroll down and tap <b>Add to Home Screen</b>.',note:'You may have to tap <b>View More</b> to see it. If it’s still missing, look under <b>Edit Actions</b>.'},
     {t:'Turn on Open as Web App',b:'Make sure <b>Open as Web App</b> is switched on, then tap <b>Add</b>.'},
-    {t:'Launch BOATS',b:'Find <b>BOATS Beta</b> on your Home Screen and tap it to launch.',last:true}],
+    {t:'Launch BOATS',b:'Find <b>BOATS</b> on your Home Screen and tap it to launch.',last:true}],
   android:[
     {t:'Copy the BOATS link',b:'Open <b>Chrome</b> and paste it into the address bar.',copy:true,skip:()=>inAndroidChrome()&&onAppSite(),skipMsg:'You’re already in Chrome on BOATS, so you can skip this step.'},
     {t:'Open the menu',b:'Tap the <b>three-dot menu</b> next to the address bar.'},
     {t:'Install',b:'Choose <b>Install and create shortcut</b>, then <b>Install</b>. If your Chrome shows <b>Install app</b> or <b>Add to Home screen</b> instead, choose that and confirm.'},
-    {t:'Open BOATS',b:'Find <b>BOATS Beta</b> on your Home Screen or in your app drawer and open it.',last:true}]};
+    {t:'Open BOATS',b:'Find <b>BOATS</b> on your Home Screen or in your app drawer and open it.',last:true}]};
 function vInstall(){ const pl=S.instTab||'ios', steps=INSTALL_STEPS[pl], i=Math.min(S.instStep||0,steps.length-1), st=steps[i], done=S.instDone;
   const head=`<div class="rowx" style="gap:8px;margin:-4px 0 -6px -8px"><button class="iconbtn" data-a="settings" aria-label="Back">${ic('back')}</button><span class="h2" style="flex:1">Download App to Phone</span></div>`;
   if(done||isStandalone()){ const installed=done==='installed'||isStandalone();
-    return `<div class="screen">${head}<div class="card stack instdone" style="gap:10px;text-align:center;align-items:center">${installed?`<span class="tag accent">${ic('check','xs')}BOATS Beta is installed</span>`:''}
-      <div class="floatboat bigboat" aria-hidden="true"><span class="pboat">${ic('boat')}</span>${waveSvg()}</div><b class="h1" style="font-size:28px">Ahoy, you’re aboard!</b><span>Thanks for being part of BOATS from the beginning.</span><span class="muted">${installed?'Open BOATS from your Home Screen to get started.':'Last check: open <b>BOATS Beta</b> from your Home Screen. This page confirms it once the app opens from there. If you can’t find it, the steps weren’t finished.'}</span>
+    return `<div class="screen">${head}<div class="card stack instdone" style="gap:10px;text-align:center;align-items:center">${installed?`<span class="tag accent">${ic('check','xs')}BOATS is installed</span>`:''}
+      <div class="floatboat bigboat" aria-hidden="true"><span class="pboat">${ic('boat')}</span>${waveSvg()}</div><b class="h1" style="font-size:28px">Ahoy, you’re aboard!</b><span>Thanks for being part of BOATS from the beginning.</span><span class="muted">${installed?'Open BOATS from your Home Screen to get started.':'Last check: open <b>BOATS</b> from your Home Screen. This page confirms it once the app opens from there. If you can’t find it, the steps weren’t finished.'}</span>
       ${installed?'':`<button class="link small" data-a="inst-again">Show the steps again</button>`}</div></div>${tabbar()}`; }
   const skipNow=st.skip&&st.skip(), vid=INSTALL_VIDEO[pl];
   return `<div class="screen">${head}
@@ -5069,7 +5069,7 @@ function vSheet(){
       `<div class="list">${DAYS.map(([k,l])=>{ const t=sp.split[k], pl=(sp.plans||{})[k]||[]; return `<div class="li" style="align-items:flex-start"><span class="ico">${ic(typeIcon(t))}</span><span class="grow"><span class="t">${l} · ${esc(tn(t))}</span>${pl.length?`<br><span class="s">${pl.map(p=>`${esc(p.n)}${p.min?` · ${p.min} min`:p.sets?` · ${p.sets}×${p.repMin&&p.repMax?p.repMin+'–'+p.repMax:''}`:''}`).join('<br>')}</span>`:t==='rest'?'':'<br><span class="s">No exercises listed</span>'}</span></div>`; }).join('')}</div>
        ${sh.confirm?`<div class="card stack" style="gap:8px"><b>Replace your week with this split?</b><span class="muted small">Your days and exercises are replaced. Your history stays.</span><div class="rowx" style="gap:8px"><button class="btn sm" style="flex:1" data-a="split-copy-no">Cancel</button><button class="btn sm primary" style="flex:1" data-a="split-copy" data-v="${esc(sh.id)}">Copy split</button></div></div>`
         :`<button class="btn primary copybig" data-a="split-copy-ask">${ic('swap','sm')}Copy this split</button>`}`); }
-  if(sh.kind==='feedback'){ return wrap(`<div class="rowx"><div style="flex:1;min-width:0"><span class="h2">Beta feedback</span><div class="muted small">Tell us what to fix, add or remove</div></div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
+  if(sh.kind==='feedback'){ return wrap(`<div class="rowx"><div style="flex:1;min-width:0"><span class="h2">Feedback</span><div class="muted small">Tell us what to fix, add or remove</div></div><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       sh.sent?`<div class="card empty">${ic('check')}<div style="margin-top:6px"><b>Thanks, got it.</b><br>Your feedback goes straight to the Boats team.</div></div><button class="btn" data-a="close-sheet">Done</button>`
       :`<textarea class="input" id="fb-in" rows="5" maxlength="1500" placeholder="What’s working, what’s not, what you wish it did…" style="height:auto;padding:12px 14px;resize:none;font:inherit;font-size:15px"></textarea>
        <button class="btn primary" data-a="fb-send">Send feedback</button>
@@ -5253,7 +5253,7 @@ function render(){ if(document.body.classList.contains('swipeback')){ render._pe
   if(c2){ c2.scrollLeft = sl!=null ? sl : (Pf.active.idx||0)*(c2.querySelector('.ex-card').offsetWidth+10); c2.addEventListener('scroll',onCarScroll,{passive:true}); }
   window.scrollTo(0,wy);
   if(window.PTRHOLD){ const s2=app.querySelector('.screen'); if(s2){ s2.style.transition='none'; s2.style.transform='translateY(84px)'; } }
-  if(S.route!=='splash') app.insertAdjacentHTML('beforeend',`<button class="fbk ${S.fview==='newpost'&&S.tab==='friends'?'innp':''} ${S.route==='app'||S.route==='session'?'intab':''} ${S.route==='session'?'insess':''} ${S.fview==='chat'&&S.tab==='friends'?'inchat':''}" data-a="feedback" aria-label="Send beta feedback">${ic('chat','sm')}<span>Give feedback</span></button>`);
+  if(S.route!=='splash') app.insertAdjacentHTML('beforeend',`<button class="fbk ${S.fview==='newpost'&&S.tab==='friends'?'innp':''} ${S.route==='app'||S.route==='session'?'intab':''} ${S.route==='session'?'insess':''} ${S.fview==='chat'&&S.tab==='friends'?'inchat':''}" data-a="feedback" aria-label="Send feedback">${ic('chat','sm')}<span>Give feedback</span></button>`);
   if(PREVIEW) app.insertAdjacentHTML('beforeend',devPanel());
   if(!S.keepSheet) renderSheet();
   if(_keep){ const n=_keep.id?document.getElementById(_keep.id):app.querySelector(`[data-set="${_keep.set}"]`); if(n&&n.tagName&&/INPUT|TEXTAREA/.test(n.tagName)){ if(_keep.cl){ n.dataset.cleared='1'; if(_keep.prev!=null) n.dataset.prev=_keep.prev; if(_keep.ph!=null) n.dataset.ph=_keep.ph; n.placeholder=_keep.pph||''; } if(n.value!==_keep.val) n.value=_keep.val; try{ n.focus({preventScroll:true}); if(_keep.ss!=null) n.setSelectionRange(_keep.ss,_keep.se); }catch(e){} } }

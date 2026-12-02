@@ -8,7 +8,7 @@ def rep(a,b):
     assert a in s, a[:80]; s=s.replace(a,b)
 rep("const ARTIFACT_URL = 'https://claude.ai/artifact/XT3jUXgKFiYGwmpihToXXv';","const ARTIFACT_URL = location.origin;")
 rep("'Connected to your Claude account'","'Synced to your account'")
-rep('<title>Boats</title>','<title>BOATS Beta</title>')
+rep('<title>Boats</title>','<title>BOATS</title>')
 rep("'Synced to your Claude account'","'Synced to your account'")
 rep("Friends need your Claude account. Open Boats from its link while signed in.","Couldn’t connect. Check your internet and reopen Boats.")
 rep("The feed needs your Claude account. Open Boats from its link while signed in.","Couldn’t connect. Check your internet and reopen Boats.")
@@ -35,10 +35,10 @@ head='''<!doctype html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{if(localStorage.getItem("boatsTheme")==="light"){document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content","default");document.querySelector('meta[name="theme-color"]').setAttribute("content","#F2F2F0");}}catch(e){}</script>
-<meta name="apple-mobile-web-app-title" content="BOATS Beta">
+<meta name="apple-mobile-web-app-title" content="BOATS">
 <meta name="description" content="Because who else is going to carry them. A simple lifting tracker with friends.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BOATS Beta">
+<meta property="og:title" content="BOATS">
 <meta property="og:description" content="A workout tracker you can use with your friends. Log your lifts, see your progress, and share workouts with your crew.">
 <meta property="og:image" content="https://carrytheboats.app/icon-512.png">
 <meta property="og:url" content="https://carrytheboats.app/">
@@ -55,7 +55,7 @@ gate='''
 # Static footer in the page HTML so Google's verification check (which doesn't run JavaScript) sees what BOATS is and the policy links
 foot='<p class="legal" id="sitefoot">BOATS is a workout tracker you use with friends, operated by Josue Concepcion. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>\n'
 # Boat animation while the app starts (replaced by the first screen as soon as it renders)
-boot=('<div id="boot" class="bootload silver" role="status" aria-label="Loading BOATS"><div class="bt-mid"><div class="bt-wrap" aria-hidden="true"><i class="bt-wv"></i><div class="bt-radar"><i class="bt-ring" style="inset:36px"></i><i class="bt-ring" style="inset:72px"></i><i class="bt-x" style="left:0;right:0;top:109.5px;height:1px"></i><i class="bt-x" style="top:0;bottom:0;left:109.5px;width:1px"></i><i class="bt-beam"></i><i class="bt-blip bt-b1" style="left:150.3px;top:49.3px;animation-delay:0.38s"></i><i class="bt-blip bt-b2" style="left:148.7px;top:123.2px;animation-delay:4.72s"></i><i class="bt-blip bt-b1" style="left:124.7px;top:194.0px;animation-delay:1.68s"></i><i class="bt-blip bt-b2" style="left:57.1px;top:144.2px;animation-delay:5.92s"></i><i class="bt-blip bt-b1" style="left:21.5px;top:64.8px;animation-delay:2.96s"></i><i class="bt-blip bt-b2" style="left:90.1px;top:80.6px;animation-delay:6.88s"></i><i class="bt-blip bt-b2" style="left:201.9px;top:85.6px;animation-delay:0.78s"></i><i class="bt-blip bt-b1" style="left:63.7px;top:196.6px;animation-delay:2.05s"></i><span class="bt-hub"><span class="bootboat"><svg viewBox="0 0 24 24"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-miterlimit="8"/></svg></span></span></div></div><div class="bt-cap" id="btcap"></div></div><div class="bootfoot">BOATS<em>BETA</em></div></div>')
+boot=('<div id="boot" class="bootload silver" role="status" aria-label="Loading BOATS"><div class="bt-mid"><div class="bt-wrap" aria-hidden="true"><i class="bt-wv"></i><div class="bt-radar"><i class="bt-ring" style="inset:36px"></i><i class="bt-ring" style="inset:72px"></i><i class="bt-x" style="left:0;right:0;top:109.5px;height:1px"></i><i class="bt-x" style="top:0;bottom:0;left:109.5px;width:1px"></i><i class="bt-beam"></i><i class="bt-blip bt-b1" style="left:150.3px;top:49.3px;animation-delay:0.38s"></i><i class="bt-blip bt-b2" style="left:148.7px;top:123.2px;animation-delay:4.72s"></i><i class="bt-blip bt-b1" style="left:124.7px;top:194.0px;animation-delay:1.68s"></i><i class="bt-blip bt-b2" style="left:57.1px;top:144.2px;animation-delay:5.92s"></i><i class="bt-blip bt-b1" style="left:21.5px;top:64.8px;animation-delay:2.96s"></i><i class="bt-blip bt-b2" style="left:90.1px;top:80.6px;animation-delay:6.88s"></i><i class="bt-blip bt-b2" style="left:201.9px;top:85.6px;animation-delay:0.78s"></i><i class="bt-blip bt-b1" style="left:63.7px;top:196.6px;animation-delay:2.05s"></i><span class="bt-hub"><span class="bootboat"><svg viewBox="0 0 24 24"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-miterlimit="8"/></svg></span></span></div></div><div class="bt-cap" id="btcap"></div></div><div class="bootfoot">BOATS</div></div>')
 bootjs='<script>(function(){var t0=Date.now(),first=false,k=0,L=["Locating other lifters…","Finding your crew…","Searching for sailors…","Scanning for lifters nearby…","Finding your boat crew…"];\ntry{first=!localStorage.getItem("bootSeen");localStorage.setItem("bootSeen","1");k=(+localStorage.getItem("bootCap")||0)%L.length;localStorage.setItem("bootCap",String(k+1))}catch(e){}\nvar b=document.getElementById("boot"),c=document.getElementById("btcap"),app=document.getElementById("app"),min=first?3500:1000,done=false;if(!b)return;c.textContent=L[k];\nvar iv=setInterval(function(){c.classList.add("bt-hide");setTimeout(function(){k=(k+1)%L.length;c.textContent=L[k];c.classList.remove("bt-hide")},1100)},4500);\nfunction hide(){if(done)return;done=true;setTimeout(function(){b.classList.add("bt-out");setTimeout(function(){clearInterval(iv);b.remove()},400)},Math.max(0,min-(Date.now()-t0)))}\nif(app.children.length)hide();else new MutationObserver(function(m,o){if(app.children.length){o.disconnect();hide()}}).observe(app,{childList:true});\nsetTimeout(hide,15000)})();</script>'
 s=s.replace('<div id="app"></div>','<div id="app"></div>'+boot+bootjs+'\n'+foot,1)
 s=head+'</head><body>\n'+s+gate
@@ -63,8 +63,8 @@ os.makedirs(pub,exist_ok=True)
 open(os.path.join(pub,'index.html'),'w',encoding='utf-8').write(s)
 import subprocess; subprocess.run(['npm','run','-s','build'],cwd=web,check=True)
 open(os.path.join(pub,'manifest.webmanifest'),'w').write('''{
-  "name": "BOATS Beta",
-  "short_name": "BOATS Beta",
+  "name": "BOATS",
+  "short_name": "BOATS",
   "description": "Because who else is going to carry them.",
   "id": "/",
   "start_url": "/",
