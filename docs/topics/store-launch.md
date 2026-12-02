@@ -41,6 +41,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Listing: Google editable anytime; Apple screenshots/description change with the next version (promo text anytime).
 - Keep in sync: privacy label / data safety if new data is collected; anything sold for money must use in-app purchase.
 
+## Decided Dec 2, 2026
+- Push notifications: **Firebase Cloud Messaging on both platforms** (owner). Owner uploads the APNs .p8 key to Firebase later.
+- Website patch for the native apps (native/ios-extras/web/apply-native-web-changes.py on native-ios): waiting on owner OK.
+
 ## Plan agreed
 Native shell loads the live site (web features keep shipping without review). Build order: Android shell into closed
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
