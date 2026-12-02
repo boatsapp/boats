@@ -45,6 +45,13 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **First run on the owner's iPhone 15 Pro Max (Dec 2)** with the free Personal Team (paid team not verified yet):
+  the Mac copy only (~/Desktop/boats, NOT committed) uses test IDs `app.carrytheboats.dev` / `.dev.widgets`, team
+  X57XS2RAVG, and `App.dev.entitlements` / `BoatsWidgets.dev.entitlements` (HealthKit only; no push, Sign in with Apple,
+  App Groups). Backup: native/ios/App/project.pbxproj.before-personal-team. The real ID `app.carrytheboats` was never
+  used on the free team. **When Apple verifies the account:** on the Mac run `git checkout -- native/ios/App/App.xcodeproj`
+  and delete the two .dev.entitlements files, pick the paid team in Xcode, run again, delete the old ".dev" BOATS from the
+  phone (free-team installs expire after 7 days anyway).
 - Owner's Mac (Dec 2): MacBook Pro M2 Pro on macOS 13.5 → updating to macOS 27.2.1, then Xcode. Claude put the project in
   ~/Desktop/boats (native-ios), Node 22 in ~/.boats-tools, ran npm ci + cap sync. Next: build + run on the iPhone.
 - Website changes for the apps ship in this order (owner OK needed, it's main): first
