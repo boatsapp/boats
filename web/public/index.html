@@ -1400,7 +1400,18 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .np2post{border-radius:999px!important;background:#fff!important;color:#000!important}
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
-/* v223: end workout matches the New post style *//* v272: sleek glass buttons (on-brand, not solid blue), finishes/backs, loot icon, readable dark finishes */
+/* v223: end workout matches the New post style *//* v273b: Black Marble wins over the old white marble */
+html .tcf.paper.fin-marble{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.004 .012' numOctaves='4' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .72 0 0 0 0 .38 0 0 0 -22 2.6'/%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23m)'/%3E%3C/svg%3E") center/cover,radial-gradient(120% 80% at 30% 20%,#2a2a2c,#0d0d0e)!important}
+/* v273: matching card backs */
+.tcf.bkface{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0!important}
+.bkface .bkem{width:44%;height:auto;aspect-ratio:1;fill:none;stroke:#2C2B28;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;position:relative;z-index:1;margin-top:-6%}
+.bkface .bkw{font:900 34px/1 var(--display,'Inter Tight'),sans-serif;letter-spacing:-.035em;color:#2C2B28;position:relative;z-index:1}
+.bkface .bks{font:800 10px/1 Inter,sans-serif;letter-spacing:.32em;color:#6A675F;position:relative;z-index:1}
+.bkface.ink-l .bkem{stroke:#E4E0D6}.bkface.ink-l .bkw{color:#E4E0D6;text-shadow:0 1px 3px rgba(0,0,0,.7)}.bkface.ink-l .bks{color:#a5a196}
+.bkface.fin-gold .bkem,.bkface.fin-legendary .bkem{stroke:#3b2a08}.bkface.fin-gold .bkw,.bkface.fin-legendary .bkw{color:#3b2a08}
+.bkface.fin-fire .bkem{stroke:#ffd36a;filter:drop-shadow(0 0 6px rgba(255,140,40,.8))}.bkface.fin-starlight .bkem,.bkface.fin-galaxy .bkem{stroke:#e8ecff;filter:drop-shadow(0 0 6px rgba(170,190,255,.8))}
+.bkface.fin-origleg .bkem{stroke:#ECE9E2;filter:drop-shadow(0 0 5px rgba(200,210,255,.6))}
+/* v272: sleek glass buttons (on-brand, not solid blue), finishes/backs, loot icon, readable dark finishes */
 html body .btn.primary,html body .btn.primary:hover{background:rgba(244,243,239,.16)!important;color:#F4F3EF!important;border:1px solid rgba(244,243,239,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:650}
 html body .btn.primary:active{background:rgba(244,243,239,.24)!important}
 html body .btn:not(.primary):not(.danger):not(.bad):not(.ghost){background:rgba(244,243,239,.07)!important;border:1px solid rgba(244,243,239,.1)!important}
@@ -2238,7 +2249,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v272';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v273';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3166,7 +3177,7 @@ function tcFront(uid,fin){ const d=tcData(uid), c=d.c; fin=fin||(uid===Social.me
     <div class="tcfoot"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><span>BOATS</span><em>·</em><span>${(typeof TC_FINK!=='undefined'&&TC_FINK[fin]?TC_FINK[fin][1]:'Paper').toUpperCase()}</span><svg class="tcdot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></div>
     <i class="tcgrain"></i><i class="tclight"></i></div>`; }
 const CH_BK=[['radar','Radar',0],['monogram','Monogram',500],['compass','Compass',600],['map','Treasure Map',700],['stars','Constellation',700],['waves','Waves',500],['goldback','Gold',900]];
-function tcBack(k){ k=k||(tcAllowed()?Pf.tcBack:'')||'radar';
+function tcBack(k){ k=k||(tcAllowed()?Pf.tcBack:'')||'radar'; if(String(k).startsWith('f:')) return tcBackMatch(k.slice(2));
   if(k==='radar') return `<div class="tcb"><i class="tcframe"></i><div class="tcradar"><i class="r1"></i><i class="r2"></i><i class="cx"></i><i class="cy"></i><i class="sw"></i><i class="bl b1"></i><i class="bl b2"></i><span class="hub"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg></span></div><b class="tcbw">BOATS</b><span class="tcbs">CREW CARD</span><i class="tcgrain"></i></div>`;
   const B='M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z';
   const art={
@@ -3365,6 +3376,8 @@ function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>c
   <div class="chrow">${[...CH_OV].sort((a,b)=>chOwned('ov:'+a[0])-chOwned('ov:'+b[0])).map(([k,n,c,bg])=>{ const own=chOwned('ov:'+k); return `<button class="chitem pack" data-chov="${k}"><span class="chart pk" style="background:${bg}"><span class="chpkfan">${[0,1,2].map(i=>chOvArt(k,i)).join('')}</span><span class="chovl">${n.toUpperCase()}</span>${own?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${own?'Owned':`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
   <div class="chsec"><b>Card backs</b><span>Tap to preview</span></div>
   <div class="chrow">${[...CH_BK].sort((a,b)=>chOwned('bk:'+a[0])-chOwned('bk:'+b[0])).map(([k,n,c])=>{ const own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<button class="chitem fin" data-chbk="${k}"><span class="chmini"><span class="chmini-in">${tcBack(k)}</span></span>${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
+  <div class="chsec"><b>Matching backs</b><span>Same material as each front</span></div>
+  <div class="chrow">${chMatchBacks().sort((a,b)=>chOwned('bk:'+a[0])-chOwned('bk:'+b[0])).map(([k,n,c])=>{ const own=chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<button class="chitem fin" data-chbk="${k}"><span class="chmini"><span class="chmini-in">${tcBack(k)}</span></span>${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
   <div class="chsec"><b>App themes</b><span>Recolor the whole app</span></div>
   <div class="chrow">${[...CH_TH].sort((a,b)=>chOwned('th:'+a[0])-chOwned('th:'+b[0])).map(([k,n,c])=>`<button class="chitem th" data-chth="${k}"><span class="chart th" style="background:${c[0]}"><span class="thph" style="--b:${c[0]};--s:${c[1]};--a:${c[2]}"><i class="thh"></i><i class="thc"></i><i class="thc s"></i><i class="thb"></i></span>${chOwned('th:'+k)?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${chOwned('th:'+k)?'Owned':`${chCoin()}800`}</span></button>`).join('')}</div>
   <div class="chsec"><b>Membership</b><span>Optional</span></div>
@@ -3385,7 +3398,18 @@ function chOvPreview(k){ const o=CH_OV.find(x=>x[0]===k), own=chOwned('ov:'+k), 
   const m=chModal(`<div class="chm-txt"><b>${o[1]} pack</b><span>5 overlays for posts and stories${own?' · tap one to see it full size':''}</span></div><div class="chovgrid ${own?'shown':''}">${items.map((n,i)=>`<button class="chovt" data-ovi="${i}" style="animation-delay:${i*.09}s">${chOvArt(k,i)}</button>`).join('')}</div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary ios" id="chmgo">${chCoin(15)} Unlock pack · ${fmtN(o[2])}</button>`}</div>`);
   const wire=()=>m.querySelectorAll('[data-ovi]').forEach(b=>b.onclick=()=>{ if(!m.querySelector('.chovgrid').classList.contains('shown')) return; chOvBig(k,+b.dataset.ovi); });
   wire(); const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>chBuy('ov:'+k,o[2],()=>{ const g=m.querySelector('.chovgrid'); g.classList.remove('shown'); void g.offsetWidth; g.classList.add('shown','pop'); go.outerHTML='<button class="btn" disabled>Unlocked · tap one to see it big</button>'; SFX.rip(.4,.6); setTimeout(()=>SFX.aah(),350); try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){} chRefresh(); }); }
-function chBkPreview(k){ const b=CH_BK.find(x=>x[0]===k), own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k;
+// matching backs: same material as each card front, with an emblem that varies by finish
+const BK_EM={ boat:`<path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>`,
+  ring:`<circle cx="12" cy="12" r="10.5"/><g transform="translate(4.4 4.6) scale(.63)"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/></g>`,
+  anchor:`<circle cx="12" cy="4.6" r="2"/><path d="M12 6.6V21M7.5 10h9M4.5 14.5c.6 3.6 3.6 6.5 7.5 6.5s6.9-2.9 7.5-6.5M4.5 14.5l-1.6 1.6M19.5 14.5l1.6 1.6"/>`,
+  star:`<path d="M12 2.5l2.4 6.9 7.1.2-5.6 4.4 2 7-5.9-4.1-5.9 4.1 2-7-5.6-4.4 7.1-.2z"/>`,
+  wheel:`<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1.5v8.3M12 14.2v8.3M1.5 12h8.3M14.2 12h8.3M4.6 4.6l5.8 5.8M13.6 13.6l5.8 5.8M19.4 4.6l-5.8 5.8M10.4 13.6l-5.8 5.8"/>`,
+  flame:`<path d="M12 2.5c.6 3.2 2.6 4.9 4.3 6.8 1.6 1.8 2.7 3.8 2.7 6.2a7 7 0 0 1-14 0c0-2.4 1-4.3 2.5-5.9.3 1.6 1.1 2.7 2.3 3.3-.4-3.9.6-7.4 2.2-10.4z"/>` };
+const BK_FOR={paper:'boat',chrome:'wheel',holo:'star',gold:'wheel',origleg:'star',legendary:'star',black:'ring',monogram:'ring',carbon:'anchor',marble:'ring',rosegold:'wheel',deepsea:'anchor',emerald:'ring',prism:'star',monotilt:'ring',galaxy:'star',starlight:'star',fire:'flame',ice:'anchor',lava:'flame'};
+function chMatchBacks(){ return TC_FIN.map(([k,n,c])=>['f:'+k,n,k==='paper'?200:Math.max(200,Math.round(c*.5/50)*50)]); }
+function tcBackMatch(fin){ const f=TC_FINK[fin]; if(!f) return ''; const ink=f[3]==='l'?'ink-l':'';
+  return `<div class="tcf paper fin-${fin} ${ink} bkface"><i class="tcframe"></i><svg class="bkem" viewBox="0 0 24 24" aria-hidden="true">${BK_EM[BK_FOR[fin]||'boat']}</svg><b class="bkw">BOATS</b><span class="bks">CREW CARD</span><i class="tcgrain"></i><i class="tclight"></i></div>`; }
+function chBkPreview(k){ const b=[...CH_BK,...chMatchBacks()].find(x=>x[0]===k), own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k;
   const m=chModal(`<div class="chm-card"><div class="tcard floating" style="width:100%;height:100%"><div class="tcface front" style="transform:none">${tcBack(k)}</div></div></div><div class="chm-txt"><b>${b[1]} back</b><span>The back of your crew card when someone flips it.</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary ios" id="chmgo">Equip</button>`:`<button class="btn primary ios" id="chmgo">${chCoin(15)} Unlock · ${fmtN(b[2])}</button>`}</div>`);
   const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>{ chBuy('bk:'+k,b[2],owned=>{ Pf.tcBack=k; Store.save(); m.remove(); if(!owned){ SFX.rip(.4,.6); setTimeout(()=>SFX.aah(),300); } toast(b[1]+' back equipped'); chRefresh(); }); }; }
 function chThPreview(k){ const t=CH_TH.find(x=>x[0]===k), c=t[2], own=chOwned('th:'+k);
