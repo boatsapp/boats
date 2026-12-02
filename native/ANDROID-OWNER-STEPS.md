@@ -13,6 +13,9 @@ password manager.
 4. On the phone, tap the file → allow "Install unknown apps" for that app when asked → Install.
    Until step B is done, Google sign-in won't work in it yet. That's expected.
 
+   To try the widgets: long-press the home screen → **Widgets** → **BOATS** → drag "BOATS workout" or "BOATS rest timer"
+   onto the home screen. (They come alive once the native website update is live, see E.)
+
 ## B. Connect the Android app to Firebase (10 min, makes Google sign-in + push work)
 1. Go to https://console.firebase.google.com → open project **boats-40d0f**.
 2. Click the **gear** (top left) → **Project settings** → **General** tab → scroll to **Your apps** → **Add app** →

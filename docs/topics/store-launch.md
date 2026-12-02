@@ -26,6 +26,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   + removed on account deletion). The Health Connect step card + Settings toggle come from the iPhone web script (shared plugin, works on both).
   Runs after the iPhone web script; both tested together on a copy of main (syntax OK,
   Android mode smoke test OK). **Not live**: ships with the iPhone web changes when the owner says so.
+- Widgets + lock-screen rest timer (Android): "BOATS workout" widget (current set, tap to log, previous/next
+  exercise, rest countdown) and "BOATS rest timer" widget; silent lock-screen countdown with +15s/Skip while resting.
+  Same JS interface as the iPhone widgets, so the iPhone web bridge drives both. Needs the native web changes live.
 - Store paperwork ready: `native/store/google-play/listing.md`, `app-content.md` (Data safety, Health Connect declaration,
   content rating, target audience, permissions), `screenshots-plan.md`, graphics (512 icon, 1024×500 feature graphic).
 - Owner's click-by-click list: `native/ANDROID-OWNER-STEPS.md` (Firebase Android app + SHA-1, upload key on the Mac,
@@ -70,8 +73,7 @@ test first → haptics, push, camera/photos, Sign in with Apple → Apple Health
   secret, create the upload key on the Mac + 4 GitHub secrets. After Google verification: step D (Play Console, closed test).
 - Owner: collect 15-20 Android testers' Gmail addresses (12 must stay opted in 14 days in a row).
 - Claude (Android): after the Firebase secret, rebuild and confirm Google sign-in in the test APK; after the upload key,
-  confirm a signed .aab and add the upload SHA-1 to the owner's list; widgets (rest timer, current set with tap to log,
-  next/previous exercise) + lock-screen ongoing rest-timer notification; push sending job (Cloud Function or Action
+  confirm a signed .aab and add the upload SHA-1 to the owner's list; push sending job (Cloud Function or Action
   reading `devices/{uid}`); `/.well-known/assetlinks.json` once the Play app-signing SHA-256 exists; screenshots.
 - Privacy policy line to add (owner OK, ships via main): under "Information collected automatically": "Device
   notification token: if you allow notifications in the BOATS phone app, we store a token from Google/Apple that lets us

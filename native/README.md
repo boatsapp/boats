@@ -41,6 +41,19 @@ GitHub Actions `.github/workflows/android.yml` (runs on pushes to `native-androi
 - Google sign-in uses the native Google sheet (`@capacitor-firebase/authentication`, Credential Manager); Apple sign-in
   is iPhone-only (the Android app shows Google only).
 
+## Widgets and lock-screen rest timer (Android)
+- `BoatsWidgetPlugin` (JS name `BoatsWidget`) has the **same interface as the iPhone plugin**: `sync({json})`,
+  `drainActions()` → `{actions:[{t:'log'|'go'|'rest-skip'|'rest-add', wid, ex, set, at}]}`, event `widgetAction`.
+  The iPhone web bridge (`ios-extras/web/native-bridge.js`) drives both phones.
+- `BoatsWidgetProvider` "BOATS workout" (4×2): workout · n/N, exercise, "Set 2 of 4 · 135 lb × 8", ✓ Log set, ‹ ›,
+  rest countdown + Skip. `BoatsRestWidgetProvider` "BOATS rest timer" (2×2): big countdown, +15s, Skip.
+- Taps update the widget instantly (optimistic) and queue an action; the website applies queued actions when it runs
+  (`drain()` on resume / `widgetAction`), counting rest from the tap time.
+- Lock-screen live rest timer: silent ongoing notification (channel `boats_rest_live`, public on the lock screen) with a
+  countdown, progress bar, +15s and Skip; it removes itself when rest ends. The rest-over alert itself is the separate
+  local notification on `boats_rest`.
+- Tapping a widget or the notification opens `boats://session` (intent filter on MainActivity).
+
 ## Regenerate after changing plugins or config
 ```
 cd native && npm install && npx cap sync android
