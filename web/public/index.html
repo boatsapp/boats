@@ -2333,7 +2333,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v277';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v278';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3723,14 +3723,15 @@ function logWeighIn(v){ const now=Date.now(); Pf.bwLog=bwDedupe([...(Pf.bwLog||[
 // ---- Apple Health steps (iPhone app only). Counts stay on the phone; only the goal and on/off are saved. ----
 const HEALTH_NAME = IS_IOS_APP ? 'Apple Health' : 'Health Connect';
 function healthAPI(){ const H=IS_NATIVE&&window.Capacitor.Plugins.Health; if(!H) return null;
-  return { request:()=>H.requestAuthorization({read:['steps']}),
+  return { request:()=>{ const B=IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth; return B?B.requestAccess().then(()=>({})):H.requestAuthorization({read:['steps']}); },
     today:()=>{ const s=new Date(); s.setHours(0,0,0,0); return H.queryAggregated({dataType:'steps',startDate:s.toISOString(),endDate:new Date().toISOString(),bucket:'day',aggregation:'sum'}).then(r=>Math.round(((r&&r.samples)||[]).reduce((t,x)=>t+(+x.value||0),0))); } }; }
 function healthRows(){
-  if(IS_NATIVE&&healthAPI()) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('heart')}</span><span class="grow"><span class="t">${HEALTH_NAME}</span><br><span class="s">Reads your steps for your daily step goal</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
+  if(IS_NATIVE&&healthAPI()) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('heart')}</span><span class="grow"><span class="t">${HEALTH_NAME}</span><br><span class="s">${IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth?'Steps, body weight, workouts and calories':'Reads your steps for your daily step goal'}</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
   return `<div class="list">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].filter(r=>!IS_NATIVE||r[1]!=='Apple Health').map(([i,n,d])=>`<div class="li"><span class="ico">${ic(i)}</span><span class="grow"><span class="t">${n}</span><br><span class="s">${d}</span></span><span class="tag">Soon</span></div>`).join('')}</div>`;
 }
 function stepsRefresh(force){
   const H=healthAPI(); if(!H||!Pf.stepsOn) return;
+  healthWeightSync();
   if(!force&&S.steps&&Date.now()-S.steps.at<60000) return;
   S.steps={n:(S.steps&&S.steps.n)||0,at:Date.now()};
   H.today().then(v=>{ const n=v|0, was=S.steps.n, g=Pf.stepGoal||10000; S.steps={n,at:Date.now()};
@@ -3744,6 +3745,36 @@ function stepsCard(){
   stepsRefresh();
   const n=(S.steps&&S.steps.n)||0, g=Pf.stepGoal||10000, pct=Math.min(100,Math.round(100*n/g));
   return `<section class="card stack stepcard" style="gap:8px;padding:12px 14px"><div class="rowx" style="gap:10px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b class="num">${n.toLocaleString()}</b> <span class="muted small">of ${g.toLocaleString()} steps</span></div><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div><div class="stepbar ${n>=g?'hit':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><span class="muted small">${n>=g?'Goal hit today.':'Steps from '+HEALTH_NAME}</span></section>`;
+}
+// v278: Apple Health extras (iPhone app): body weight in, finished workouts + calories out (BoatsHealth plugin)
+function healthWeightSync(){
+  const B=IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth; if(!B||!Pf.stepsOn) return;
+  if(!Pf.healthV2){ Pf.healthV2=1; Store.save(); B.requestAccess().catch(()=>{}); }   // people who connected before v278 get the new permissions once
+  if(S.wtSyncAt&&Date.now()-S.wtSyncAt<600000) return; S.wtSyncAt=Date.now();
+  B.latestWeight().then(r=>{ if(!r||!r.kg||!r.at) return;
+    const v=Math.round((Pf.unit==='lb'?r.kg*2.20462:r.kg)*10)/10, log=(Pf.bwLog||[]).slice().sort((a,b)=>a.t-b.t), last=log[log.length-1];
+    if(log.some(x=>sameDay(x.t,r.at)&&Math.abs(num(x.w)-v)<0.15)) return;
+    if(last&&last.t>=r.at&&sameDay(last.t,r.at)) return;
+    Pf.bwLog=bwDedupe([...log.filter(x=>!sameDay(x.t,r.at)),{t:r.at,w:v}].sort((a,b)=>a.t-b.t));
+    if(!last||r.at>last.t) Pf.bodyweight=String(v);
+    Store.save(); if(S.route==='app'&&!S.sheet) render(); toast('Weight updated from Apple Health');
+  }).catch(()=>{});
+}
+function healthSaveWorkout(w){
+  const B=IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth; if(!B||!Pf.stepsOn||!w||!w.startedAt||!w.endedAt) return;
+  B.saveWorkout({id:String(w.id),start:w.startedAt,end:w.endedAt,kcal:Math.round(num(w.kcal)||0)}).catch(()=>{});
+}
+// v278: workout reminders as real phone notifications in the apps (the website keeps the calendar file)
+const REMIND_IDS=[1,2,3,4,5,6,7].map(k=>({id:7100+k}));
+async function remindNative(t){
+  const L=window.Capacitor.Plugins.LocalNotifications, days=(Pf.remind&&Pf.remind.days)||[];
+  if(!days.length){ toast('Pick some training days in your weekly split first.'); return; }
+  try{ const p=await L.requestPermissions(); if(p&&p.display&&p.display!=='granted'){ toast('Allow notifications for BOATS in your phone’s Settings to get reminders.'); return; } }catch(e){}
+  const [hh,mm]=t.split(':').map(Number), WD={sun:1,mon:2,tue:3,wed:4,thu:5,fri:6,sat:7};
+  try{ await L.cancel({notifications:REMIND_IDS}); }catch(e){}
+  try{ await L.schedule({notifications:days.map(d=>({id:7100+WD[d],title:`${workoutLabel(d)||'Workout'} today`,body:'Time to carry the boats. Tap to start your workout.',schedule:{on:{weekday:WD[d],hour:hh,minute:mm},allowWhileIdle:true}}))}); }
+  catch(e){ toast('Couldn’t set reminders. Try again.'); return; }
+  Pf.remind.native=1; Store.save(); S.sheet=null; renderSheet(); render(); savedNote(`Reminders on · ${days.length} day${days.length>1?'s':''} a week`);
 }
 function weighCard(){ const last=Pf.bwLog[Pf.bwLog.length-1], today=last&&sameDay(last.t,Date.now());
   return `<section class="card rowx weigh" style="gap:10px;padding:12px 14px"><span class="ico">${ic('scale','sm')}</span>
@@ -5321,11 +5352,11 @@ function vSheet(){
        <button class="btn ghost" data-a="ov-save">${ic('dl','sm')}Save image</button>`); }
   if(sh.kind==='remind'){ const days=DAYS.filter(([d])=>Pf.split[d]&&Pf.split[d]!=='rest');
     return wrap(`<div class="rowx"><span class="h2" style="flex:1">Workout reminders</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
-      `<p class="muted" style="margin:0">Get a reminder on each training day. It goes into your phone’s calendar, so it pops up even when BOATS is closed.</p>
+      `<p class="muted" style="margin:0">${IS_NATIVE?'Get a notification on each training day at this time, even when BOATS is closed.':'Get a reminder on each training day. It goes into your phone’s calendar, so it pops up even when BOATS is closed.'}</p>
        <div class="field"><label for="rm-time">Reminder time</label><input class="input rmtime" id="rm-time" type="time" value="${esc(sh.time)}"></div>
        <div class="field"><span class="flabel">Training days</span><div class="rowx" style="gap:6px;flex-wrap:wrap">${days.length?days.map(([d,l])=>`<span class="tag">${l.slice(0,3)} · ${esc(workoutLabel(d))}</span>`).join(''):'<span class="muted small">No training days yet. Set your weekly split first.</span>'}</div></div>
-       <button class="btn primary" data-a="remind-ics" ${days.length?'':'disabled'}>${ic('alarm','sm')}Add to my calendar</button>
-       <span class="muted small">Change your split later? Add the reminders again and delete the old ones in your calendar.</span>`); }
+       <button class="btn primary" data-a="remind-ics" ${days.length?'':'disabled'}>${ic('alarm','sm')}${IS_NATIVE?(Pf.remind&&Pf.remind.native?'Update reminders':'Turn on reminders'):'Add to my calendar'}</button>${IS_NATIVE&&Pf.remind&&Pf.remind.native?'<button class="btn" data-a="remind-off">Turn off reminders</button>':''}
+       <span class="muted small">${IS_NATIVE?'Change your split later? Tap Update reminders and they follow your new training days.':'Change your split later? Add the reminders again and delete the old ones in your calendar.'}</span>`); }
   if(sh.kind==='trash'){ const list=Store.trash.filter(t=>t.acct===Store.acct||!t.acct).sort((a,b)=>b.at-a.at);
     return wrap(`<div class="rowx"><span class="h2" style="flex:1">Recently deleted</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       list.length?`<p class="muted small" style="margin:0">Kept for 30 days, then removed for good. Only you can see this.</p><div class="list">${list.map(t=>{ const it=t.item||{}, left=Math.max(1,30-Math.floor((Date.now()-t.at)/864e5)), title=t.type==='workout'?esc(it.title||dayWord(it.type)):esc(it.caption||it.title||'Post'), img=t.type==='workout'?it.pump:it.photo;
@@ -5867,7 +5898,7 @@ async function saveWorkoutNow(){
     let posted=false;
     try{
     for(const it of w.items){ if(it.cardio) continue; const used=num(it.sets[0].w); if(used) for(const [d] of DAYS) for(const p of Pf.plans[d]) if(p.exId===it.exId&&p.equip===it.equip) p.weight=String(used); }
-    Pf.endedIds=[...(Pf.endedIds||[]),a.id].slice(-40); Pf.active=null; S.rest=null; S.sheet=null; S.sheetFull=false; Store.save(true); try{ await Store.addWorkout(w); }catch(e){} try{ Social.publish(); }catch(e){}
+    Pf.endedIds=[...(Pf.endedIds||[]),a.id].slice(-40); Pf.active=null; S.rest=null; S.sheet=null; S.sheetFull=false; Store.save(true); try{ await Store.addWorkout(w); }catch(e){} try{ healthSaveWorkout(w); }catch(e){} try{ Social.publish(); }catch(e){}
     posted=share; if(share){ try{ await shareWorkout(w,postPhoto); }catch(e){ posted=false; toast('Saved, but the post didn’t go through. Try posting it again from your profile.'); } }
     } finally{ boatLoading(false); }
     const sug=suggestionsFor(w);
@@ -6022,6 +6053,7 @@ const A = {
   vib(){ Pf.vibrate=!Pf.vibrate; Store.save(); render(); if(Pf.vibrate) buzz(); },
   'remind-open'(){ S.sheet={kind:'remind',time:(Pf.remind&&Pf.remind.time)||'17:30'}; renderSheet(); },
   'remind-ics'(){ const t=(document.getElementById('rm-time')||{}).value||'17:30'; Pf.remind={time:t,days:DAYS.map(([d])=>d).filter(d=>Pf.split[d]&&Pf.split[d]!=='rest'),at:Date.now()}; Store.save();
+    if(IS_NATIVE&&window.Capacitor.Plugins.LocalNotifications){ remindNative(t); return; }
     const [hh,mm]=t.split(':').map(Number), BY={mon:'MO',tue:'TU',wed:'WE',thu:'TH',fri:'FR',sat:'SA',sun:'SU'}, now=new Date(), pad=n=>String(n).padStart(2,'0');
     const ev=Pf.remind.days.map((d,k)=>{ const dt=new Date(now); const want=['sun','mon','tue','wed','thu','fri','sat'].indexOf(d); dt.setDate(dt.getDate()+((want-dt.getDay()+7)%7)); dt.setHours(hh,mm,0,0);
       const st=`${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(hh)}${pad(mm)}00`, en=`${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad((hh+1)%24)}${pad(mm)}00`;
@@ -6107,7 +6139,8 @@ const A = {
   'rest-skip'(){ S.rest=null; render(); },
   'steps-toggle'(){ const H=healthAPI(); if(!H) return;
     if(Pf.stepsOn){ Pf.stepsOn=false; Store.save(); render(); toast(IS_IOS_APP?'Steps off. To remove access: iPhone Settings → Health → Data Access & Devices → BOATS.':'Steps off. To remove access, open Health Connect → App permissions → BOATS.'); return; }
-    H.request().then(r=>{ if(r&&(r.readDenied||[]).includes('steps')) throw 0; Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(IS_IOS_APP?'Apple Health isn’t available on this device.':'Allow steps in Health Connect, or install Health Connect from Google Play.')); },
+    H.request().then(r=>{ if(!IS_IOS_APP&&r&&(r.readDenied||[]).includes('steps')) throw 0; Pf.healthV2=1; Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(IS_IOS_APP?'Apple Health isn’t available on this device.':'Allow steps in Health Connect, or install Health Connect from Google Play.')); },
+  'remind-off'(){ const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications; if(L) L.cancel({notifications:REMIND_IDS}).catch(()=>{}); Pf.remind=null; Store.save(); S.sheet=null; renderSheet(); render(); toast('Workout reminders off'); },
   'steps-later'(){ Pf.stepsAskOff=true; Store.save(); render(); toast('You can connect '+HEALTH_NAME+' later in Settings.'); },
   'steps-goal'(v){ Pf.stepGoal=Math.max(1000,Math.min(50000,(Pf.stepGoal||10000)+(+v||0))); Store.save(); render(); },
   'a-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('apple').finally(()=>{ S.signing=false; render(); }); },
@@ -6793,7 +6826,7 @@ window.addEventListener('unhandledrejection',e=>reportErr('background',e.reason)
   const P = C.Plugins || {}, W = P.BoatsWidget;
 
   // Haptics instead of navigator.vibrate (iPhone ignores vibrate in web views).
-  if(P.Haptics){ buzz = function(){ try{ P.Haptics.notification({ type: 'SUCCESS' }); }catch(e){} }; }
+  if(P.Haptics){ buzz = function(){ const hit = () => { try{ P.Haptics.vibrate({ duration: 600 }); P.Haptics.impact({ style: 'HEAVY' }); }catch(e){} }; hit(); setTimeout(hit, 550); }; }
 
   // Widget / Live Activity tap opens the workout.
   if(P.App) P.App.addListener('appUrlOpen', ev => {
@@ -6814,11 +6847,13 @@ window.addEventListener('unhandledrejection',e=>reportErr('background',e.reason)
         sets: (it.sets || []).map(s => ({ w: String(s.w ?? ''), r: String(s.r || s.pr || ''), done: !!s.st })) })),
       rest: S.rest ? { until: S.rest.until, total: S.rest.total } : null };
   }
+  function askNotifyOnce(){ const L = P.LocalNotifications; if(!L) return; let seen = ''; try{ seen = localStorage.getItem('boatsNotifyAsked') || ''; }catch(e){} if(seen) return; try{ localStorage.setItem('boatsNotifyAsked', '1'); }catch(e){} L.requestPermissions().catch(() => {}); }
   function nativeSync(){
     try{
       const body = JSON.stringify(snapshot());
       if(body === last) return;
       last = body;
+      if(IS_IOS_APP && body.indexOf('"rest":{') >= 0) askNotifyOnce();
       W.sync({ json: body.replace(/^\{/, `{"updatedAt":${Date.now()},`) });
     }catch(e){}
   }
