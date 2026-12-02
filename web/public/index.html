@@ -1768,7 +1768,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v252';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v253';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -4144,7 +4144,7 @@ function vSheet(){
       <button class="li" data-a="pmine-go" data-v="post-edit|${esc(id)}"><span class="ico">${ic('edit')}</span><span class="grow"><span class="t">Edit caption</span></span></button>
       <button class="li" data-a="pmine-go" data-v="post-to-story|${esc(Social.me()+':'+id)}"><span class="ico">${ic('plus')}</span><span class="grow"><span class="t">Add post to your voyage</span></span></button>
       <button class="li" data-a="pmine-go" data-v="share-post|${esc(Social.me()+':'+id)}"><span class="ico">${ic('share')}</span><span class="grow"><span class="t">Share this post</span></span></button>
-      <button class="li" data-a="pmine-go" data-v="post-nophoto|${esc(id)}"><span class="ico">${ic('camera')}</span><span class="grow"><span class="t">Remove photo</span><br><span class="s">Keeps the post and shows your workout stats instead.</span></span></button>
+      <button class="li" data-a="pmine-go" data-v="post-nophoto|${esc(id)}"><span class="ico">${ic('camera')}</span><span class="grow"><span class="t">Remove photo</span><br><span class="s">Takes it off the feed. The workout stays private in your history.</span></span></button>
       <button class="li" data-a="pmine-go" data-v="post-del|${esc(id)}"><span class="ico" style="color:var(--bad)">${ic('trash')}</span><span class="grow"><span class="t" style="color:var(--bad)">Delete post</span><br><span class="s">Kept in Recently deleted for 30 days.</span></span></button></div>`); }
   if(sh.kind==='pmore'||sh.kind==='umore'){ const u=sh.uid, n=esc(Social.nameOf(u)), bl=(Pf.blocked||[]).includes(u), mu=isMuted(u);
     return wrap(`<span class="h2" style="flex:1">${sh.kind==='pmore'?'Post options':'@'+n}</span>`,`<div class="list">
@@ -5118,7 +5118,7 @@ const A = {
   async 'wk-hide'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; Pf.hiddenW=[...new Set([...(Pf.hiddenW||[]),v])]; if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(); if(mine.some(x=>x.wid===v)){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } Store.save(); S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); render(); savedNote('Hidden · Settings → Hidden workouts'); },
   'wk-unhide'(v){ Pf.hiddenW=(Pf.hiddenW||[]).filter(x=>x!==v); Store.save(); renderSheet(); render(); savedNote('Back in your history'); },
   'wk-del-ask'(v){ askConfirm('Delete this workout for good?','It leaves your stats and history. It stays in Recently deleted for 30 days.','Delete',async()=>{ Pf.hiddenW=(Pf.hiddenW||[]).filter(x=>x!==v); await Store.removeWorkout(v); Store.save(); S.sheet={kind:'hidden'}; renderSheet(); render(); },'Keep it'); },
-  async 'post-nophoto'(v){ const w=Store.workouts.find(x=>x.id===v), p=Social.myPosts().find(x=>x.id===v); if(!p) return; boatLoading(true,'Updating…'); try{ const img=await statsImage(w,p); const items=Social.myPosts().map(x=>x.id===v?{...x,photo:img,hq:false,more:0,ov:true,nophoto:1}:x); await Social.savePosts(items); if(w){ try{ await Store.updateWorkout(w,{pump:null}); }catch(e){} } } catch(e){ toast('Could not update the post.'); } boatLoading(false); render(); savedNote('Photo removed · your stats show instead'); },
+  async 'post-nophoto'(v){ const w=Store.workouts.find(x=>x.id===v); boatLoading(true,'Updating…'); try{ await Social.delPost(v,true); if(w){ try{ await Store.updateWorkout(w,{pump:null}); }catch(e){} } }catch(e){ toast('Could not update the post.'); } boatLoading(false); S.sheet=null; renderSheet(); render(); savedNote('Photo removed · workout is private now'); },
   async 'vis-tog'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; if(isShared(v)) return A['wk-unshare'](v); return A.export(v);
     if(!w.pump){ S.shareAfterPhoto=v; toast('Add a pump picture to share it'); S.photoFor=v; document.getElementById('photo-in').click(); return; } return A['wk-share'](v); },
   async 'del-all'(v){ S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(), drop=mine.filter(x=>x.wid===v); if(drop.length){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } await Store.removeWorkout(v); render(); toast('Deleted from your history, feed and voyage'); },
