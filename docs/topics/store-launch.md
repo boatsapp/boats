@@ -20,10 +20,11 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   of every build (Actions → "Android app" → Artifacts). Details: `native/README.md`.
 - Permissions checked in the built app: camera, microphone (voice messages), notifications, vibration, Health Connect
   **steps only**, exact alarm (rest-over alert). No photo-library permission (Photo Picker), no ad ID.
-- Website side for Android (`native/android-extras/web/`): Health Connect step card + Settings toggle, Android back
+- Website side for Android (`native/android-extras/web/`): Android back
   button (closes pop-ups/sheets, steps back, never quits by surprise), rest-over notification when backgrounded,
   notification permission asked once at the first workout, push token saved to `devices/{uid}` (+ Firestore rule,
-  + removed on account deletion). Runs after the iPhone web script; both tested together on a copy of main (syntax OK,
+  + removed on account deletion). The Health Connect step card + Settings toggle come from the iPhone web script (shared plugin, works on both).
+  Runs after the iPhone web script; both tested together on a copy of main (syntax OK,
   Android mode smoke test OK). **Not live**: ships with the iPhone web changes when the owner says so.
 - Store paperwork ready: `native/store/google-play/listing.md`, `app-content.md` (Data safety, Health Connect declaration,
   content rating, target audience, permissions), `screenshots-plan.md`, graphics (512 icon, 1024×500 feature graphic).
