@@ -102,7 +102,7 @@ access): None. Expected rating **13+**.
 ### Fixed and ready (in `web/apply-native-web-changes.py`, ships to the website with owner OK)
 | Apple rule | Problem found | Fix |
 |---|---|---|
-| 2.2 Beta testing | "BETA" tag on the logo, feed wordmark and loading screen; "Beta feedback" | Hidden inside the app; "Feedback" |
+| 2.2 Beta testing | "BETA" tag on the logo, feed wordmark and loading screen; "Beta feedback" | Removed from the whole site (v270, live Dec 2) |
 | 4.8 Login services | Sign-in screen only had Google (and an Apple "Coming soon" placeholder) | Real **Continue with Apple** on top, same size as Google; placeholder removed in the app |
 | 2.3.10 Other platforms | Settings → Connections listed "Android Health" | iPhone app shows Apple Health only |
 | 2.5.1 HealthKit | Health permission with no visible feature gets rejected | Today tab step card + working Settings toggle |

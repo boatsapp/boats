@@ -1,0 +1,54 @@
+name: iPhone app
+# Builds the BOATS iPhone app (native/ios) on a GitHub Mac, for the iPhone Simulator, without signing.
+# Purpose: catch code errors in the app, widgets and Live Activity before opening Xcode. No Apple account needed.
+# Never deploys anything and never touches the live website.
+# (TestFlight uploads come later, once App Store Connect API key secrets exist.)
+on:
+  push:
+    branches: [native-ios]
+    paths:
+      - "native/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode on the runner
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - name: Install Capacitor and plugins
+        working-directory: native
+        run: npm ci
+      - name: Copy web assets and plugin list into the iPhone project
+        working-directory: native
+        run: npx cap sync ios
+      - name: Build app + widgets (Simulator, unsigned)
+        working-directory: native/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: .*Boats|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Save the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-log
+          path: native/ios/App/build.log
+          if-no-files-found: ignore

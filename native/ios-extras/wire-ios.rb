@@ -113,6 +113,11 @@ end
 
 proj.save
 
+# ---- shared "App" scheme, so command-line builds (GitHub Actions) and Xcode both see it
+scheme = Xcodeproj::XCScheme.new
+scheme.configure_with_targets(app, nil, launch_target: true)
+scheme.save_as(proj.path, 'App', true)
+
 # ---- storyboard: use our view controller (registers the widget plugin, sets the audio mode)
 sb = File.join(ROOT, 'App/Base.lproj/Main.storyboard')
 txt = File.read(sb)

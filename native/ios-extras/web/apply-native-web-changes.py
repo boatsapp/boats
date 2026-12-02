@@ -7,8 +7,7 @@ then the normal ship flow (node syntax check, python3 build-web.py, commit, push
 
 What it does (index.html AND preview.html, plus web/shim.js and build-web.py):
   1. IS_NATIVE / IS_IOS_APP flags + `native` class on <html>.
-  2. No "Beta" anywhere inside the app (Apple 2.2: no beta/test versions in the store):
-     hides the BETA tags and boot footer, "Beta feedback" -> "Feedback".
+  2. (Beta labels: removed from the whole site in v270, nothing left to do here.)
   3. No "Download App to Phone" (Add to Home Screen) inside the app; it is already an app.
   4. Settings → Connections: inside the app one working row (Apple Health / Health Connect); no Android mention on iPhone (Apple 2.3.10).
   5. Today tab: step card (Apple Health on iPhone, Health Connect on Android, via @capgo/capacitor-health) (connect, steps vs goal, +/- goal, celebration). HealthKit must be visible in the
@@ -83,8 +82,7 @@ def app_pairs(build_line):
          "if(IS_NATIVE) document.documentElement.classList.add('native');"),
         ("/* v223: end workout matches the New post style */",
          "/* v223: end workout matches the New post style */\n"
-         "/* native app: no beta labels, Apple Health steps, Apple sign-in */\n"
-         ".native .betatag,.native .bootfoot em{display:none}\n"
+         "/* native app: Apple Health steps, Apple sign-in */\n"
          ".stepbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.stepbar i{display:block;height:100%;border-radius:inherit;background:var(--ink,currentColor);transition:width .5s ease}.stepbar.hit i{background:var(--good)}\n"
          ".stepadj{font-size:20px;font-weight:600;line-height:1}\n"
          ".btn.abtn{gap:10px;background:#fff;color:#000;border-color:#fff}\n"),
@@ -92,8 +90,6 @@ def app_pairs(build_line):
         # the old "Continue with Apple · Coming soon" placeholder: gone in both native apps (iPhone gets the real button)
         ('<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>',
          '${IS_NATIVE?\'\':`<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>`}'),
-        ('<span class="h2">Beta feedback</span>', '<span class="h2">${IS_NATIVE?\'Feedback\':\'Beta feedback\'}</span>'),
-        ('aria-label="Send beta feedback"', 'aria-label="Send feedback"'),
         ("<div class=\"list\">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].map(([i,n,d])=>`<div class=\"li\"><span class=\"ico\">${ic(i)}</span><span class=\"grow\"><span class=\"t\">${n}</span><br><span class=\"s\">${d}</span></span><span class=\"tag\">Soon</span></div>`).join('')}</div>",
          "${healthRows()}"),
         ("    ${weighCard()}\n    ${vChecklist()}", "    ${weighCard()}\n    ${stepsCard()}\n    ${vChecklist()}"),
