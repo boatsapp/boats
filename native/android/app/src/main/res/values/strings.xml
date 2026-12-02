@@ -8,4 +8,8 @@
     <string name="health_connect_privacy_policy_url">https://carrytheboats.app/privacy/</string>
     <!-- Default channel for push notifications (likes, comments, messages). -->
     <string name="default_notification_channel_id">boats_social</string>
+    <string name="widget_workout_label">BOATS workout</string>
+    <string name="widget_workout_desc">Your current exercise and set. Tap to log the set, switch exercises, see your rest.</string>
+    <string name="widget_rest_label">BOATS rest timer</string>
+    <string name="widget_rest_desc">A big rest countdown with +15s and skip.</string>
 </resources>

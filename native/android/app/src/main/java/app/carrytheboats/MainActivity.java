@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         ensureFirebase();
+        registerPlugin(BoatsWidgetPlugin.class);   // widgets + lock-screen rest timer (same JS API as iPhone)
         super.onCreate(savedInstanceState);
         createNotificationChannels();
         if (getBridge() != null && getBridge().getWebView() != null) {

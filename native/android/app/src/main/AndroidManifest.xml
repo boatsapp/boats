@@ -28,6 +28,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- boats://session : widget and notification taps open the workout screen -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="boats" android:host="session" />
+            </intent-filter>
+
             <!-- Links to carrytheboats.app open in the app (verified once assetlinks.json is live). -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
@@ -46,6 +54,17 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- Home-screen widgets (workout + rest timer) and their button taps -->
+        <receiver android:name=".BoatsWidgetProvider" android:exported="false" android:label="@string/widget_workout_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_workout_info" />
+        </receiver>
+        <receiver android:name=".BoatsRestWidgetProvider" android:exported="false" android:label="@string/widget_rest_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_rest_info" />
+        </receiver>
+        <receiver android:name=".BoatsActionReceiver" android:exported="false" />
 
         <!-- Push notifications (Firebase Cloud Messaging) -->
         <meta-data
