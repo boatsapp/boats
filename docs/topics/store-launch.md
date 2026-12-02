@@ -20,11 +20,11 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Final app icon (currently the BOATS word) and store name ("BOATS" alone may be taken; e.g. "BOATS: Workout Crew").
 
 ## Permanent choices (can't change after first upload)
-- App ID, same on both stores: proposed `app.carrytheboats.boats` (owner to confirm).
+- App ID, same on both stores: **`app.carrytheboats`** (owner confirmed Dec 2, 2026). Final.
 - Google Play: free forever once published (in-app purchases/subscriptions still allowed later).
 - Android upload key + Play App Signing: keep the keystore + passwords in the owner's password manager, never in git.
 - In-app purchase / subscription product IDs (for Gold later): permanent, can't be reused.
-- Apple SKU (internal), widget App Group ID (`group.app.carrytheboats.boats`).
+- Apple SKU (internal), widget App Group ID (`group.app.carrytheboats`).
 - Hard to change: the Google account / Apple ID that owns each developer account; Google Personal account type;
   Apple seller name = legal name; keep carrytheboats.app on auto-renew (Cloudflare Registrar, BOATS Gmail's Cloudflare account,
   bought 2026-11-21, auto-renew was OFF, expires ~2027-11-21; reminder set for Dec 3); Firebase project `boats-40d0f`.
