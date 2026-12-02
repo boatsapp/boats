@@ -1378,6 +1378,25 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v251 */
+/* v251c */
+.sessline:empty{display:none!important}
+.s-top .toptap{border:0;background:none;padding:0;color:var(--good);cursor:pointer;font-variant-numeric:tabular-nums}.s-top .toptap.paused{color:var(--muted)}
+/* v251 solo + centered blocks */
+.session.solo #car{overflow:hidden!important;scroll-snap-type:none!important}.session.solo #car>section.ex-card{flex:0 0 100%!important;width:100%!important;max-width:none!important;margin:0!important}.session.solo #car>section.ex-card.add{display:none!important}
+.session.solo #dots button:not(.dplus),.session.solo #dots .dcount{display:none!important}.session.solo #dots{justify-content:center}
+.sumoves.blocks .sumv{align-items:center!important;justify-content:center!important;text-align:center!important}.sumoves.blocks .sumv span{text-align:center!important;width:100%}
+.sumoves.blocks{grid-template-rows:none!important;grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}.sugrp{flex-wrap:nowrap!important}
+#car .ex-card .cardtop{display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:2px;margin:-4px -6px 0}
+#car .ex-card .cthead{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 4px}
+#car .ex-card .cthead .extitle{margin:0;text-align:center;overflow-wrap:anywhere;font-size:clamp(17px,5vw,22px);line-height:1.15}
+#car .ex-card .cthead .suitelbl{margin:0 0 1px}
+#car .ex-card .infobtn .infoi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font:italic 700 12px/1 Georgia,'Times New Roman',serif}
+.dmsearch{margin:0}
+.dmtop{display:block!important}.dmtabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;box-sizing:border-box}
+.dmtabs button{width:auto!important;height:42px!important;gap:7px;display:flex!important;align-items:center;justify-content:center;font:700 14px/1 Inter,system-ui,sans-serif}
+.dmtabs .reqdot{position:static!important;margin-left:2px}
+
 /* v248 */
 .dmrow .acttxt br{display:none}.dmrow .acttxt b{margin-bottom:1px}.dmrow .acttxt{line-height:1.3}
 
@@ -1718,7 +1737,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v250';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v251';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3371,7 +3390,7 @@ function dmResults(){ const q=(S.dmQ||'').trim().toLowerCase(); if(!q) return ''
 function vDms(){ const th=dmThreads(), reqs=th.filter(t=>t.req), main=th.filter(t=>!t.req), tab=S.dmTab||'main', list=tab==='req'?reqs:main, seen=Pf.dmSeen||{};
   return `<div class="screen actpage">
     <div class="rowx" style="gap:6px;margin:-4px 0 -4px -8px"><button class="iconbtn" data-a="act-back" aria-label="Back">${ic('back')}</button><span class="h2" style="flex:1">Messages</span><button class="iconbtn" data-a="dm-find" aria-label="Find someone to message">${ic('search')}</button></div>
-    <div class="dmtop">${S.dmSearch||S.dmQ?`<div class="search">${ic('search','sm')}<input class="input" id="dm-q" placeholder="Search your crew" value="${esc(S.dmQ||'')}" autocomplete="off" autocapitalize="off" enterkeyhint="search"></div>`:'<span class="spacer"></span>'}<div class="dmtabs" role="tablist"><button role="tab" aria-selected="${tab==='main'}" aria-label="Chats" class="${tab==='main'?'on':''}" data-a="dm-tab" data-v="main">${ic('send')}</button><button role="tab" aria-selected="${tab==='req'}" aria-label="Message requests${reqs.length?', '+reqs.length:''}" class="${tab==='req'?'on':''}" data-a="dm-tab" data-v="req">${ic('reqq')}${reqs.length?`<i class="reqdot">${reqs.length}</i>`:''}</button></div></div>
+    ${S.dmSearch||S.dmQ?`<div class="search dmsearch">${ic('search','sm')}<input class="input" id="dm-q" placeholder="Search your crew" value="${esc(S.dmQ||'')}" autocomplete="off" autocapitalize="off" enterkeyhint="search"></div>`:''}<div class="dmtop"><div class="dmtabs" role="tablist"><button role="tab" aria-selected="${tab==='main'}" aria-label="Chats" class="${tab==='main'?'on':''}" data-a="dm-tab" data-v="main">${ic('send')}<span>Chats</span></button><button role="tab" aria-selected="${tab==='req'}" aria-label="Message requests${reqs.length?', '+reqs.length:''}" class="${tab==='req'?'on':''}" data-a="dm-tab" data-v="req">${ic('reqq')}<span>Requests</span>${reqs.length?`<i class="reqdot">${reqs.length}</i>`:''}</button></div></div>
     <div id="dmres">${dmResults()}</div>
     ${S.dmNew?`<div class="stack" style="gap:6px"><span class="flabel">New message to</span>${Pf.friends.length?`<div class="list">${Pf.friends.filter(u=>Social.people[u]).map(u=>`<button class="li" data-a="dm-open" data-v="${esc(u)}">${avatar(Social.nameOf(u),Social.photoOf(u),null)}<span class="grow"><span class="t">${esc(Social.nameOf(u))}</span></span>${ic('right','sm')}</button>`).join('')}</div>`:'<div class="card muted small">Follow people to message them.</div>'}</div>`:''}
     ${list.length?`<div class="stack" style="gap:2px">${list.map(t=>`<div class="swrap"><button class="swdel" data-a="dm-hide" data-v="${esc(t.u)}">Delete</button><div class="actrow dmrow" ${t.req?'':`data-sw="${esc(t.u)}"`}><button class="actmain" data-a="dm-open" data-dbl="dm-del-ask" data-v="${esc(t.u)}" data-pin="${esc(t.u)}">${avatar(Social.nameOf(t.u),Social.photoOf(t.u),null)}<span class="acttxt"><b>${esc(Social.nameOf(t.u))}</b><br><span class="${t.req?'reqtxt ':''}${!t.req&&!t.last.me&&t.last.at>(seen[t.u]||0)?'':'muted'}">${t.last.me?'You: ':''}${t.last.photo||t.last.pimg?`<span class="dmmed">${ic('camera','xs')}Photo</span>`:t.last.audio?`<span class="dmmed">${ic('mic','xs')}Voice message</span>`:t.last.like?'Liked a message':esc(t.req?t.last.text||'':t.last.text.slice(0,60))}${t.req?'':' · '+ago(t.last.at)}</span></span></button>${(Pf.dmPins||[]).includes(t.u)?`<span class="pinic" aria-label="Pinned">${ic('tack','xs')}</span>`:''}${t.req?`<button class="btn sm fbbtn" data-a="dm-accept" data-v="${esc(t.u)}">Accept</button><button class="btn sm" style="width:auto;flex:none" data-a="dm-hide" data-v="${esc(t.u)}">Delete</button>`:''}</div></div>`).join('')}</div>`
@@ -3892,6 +3911,7 @@ function exInfoHtml(key,name,equip){ const id=key.split('.')[0], img=key.include
     ${img?`<div class="exdemo" aria-hidden="true"><img src="/ex/${img}-0.jpg" alt=""><img class="f2" src="/ex/${img}-1.jpg" alt=""></div>`:''}
     <ul class="extips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="btn" data-a="ask-no">Got it</button></div></div>`; }
 function cmodeBtns(i){ return `<div class="cmode"><button class="btn" data-a="c-go" data-v="${i}.t">${ic('clock','sm')}Timer</button><button class="btn primary" data-a="c-go" data-v="${i}.s">${ic('play','sm')}Stopwatch</button></div>`; }
+function isSolo(){ const a=Pf.active; return !!(a&&a.items.length===1&&a.items[0].cardio&&cardioOpen(a.items[0])&&!a.startedAt); }
 function clockBtn(i,el,run,extra){ return `<div class="stimer"><div class="clockrow"><button class="clock num clocktap" data-a="c-toggle" data-v="${i}" aria-label="${run?'Pause':'Resume'}" data-cup="${i}">${fmtUp(el)}</button><button class="cpause ${run?'':'paused'}" data-a="c-toggle" data-v="${i}" aria-label="${run?'Pause':'Resume'}">${ic(run?'pause':'play','sm')}</button></div><div class="muted small">${extra}${run?'':' · paused'}</div></div>`; }
 function endBtn(i){ return `<button class="btn primary" style="width:100%;margin:0" data-a="c-done" data-v="${i}">${ic('check','sm')}End</button>`; }
 function intSeg(it,i){ const c=it.cset||{}, cur=c.int||'mod', t=intensOf(it.exId); return `<div class="field"><span class="flabel">Intensity</span><div class="seg intseg" role="radiogroup">${INT_KEYS.map((v,j)=>`<button class="${cur===v?'on':''}" data-a="c-int" data-v="${i}.${v}" role="radio" aria-checked="${cur===v}">${esc(t[j][0])}</button>`).join('')}</div></div>`; }
@@ -3899,7 +3919,7 @@ function runWhere(it,i){ if(it.exId!=='run') return ''; const w=(it.cset||{}).wh
 function openKcal(it){ if(suiteOf(it)) return suiteKcal(it); const el=cardioEl(it); return el>=60000?cardioKcal(it,el/60000):0; }
 function cardioOpenCard(it,i){ const el=cardioEl(it), run=!!it.tRun, R=52, C=2*Math.PI*R, spin=(el%3600000)/3600000;
   return `<div class="cardio copen ${run?'running':''}">${runWhere(it,i)}
-    ${!el&&!run?`<div class="stimer"><div class="clock num" data-cup="${i}">${fmtUp(el)}</div></div>${cmodeBtns(i)}`:clockBtn(i,el,run,`≈ <b data-ckcal="${i}">${openKcal(it)}</b> kcal`)}
+    ${isSolo()?(!el&&!run?cmodeBtns(i):''):!el&&!run?`<div class="stimer"><div class="clock num" data-cup="${i}">${fmtUp(el)}</div></div>${cmodeBtns(i)}`:clockBtn(i,el,run,`≈ <b data-ckcal="${i}">${openKcal(it)}</b> kcal`)}
     ${intSeg(it,i)}
     ${el||run?endBtn(i):`<button class="link small muted" data-a="c-done" data-v="${i}">Forgot to start? Log the time since your workout began</button>`}
   </div>`; }
@@ -3953,18 +3973,18 @@ const HYROX_ORDER=['ski','push','pull','bbj','row','carry','lunge','wb'].flatMap
 function hyroxNext(it){ const done=(it.log||[]).filter(e=>e.race).length; return done<HYROX_ORDER.length?{k:done,id:HYROX_ORDER[done]}:null; }
 // Big suites get groups so a move is quick to find mid-workout
 const SUITE_GROUPS={
- pilates:[['Core',['hundred','rollup','rollball','sls','dls','criss','teaser','splank']],['Upper body',['swan','swim','plank','legpull']],['Lower body',['legcirc','sidekick','bridge']],['Full body',['spine','saw','mermaid']]],
- reformer:[['Core',['hundred','knee','plank','teaser']],['Upper body',['rowing','arms']],['Lower body',['foot','straps','lunge','scooter','side','jump']],['Full body',['longstr','elephant']]],
- circuit:[['Lower body',['goblet','lunge','dl']],['Upper body',['press','row','halo']],['Full body',['swing','cp','snatch','clean','thruster','tgu','windmill','carry','burpee']]],
- 'kb-circuit':[['Lower body',['goblet','lunge','dl']],['Upper body',['press','row','halo']],['Full body',['swing','cp','snatch','clean','thruster','tgu','windmill','carry','burpee']]]};
+ pilates:[['Core',['hundred','rollup','rollball','sls','dls','criss','teaser','splank']],['Upper',['swan','swim','plank','legpull']],['Lower',['legcirc','sidekick','bridge']],['Full body',['spine','saw','mermaid']]],
+ reformer:[['Core',['hundred','knee','plank','teaser']],['Upper',['rowing','arms']],['Lower',['foot','straps','lunge','scooter','side','jump']],['Full body',['longstr','elephant']]],
+ circuit:[['Lower',['goblet','lunge','dl']],['Upper',['press','row','halo']],['Full body',['swing','cp','snatch','clean','thruster','tgu','windmill','carry','burpee']]],
+ 'kb-circuit':[['Lower',['goblet','lunge','dl']],['Upper',['press','row','halo']],['Full body',['swing','cp','snatch','clean','thruster','tgu','windmill','carry','burpee']]]};
 function suiteGroups(it){ const su=suiteOf(it), g=SUITE_GROUPS[it.exId]; if(!g||su.moves.length<10) return null; const ids=new Set(su.moves.map(m=>m.id)); const out=g.map(([l,ms])=>[l,ms.filter(x=>ids.has(x))]).filter(x=>x[1].length); const seen=new Set(out.flatMap(x=>x[1])), rest=su.moves.map(m=>m.id).filter(x=>!seen.has(x)); if(rest.length) out.push(['More',rest]); return out; }
 function suiteCard(it,i){ const su=suiteOf(it), el=cardioEl(it), run=!!it.tRun, pick=S.suitePick&&S.suitePick.i===i?suiteMove(it,S.suitePick.m):null, c=it.cset||{}, cur=c.int||'mod', R=52, C=2*Math.PI*R, spin=(el%3600000)/3600000;
   const tot=suiteTotals(it), nx=su.race?hyroxNext(it):null, kcal=suiteKcal(it);
   return `<div class="cardio copen suite ${run?'running':''}">
-    ${!el&&!run?`<div class="stimer"><div class="clock num" data-cup="${i}">${fmtUp(el)}</div></div><button class="btn primary" style="width:100%;margin:0" data-a="c-toggle" data-v="${i}">${ic('play','sm')}Start ${esc(su.t)}</button>`:clockBtn(i,el,run,`≈ <b data-ckcal="${i}">${kcal}</b> kcal`)}
+    ${isSolo()?(!el&&!run?`<button class="btn primary" style="width:100%;margin:0" data-a="c-toggle" data-v="${i}">${ic('play','sm')}Start ${esc(su.t)}</button>`:''):!el&&!run?`<div class="stimer"><div class="clock num" data-cup="${i}">${fmtUp(el)}</div></div><button class="btn primary" style="width:100%;margin:0" data-a="c-toggle" data-v="${i}">${ic('play','sm')}Start ${esc(su.t)}</button>`:clockBtn(i,el,run,`≈ <b data-ckcal="${i}">${kcal}</b> kcal`)}
     ${su.race?(nx?`<button class="hxnext" data-a="hx-next" data-v="${i}"><span class="muted small">Race order · ${nx.k+1} of 16</span><b>${esc(suiteMove(it,nx.id).n)} · ${fmtAmt(suiteMove(it,nx.id).std,suiteMove(it,nx.id).u)}</b><span class="hxgo">Done ${ic('check','xs')}</span></button>`:`<div class="hxnext done"><b>Race complete 🏁</b></div>`):''}
     ${(()=>{ const G=suiteGroups(it); if(!G) return ''; const gi=Math.min(G.length-1,Math.max(0,(S.suGrp||{})[i]!=null?(S.suGrp||{})[i]:Math.max(0,G.findIndex(g=>pick&&g[1].includes(pick.id))))); it._gset=new Set(G[gi][1]); return `<div class="sugrp" role="tablist">${G.map((g,k)=>`<button role="tab" aria-selected="${k===gi}" class="${k===gi?'on':''}" data-a="su-grp" data-v="${i}.${k}">${esc(g[0])}</button>`).join('')}</div>`; })()}
-    <div class="sumoves pills">${su.moves.filter(m=>!it._gset||it._gset.has(m.id)).map(m=>{ const t=tot.find(x=>x.m.id===m.id); return `<button class="sumv ${pick&&pick.id===m.id?'on':''} ${t?'has':''}" data-a="su-pick" data-v="${i}.${m.id}"><span>${esc(m.n)}</span>${t?`<em>${fmtAmt(t.a,m.u)}</em>`:''}</button>`; }).join('')}</div>${(delete it._gset,'')}
+    <div class="sumoves blocks">${su.moves.filter(m=>!it._gset||it._gset.has(m.id)).map(m=>{ const t=tot.find(x=>x.m.id===m.id); return `<button class="sumv ${pick&&pick.id===m.id?'on':''} ${t?'has':''}" data-a="su-pick" data-v="${i}.${m.id}"><span>${esc(m.n)}</span>${t?`<em>${fmtAmt(t.a,m.u)}</em>`:''}</button>`; }).join('')}</div>${(delete it._gset,'')}
     ${pick?`<div class="supanel"><div class="rowx" style="justify-content:space-between"><b>${esc(pick.n)} <button class="exinfo sm infoi" data-a="ex-info" data-v="${esc(it.exId+'.'+pick.id)}" aria-label="About ${esc(pick.n)}">i</button></b>${pick.wt?`<div class="inwrap suwt"><input class="input num" inputmode="decimal" placeholder="0" value="${esc((Pf.suWt||{})[it.exId+'.'+pick.id]||'')}" data-suwt="${esc(it.exId+'.'+pick.id)}" aria-label="Weight"><span class="suf">${Pf.unit}</span></div>`:''}</div>
       <div class="suq">${pick.q.map(q=>`<button class="btn sm" data-a="su-add" data-v="${i}.${pick.id}.${q}">+${fmtAmt(q,pick.u).replace(' reps','')}</button>`).join('')}</div></div>`:`<div class="muted small" style="text-align:center">Tap a move, then tap to add what you did</div>`}
     ${(it.log||[]).length?`<div class="sulog">${(it.log||[]).slice(-4).reverse().map(e=>{ const m=suiteMove(it,e.m); return m?`<span>${esc(m.n)} · ${fmtAmt(e.a,m.u)}${num(e.w)?` · ${fmtN(num(e.w))} ${Pf.unit}`:''}</span>`:''; }).join('')}<button class="link small" data-a="su-undo" data-v="${i}">Undo last</button></div>`:''}
@@ -3997,9 +4017,8 @@ function vSession(){
   const cards=a.items.map((it,i)=>{
     const e=exOf(it.exId); const lt=it.cardio?null:lastTime(it.exId,it.equip);
     return `<section class="ex-card ${it.inj?'injcard':''}" data-idx="${i}">
-      <div class="rowx cardtop"><button class="iconbtn hurtbtn ${it.hurt?'on':''}" data-a="s-hurt" data-v="${i}" aria-pressed="${!!it.hurt}" aria-label="${it.hurt?'Marked as felt pain':'Mark this exercise as felt pain'}">${ic('bandage','sm')}</button><span class="spacer"></span><button class="iconbtn" data-a="s-swap" data-v="${i}" aria-label="Swap exercise">${ic('swap','sm')}</button><button class="iconbtn" data-a="s-remove" data-v="${i}" aria-label="Remove exercise">${ic('x','sm')}</button></div>
+      <div class="rowx cardtop"><button class="iconbtn hurtbtn ${it.hurt?'on':''}" data-a="s-hurt" data-v="${i}" aria-pressed="${!!it.hurt}" aria-label="${it.hurt?'Marked as felt pain':'Mark this exercise as felt pain'}">${ic('bandage','sm')}</button><button class="iconbtn infobtn" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="About ${esc(e.n)}"><span class="infoi">i</span></button><div class="cthead">${suiteOf(it)?'<span class="suitelbl">Suite</span>':''}<h2 class="extitle">${esc(e.n)}</h2></div><button class="iconbtn" data-a="s-swap" data-v="${i}" aria-label="Swap exercise">${ic('swap','sm')}</button><button class="iconbtn" data-a="s-remove" data-v="${i}" aria-label="Remove exercise">${ic('x','sm')}</button></div>
         ${it.inj?`<div class="injbox">${ic('bandage','xs')} ${it.cardio?'Injury mode · take it easy this week':'Injury mode · weight lowered this week'}</div>`:''}
-        ${suiteOf(it)?'<span class="suitelbl">Suite</span>':''}<h2 class="extitle">${esc(e.n)}<button class="exq infoi" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="About ${esc(e.n)}">i</button></h2>
         ${it.note?`<div class="exnote small">${esc(it.note)}</div>`:''}
         <div class="rowx tagline sessline" style="gap:6px;margin-top:-6px;justify-content:center">${it.cardio?(suiteOf(it)?'':`<span class="tag">${cardioOpen(it)?'Stopwatch':'Cardio'}</span>`):`<button class="tag tagbtn" data-a="s-equip" data-v="${i}" aria-label="Change equipment, now ${it.equip}${it.attach?', '+it.attach:''}">${it.equip==='Plate'?'Plate loaded':it.equip}${it.attach?' · '+esc(it.attach):''}${ic('down','xs')}</button><button class="tag tagbtn" data-a="s-reps" data-v="${i}" aria-label="Change rep range, now ${it.repMin} to ${it.repMax}">${it.repMin}–${it.repMax} reps${ic('down','xs')}</button><button class="tag tagbtn ${it.setting?'':'ghost'}" data-a="s-setting" data-v="${i}" aria-label="${it.setting?'Machine setting '+esc(it.setting)+', tap to change':'Add a machine setting'}">${it.setting?'Setting '+esc(it.setting):'+ Setting'}</button>`}</div>
       ${it.swapped?`<div class="rowx" style="gap:6px;margin-top:-6px;justify-content:center"><span class="tag">Swapped for today</span></div>`:''}
@@ -4013,12 +4032,13 @@ function vSession(){
   }).join('');
   const grade=i=>{ const ss=a.items[i].sets; if(!ss.length||!ss.every(s=>s.st)) return ''; const ok=ss.filter(s=>s.st==='ok').length; return ok===ss.length?'g-all':ok?'g-some':'g-none'; };
   const r=S.rest;
-  return `<div class="session">
+  const solo=a.items.length===1&&a.items[0].cardio&&cardioOpen(a.items[0])&&!a.startedAt;
+  return `<div class="session ${solo?'solo':''}">
     <div class="s-top">
       <button class="iconbtn sav" data-a="minimize" aria-label="Open the feed. Your workout keeps running">${ic('boat')}</button>
       <div class="center">${r
         ?`<div class="eyebrow" style="color:var(--accent)">Rest</div><div class="clock rest num" data-rest>${fmtClock(r.until-Date.now())}</div><div class="muted small num" style="margin-top:2px">Workout <span data-timer>${fmtUp(elapsed(a))}</span></div>`
-        :`<div class="clock num ${a.startedAt?'':'idle'}" data-timer>${fmtUp(elapsed(a))}</div><div class="muted small" style="margin-top:2px">${a.startedAt?`${esc(DAYN[a.day])} · ${TYPES[a.type]}`:'Add an exercise to start'}</div>`}</div>
+        :(!a.startedAt&&a.items.length===1&&a.items[0].cardio&&cardioOpen(a.items[0]))?(()=>{ const it0=a.items[0], el0=cardioEl(it0), run0=!!it0.tRun, nm0=esc(suiteOf(it0)?suiteOf(it0).t:exOf(it0.exId).n); return `<button class="clock num toptap ${run0?'':'paused'}" data-a="c-toggle" data-v="0" data-cup="0" aria-label="${run0?'Pause':el0?'Resume':'Start'} ${nm0}">${fmtUp(el0)}</button><div class="muted small" style="margin-top:2px">${run0?`${nm0} · tap to pause`:el0?'Paused · tap to resume':nm0}</div>`; })():`<div class="clock num ${a.startedAt?'':'idle'}" data-timer>${fmtUp(elapsed(a))}</div><div class="muted small" style="margin-top:2px">${a.startedAt?`${esc(DAYN[a.day])} · ${TYPES[a.type]}`:'Add an exercise to start'}</div>`}</div>
       <div class="rowx" style="gap:6px;flex:none"><button class="iconbtn ${a.pump?'on':''}" data-a="pump-mid" aria-label="${a.pump?'Pump picture added, tap to change':'Take a pump picture'}">${ic('camera','sm')}</button><button class="btn sm primary endbtn" data-a="finish">End</button></div>
     </div>
     ${a.pausedAt?`<div class="pausebar"><div style="flex:1;min-width:0"><b>Workout paused</b><div class="small">No activity for a while, so the clock stopped at ${fmtUp(elapsed(a))}.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="w-resume">${ic('play','sm')}Resume</button></div>`:''}
@@ -4881,7 +4901,7 @@ const A = {
     const inp=document.getElementById('d-'+f); if(inp) inp.value=d[f]; },
   'cfg-save'(){ if(!S.sheet||!S.sheet.draft){ S.sheet=null; render(); return; } readDraft(); const sh=S.sheet, d=sh.draft;
     if(sh.ctx.mode==='plan'){ const day=sh.ctx.day||S.planDay||dayKey(new Date()); Pf.plans[day]=Array.isArray(Pf.plans[day])?Pf.plans[day]:[]; sh.ctx.day=day; const arr=Pf.plans[day]; const old=sh.ctx.index!=null?arr[sh.ctx.index]:null; d.pid=(old&&old.pid)||d.pid||'p'+uid(); if(old) arr[sh.ctx.index]=d; else arr.push(d); const synced=syncPlanToWorkout(day,d,sh.ctx.index,old&&old.exId); Store.save(); S.sheet=null; render(); toast((old?'Saved':`Added to ${DAYN[day]}`)+(synced?' · workout updated':'')); }
-    else { const a=Pf.active, ni=itemFromPlan(d); a.items.push(ni); a.idx=a.items.length-1; let msg=''; if(!a.startedAt){ a.startedAt=Date.now(); msg='Workout timer started'; if(ni.cardio&&!cardioOpen(ni)){ ni.tRun=Date.now(); msg='Workout and cardio timers started'; } if(Pf.sound) ac(); Social.publish(); } Store.save(); S.sheet=null; render(); if(msg) toast(msg); const c=document.getElementById('car'); c.scrollLeft=a.idx*cardW(); } },
+    else { const a=Pf.active, ni=itemFromPlan(d); a.items.push(ni); a.idx=a.items.length-1; let msg=''; const lone=ni.cardio&&cardioOpen(ni)&&a.items.length===1; if(!a.startedAt&&!lone){ a.startedAt=Date.now()-Math.max(0,...a.items.filter(x=>x!==ni).map(x=>cardioEl(x)||0)); msg='Workout timer started'; if(ni.cardio&&!cardioOpen(ni)){ ni.tRun=Date.now(); msg='Workout and cardio timers started'; } if(Pf.sound) ac(); Social.publish(); } Store.save(); S.sheet=null; render(); if(msg) toast(msg); const c=document.getElementById('car'); c.scrollLeft=a.idx*cardW(); } },
   'plan-del'(v){ const day=S.planDay, i=+v, old=(Pf.plans[day]||[])[i]; if(!old) return; Pf.plans[day].splice(i,1); S.planUndo={day,i,p:old};
     const a=Pf.active; if(a&&a.day===day){ const k=findLinked(a,day,old.pid,i,old.exId); if(k>=0&&!a.items[k].sets.some(x=>x.st)){ a.items.splice(k,1); a.idx=Math.min(a.idx,a.items.length); } }
     Store.save(); render(); undoToast(`Removed ${exOf(old.exId).n}`,'plan-undo'); },
@@ -5028,7 +5048,7 @@ const A = {
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
   'rest-add'(){ if(S.rest){ S.rest.until+=15000; S.rest.total+=15; tick(); } },
   'rest-skip'(){ S.rest=null; render(); },
-  finish(){ const a=Pf.active; S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:a.pov||0,sov:a.sov||0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
+  finish(){ const a=Pf.active; if(a&&!a.startedAt&&a.items.length){ a.startedAt=Date.now()-Math.max(60000,...a.items.map(x=>cardioEl(x)||0)); } S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:a.pov||0,sov:a.sov||0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
   'fin-editw'(){ if(!S.sheet) return; readTitle(); S.sheet.editW=!S.sheet.editW; Store.save(); renderSheet(); },
   'fin-noweight'(v){ const a=Pf.active, it=a&&a.items[+v]; if(!it||!S.sheet) return; readTitle(); const all=it.sets.filter(s=>s.st).every(s=>!num(s.w)); it.sets.forEach(s=>{ if(s.st){ if(all) s.w=s.w0||s.w; else { s.w0=s.w0||s.w; s.w='0'; } } }); Store.save(); renderSheet(); },
   'share-tog'(){ readTitle(); S.sheet.share=!S.sheet.share; renderSheet(); },
