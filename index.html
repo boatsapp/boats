@@ -1717,7 +1717,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v249';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v250';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -1942,6 +1942,7 @@ const P = {
   chat:'<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
   dmchat:'<path d="M14.5 4.5h-9A2.5 2.5 0 0 0 3 7v5a2.5 2.5 0 0 0 2.5 2.5H6v3l3.6-3h4.9A2.5 2.5 0 0 0 17 12V7a2.5 2.5 0 0 0-2.5-2.5z"/><path d="M17 8.5h1.5A2.5 2.5 0 0 1 21 11v4.5A2.5 2.5 0 0 1 18.5 18H18v2.5l-3-2.5h-3.5a2.5 2.5 0 0 1-2.2-1.3"/>',
   send:'<path d="M21 3.5L10.5 13.5M21 3.5l-6.5 17-4-7-7-4z"/>',
+  reqq:'<circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3.2-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M16.2 13.6a2.3 2.3 0 1 1 3.3 2.1c-.7.3-1 .8-1 1.4v.4"/><path d="M18.5 20.6v.01"/>',
   mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/>',
   boat:'<path style="stroke-linejoin:miter;stroke-miterlimit:8" d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 5.5v2M12 16.5v2M5.5 12h2M16.5 12h2"/>',
@@ -2198,7 +2199,6 @@ function notifyCheck(){ if(!Social.loaded||!Pf||!Pf.onboarded||!Social.ok&&!PREV
   for(const a of myActivity()){ const id=a.kind==='like'?`l|${a.uid}|${a.key}`:a.kind==='comment'?`c|${a.uid}|${a.key}|${a.at}`:`f|${a.uid}|${a.at}`;
     if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||!isUnread(a)) continue; if(a.kind!=='like'&&a.at<NOTE.since) continue; ev.push(a); }
   for(const t of dmThreads()){ for(const m of t.msgs){ if(m.me) continue; const id=`d|${t.u}|${m.at}`; if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||m.at<NOTE.since||t.req) continue; if(S.fview==='chat'&&S.chatWith===t.u) continue; ev.push({kind:'dm',uid:t.u,at:m.at,text:m.audio?'sent a voice note':m.photo||m.pimg?'sent a photo':m.text}); } }
-  { const me=Social.me(); for(const [u,d] of Object.entries(Social.dms||{})){ if(u===me||!d||!d.out||blockedWith(u)) continue; for(const m of (d.out[me]||[])){ if(!isHype(m)) continue; const id=`h|${u}|${m.at}`; if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||m.at<NOTE.since) continue; ev.push({kind:'dm',uid:u,at:m.at,text:'💪 Hyped you up · '+String(m.text||'').replace(/^\S+\s/,'')}); } } }
   NOTE.ready=true; if(ev.length){ const dm=ev.filter(e=>e.kind==='dm').length; showNote(ev[ev.length-1],Math.max(ev.length,actUnreadList().length+dm)); } }
 /* achievement pop-ups during a workout: PRs only, once per exercise, at most 3 per workout, a couple of seconds after the set is logged */
 const HYPE_GAP=30*60000;
@@ -2215,7 +2215,7 @@ function prevBest(exId,equip){ let b=0; for(const o of Store.workouts){ const x=
 function checkPr(i,j){ const a=Pf.active; if(!a) return; const it=a.items[i], st=it&&it.sets[j]; if(!it||it.cardio||!st||st.st!=='ok') return; const w=num(st.w); if(!w) return; const k=it.exId+'|'+(it.equip||''); a.prs=a.prs||{}; if(a.prs[k]||Object.keys(a.prs).length>=3) return; const best=prevBest(it.exId,it.equip); if(!best||w<=best) return;
   clearTimeout(checkPr.t); checkPr.t=setTimeout(()=>{ const a2=Pf.active; if(!a2||a2.id!==a.id) return; const s2=(a2.items[i]||{}).sets?.[j]; if(!s2||s2.st!=='ok'||num(s2.w)!==w) return; a2.prs=a2.prs||{}; if(a2.prs[k]) return; a2.prs[k]={w,at:Date.now()}; Store.save(); showAch('trophy','New PR · '+exOf(it.exId).n,`${fmtN(w)} ${Pf.unit} · up ${fmtN(w-best)} ${Pf.unit} from your best`); },2500); }
 function showAch(icn,title,sub){ document.getElementById('notebar')?.remove(); const el=document.createElement('div'); el.id='notebar'; el.className='notebar achbar'; el.setAttribute('role','status'); el.innerHTML=`<span class="achic">${ic(icn,'sm')}</span><span class="nb-t"><b>${esc(title)}</b><br><span class="muted">${esc(sub)}</span></span>${Pf.active?`<button class="achcam" data-a="pump-mid" aria-label="Take a pump pic">${ic('camera','sm')}</button>`:''}`; document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('in')); clearTimeout(showNote.t); showNote.t=setTimeout(()=>{ el.classList.remove('in'); setTimeout(()=>el.remove(),300); },4500); try{ if(Pf.vibrate) buzz(); popCue(); }catch(_){} }
-function showNote(e,n){ const who=esc(Social.nameOf(e.uid)), txt=e.kind==='like'?'liked your post':e.kind==='comment'?`commented: ${esc(String(e.text||'').slice(0,60))}`:e.kind==='follow'?'joined your crew':`<span class="muted">${esc(String(e.text||'').slice(0,70))}</span>`;
+function showNote(e,n){ const who=esc(Social.nameOf(e.uid)), txt=e.kind==='hype'?`hyped you up 💪 <span class="muted">${esc(String(e.text||'').replace(/^\S+\s/,'').slice(0,50))}</span>`:e.kind==='like'?'liked your post':e.kind==='comment'?`commented: ${esc(String(e.text||'').slice(0,60))}`:e.kind==='follow'?'joined your crew':`<span class="muted">${esc(String(e.text||'').slice(0,70))}</span>`;
   document.getElementById('notebar')?.remove(); const el=document.createElement('button'); el.id='notebar'; el.className='notebar'; el.dataset.a='note-open'; el.dataset.v=JSON.stringify({k:e.kind,u:e.uid,key:e.key||''});
   el.innerHTML=`${avatar(Social.nameOf(e.uid),Social.photoOf(e.uid),null)}<span class="nb-t"><b>${who}</b> ${e.kind==='dm'?'<br>':''}${txt}${n>1?` <span class="muted">· +${n-1} more</span>`:''}</span>${e.photo?`<img src="${esc(e.photo)}" alt="">`:''}`;
   document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('in')); clearTimeout(showNote.t); showNote.t=setTimeout(()=>{ el.classList.remove('in'); setTimeout(()=>el.remove(),300); },4500); try{ popCue(); }catch(_){} }
@@ -3209,6 +3209,7 @@ function myActivity(){ const me=Social.me(), out=[];
   for(const [id,c] of Object.entries(Social.people||{})) if(id!==me&&c&&Array.isArray(c.following)&&c.following.includes(me)) out.push({kind:'follow',uid:id,at:c.followedAt&&c.followedAt[me]||0});
   for(const p of Social.myPosts()){ const key=me+':'+p.id;
     for(const [u,r] of Object.entries(Social.reacts||{})){ if(u===me||!r) continue; if(r.likes&&r.likes[key]) out.push({kind:'like',uid:u,key,at:p.at,photo:p.photo}); for(const c of ((r.comments&&r.comments[key])||[])) out.push({kind:'comment',uid:u,key,at:c.at,text:c.text,photo:p.photo}); } }
+  for(const [u,d] of Object.entries(Social.dms||{})){ if(u===me||!d||!d.out||blockedWith(u)) continue; for(const m of (d.out[me]||[])) if(isHype(m)) out.push({kind:'hype',uid:u,at:m.at,text:String(m.text||'')}); }
   return out.sort((a,b)=>b.at-a.at); }
 // Unread = not seen when you last opened the heart. Likes carry the post's time, so they're tracked by id.
 const likeIdOf = a => a.uid+'|'+a.key;
@@ -3337,17 +3338,17 @@ function actItems(){ const raw=myActivity(), items=[], likes={};
 function vActivity(){ const f=S.actF||'all', seen=S.actSeenAt||0, me=Social.me();
   let list=actItems();
   if(f==='following') list=list.filter(x=>(x.uids||[x.uid]).some(u=>Pf.friends.includes(u)));
-  if(f==='comments') list=list.filter(x=>x.kind==='comment'); if(f==='follows') list=list.filter(x=>x.kind==='follow');
+  if(f==='comments') list=list.filter(x=>x.kind==='comment'); if(f==='follows') list=list.filter(x=>x.kind==='follow'); if(f==='hypes') list=list.filter(x=>x.kind==='hype');
   const day=t=>{ const d=new Date(); d.setHours(0,0,0,0); return t>=d.getTime()?'Today':t>=d.getTime()-864e5?'Yesterday':t>=d.getTime()-6*864e5?'This week':'Earlier'; };
   const nm=u=>`<button class="actname" data-a="person" data-v="${esc(u)}">${esc(Social.nameOf(u))}</button>`;
-  const row=x=>{ const u=x.uids?x.uids[0]:x.uid, go=x.kind==='follow'?`data-a="person" data-v="${esc(u)}"`:`data-a="posts-open" data-v="${esc(x.key)}"`;
-    const txt=x.kind==='follow'?`${nm(u)} started following you.`:x.kind==='comment'?`${nm(u)} commented: ${esc(x.text)}`:x.uids.length===1?`${nm(u)} liked your post.`:x.uids.length===2?`${nm(x.uids[0])} and ${nm(x.uids[1])} liked your post.`:`${nm(x.uids[0])}, ${nm(x.uids[1])} and others liked your post.`;
+  const row=x=>{ const u=x.uids?x.uids[0]:x.uid, go=x.kind==='follow'?`data-a="person" data-v="${esc(u)}"`:x.kind==='hype'?`data-a="dm-open" data-v="${esc(u)}"`:`data-a="posts-open" data-v="${esc(x.key)}"`;
+    const txt=x.kind==='hype'?`${nm(u)} hyped you up 💪 <span class="muted">${esc(String(x.text||'').replace(/^\S+\s/,''))}</span>`:x.kind==='follow'?`${nm(u)} started following you.`:x.kind==='comment'?`${nm(u)} commented: ${esc(x.text)}`:x.uids.length===1?`${nm(u)} liked your post.`:x.uids.length===2?`${nm(x.uids[0])} and ${nm(x.uids[1])} liked your post.`:`${nm(x.uids[0])}, ${nm(x.uids[1])} and others liked your post.`;
     return `<div class="actrow ${x.at>seen?'new':''}"><div class="actmain" role="button" tabindex="0" ${go}><button class="actav" data-a="person" data-v="${esc(u)}" aria-label="${esc(Social.nameOf(u))}">${avatar(Social.nameOf(u),Social.photoOf(u),null)}</button><span class="acttxt">${txt}${x.at?` <span class="muted">${ago(x.at)}</span>`:''}</span></div>
       ${x.kind==='follow'?(Pf.friends.includes(u)?`<button class="btn sm" style="width:auto;flex:none" data-a="person" data-v="${esc(u)}">Following</button>`:`<button class="btn sm fbbtn" data-a="follow-back" data-v="${esc(u)}">Follow back</button>`):x.photo?`<button class="actthumbb" ${go}><img class="actthumb" src="${esc(x.photo)}" alt=""></button>`:''}</div>`; };
   const groups={}; for(const x of list){ const k=x.at?day(x.at):'Earlier'; (groups[k]=groups[k]||[]).push(x); }
   return `<div class="screen actpage">
     <div class="rowx" style="gap:6px;margin:-4px 0 -4px -8px"><button class="iconbtn" data-a="act-back" aria-label="Back">${ic('back')}</button><span class="h2" style="flex:1">${esc(Pf.username||'Activity')}</span></div>
-    <div class="actchips">${[['all','All'],['following','People you follow'],['comments','Comments'],['follows','Follows']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="act-f" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="actchips">${[['all','All'],['following','People you follow'],['comments','Comments'],['follows','Follows'],['hypes','Hypes']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="act-f" data-v="${k}">${l}</button>`).join('')}</div>
     ${list.length?['Today','Yesterday','This week','Earlier'].filter(k=>groups[k]).map(k=>`<div class="stack" style="gap:4px"><span class="h2" style="font-size:16px">${k}</span>${groups[k].map(row).join('')}</div>`).join('')
       :`<div class="card empty">${ic('heart')}<div style="margin-top:6px">${f==='all'?'When people follow you, like or comment on your posts, it shows up here.':'Nothing here yet.'}</div></div>`}
   </div>${tabbar()}`; }
@@ -3369,11 +3370,11 @@ function dmResults(){ const q=(S.dmQ||'').trim().toLowerCase(); if(!q) return ''
 function vDms(){ const th=dmThreads(), reqs=th.filter(t=>t.req), main=th.filter(t=>!t.req), tab=S.dmTab||'main', list=tab==='req'?reqs:main, seen=Pf.dmSeen||{};
   return `<div class="screen actpage">
     <div class="rowx" style="gap:6px;margin:-4px 0 -4px -8px"><button class="iconbtn" data-a="act-back" aria-label="Back">${ic('back')}</button><span class="h2" style="flex:1">Messages</span><button class="iconbtn" data-a="dm-find" aria-label="Find someone to message">${ic('search')}</button></div>
-    <div class="dmtop"><div class="search">${ic('search','sm')}<input class="input" id="dm-q" placeholder="Search your crew" value="${esc(S.dmQ||'')}" autocomplete="off" autocapitalize="off" enterkeyhint="search"></div><div class="dmtabs" role="tablist"><button role="tab" aria-selected="${tab==='main'}" aria-label="Chats" class="${tab==='main'?'on':''}" data-a="dm-tab" data-v="main">${ic('send')}</button><button role="tab" aria-selected="${tab==='req'}" aria-label="Message requests${reqs.length?', '+reqs.length:''}" class="${tab==='req'?'on':''}" data-a="dm-tab" data-v="req">${ic('mail')}${reqs.length?`<i class="reqdot">${reqs.length}</i>`:''}</button></div></div>
+    <div class="dmtop">${S.dmSearch||S.dmQ?`<div class="search">${ic('search','sm')}<input class="input" id="dm-q" placeholder="Search your crew" value="${esc(S.dmQ||'')}" autocomplete="off" autocapitalize="off" enterkeyhint="search"></div>`:'<span class="spacer"></span>'}<div class="dmtabs" role="tablist"><button role="tab" aria-selected="${tab==='main'}" aria-label="Chats" class="${tab==='main'?'on':''}" data-a="dm-tab" data-v="main">${ic('send')}</button><button role="tab" aria-selected="${tab==='req'}" aria-label="Message requests${reqs.length?', '+reqs.length:''}" class="${tab==='req'?'on':''}" data-a="dm-tab" data-v="req">${ic('reqq')}${reqs.length?`<i class="reqdot">${reqs.length}</i>`:''}</button></div></div>
     <div id="dmres">${dmResults()}</div>
     ${S.dmNew?`<div class="stack" style="gap:6px"><span class="flabel">New message to</span>${Pf.friends.length?`<div class="list">${Pf.friends.filter(u=>Social.people[u]).map(u=>`<button class="li" data-a="dm-open" data-v="${esc(u)}">${avatar(Social.nameOf(u),Social.photoOf(u),null)}<span class="grow"><span class="t">${esc(Social.nameOf(u))}</span></span>${ic('right','sm')}</button>`).join('')}</div>`:'<div class="card muted small">Follow people to message them.</div>'}</div>`:''}
     ${list.length?`<div class="stack" style="gap:2px">${list.map(t=>`<div class="swrap"><button class="swdel" data-a="dm-hide" data-v="${esc(t.u)}">Delete</button><div class="actrow dmrow" ${t.req?'':`data-sw="${esc(t.u)}"`}><button class="actmain" data-a="dm-open" data-dbl="dm-del-ask" data-v="${esc(t.u)}" data-pin="${esc(t.u)}">${avatar(Social.nameOf(t.u),Social.photoOf(t.u),null)}<span class="acttxt"><b>${esc(Social.nameOf(t.u))}</b><br><span class="${t.req?'reqtxt ':''}${!t.req&&!t.last.me&&t.last.at>(seen[t.u]||0)?'':'muted'}">${t.last.me?'You: ':''}${t.last.photo||t.last.pimg?`<span class="dmmed">${ic('camera','xs')}Photo</span>`:t.last.audio?`<span class="dmmed">${ic('mic','xs')}Voice message</span>`:t.last.like?'Liked a message':esc(t.req?t.last.text||'':t.last.text.slice(0,60))}${t.req?'':' · '+ago(t.last.at)}</span></span></button>${(Pf.dmPins||[]).includes(t.u)?`<span class="pinic" aria-label="Pinned">${ic('tack','xs')}</span>`:''}${t.req?`<button class="btn sm fbbtn" data-a="dm-accept" data-v="${esc(t.u)}">Accept</button><button class="btn sm" style="width:auto;flex:none" data-a="dm-hide" data-v="${esc(t.u)}">Delete</button>`:''}</div></div>`).join('')}</div>`
-      :`<div class="card empty">${ic('send')}<div style="margin-top:6px">${tab==='req'?'No message requests.':'No messages yet. Search your crew above to start a chat.'}</div></div>`}
+      :`<div class="card empty">${ic(tab==='req'?'reqq':'send')}<div style="margin-top:6px">${tab==='req'?'No message requests.':'No messages yet. Tap the magnifying glass to find someone in your crew.'}</div></div>`}
     ${tab==='req'?'':`<p class="muted small" style="margin:0">Hold to pin, swipe left to delete.</p>`}
   </div>${tabbar()}`; }
 function mentionHtml(t){ return esc(t).replace(/@([A-Za-z0-9._]{3,20})/g,(m,u)=>{ const id=Object.keys(Social.people||{}).find(k=>String((Social.people[k]||{}).username||'').toLowerCase()===u.toLowerCase()); return !id?m:id===Social.me()?`<button class="link mention" data-a="tab" data-v="me">@${u}</button>`:`<button class="link mention" data-a="person" data-v="${esc(id)}">@${u}</button>`; }); }
@@ -5086,13 +5087,13 @@ const A = {
   'act-back'(){ if(S.fview==='find'&&navBack()) return; S.fview=null; window.scrollTo(0,0); render(); },
   dms(){ S.personId=null; S.postsOf=null; S.fview='dms'; S.dmTab='main'; S.dmNew=false; window.scrollTo(0,0); render(); },
   'dm-pin'(v){ const p=Pf.dmPins||[], un='@'+String((Social.people[v]||{}).username||Social.nameOf(v)).replace(/^@/,''); if(p.includes(v)){ Pf.dmPins=p.filter(x=>x!==v); savedNote('Unpinned '+un); } else { if(p.length>=5){ glassNote('You can pin up to 5 profiles'); return; } Pf.dmPins=[...p,v]; savedNote('Pinned '+un); } Store.save(); render(); popCue(); },
-  'dm-find'(){ S.dmNew=false; const q=document.getElementById('dm-q'); if(q){ q.focus(); q.select&&q.select(); } },
+  'dm-find'(){ S.dmNew=false; if(S.dmSearch&&!S.dmQ){ S.dmSearch=false; render(); return; } S.dmSearch=true; render(); setTimeout(()=>{ const q=document.getElementById('dm-q'); if(q){ q.focus(); q.select&&q.select(); } },30); },
   'su-grp'(v){ const [i,k]=String(v).split('.').map(Number); S.suGrp={...(S.suGrp||{}),[i]:k}; render(); },
   's-setting'(v){ const it=Pf.active&&Pf.active.items[+v]; if(!it) return; askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="dialog" aria-label="Machine setting"><b>Machine setting</b><span class="muted small">Seat height, pin or level, so you can set up fast next time.</span><input class="input" id="setting-in" maxlength="12" placeholder="e.g. 18 or L5" value="${esc(it.setting||'')}" autocomplete="off"><div class="rowx" style="gap:8px;width:100%"><button class="btn" style="flex:1" data-a="ask-no">Cancel</button><button class="btn primary" style="flex:1" data-a="s-setting-save" data-v="${+v}">Save</button></div></div></div>`; setTimeout(()=>{ const x=document.getElementById('setting-in'); x&&x.focus(); },60); },
   's-setting-save'(v){ const it=Pf.active&&Pf.active.items[+v], x=document.getElementById('setting-in'); if(!it||!x) return; it.setting=x.value.trim().slice(0,12); askEl.innerHTML=''; Store.save(); render(); },
   'dm-tab'(v){ S.dmTab=v; render(); },
   'dm-new'(){ S.dmNew=!S.dmNew; render(); },
-  'dm-open'(v){ setTimeout(()=>markSeen(v),300); S.personId=null; S.postsOf=null; S.dmQ=''; S.sheet=null; renderSheet(); S.chatWith=v; S.fview='chat'; S.tab='friends'; S.route='app'; Pf.dmSeen={...(Pf.dmSeen||{}),[v]:Date.now()}; Store.save(); render(); const c=document.getElementById('chat'); if(c) c.scrollTop=c.scrollHeight; },
+  'dm-open'(v){ setTimeout(()=>markSeen(v),300); S.personId=null; S.postsOf=null; S.dmQ=''; S.dmSearch=false; S.sheet=null; renderSheet(); S.chatWith=v; S.fview='chat'; S.tab='friends'; S.route='app'; Pf.dmSeen={...(Pf.dmSeen||{}),[v]:Date.now()}; Store.save(); render(); const c=document.getElementById('chat'); if(c) c.scrollTop=c.scrollHeight; },
   'dm-back'(){ S.fview='dms'; render(); },
   'dm-send'(){ const i=document.getElementById('dm-in'), t=(i&&i.value||'').replace(/\n+/g,' ').trim(); if(!t) return; if(textBlocked(t)) return blockedNote(); const d=Social.myDms(), u=S.chatWith; d.out[u]=[...(d.out[u]||[]),{at:Date.now(),text:t.slice(0,200)}].slice(-60); Social.saveDms(d); Pf.dmSeen={...(Pf.dmSeen||{}),[u]:Date.now()}; Store.save(); render(); const ch=document.getElementById('chat'); if(ch) ch.scrollTop=ch.scrollHeight; sendCue(); setTimeout(()=>document.getElementById('dm-in')?.focus(),30); },
   'dm-accept'(v){ Pf.dmOk=[...new Set([...(Pf.dmOk||[]),v])]; Store.save(); render(); popCue(); },
@@ -5210,7 +5211,7 @@ const A = {
   erase(){ S.confirmErase=true; render(); },
   'dm-del-ask'(v){ askConfirm('Delete this conversation?','It’s removed from your messages for good.','Delete',()=>A['dm-hide'](v)); },
   'msg-tap'(){},
-  'note-open'(v){ document.getElementById('notebar')?.remove(); let o={}; try{ o=JSON.parse(v); }catch(e){} if(o.k==='dm') return A['dm-open'](o.u); if(o.k==='follow') return A.person(o.u); if(o.k==='comment'&&o.key){ A['posts-open'](o.key); setTimeout(()=>A['cm-open'](o.key),250); return; } if(o.key) return A['posts-open'](o.key); },
+  'note-open'(v){ document.getElementById('notebar')?.remove(); let o={}; try{ o=JSON.parse(v); }catch(e){} if(o.k==='dm'||o.k==='hype') return A['dm-open'](o.u); if(o.k==='follow') return A.person(o.u); if(o.k==='comment'&&o.key){ A['posts-open'](o.key); setTimeout(()=>A['cm-open'](o.key),250); return; } if(o.key) return A['posts-open'](o.key); },
   'likers-open'(v){ S.sheet={kind:'likers',key:v}; renderSheet(); },
   'dm-photo'(){ S.photoFor='dm'; const inp=document.getElementById('photo-in'); inp.multiple=false; inp.click(); },
   'cm2-toggle'(v){ const o=S.cmOpen||(S.cmOpen={}); o[v]=!o[v]; renderSheet(); },
