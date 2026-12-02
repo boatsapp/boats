@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-14]
+        os: [macos-15-intel, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -50,6 +50,13 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: .*Boats|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
+      - name: Check the widgets are inside the app
+        working-directory: native/ios/App
+        run: |
+          APP=$(find build/Build/Products -maxdepth 2 -name App.app | head -1)
+          ls "$APP/PlugIns"
+          test -d "$APP/PlugIns/BoatsWidgets.appex"
+          grep -E "warning: " build.log | grep -E "/native/ios/App/(App|Shared|BoatsWidgets)/" | sort -u || echo "No warnings in BOATS code"
       - name: Save the build log
         if: always()
         uses: actions/upload-artifact@v4
