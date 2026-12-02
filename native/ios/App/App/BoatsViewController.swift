@@ -8,9 +8,9 @@ import AVFoundation
 
 class BoatsViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
-        // Our own plugins live inside the app (not npm packages), so register them by hand.
+        // Our own plugin lives inside the app (not an npm package), so register it by hand.
+        // Apple Health steps use the shared npm plugin @capgo/capacitor-health (same as Android).
         bridge?.registerPluginInstance(BoatsWidgetPlugin())
-        bridge?.registerPluginInstance(BoatsHealthPlugin())
 
         // Owner rule: BOATS sounds mix with Spotify / Apple Music and never pause or duck them.
         // No background audio: sounds stop when the phone locks.

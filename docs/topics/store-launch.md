@@ -32,6 +32,13 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   `native/ios-extras/web/apply-native-web-changes.py` (tested in a copy, not shipped): removes BETA labels in the app
   (Apple 2.2), real Continue with Apple button on top (4.8), Apple Health step card (2.5.1), hides Android mention and
   "Download App to Phone" in the app. Ships to the website only with owner OK.
+- Done (Dec 2, part 3): merged the Android base (Capacitor 8) into `native-ios`, generated the real iPhone project
+  `native/ios/App` and wired everything in (widget extension target, Live Activity, permissions, entitlements, privacy
+  manifests, icon, dark launch screen, iPhone-only, iOS 17+). Health uses the shared @capgo/capacitor-health plugin; step
+  card works on Android too. Sign-in plugin trimmed to Google + Apple (no Facebook SDK). Project checked for structure on
+  Linux; it has not been compiled yet (needs Xcode).
+- Push note: `@capacitor/push-notifications` gives an Apple token on iPhone, not a Firebase one; pick the sender approach
+  (direct to Apple with the .p8, or add Firebase Messaging).
 - Owner decisions open: reviewer demo account (recommend one email/password account just for Apple), push sender,
   confirm no tracking-prompt text until ads exist.
 
@@ -72,8 +79,8 @@ test first → haptics, push, camera/photos, Sign in with Apple → Apple Health
   record (name BOATS: Workout Tracker, SKU boats-ios-001); create an **APNs key (.p8)** (Keys → +, tick Apple Push
   Notifications service) and save it in the password manager, never in git; Firebase console: enable Apple sign-in,
   add an iOS app `app.carrytheboats`, download GoogleService-Info.plist.
-- **iPhone, Claude:** when `native-android` has the Capacitor base, merge it into `native-ios`, run `cap add ios`,
-  wire `native/ios-extras` in, then walk the owner through the first run on their iPhone. Then: ship the bridge +
+- **iPhone, Claude:** walk the owner through the first run on their iPhone (`native/ios-extras/README.md`, "First run"),
+  fix any compile errors. Then: ship the bridge +
   native sign-in to the website (needs owner OK, it touches main), push token saving + sender, Apple token revoke on
   account deletion, TestFlight (owner's Mac, or a GitHub macOS workflow with an App Store Connect API key).
 - Owner: finish Google verification; collect 15-20 Android testers' Gmail addresses (Google needs 12 testers opted in

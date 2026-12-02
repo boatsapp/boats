@@ -10,8 +10,8 @@ What it does (index.html AND preview.html, plus web/shim.js and build-web.py):
   2. No "Beta" anywhere inside the app (Apple 2.2: no beta/test versions in the store):
      hides the BETA tags and boot footer, "Beta feedback" -> "Feedback".
   3. No "Download App to Phone" (Add to Home Screen) inside the app; it is already an app.
-  4. Settings → Connections: inside the iPhone app only Apple Health (working toggle), no Android mention (Apple 2.3.10).
-  5. Today tab: Apple Health step card (connect, steps vs goal, +/- goal, celebration). HealthKit must be visible in the
+  4. Settings → Connections: inside the app one working row (Apple Health / Health Connect); no Android mention on iPhone (Apple 2.3.10).
+  5. Today tab: step card (Apple Health on iPhone, Health Connect on Android, via @capgo/capacitor-health) (connect, steps vs goal, +/- goal, celebration). HealthKit must be visible in the
      app UI (Apple 2.5.1). Step counts stay on the phone (not uploaded), only the goal + on/off are saved.
   6. Native bridge (widgets, Live Activity, haptics, boats:// links) appended to the main script.
   7. Sign-in screen in the iPhone app: "Continue with Apple" above Google, same size (Apple 4.8 + HIG).
@@ -40,33 +40,37 @@ APPLE_SVG = ('<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
 
 STEPS_JS = r"""
 // ---- Apple Health steps (iPhone app only). Counts stay on the phone; only the goal and on/off are saved. ----
+const HEALTH_NAME = IS_IOS_APP ? 'Apple Health' : 'Health Connect';
+function healthAPI(){ const H=IS_NATIVE&&window.Capacitor.Plugins.Health; if(!H) return null;
+  return { request:()=>H.requestAuthorization({read:['steps']}),
+    today:()=>{ const s=new Date(); s.setHours(0,0,0,0); return H.queryAggregated({dataType:'steps',startDate:s.toISOString(),endDate:new Date().toISOString(),bucket:'day',aggregation:'sum'}).then(r=>Math.round(((r&&r.samples)||[]).reduce((t,x)=>t+(+x.value||0),0))); } }; }
 function healthRows(){
-  if(IS_IOS_APP) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('heart')}</span><span class="grow"><span class="t">Apple Health</span><br><span class="s">Reads your steps for your daily step goal</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
+  if(IS_NATIVE&&healthAPI()) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('heart')}</span><span class="grow"><span class="t">${HEALTH_NAME}</span><br><span class="s">Reads your steps for your daily step goal</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
   return `<div class="list">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].filter(r=>!IS_NATIVE||r[1]!=='Apple Health').map(([i,n,d])=>`<div class="li"><span class="ico">${ic(i)}</span><span class="grow"><span class="t">${n}</span><br><span class="s">${d}</span></span><span class="tag">Soon</span></div>`).join('')}</div>`;
 }
 function stepsRefresh(force){
-  const H=IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth; if(!H||!Pf.stepsOn) return;
+  const H=healthAPI(); if(!H||!Pf.stepsOn) return;
   if(!force&&S.steps&&Date.now()-S.steps.at<60000) return;
   S.steps={n:(S.steps&&S.steps.n)||0,at:Date.now()};
-  H.todaySteps().then(r=>{ const n=(r&&r.steps)|0, was=S.steps.n, g=Pf.stepGoal||10000; S.steps={n,at:Date.now()};
+  H.today().then(v=>{ const n=v|0, was=S.steps.n, g=Pf.stepGoal||10000; S.steps={n,at:Date.now()};
     if(n>=g){ const k=dayKey(new Date()); let seen=''; try{ seen=localStorage.getItem('boatsStepsHit')||''; }catch(e){}
       if(seen!==k){ try{ localStorage.setItem('boatsStepsHit',k); }catch(e){} if(was<g&&was>0){ toast('Step goal hit. Nice.'); if(Pf.vibrate) buzz(); } } }
     if(n!==was&&S.route==='app'&&S.tab==='today'&&!S.sheet) render(); }).catch(()=>{});
 }
 function stepsCard(){
-  if(!IS_IOS_APP||!Pf.onboarded||!window.Capacitor.Plugins.BoatsHealth) return '';
-  if(!Pf.stepsOn) return Pf.stepsAskOff?'':`<section class="card rowx stepcard" style="gap:10px;padding:12px 14px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b>Daily steps</b><div class="muted small">Connect Apple Health to see your steps and set a goal.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="steps-toggle">Connect</button><button class="iconbtn" data-a="steps-later" aria-label="Hide the steps card">${ic('x','sm')}</button></section>`;
+  if(!Pf.onboarded||!healthAPI()) return '';
+  if(!Pf.stepsOn) return Pf.stepsAskOff?'':`<section class="card rowx stepcard" style="gap:10px;padding:12px 14px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b>Daily steps</b><div class="muted small">Connect ${HEALTH_NAME} to see your steps and set a goal.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="steps-toggle">Connect</button><button class="iconbtn" data-a="steps-later" aria-label="Hide the steps card">${ic('x','sm')}</button></section>`;
   stepsRefresh();
   const n=(S.steps&&S.steps.n)||0, g=Pf.stepGoal||10000, pct=Math.min(100,Math.round(100*n/g));
-  return `<section class="card stack stepcard" style="gap:8px;padding:12px 14px"><div class="rowx" style="gap:10px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b class="num">${n.toLocaleString()}</b> <span class="muted small">of ${g.toLocaleString()} steps</span></div><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div><div class="stepbar ${n>=g?'hit':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><span class="muted small">${n>=g?'Goal hit today.':'Steps from Apple Health'}</span></section>`;
+  return `<section class="card stack stepcard" style="gap:8px;padding:12px 14px"><div class="rowx" style="gap:10px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b class="num">${n.toLocaleString()}</b> <span class="muted small">of ${g.toLocaleString()} steps</span></div><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div><div class="stepbar ${n>=g?'hit':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><span class="muted small">${n>=g?'Goal hit today.':'Steps from '+HEALTH_NAME}</span></section>`;
 }
 """
 
 STEPS_ACTIONS = r"""
-  'steps-toggle'(){ const H=IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth; if(!H) return;
-    if(Pf.stepsOn){ Pf.stepsOn=false; Store.save(); render(); toast('Steps off. To remove access: iPhone Settings → Health → Data Access & Devices → BOATS.'); return; }
-    H.requestSteps().then(()=>{ Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast('Apple Health isn’t available on this device.')); },
-  'steps-later'(){ Pf.stepsAskOff=true; Store.save(); render(); toast('You can connect Apple Health later in Settings.'); },
+  'steps-toggle'(){ const H=healthAPI(); if(!H) return;
+    if(Pf.stepsOn){ Pf.stepsOn=false; Store.save(); render(); toast(IS_IOS_APP?'Steps off. To remove access: iPhone Settings → Health → Data Access & Devices → BOATS.':'Steps off. To remove access, open Health Connect → App permissions → BOATS.'); return; }
+    H.request().then(()=>{ Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(HEALTH_NAME+' isn’t available on this device.')); },
+  'steps-later'(){ Pf.stepsAskOff=true; Store.save(); render(); toast('You can connect '+HEALTH_NAME+' later in Settings.'); },
   'steps-goal'(v){ Pf.stepGoal=Math.max(1000,Math.min(50000,(Pf.stepGoal||10000)+(+v||0))); Store.save(); render(); },
   'a-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('apple').finally(()=>{ S.signing=false; render(); }); },"""
 
