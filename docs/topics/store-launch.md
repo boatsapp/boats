@@ -40,6 +40,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Push (agreed with Android, Dec 2): one sender through Firebase Cloud Messaging for both phones. iPhone gets a Firebase
   token via FirebaseMessaging in AppDelegate; tokens saved in `devices/{uid}` = {android, ios}. Still open: where the
   sender runs (Cloud Function on Blaze vs GitHub Action).
+- **Shipped Dec 2:** v270 (no "beta" anywhere on the site, owner asked) and v271 (iPhone web patch: Apple sign-in in the
+  app, native Google sign-in, step card, widget bridge, haptics; inactive on the website). Android's web script is next.
+- iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
 - Website changes for the apps ship in this order (owner OK needed, it's main): first
   `native/ios-extras/web/apply-native-web-changes.py`, then `native/android-extras/web/apply-android-web-changes.py`
   (Android bridge, push token saving for both phones, devices/{uid} rule). Push permission is asked at the first
