@@ -1,0 +1,39 @@
+name: iPhone Firebase config
+# Registers the iPhone app with Firebase (project boats-40d0f) if it isn't yet, and prints its
+# GoogleService-Info.plist (base64) so it can be added to native/ios/App/App.
+# These files are client config that ships inside every app (like web/firebase-config.js), not secrets.
+# Two apps: app.carrytheboats (the real App Store app) and app.carrytheboats.dev (free-team test builds).
+# Never deploys anything.
+on:
+  push:
+    branches: [native-ios]
+    paths: [".github/workflows/ios-firebase-config.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Write service account
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
+      - name: Register iPhone apps and print their config
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: |
+          set -e
+          F="npx --yes firebase-tools@13"
+          $F apps:list IOS --project boats-40d0f --json > apps.json || { cat apps.json; exit 1; }
+          for B in app.carrytheboats app.carrytheboats.dev; do
+            ID=$(jq -r --arg b "$B" '.result[] | select(.bundleId==$b) | .appId' apps.json | head -1)
+            if [ -z "$ID" ]; then
+              NAME="BOATS iOS"; [ "$B" = "app.carrytheboats.dev" ] && NAME="BOATS iOS (test builds)"
+              $F apps:create IOS "$NAME" --bundle-id "$B" --project boats-40d0f --json > created.json || { cat created.json; exit 1; }
+              ID=$(jq -r '.result.appId' created.json)
+            fi
+            echo "== $B appId=$ID"
+            $F apps:sdkconfig IOS "$ID" --project boats-40d0f > "plist-$B.txt"
+            grep -q "<plist" "plist-$B.txt" || { cat "plist-$B.txt"; exit 1; }
+            echo "BEGIN_PLIST $B"; sed -n '/<?xml/,/<\/plist>/p' "plist-$B.txt" | base64 -w0; echo; echo "END_PLIST $B"
+          done
