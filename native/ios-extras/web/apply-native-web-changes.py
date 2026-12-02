@@ -69,7 +69,7 @@ function stepsCard(){
 STEPS_ACTIONS = r"""
   'steps-toggle'(){ const H=healthAPI(); if(!H) return;
     if(Pf.stepsOn){ Pf.stepsOn=false; Store.save(); render(); toast(IS_IOS_APP?'Steps off. To remove access: iPhone Settings → Health → Data Access & Devices → BOATS.':'Steps off. To remove access, open Health Connect → App permissions → BOATS.'); return; }
-    H.request().then(()=>{ Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(HEALTH_NAME+' isn’t available on this device.')); },
+    H.request().then(r=>{ if(r&&(r.readDenied||[]).includes('steps')) throw 0; Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(IS_IOS_APP?'Apple Health isn’t available on this device.':'Allow steps in Health Connect, or install Health Connect from Google Play.')); },
   'steps-later'(){ Pf.stepsAskOff=true; Store.save(); render(); toast('You can connect '+HEALTH_NAME+' later in Settings.'); },
   'steps-goal'(v){ Pf.stepGoal=Math.max(1000,Math.min(50000,(Pf.stepGoal||10000)+(+v||0))); Store.save(); render(); },
   'a-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('apple').finally(()=>{ S.signing=false; render(); }); },"""
