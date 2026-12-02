@@ -9,7 +9,7 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 
 ## Status (Dec 2, 2026)
 - Apple Developer Program: owner enrolled and paid (Individual, $99/yr).
-- Google Play Console: owner signed up; **identity verification failed** ("can't verify it's you"), retrying Dec 3.
+- Google Play Console (corrected Dec 2): owner has **not paid the $25 / no developer account yet**; Google blocks the BOATS Gmail with a "make sure it's really you" security check. Owner filed the Play support form (new developer → creating a developer account). Fix plan: BOATS Gmail in its own browser profile, recovery phone + 2-Step Verification, retry daily. Do NOT switch to another Gmail. Old note: ("can't verify it's you"), retrying Dec 3.
   Likely fixes: payments profile name/address must match the ID exactly (middle name, accents); clear photo; proof of
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
@@ -45,6 +45,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **Google sign-in works in the iPhone test app (Dec 2).** Firebase iOS apps registered by the "iPhone Firebase config"
+  GitHub job: app.carrytheboats (plist committed) and app.carrytheboats.dev (Mac test copy only). Also fixed: the
+  Capacitor 8 SceneDelegate ignored the storyboard, so BoatsViewController (widget plugin, audio, full screen) never
+  loaded; and v275 removed the solid strip under the clock on the sign-in screen.
 - **First run on the owner's iPhone 15 Pro Max (Dec 2)** with the free Personal Team (paid team not verified yet):
   the Mac copy only (~/Desktop/boats, NOT committed) uses test IDs `app.carrytheboats.dev` / `.dev.widgets`, team
   X57XS2RAVG, and `App.dev.entitlements` / `BoatsWidgets.dev.entitlements` (HealthKit only; no push, Sign in with Apple,
