@@ -1400,6 +1400,9 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v248 */
+.dmrow .acttxt br{display:none}.dmrow .acttxt b{margin-bottom:1px}.dmrow .acttxt{line-height:1.3}
+
 /* v245 trading card (Paper) */
 .tcscrim{background:radial-gradient(90% 60% at 50% 40%,rgba(30,40,55,.85),rgba(0,0,0,.92))!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .tcwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;width:100%;max-width:360px;padding:16px}
@@ -1481,7 +1484,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .savednote.warn{gap:0}
 @media (prefers-reduced-motion:reduce){.tab.mid .midic.pulse{animation:none}}
 
-.sumoves{overscroll-behavior-x:contain;touch-action:pan-x}
+.sumoves{overscroll-behavior-x:contain}
 .cardio .field:has(.intseg),.suite .field:has(.intseg){width:100%;align-self:stretch}.intseg{display:flex!important;width:100%!important}.intseg button{flex:1 1 0}
 .extitle .exq{vertical-align:middle!important;position:relative;top:-.12em}
 .splash{padding-block:10vh 90px!important;justify-content:flex-start}.spl-top{align-items:flex-start}.spl-top+.glassauth{margin-top:36px}
@@ -1744,7 +1747,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v247';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v248';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2225,6 +2228,7 @@ function notifyCheck(){ if(!Social.loaded||!Pf||!Pf.onboarded||!Social.ok&&!PREV
   for(const a of myActivity()){ const id=a.kind==='like'?`l|${a.uid}|${a.key}`:a.kind==='comment'?`c|${a.uid}|${a.key}|${a.at}`:`f|${a.uid}|${a.at}`;
     if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||!isUnread(a)) continue; if(a.kind!=='like'&&a.at<NOTE.since) continue; ev.push(a); }
   for(const t of dmThreads()){ for(const m of t.msgs){ if(m.me) continue; const id=`d|${t.u}|${m.at}`; if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||m.at<NOTE.since||t.req) continue; if(S.fview==='chat'&&S.chatWith===t.u) continue; ev.push({kind:'dm',uid:t.u,at:m.at,text:m.audio?'sent a voice note':m.photo||m.pimg?'sent a photo':m.text}); } }
+  { const me=Social.me(); for(const [u,d] of Object.entries(Social.dms||{})){ if(u===me||!d||!d.out||blockedWith(u)) continue; for(const m of (d.out[me]||[])){ if(!isHype(m)) continue; const id=`h|${u}|${m.at}`; if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||m.at<NOTE.since) continue; ev.push({kind:'dm',uid:u,at:m.at,text:'💪 Hyped you up · '+String(m.text||'').replace(/^\S+\s/,'')}); } } }
   NOTE.ready=true; if(ev.length){ const dm=ev.filter(e=>e.kind==='dm').length; showNote(ev[ev.length-1],Math.max(ev.length,actUnreadList().length+dm)); } }
 /* achievement pop-ups during a workout: PRs only, once per exercise, at most 3 per workout, a couple of seconds after the set is logged */
 const HYPE_GAP=30*60000;
@@ -2832,13 +2836,14 @@ const durOf = w => w.activeMs!=null ? w.activeMs : (w.endedAt-w.startedAt);
 const longDate = t => new Date(t).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
 function fmtBig(v){ v=Math.round(v); return v>=100000?(Math.round(v/100)/10).toFixed(1).replace(/\.0$/,'')+'K':fmtN(v); }
 function setDots(sets,saved){ return `<span class="sdots" aria-label="${sets.filter(x=>saved?x.st!=='fail':x.st==='ok').length} of ${sets.length} sets hit">${sets.map(x=>`<i class="${x.st==='fail'?'no':(saved||x.st==='ok')?'ok':''}"></i>`).join('')}</span>`; }
-function vHistory(list=Store.workouts){
+const visW=()=>{ const hid=new Set(Pf.hiddenW||[]); return Store.workouts.filter(w=>!hid.has(w.id)); };
+function vHistory(list=visW()){
   return `${list.length?list.map(w=>{
       const {v,n}=volume(w), prs=prsFor(w), d=new Date(w.startedAt);
       return `<article class="card post">
         <div class="who">${avatar(Pf.username,Pf.photo,null)}<span style="flex:1;min-width:0"><b>${d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b><br><span class="muted small">${d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span>
         ${isShared(w.id)?`<button class="tag visbtn pub" data-a="vis-tog" data-v="${w.id}" aria-label="Public. Tap to make private">${ic('eye','xs')}</button>`:`<button class="tag visbtn" data-a="vis-tog" data-v="${w.id}" aria-label="Private. Tap to share to the feed">${ic('lock','xs')}</button>`}
-        <button class="iconbtn" data-a="export" data-v="${w.id}" aria-label="Share or post this workout">${ic('share','sm')}</button><button class="iconbtn" data-a="post-menu" data-v="${w.id}" aria-label="Delete workout">${ic('trash','sm')}</button></div>
+        <button class="iconbtn" data-a="export" data-v="${w.id}" aria-label="Share or post this workout">${ic('share','sm')}</button><button class="iconbtn" data-a="wk-hide" data-v="${w.id}" aria-label="Hide workout">${ic('eye','sm')}</button></div>
         ${S.menu===w.id?(()=>{ const linked=isShared(w.id)||storiesOf(Social.me()).some(x=>x.wid===w.id); return linked?`<div class="card stack" style="gap:8px;padding:12px"><b>Delete this workout?</b><span class="muted small">It’s also on your ${[isShared(w.id)?'feed':'',storiesOf(Social.me()).some(x=>x.wid===w.id)?'story':''].filter(Boolean).join(' and ')}.</span><div class="rowx" style="gap:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" data-a="post-menu" data-v="">Cancel</button><span class="spacer"></span><button class="btn sm" style="width:auto" data-a="del-post" data-v="${w.id}">Workout only</button><button class="btn sm danger" style="width:auto" data-a="del-all" data-v="${w.id}">Delete everywhere</button></div></div>`
           :`<div class="card rowx" style="gap:8px;padding:10px 12px"><span style="flex:1;min-width:0">Delete this workout?</span><button class="btn sm" style="width:auto" data-a="post-menu" data-v="">Cancel</button><button class="btn sm danger" style="width:auto" data-a="del-post" data-v="${w.id}">Delete</button></div>`; })():''}
         ${w.caption?`<p style="margin:0">${esc(w.caption)}</p>`:''}
@@ -3142,7 +3147,7 @@ function scGo(k){ k=Math.max(0,Math.min(SC.ovs.length-1,k)); const ch=k!==SC.k; 
 let SCG=null;
 let FPG=null;
 // Swiping through a suite's moves must never move the exercise cards behind it (scroll chaining at the ends)
-document.addEventListener('touchstart',e=>{ const m=e.target.closest&&e.target.closest('.sumoves'); if(!m) return; const car=document.getElementById('car'); if(car){ car.style.overflowX='hidden'; } },{passive:true,capture:true});
+document.addEventListener('touchstart',e=>{ const m=e.target.closest&&e.target.closest('.sumoves'); if(!m||m.scrollWidth<=m.clientWidth+2) return; const car=document.getElementById('car'); if(car){ car.style.overflowX='hidden'; } },{passive:true,capture:true});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{ const car=document.getElementById('car'); if(car&&car.style.overflowX==='hidden'){ setTimeout(()=>{ car.style.overflowX=''; },60); } },{passive:true,capture:true}));
 document.addEventListener('scroll',e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains('sumoves')) t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4); },true);
 // v225: pinch to zoom feed photos (Instagram-style: zooms over the page, springs back when you let go)
@@ -3192,6 +3197,15 @@ function boatsMark(x,cx,y,fs,follow){ const D='"Inter Tight","Inter",system-ui,s
   x.save(); x.translate(sx,y-is/2-fs*.04); x.scale(is/24,is/24); x.lineJoin='miter'; x.miterLimit=8; x.lineWidth=2; for(const d of (OVP.boat||[])) x.stroke(new Path2D(d)); x.restore();
   x.fillText('BOATS',sx+is+gap,y+fs*.04); try{ x.letterSpacing='0px'; }catch(e){}
   if(follow){ x.textAlign='center'; x.globalAlpha=.82; x.font=`600 ${Math.round(fs*.55)}px Inter,sans-serif`; x.fillText(follow,cx,y+fs*1.25); } x.restore(); }
+async function statsImage(w,p){ await ovFonts(); const W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#1d2633'); g.addColorStop(1,'#0A0A09'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  const vol=w?Math.round(volume(w).v):(p.vol||0), sets=w?volume(w).n:(p.sets||0), time=w?fmtDur(durOf(w)):(p.time||''), kc=(w&&w.kcal)||p.kcal||0, unit=(w&&w.unit)||Pf.unit;
+  x.fillStyle='#A9B4C2'; x.font='700 40px Inter, sans-serif'; x.textAlign='left'; x.fillText(new Date((w&&w.startedAt)||p.at||Date.now()).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}).toUpperCase(),96,200);
+  x.fillStyle='#F4F3EF'; x.font='900 120px "Inter Tight", Inter, sans-serif'; x.fillText(dayWord((w&&w.type)||p.type),90,340);
+  const rows=[['Volume',fmtN(vol)+' '+unit],['Sets',String(sets)],['Time',time]].concat(kc?[['Calories','≈ '+fmtN(kc)]]:[]);
+  rows.forEach(([l,v],i)=>{ const y=520+i*170; x.fillStyle='rgba(255,255,255,.12)'; x.fillRect(96,y-90,W-192,2); x.fillStyle='#A9B4C2'; x.font='600 44px Inter, sans-serif'; x.fillText(l,96,y); x.fillStyle='#F4F3EF'; x.font='800 76px "Inter Tight", Inter, sans-serif'; x.textAlign='right'; x.fillText(v,W-96,y+6); x.textAlign='left'; });
+  x.fillStyle='#F4F3EF'; x.font='900 54px "Inter Tight", Inter, sans-serif'; x.fillText('BOATS',96,H-110);
+  let q=.86,u=c.toDataURL('image/jpeg',q); while(u.length>520000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
 async function postPhotoImage(key){ const [uid,id]=key.split(':'); const p=(((Social.posts||{})[uid]||{}).items||[]).find(x=>x.id===id); if(!p||!p.photo) return null;
   let src=HQ[uid+'_'+id]; if(!src&&p.hq&&Store.db){ try{ const g=await Store.db.collection('photos').doc(uid+'_'+id).get(); const d=g&&g.data&&g.data(); if(d&&d.d) src=HQ[uid+'_'+id]=d.d; }catch(e){} } src=src||p.photo;
   const im=await loadImg(src); await ovFonts(); const W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); const k=Math.max(W/im.width,H/im.height); x.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k);
@@ -3370,7 +3384,7 @@ const HYPE_SHOW=24*3600e3, isHype=m=>!!(m&&(m.hype||(m.text&&HYPES.includes(m.te
 function hypeN(list){ const h=(list||[]).filter(isHype); if(!h.length) return 0; const last=h[h.length-1]; return last.hn||h.length; }
 function hypeCounts(u){ const me=Social.me(); return {mine:hypeN((((Social.dms[me]||{}).out||{})[u])), theirs:hypeN((((Social.dms[u]||{}).out||{})[me]))}; }
 function chatWith(u){ const me=Social.me(), mineAll=((Social.dms[me]||{}).out||{})[u]||[], theirsAll=((Social.dms[u]||{}).out||{})[me]||[];
-  const myLikes=new Set(mineAll.filter(m=>m.like).map(m=>m.like)), theirLikes=new Set(theirsAll.filter(m=>m.like).map(m=>m.like)), now=Date.now(), real=m=>!m.like&&!m.seen&&!(isHype(m)&&now-m.at>HYPE_SHOW);
+  const myLikes=new Set(mineAll.filter(m=>m.like).map(m=>m.like)), theirLikes=new Set(theirsAll.filter(m=>m.like).map(m=>m.like)), now=Date.now(), real=m=>!m.like&&!m.seen&&!isHype(m);
   return [...mineAll.filter(real).map(m=>({...m,me:true,lkMe:myLikes.has(m.at),lkThem:theirLikes.has(m.at)})),...theirsAll.filter(real).map(m=>({...m,me:false,lkMe:myLikes.has(m.at),lkThem:theirLikes.has(m.at)}))].sort((a,b)=>a.at-b.at); }
 function dmThreads(){ const me=Social.me(), ids=new Set(Object.keys((Social.dms[me]||{}).out||{}));
   for(const [u,d] of Object.entries(Social.dms||{})) if(u!==me&&d&&d.out&&d.out[me]&&d.out[me].length) ids.add(u);
@@ -3533,7 +3547,7 @@ function crewList(){ const me=Social.me(), q=(S.fq||'').trim().toLowerCase();
 function lockRow(key,label,val){
   return `<button class="li" data-a="show" data-v="${key}"><span class="grow"><span class="t">${label}</span><br><span class="s">${val?esc(val):'Not set'}</span></span><span class="small muted" style="margin-right:6px">${Pf.show[key]?'Public':'Private'}</span><span class="toggle ${Pf.show[key]?'on':''}"></span></button>`;
 }
-function vMyWorkouts(){ const ws=[...Store.workouts].sort((a,b)=>b.startedAt-a.startedAt);
+function vMyWorkouts(){ const ws=[...visW()].sort((a,b)=>b.startedAt-a.startedAt);
   return `<div class="screen">
     <div class="rowx" style="gap:6px;margin:-4px 0 -6px -8px"><button class="iconbtn" data-a="profile" aria-label="Back">${ic('back')}</button><span class="h2" style="flex:1">Workouts <span class="muted" style="font-weight:600">${ws.length}</span></span></div>
     ${ws.length?`<div class="list">${ws.map(w=>{ const {v,n}=volume(w), d=new Date(w.startedAt), pub=isShared(w.id);
@@ -3543,7 +3557,7 @@ function vMyWorkouts(){ const ws=[...Store.workouts].sort((a,b)=>b.startedAt-a.s
 function ownGrid(){
   const view=S.pview||'grid', mine=pinSort(Social.myPosts().filter(p=>p.photo),Pf.pinnedPosts);
   const tabs=`<div class="itabs" role="tablist"><button role="tab" aria-selected="${view==='grid'}" aria-label="Public posts" class="${view==='grid'?'on':''}" data-a="pview" data-v="grid">${ic('grid')}</button><button role="tab" aria-selected="${view==='list'}" aria-label="Private workout history" class="${view==='list'?'on':''}" data-a="pview" data-v="list">${ic('lock')}</button></div>`;
-  if(view==='list') return tabs+`<p class="muted small rowx" style="margin:0;gap:6px">${ic('lock','xs')} Only you can see your workout history. Tap one to open it.</p>`+(Store.workouts.length?`<div class="pgrid3">${Store.workouts.map(w=>{ const pub=isShared(w.id), {v}=volume(w);
+  if(view==='list') return tabs+`<p class="muted small rowx" style="margin:0;gap:6px">${ic('lock','xs')} Only you can see your workout history. Tap one to open it.</p>`+(visW().length?`<div class="pgrid3">${visW().map(w=>{ const pub=isShared(w.id), {v}=volume(w);
       return `<button data-a="wk-open" data-v="${esc(w.id)}" aria-label="${esc(dayWord(w.type))}, ${shortDate(w.startedAt)}, ${pub?'public':'private'}">${w.pump?`<img src="${esc(w.pump)}" alt="" loading="lazy">`:`<div class="tilefill">${ic(typeIcon(w.type),'sm')}<b class="num">${fmtN(Math.round(v))}</b><small>${w.unit||Pf.unit} · ${fmtDur(durOf(w))}</small></div>`}<i class="vis">${ic(pub?'eye':'lock','xs')}</i></button>`; }).join('')}</div>`
       :`<div class="card empty" style="padding:28px 16px">${ic('lock')}<div style="margin-top:6px">Finish a workout and it shows up here.</div></div>`);
   return tabs+(mine.length?`<div class="pgrid3">${mine.map(p=>{ const key=Social.me()+':'+p.id, l=Social.likes(key), cm=Social.comments(key).length; return `<button data-a="posts-open" data-v="${esc(key)}" data-ppin="${esc(p.id)}" aria-label="${esc(dayWord(p.type))}, ${l} likes, ${cm} comments. Hold to ${(Pf.pinnedPosts||[]).includes(p.id)?'unpin':'pin'}"><img src="${esc(p.photo)}" alt="" loading="lazy">${p.more?`<i class="multi">${ic('stack','xs')}</i>`:''}${pinIco((Pf.pinnedPosts||[]).includes(p.id))}</button>`; }).join('')}</div>${mine.length>1&&!(Pf.pinnedPosts||[]).length?'<p class="muted small" style="margin:6px 0 0;text-align:center">Hold a post to pin it to the top.</p>':''}`
@@ -3585,7 +3599,7 @@ function ringSvg(n,sz,id){ const t=ringTier(n), next=t>=RING_M.length?n+365:RING
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true" class="rt${t}" style="${T.g?`filter:drop-shadow(0 0 ${(T.g*sz/72).toFixed(1)}px rgba(255,106,46,${Math.min(.9,.35+t*.11).toFixed(2)}))`:''}"><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--surface-2)" stroke-width="${sw}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--streak)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})" class="rfg"/>${dots}</svg>`; }
 function streakRing(uid,n,lines){ const t=ringTier(n), next=t>=RING_M.length?n+365:RING_M[t];
   const sz=60, lab=lines>=4?2:lines>=2?1:0; // one size for every bio; text lines only when the bio is tall enough
-  return `<button class="sring sl${lab}" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${n} day streak, ring ${t+1}, ${n} of ${next} days, ${next-n} left"><span class="srwrap" style="width:${sz}px;height:${sz}px">${ringSvg(n,sz,esc(uid).replace(/[^a-z0-9]/gi,''))}<span class="srin">${ic('flame','xs')}<b class="num" style="font-size:${Math.round(sz*.3)}px">${n}</b></span></span><span class="srl srflame ${n?'':'quiet'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 2.6 4.9 4.3 6.8 1.6 1.8 2.7 3.8 2.7 6.2a7 7 0 0 1-14 0c0-2.4 1-4.3 2.5-5.9.3 1.6 1.1 2.7 2.3 3.3-.4-3.9.6-7.4 2.2-10.4z"/></svg>streak</span><span class="srs">${next-n} left</span></button>`; }
+  return `<button class="sring sl${lab}" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${n} day streak, ring ${t+1}, ${n} of ${next} days, ${next-n} left"><span class="srwrap" style="width:${sz}px;height:${sz}px">${ringSvg(n,sz,esc(uid).replace(/[^a-z0-9]/gi,''))}<span class="srin">${ic('flame','xs')}<b class="num" style="font-size:${Math.round(sz*.3)}px">${n}</b></span></span><span class="srl srflame ${n?'':'quiet'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 2.6 4.9 4.3 6.8 1.6 1.8 2.7 3.8 2.7 6.2a7 7 0 0 1-14 0c0-2.4 1-4.3 2.5-5.9.3 1.6 1.1 2.7 2.3 3.3-.4-3.9.6-7.4 2.2-10.4z"/></svg>streak</span><span class="srs">Ring ${t+1}</span></button>`; }
 // Ring celebration after a workout fills a ring: buzz, burst, then the next ring appears
 function checkRing(force){ const n=streak(), t=ringTier(n); if(Pf.ringTier==null&&!force){ Pf.ringTier=t; Store.save(); return; } if(!force&&t<=(Pf.ringTier||0)) return; const done=force?Math.max(1,t):t; Pf.ringTier=Math.max(Pf.ringTier||0,t); Store.save(); ringCelebrate(done,n); }
 function ringCelebrate(t,n){ try{ navigator.vibrate&&navigator.vibrate([40,60,40,60,220]); }catch(e){} try{ horn(); }catch(e){}
@@ -3819,6 +3833,7 @@ function vSettings(){
       <button class="li" data-a="sound"><span class="ico">${ic('sound')}</span><span class="grow"><span class="t">Sounds</span><br><span class="s">Workout and app sounds</span></span><span class="toggle ${Pf.sound?'on':''}"></span></button>
       <button class="li" data-a="flash"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flash screen when rest ends</span><br><span class="s">A quick screen flash you can see without sound</span></span><span class="toggle ${Pf.flash?'on':''}"></span></button>
       <button class="li" data-a="vib"><span class="ico">${ic('vibrate')}</span><span class="grow"><span class="t">Vibrate when rest ends</span><br><span class="s">${false?'':'Buzzes your phone when the timer runs out'}</span></span><span class="toggle ${Pf.vibrate?'on':''}"></span></button>
+      <button class="li" data-a="hidden-open"><span class="ico">${ic('eye')}</span><span class="grow"><span class="t">Hidden workouts</span><br><span class="s">Workouts you hid. They still count toward your stats and streak.</span></span>${(Pf.hiddenW||[]).length?`<span class="small muted">${(Pf.hiddenW||[]).length}</span>`:''}</button>
       <button class="li" data-a="trash-open"><span class="ico">${ic('trash')}</span><span class="grow"><span class="t">Recently deleted</span><br><span class="s">Workouts and posts you deleted in the last 30 days. Only you see this</span></span>${ic('right','sm')}</button>
       <button class="li" data-a="mkt-tog"><span class="ico">${ic('send')}</span><span class="grow"><span class="t">Emails from BOATS</span><br><span class="s">News, tips and offers. Off unless you turn it on</span></span><span class="toggle ${Pf.mktEmail?'on':''}"></span></button>
       <button class="li" data-a="remind-open"><span class="ico">${ic('alarm')}</span><span class="grow"><span class="t">Workout reminders</span><br><span class="s">${Pf.remind&&Pf.remind.time?`Your training days at ${fmtTime12(Pf.remind.time)}`:'Add a reminder to your phone calendar'}</span></span>${ic('right','sm')}</button>
@@ -4096,12 +4111,15 @@ function vSheet(){
          ${rp?`<div class="cm2rp muted small">Replying to <b>${esc(rp.n)}</b> <button class="link" data-a="cm2-noreply">Cancel</button></div>`:''}
          <div class="rowx" style="gap:10px">${avatar(Pf.username||'?',Pf.photo,null)}<div class="cmfield mfield" style="flex:1"><input class="input" id="cm2-in" maxlength="150" placeholder="Join the conversation…" value="${esc(S.cmDraft||'')}" enterkeyhint="send" autocomplete="off"><button class="cmpost" data-a="cm2-post">Post</button></div></div>
        </div>`); }
+  if(sh.kind==='hidden'){ const hid=new Set(Pf.hiddenW||[]), ws=Store.workouts.filter(w=>hid.has(w.id));
+    return wrap(`<span class="h2" style="flex:1">Hidden workouts</span>`,`${ws.length?`<p class="muted small" style="margin:0">Hidden workouts stay in your stats, PRs and streak. Unhide to put one back in your history.</p><div class="list">${ws.map(w=>{ const {v,n}=volume(w); return `<div class="li" style="gap:10px">${w.pump?`<img class="wkthumb" src="${esc(w.pump)}" alt="">`:`<span class="ico">${ic(typeIcon(w.type),'sm')}</span>`}<span class="grow"><span class="t">${esc(dayWord(w.type))}</span><br><span class="s">${shortDate(w.startedAt)} · ${n} sets · ${fmtN(Math.round(v))} ${w.unit||Pf.unit}</span></span><button class="btn sm" style="width:auto;flex:none" data-a="wk-unhide" data-v="${esc(w.id)}">Unhide</button><button class="iconbtn" data-a="wk-del-ask" data-v="${esc(w.id)}" aria-label="Delete for good" style="color:var(--bad)">${ic('trash','sm')}</button></div>`; }).join('')}</div>`:`<div class="card empty">${ic('eye')}<div style="margin-top:6px">Nothing hidden. Tap the eye on a workout to hide it from your history.</div></div>`}`); }
   if(sh.kind==='pmine'){ const id=sh.id, ov=Store.workouts.some(w=>w.id===id&&w.pump);
     return wrap(`<span class="h2" style="flex:1">Your post</span>`,`<div class="list">
       ${ov?`<button class="li" data-a="pmine-go" data-v="export|${esc(id)}"><span class="ico">${ic('layers')}</span><span class="grow"><span class="t">Edit overlay</span><br><span class="s">Change the stats and style on the photo. Stays public.</span></span></button>`:''}
       <button class="li" data-a="pmine-go" data-v="post-edit|${esc(id)}"><span class="ico">${ic('edit')}</span><span class="grow"><span class="t">Edit caption</span></span></button>
       <button class="li" data-a="pmine-go" data-v="post-to-story|${esc(Social.me()+':'+id)}"><span class="ico">${ic('plus')}</span><span class="grow"><span class="t">Add post to your voyage</span></span></button>
       <button class="li" data-a="pmine-go" data-v="share-post|${esc(Social.me()+':'+id)}"><span class="ico">${ic('share')}</span><span class="grow"><span class="t">Share this post</span></span></button>
+      <button class="li" data-a="pmine-go" data-v="post-nophoto|${esc(id)}"><span class="ico">${ic('camera')}</span><span class="grow"><span class="t">Remove photo</span><br><span class="s">Keeps the post and shows your workout stats instead.</span></span></button>
       <button class="li" data-a="pmine-go" data-v="post-del|${esc(id)}"><span class="ico" style="color:var(--bad)">${ic('trash')}</span><span class="grow"><span class="t" style="color:var(--bad)">Delete post</span><br><span class="s">Kept in Recently deleted for 30 days.</span></span></button></div>`); }
   if(sh.kind==='pmore'||sh.kind==='umore'){ const u=sh.uid, n=esc(Social.nameOf(u)), bl=(Pf.blocked||[]).includes(u), mu=isMuted(u);
     return wrap(`<span class="h2" style="flex:1">${sh.kind==='pmore'?'Post options':'@'+n}</span>`,`<div class="list">
@@ -4992,7 +5010,7 @@ const A = {
   prange(v){ S.prange=v; Pf.prange=v; Store.save(); render(); },
   'pmine-go'(v){ const i=v.indexOf('|'), a=v.slice(0,i), id=v.slice(i+1); S.sheet=null; renderSheet(); A[a](id); },
   'story-new'(){ if(!VOY) return; openCam('story'); },
-  async 'post-ig'(v){ const [key,kind]=v.split('|'); S.sheet=null; renderSheet(); boatLoading(true,'Making your image…'); let d=null; try{ d=kind==='story'?await postStoryImage(key):await postPhotoImage(key); }catch(e){} boatLoading(false); if(!d){ toast('That post can’t be shared as an image.'); return; } dlTrack(); try{ const b=await (await fetch(d)).blob(); await shareOrSave(b,true); }catch(e){ toast('Could not share right now.'); } },
+  async 'post-ig'(v){ const [key,kind]=v.split('|'); let copied=false; try{ navigator.clipboard.writeText(APP_URL.replace(/\/?$/,'/')+'?p='+encodeURIComponent(key)).then(()=>{ copied=true; },()=>{}); }catch(e){} S.sheet=null; renderSheet(); boatLoading(true,'Making your image…'); let d=null; try{ d=kind==='story'?await postStoryImage(key):await postPhotoImage(key); }catch(e){} boatLoading(false); if(!d){ toast('That post can’t be shared as an image.'); return; } dlTrack(); try{ const b=await (await fetch(d)).blob(); await shareOrSave(b,true); }catch(e){ toast('Could not share right now.'); } setTimeout(()=>{ if(copied) savedNote('Link copied · paste it as a link sticker'); },400); },
   async 'post-to-story'(v){ S.sheet=null; renderSheet(); boatLoading(true,'Making your voyage…'); let data=null; try{ data=await postStoryImage(v); }catch(e){} boatLoading(false); if(!data){ toast('That post can’t be added to a voyage.'); return; } S.sheet={kind:'story',pump:data,link:v,sov:0,bg:'photo'}; S.sheetFull=true; renderSheet(); },
   'story-open'(v){ openStories(v); },
   'story-ov'(v){ storyOv(+v); },
@@ -5071,6 +5089,11 @@ const A = {
   async 'ov-share'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,true); },
   async 'ov-save'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,false); },
   'post-menu'(v){ S.menu=v||null; render(); },
+  'hidden-open'(){ S.sheet={kind:'hidden'}; renderSheet(); },
+  async 'wk-hide'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; Pf.hiddenW=[...new Set([...(Pf.hiddenW||[]),v])]; if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(); if(mine.some(x=>x.wid===v)){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } Store.save(); S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); render(); savedNote('Hidden · Settings → Hidden workouts'); },
+  'wk-unhide'(v){ Pf.hiddenW=(Pf.hiddenW||[]).filter(x=>x!==v); Store.save(); renderSheet(); render(); savedNote('Back in your history'); },
+  'wk-del-ask'(v){ askConfirm('Delete this workout for good?','It leaves your stats and history. It stays in Recently deleted for 30 days.','Delete',async()=>{ Pf.hiddenW=(Pf.hiddenW||[]).filter(x=>x!==v); await Store.removeWorkout(v); Store.save(); S.sheet={kind:'hidden'}; renderSheet(); render(); },'Keep it'); },
+  async 'post-nophoto'(v){ const w=Store.workouts.find(x=>x.id===v), p=Social.myPosts().find(x=>x.id===v); if(!p) return; boatLoading(true,'Updating…'); try{ const img=await statsImage(w,p); const items=Social.myPosts().map(x=>x.id===v?{...x,photo:img,hq:false,more:0,ov:true,nophoto:1}:x); await Social.savePosts(items); if(w){ try{ await Store.updateWorkout(w,{pump:null}); }catch(e){} } } catch(e){ toast('Could not update the post.'); } boatLoading(false); render(); savedNote('Photo removed · your stats show instead'); },
   async 'vis-tog'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; if(isShared(v)) return A['wk-unshare'](v); return A.export(v);
     if(!w.pump){ S.shareAfterPhoto=v; toast('Add a pump picture to share it'); S.photoFor=v; document.getElementById('photo-in').click(); return; } return A['wk-share'](v); },
   async 'del-all'(v){ S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(), drop=mine.filter(x=>x.wid===v); if(drop.length){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } await Store.removeWorkout(v); render(); toast('Deleted from your history, feed and voyage'); },
