@@ -21,13 +21,14 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 
 ## Permanent choices (can't change after first upload)
 - App ID, same on both stores: **`app.carrytheboats`** (owner confirmed Dec 2, 2026). Final.
-- Google Play: free forever once published (in-app purchases/subscriptions still allowed later).
+- **Free on both stores** (owner confirmed Dec 2, 2026). Paid options (Gold, packs) come later as in-app purchases /
+  subscriptions. Google Play can never switch to a paid download once published.
 - Android upload key + Play App Signing: keep the keystore + passwords in the owner's password manager, never in git.
 - In-app purchase / subscription product IDs (for Gold later): permanent, can't be reused.
 - Apple SKU (internal), widget App Group ID (`group.app.carrytheboats`).
 - Hard to change: the Google account / Apple ID that owns each developer account; Google Personal account type;
   Apple seller name = legal name; keep carrytheboats.app on auto-renew (Cloudflare Registrar, BOATS Gmail's Cloudflare account,
-  bought 2026-11-21, auto-renew was OFF, expires ~2027-11-21; reminder set for Dec 3); Firebase project `boats-40d0f`.
+  bought 2026-11-21, auto-renew was OFF, expires ~2027-11-21; owner turning auto-renew ON Dec 2; reminder still set for Dec 3 to double-check); Firebase project `boats-40d0f`.
 
 ## Plan agreed
 Native shell loads the live site (web features keep shipping without review). Build order: Android shell into closed
