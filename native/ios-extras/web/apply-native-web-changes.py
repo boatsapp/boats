@@ -89,9 +89,9 @@ def app_pairs(build_line):
          ".stepadj{font-size:20px;font-weight:600;line-height:1}\n"
          ".btn.abtn{gap:10px;background:#fff;color:#000;border-color:#fff}\n"),
         ("const isStandalone=()=>!!(", "const isStandalone=()=>IS_NATIVE||!!("),
-        # the old "Continue with Apple · Coming soon" placeholder: gone in the iPhone app (the real button replaces it)
+        # the old "Continue with Apple · Coming soon" placeholder: gone in both native apps (iPhone gets the real button)
         ('<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>',
-         '${IS_IOS_APP?\'\':`<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>`}'),
+         '${IS_NATIVE?\'\':`<button class="btn soonbtn" data-a="soon" data-v="Apple">Continue with Apple<span class="soontag">Coming soon</span></button>`}'),
         ('<span class="h2">Beta feedback</span>', '<span class="h2">${IS_NATIVE?\'Feedback\':\'Beta feedback\'}</span>'),
         ('aria-label="Send beta feedback"', 'aria-label="Send feedback"'),
         ("<div class=\"list\">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].map(([i,n,d])=>`<div class=\"li\"><span class=\"ico\">${ic(i)}</span><span class=\"grow\"><span class=\"t\">${n}</span><br><span class=\"s\">${d}</span></span><span class=\"tag\">Soon</span></div>`).join('')}</div>",
