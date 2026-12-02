@@ -14,6 +14,24 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
+## Android app (branch `native-android`, Dec 2, 2026)
+- **Built and working in GitHub Actions** (first build green): Capacitor 8 shell loading carrytheboats.app, BOATS icon
+  (adaptive/round/monochrome), black launch screen with the wordmark, offline page. Test APK + Play bundle (.aab) come out
+  of every build (Actions → "Android app" → Artifacts). Details: `native/README.md`.
+- Permissions checked in the built app: camera, microphone (voice messages), notifications, vibration, Health Connect
+  **steps only**, exact alarm (rest-over alert). No photo-library permission (Photo Picker), no ad ID.
+- Website side for Android (`native/android-extras/web/`): Health Connect step card + Settings toggle, Android back
+  button (closes pop-ups/sheets, steps back, never quits by surprise), rest-over notification when backgrounded,
+  notification permission asked once at the first workout, push token saved to `devices/{uid}` (+ Firestore rule,
+  + removed on account deletion). Runs after the iPhone web script; both tested together on a copy of main (syntax OK,
+  Android mode smoke test OK). **Not live**: ships with the iPhone web changes when the owner says so.
+- Store paperwork ready: `native/store/google-play/listing.md`, `app-content.md` (Data safety, Health Connect declaration,
+  content rating, target audience, permissions), `screenshots-plan.md`, graphics (512 icon, 1024×500 feature graphic).
+- Owner's click-by-click list: `native/ANDROID-OWNER-STEPS.md` (Firebase Android app + SHA-1, upload key on the Mac,
+  GitHub secrets, Play Console, closed test).
+- Privacy policy: needs one line for push tokens (draft in Next). Data safety now also lists voice recordings (DM voice
+  messages exist on the website already) and device IDs (push token).
+
 ## Open questions for the owner
 - **GO for the native apps on Dec 3, 2026** (owner): finish Google + Apple verifications in the morning, then build
   Android first, then iPhone. Owner **has a Mac** (build/test iOS locally with Xcode).
@@ -46,6 +64,18 @@ Native shell loads the live site (web features keep shipping without review). Bu
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
 
 ## Next
+- **Owner (Android, can do now):** steps A-C in `native/ANDROID-OWNER-STEPS.md`: install the test APK, add the Firebase
+  Android app (test SHA-1 `1F:BB:22:29:9B:47:67:F7:96:E0:5E:EA:57:D0:51:24:95:35:6B:8B`) and the `GOOGLE_SERVICES_JSON`
+  secret, create the upload key on the Mac + 4 GitHub secrets. After Google verification: step D (Play Console, closed test).
+- Owner: collect 15-20 Android testers' Gmail addresses (12 must stay opted in 14 days in a row).
+- Claude (Android): after the Firebase secret, rebuild and confirm Google sign-in in the test APK; after the upload key,
+  confirm a signed .aab and add the upload SHA-1 to the owner's list; widgets (rest timer, current set with tap to log,
+  next/previous exercise) + lock-screen ongoing rest-timer notification; push sending job (Cloud Function or Action
+  reading `devices/{uid}`); `/.well-known/assetlinks.json` once the Play app-signing SHA-256 exists; screenshots.
+- Privacy policy line to add (owner OK, ships via main): under "Information collected automatically": "Device
+  notification token: if you allow notifications in the BOATS phone app, we store a token from Google/Apple that lets us
+  send them to your device. It is deleted when you delete your account." And in section 3: "Steps read from Health
+  Connect or Apple Health are shown on your phone and are not uploaded to our servers."
 - Owner: finish Google verification; collect 15-20 Android testers' Gmail addresses (Google needs 12 testers opted in
   for 14 days in a row before production access).
 - On "go": Capacitor wrapper for iOS + Android (Android first so the 14-day test runs during Apple review),

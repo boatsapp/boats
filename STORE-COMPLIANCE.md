@@ -55,6 +55,7 @@ Use this when filling in App Store Connect and Google Play Console. Everything m
 | Health & Fitness → Fitness (workouts, sets, cardio) | Yes | Yes | App functionality |
 | Health & Fitness → Health (body weight, height, injury flags) | Yes | Yes | App functionality |
 | User Content → Photos or Videos | Yes | Yes | App functionality |
+| User Content → Audio Data (voice messages in chats) | Yes | Yes | App functionality |
 | User Content → Other User Content (posts, captions, comments, messages, bio, town) | Yes | Yes | App functionality |
 | Identifiers → User ID | Yes | Yes | App functionality |
 | Usage Data → Product Interaction (feature counts such as downloads/shares) | Yes | Yes | Analytics (first-party only) |
@@ -66,7 +67,7 @@ When Apple Health step reading ships: add Health & Fitness → Fitness for steps
 
 ## 5. Google Play Data safety answers
 
-- Data collected: Personal info (name, email, user IDs), Health and fitness (fitness info, health info), Photos, Messages (in-app messages), Other user-generated content, App activity (app interactions, in-app posts).
+- Data collected: Personal info (name, email, user IDs), Health and fitness (fitness info, health info), Photos, Messages (in-app messages), **Audio (voice messages in chats)**, Other user-generated content, App activity (app interactions, in-app posts), **Device or other IDs (push token, Android app)**. Health Connect steps are read on the phone only (not collected). Full field-by-field answers: `native/store/google-play/app-content.md`.
 - Data shared with third parties: **No** (Google Firebase is a service provider, which Google does not count as sharing).
 - Encrypted in transit: **Yes**. Users can request deletion: **Yes** (in app and at /delete-account).
 - Purposes: App functionality, Account management, Developer communications (opt-in), Analytics (first-party).
