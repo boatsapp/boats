@@ -13,7 +13,7 @@ already wired: nothing to add by hand in Xcode except signing.
 | `BoatsWidgets/BoatsWidgets.swift` | BoatsWidgets | 3 widgets (Rest timer, Current set, Exercises) + Live Activity look |
 | `App/BoatsWidgetPlugin.swift` | App | JS ↔ native: `BoatsWidget.sync / drainActions / clear`, `widgetAction` event |
 | `App/BoatsViewController.swift` | App | Registers the widget plugin; sounds mix with Spotify (ambient, no background audio) |
-| `App/AppDelegate.swift` | App | Passes Apple's push token to the push plugin |
+| `App/AppDelegate.swift` | App | Starts Firebase; turns Apple's push token into a Firebase token for the push plugin |
 | `App/Info.plist` | App | Permission texts, Live Activities, `boats://` links, App-Bound Domains (offline mode), no-encryption answer, portrait |
 | `App/App.entitlements`, `BoatsWidgets/BoatsWidgets.entitlements` | | Push, Sign in with Apple, HealthKit, App Group `group.app.carrytheboats` |
 | `App/PrivacyInfo.xcprivacy`, `BoatsWidgets/PrivacyInfo.xcprivacy` | | Apple privacy manifests (match the App Privacy answers) |
@@ -55,10 +55,12 @@ Google + Apple (`packageTraits` in capacitor.config.json leaves the Facebook SDK
 - Firebase → Authentication → Sign-in method → Apple → Enable (no Services ID needed for the app).
 - Before submitting: revoke the Apple sign-in when an account is deleted (Apple rule since 2022).
 
-## Push notifications
-- The shared base uses `@capacitor/push-notifications`. On iPhone that plugin returns an **Apple (APNs) token**, not a
-  Firebase token. So either the sender talks to Apple directly with the `.p8` key, or we add Firebase Messaging so both
-  phones give Firebase tokens. Decide together with the push sender (Cloud Function vs GitHub Action).
+## Push notifications (agreed with the Android session)
+- One sender for both phones: **Firebase Cloud Messaging**. On iPhone, `AppDelegate.swift` swaps Apple's token for a
+  Firebase token (FirebaseMessaging, added to the App target by `wire-ios.rb`) and hands it to `@capacitor/push-notifications`,
+  so the web app gets the same kind of token as on Android. The web app saves it with `boatsSavePushToken(token, 'ios')`
+  into `devices/{uid}.ios`.
+- Owner: upload the APNs key (.p8) in Firebase → Project settings → Cloud Messaging → Apple app configuration.
 - Ask for notification permission after sign-in with a short explanation, never on first launch.
 
 ## First run on the owner's Mac

@@ -37,8 +37,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   manifests, icon, dark launch screen, iPhone-only, iOS 17+). Health uses the shared @capgo/capacitor-health plugin; step
   card works on Android too. Sign-in plugin trimmed to Google + Apple (no Facebook SDK). Project checked for structure on
   Linux; it has not been compiled yet (needs Xcode).
-- Push note: `@capacitor/push-notifications` gives an Apple token on iPhone, not a Firebase one; pick the sender approach
-  (direct to Apple with the .p8, or add Firebase Messaging).
+- Push (agreed with Android, Dec 2): one sender through Firebase Cloud Messaging for both phones. iPhone gets a Firebase
+  token via FirebaseMessaging in AppDelegate; tokens saved in `devices/{uid}` = {android, ios}. Still open: where the
+  sender runs (Cloud Function on Blaze vs GitHub Action).
 - Owner decisions open: reviewer demo account (recommend one email/password account just for Apple), push sender,
   confirm no tracking-prompt text until ads exist.
 

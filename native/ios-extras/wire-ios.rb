@@ -91,6 +91,26 @@ unless embed.files_references.include?(widgets.product_reference)
   bf.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
 end
 
+# ---- Firebase Messaging (FCM token on iPhone, same push sender as Android). Same firebase-ios-sdk major as the
+#      sign-in plugin uses, so Swift Package Manager resolves one copy.
+pkg = proj.root_object.package_references.find { |r| r.respond_to?(:repositoryURL) && r.repositoryURL.to_s.include?('firebase-ios-sdk') }
+unless pkg
+  pkg = proj.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+  pkg.repositoryURL = 'https://github.com/firebase/firebase-ios-sdk.git'
+  pkg.requirement = { 'kind' => 'upToNextMajorVersion', 'minimumVersion' => '12.7.0' }
+  proj.root_object.package_references << pkg
+end
+%w[FirebaseCore FirebaseMessaging].each do |name|
+  next if app.package_product_dependencies.any? { |d| d.product_name == name }
+  dep = proj.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+  dep.package = pkg
+  dep.product_name = name
+  app.package_product_dependencies << dep
+  bf = proj.new(Xcodeproj::Project::Object::PBXBuildFile)
+  bf.product_ref = dep
+  app.frameworks_build_phase.files << bf
+end
+
 proj.save
 
 # ---- storyboard: use our view controller (registers the widget plugin, sets the audio mode)

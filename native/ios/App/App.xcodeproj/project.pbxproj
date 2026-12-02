@@ -26,8 +26,10 @@
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		B8A82465BD9CB88CCBDFE31A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F83FD11F405AF7764F41AB50 /* PrivacyInfo.xcprivacy */; };
 		BA4DC5F8BCB793EE62D0C91D /* BoatsWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2BB469BBEA8F8F512A8F8A /* BoatsWidgets.swift */; };
+		E49AD043CB93870FA4A394B0 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = F8B65B4E1AA1ADDBF1752E0F /* FirebaseCore */; };
 		E54051D384566F2FC6F3B4B3 /* BoatsWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BF5BB7F24CA8B66254364FB1 /* BoatsWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F7E615C090718E3364D96F57 /* BoatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6DA6458A1AD291E752E92AE /* BoatsViewController.swift */; };
+		FD81B794B2419BDB428EC5AA /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 6869E4570F465FBFEF366998 /* FirebaseMessaging */; };
 		FDDF0725C2F449E503344FE5 /* BoatsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40CA40CE00C3CB119C80678 /* BoatsLiveActivity.swift */; };
 /* End PBXBuildFile section */
 
@@ -88,6 +90,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+				E49AD043CB93870FA4A394B0 /* FirebaseCore in Frameworks */,
+				FD81B794B2419BDB428EC5AA /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -202,6 +206,8 @@
 			name = App;
 			packageProductDependencies = (
 				4D22ABE82AF431CB00220026 /* CapApp-SPM */,
+				F8B65B4E1AA1ADDBF1752E0F /* FirebaseCore */,
+				6869E4570F465FBFEF366998 /* FirebaseMessaging */,
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
@@ -251,6 +257,7 @@
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
 				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+				290F6DD7EDBBC170BFA10DE4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = 504EC3051FED79650016851F /* Products */;
 			projectDirPath = "";
@@ -601,11 +608,32 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		290F6DD7EDBBC170BFA10DE4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		4D22ABE82AF431CB00220026 /* CapApp-SPM */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
 			productName = "CapApp-SPM";
+		};
+		6869E4570F465FBFEF366998 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 290F6DD7EDBBC170BFA10DE4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		F8B65B4E1AA1ADDBF1752E0F /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 290F6DD7EDBBC170BFA10DE4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
