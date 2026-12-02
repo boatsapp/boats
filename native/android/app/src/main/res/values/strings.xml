@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BOATS</string>
+    <string name="title_activity_main">BOATS</string>
+    <string name="package_name">app.carrytheboats</string>
+    <string name="custom_url_scheme">app.carrytheboats</string>
+    <!-- Shown when someone taps "Privacy policy" in the Health Connect permission screen. -->
+    <string name="health_connect_privacy_policy_url">https://carrytheboats.app/privacy/</string>
+    <!-- Default channel for push notifications (likes, comments, messages). -->
+    <string name="default_notification_channel_id">boats_social</string>
+</resources>
