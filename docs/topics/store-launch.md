@@ -32,7 +32,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - **v271 live (Dec 2):** the shared native website patch (native Google sign-in, step card for Health Connect, widget
   bridge, haptics, no Download App) is on main. Still waiting for the owner's OK: the Android extras script
   (`native/android-extras/web/apply-android-web-changes.py`: back button, rest-over alert, push token + `devices` rule).
-  Tested: it applies cleanly on v271.
+  Tested: it applies cleanly on v271 and v278. v278 (iPhone session) adds workout reminders as local notifications
+  (ids 7101-7107, fine on Android; inexact on Android 14+ unless exact alarms are allowed). Health Connect stays steps-only
+  (weight/workout writes are iPhone-only for now; adding them on Android needs new permissions + Play form update).
 - Store paperwork ready: `native/store/google-play/listing.md`, `app-content.md` (Data safety, Health Connect declaration,
   content rating, target audience, permissions), `screenshots-plan.md`, graphics (512 icon, 1024×500 feature graphic).
 - Owner's click-by-click list: `native/ANDROID-OWNER-STEPS.md` (Firebase Android app + SHA-1, upload key on the Mac,
