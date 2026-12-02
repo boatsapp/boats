@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BOATS Beta</title>
+<title>BOATS</title>
 <meta name="description" content="A workout tracker you can use with your friends. Help me carry the boat.">
 <meta name="theme-color" content="#0E0E0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BOATS Beta">
+<meta name="apple-mobile-web-app-title" content="BOATS">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BOATS Beta">
+<meta property="og:title" content="BOATS">
 <meta property="og:description" content="A workout tracker you can use with your friends. Will you help me carry the boat?">
 <meta property="og:image" content="https://carrytheboats.app/icon-512.png">
 <meta property="og:url" content="https://carrytheboats.app/beta/">
@@ -88,7 +88,7 @@ button{font:inherit;cursor:pointer}
 <main>
   <header>
     <p class="acro">The Best Overload Application for Training Stimulus</p>
-    <h1 class="mark">BOATS<span class="beta">BETA</span></h1>
+    <h1 class="mark">BOATS</h1>
     <p class="sub">because who else is going to carry them</p>
   </header>
 
@@ -102,7 +102,7 @@ button{font:inherit;cursor:pointer}
 
   <section>
     <h2>Will you help me carry the boat?</h2>
-    <p>I’m inviting a few friends to try the beta. Log a real workout and tell me what felt easy, what confused you, or what broke. Your feedback will help shape what I build next.</p>
+    <p>I’m inviting friends to try BOATS. Log a real workout and tell me what felt easy, what confused you, or what broke. Your feedback will help shape what I build next.</p>
     <p style="margin-top:10px">The first 100 members get to give live feedback and a custom Founding Crew badge on their profile forever.</p>
   </section>
 
@@ -162,12 +162,12 @@ const STEPS = {
     { t: "Open the menu, then Share", b: "Look for the <b>3 bars</b> (☰) or the <b>•••</b> button at the bottom of Safari and tap it, then tap <b>Share</b>.", note: "Safari just updated, so this can look a little different from phone to phone." },
     { t: "Add to Home Screen", b: "Scroll down and tap <b>Add to Home Screen</b>.", note: "You may have to tap <b>View More</b> to see it. If it’s still missing, look under <b>Edit Actions</b>." },
     { t: "Turn on Open as Web App", b: "Make sure <b>Open as Web App</b> is switched on, then tap <b>Add</b>." },
-    { t: "Launch BOATS", b: "Find <b>BOATS Beta</b> on your Home Screen and tap it to launch.", last: true }],
+    { t: "Launch BOATS", b: "Find <b>BOATS</b> on your Home Screen and tap it to launch.", last: true }],
   android: [
     { t: "Copy the BOATS link", b: "Open <b>Chrome</b> and paste it into the address bar.", copy: true, skip: () => inAndroidChrome() && onAppSite(), skipMsg: "You’re already in Chrome on BOATS, so you can skip this step." },
     { t: "Open the menu", b: "Tap the <b>three-dot menu</b> next to the address bar." },
     { t: "Install", b: "Choose <b>Install and create shortcut</b>, then <b>Install</b>. If your Chrome shows <b>Install app</b> or <b>Add to Home screen</b> instead, choose that and confirm." },
-    { t: "Open BOATS", b: "Find <b>BOATS Beta</b> on your Home Screen or in your app drawer and open it.", last: true }]
+    { t: "Open BOATS", b: "Find <b>BOATS</b> on your Home Screen or in your app drawer and open it.", last: true }]
 };
 const st = { open: false, tab: "ios", i: 0, done: null, copied: "" };
 const walk = document.getElementById("walk");
@@ -176,7 +176,7 @@ const firstStep = tab => STEPS[tab][0].skip() ? 1 : 0;
 function draw(){
   document.getElementById("topboat").hidden = !!st.done;
   if(st.done){
-    walk.innerHTML = `<div class="card done">${st.done === "installed" ? `<span class="tag">${I.check}BOATS Beta is installed</span>` : ""}
+    walk.innerHTML = `<div class="card done">${st.done === "installed" ? `<span class="tag">${I.check}BOATS is installed</span>` : ""}
       <div class="floatboat big" aria-hidden="true"><span class="pboat">${I.boat}</span><span class="pwave">${I.wave}</span></div>
       <span class="h">Ahoy, you’re aboard!</span><span>Thanks for being part of BOATS from the beginning.</span><span style="color:var(--muted)">Open BOATS from your Home Screen to get started.</span>
       ${st.done === "installed" ? "" : `<button class="btn" data-k="again" style="height:44px;width:auto;padding:0 18px;margin-top:4px">Show the steps again</button>`}</div>`;
