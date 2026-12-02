@@ -1467,6 +1467,112 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .packfx.go .pfx-body{animation:pfxdrop .6s 1.15s ease-in forwards}@keyframes pfxdrop{to{transform:translateY(120%);opacity:0}}
 .pfx-btns{display:flex;gap:10px;opacity:0;animation:fadeInChest .4s 2.4s forwards}.pfx-btns .btn{width:auto;margin:0}
 @keyframes fadeInChest{to{opacity:1}}
+/* v263: 3D chest, more finishes, overlay art, themes, smoother scrolling */
+.chpage{overscroll-behavior:contain}
+.chtop b{text-align:center}.chtop .chbal{min-width:70px;justify-content:center}
+.chpv{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:11.5px;color:#8d897f}
+.chpvt{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#d9d5cc;border-radius:999px;padding:4px 10px;font:700 11px Inter}
+.chmini *{animation:none!important}.chmini .tcgrain,.chmini .tclight{display:none!important}.chitem{contain:layout paint}
+.chrow.center{justify-content:center;margin:0;padding-left:0;padding-right:0}
+.chitem.gold{flex:0 0 104px;align-items:center;text-align:center}.chitem.gold .chart{width:100%}
+.chamt{display:flex;align-items:center;gap:4px;font:800 12px Inter;color:#FFE08A}
+.chitem.fin{flex:0 0 112px;background:none;border:0;padding:0;position:relative}
+.chitem.fin .chmini{width:112px;height:157px;border-radius:9px}.chitem.fin .chmini-in{transform:scale(.3733)}
+.chflag{position:absolute;top:6px;left:6px;font:800 8px/1 Inter;letter-spacing:.06em;font-style:normal;background:rgba(0,0,0,.7);color:#fff;padding:3px 5px;border-radius:5px;z-index:2}
+/* 3D chest */
+.c3wrap{position:relative;width:240px;height:210px;display:grid;place-items:center;perspective:700px;touch-action:none;cursor:grab}
+.c3wrap.held{cursor:grabbing}
+.c3{position:relative;width:0;height:0;transform-style:preserve-3d;margin-top:40px}
+.c3-base,.c3-lid{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.c3f{position:absolute;display:block;backface-visibility:hidden;background:repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 7px,rgba(0,0,0,.12) 7px 8px,rgba(255,210,160,.05) 8px 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 30px),linear-gradient(#7d4a21,#4a2a0f);box-shadow:inset 0 0 0 3px #b8862a,inset 0 0 18px rgba(0,0,0,.45)}
+.c3f.front,.c3f.back{width:180px;height:90px;left:-90px;top:-45px}
+.c3f.front{transform:translateZ(55px);background:linear-gradient(90deg,transparent 0 20%,#7a5513 20%,#f3d27a 22.5%,#c79a33 25%,#6e4b10 27.5%,transparent 27.5% 72.5%,#7a5513 72.5%,#f3d27a 75%,#c79a33 77.5%,#6e4b10 80%,transparent 80%),repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 7px,rgba(0,0,0,.12) 7px 8px,rgba(255,210,160,.05) 8px 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 30px),linear-gradient(#8a5426,#4f2c10)}
+.c3f.back{transform:rotateY(180deg) translateZ(55px);filter:brightness(.7)}
+.c3f.left,.c3f.right{width:110px;height:90px;left:-55px;top:-45px;filter:brightness(.62)}
+.c3f.left{transform:rotateY(-90deg) translateZ(90px)}.c3f.right{transform:rotateY(90deg) translateZ(90px)}
+.c3f.bottom{width:180px;height:110px;left:-90px;top:-55px;transform:rotateX(-90deg) translateZ(45px);filter:brightness(.4)}
+.c3lock{position:absolute;left:50%;top:-2px;width:26px;height:32px;margin-left:-13px;border-radius:5px;background:linear-gradient(#fff1c2,#e3b552 45%,#9a6d14);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.c3lock:after{content:"";position:absolute;left:50%;top:11px;width:5px;height:11px;margin-left:-2.5px;border-radius:3px;background:#3b2a08}
+.c3gold{position:absolute;width:168px;height:98px;left:-84px;top:-49px;transform:rotateX(90deg) translateZ(36px);border-radius:40%;background:radial-gradient(circle at 30% 40%,#fff4c8 0 3%,transparent 4%),radial-gradient(circle at 62% 55%,#fff4c8 0 3%,transparent 4%),radial-gradient(circle at 45% 70%,#fff4c8 0 2.5%,transparent 3.5%),radial-gradient(circle at 75% 30%,#fff4c8 0 2.5%,transparent 3.5%),repeating-radial-gradient(circle at 50% 50%,#f0c556 0 6px,#c9952a 6px 9px,#f6d77a 9px 13px),#c9952a;opacity:0}
+.c3inglow{position:absolute;width:220px;height:140px;left:-110px;top:-70px;transform:rotateX(90deg) translateZ(40px);background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,180,60,.45),transparent);opacity:0}
+.c3-lid{transform:translateY(-45px);transform-origin:0 0 -55px;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.c3-slat{position:absolute;display:block;width:180px;height:20px;left:-90px;top:-10px;backface-visibility:hidden;background:linear-gradient(90deg,transparent 0 20%,#7a5513 20%,#f3d27a 22.5%,#c79a33 25%,#6e4b10 27.5%,transparent 27.5% 72.5%,#7a5513 72.5%,#f3d27a 75%,#c79a33 77.5%,#6e4b10 80%,transparent 80%),repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 7px,rgba(0,0,0,.12) 7px 8px,rgba(255,210,160,.05) 8px 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 30px),linear-gradient(#a8693a,#6a3d18);box-shadow:inset 0 1px 0 rgba(255,220,170,.18),inset 0 -1px 0 rgba(0,0,0,.35)}
+.c3-slat:first-child{box-shadow:inset 0 -4px 0 #b8862a,inset 0 1px 0 rgba(255,220,170,.18)}
+.c3cap{position:absolute;display:block;width:110px;height:55px;left:-55px;top:-55px;border-radius:55px 55px 0 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 7px,rgba(0,0,0,.12) 7px 8px,rgba(255,210,160,.05) 8px 15px),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 30px),linear-gradient(#8a5426,#4f2c10);box-shadow:inset 0 0 0 3px #b8862a;filter:brightness(.62)}
+.c3cap.l{transform:rotateY(-90deg) translateZ(90px)}.c3cap.r{transform:rotateY(90deg) translateZ(90px)}
+.c3hasp{position:absolute;display:block;width:22px;height:16px;left:-11px;top:-6px;border-radius:0 0 6px 6px;background:linear-gradient(#fff1c2,#c99a3c);transform:translateZ(57px)}
+.c3shadow{position:absolute;left:50%;bottom:6px;width:220px;height:30px;margin-left:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.c3wrap .chx-halo{top:56%}
+.chhero.ready .c3wrap .chx-halo{animation:chpulse 2.4s ease-in-out infinite;opacity:1}
+.chhero.ready .c3-lid{animation:c3jig 3.4s ease-in-out infinite}
+@keyframes c3jig{0%,84%,100%{transform:translateY(-45px)}88%{transform:translateY(-45px) rotateX(9deg)}92%{transform:translateY(-45px) rotateX(2deg)}95%{transform:translateY(-45px) rotateX(6deg)}}
+.c3wrap.open .c3-lid{animation:none;transform:translateY(-45px) rotateX(112deg)}
+.c3wrap.open .c3gold{opacity:1;transition:opacity .2s .25s}.c3wrap.open .c3inglow{opacity:1;transition:opacity .4s .35s}
+.c3wrap.open .chx-halo{opacity:1;animation:none;background:radial-gradient(closest-side,rgba(255,215,120,.55),transparent)}
+.c3wrap.open .chx-rays{animation:chrays 2.6s .45s ease-out forwards}
+.c3wrap .chx-rays{top:44%!important;margin-top:-210px}
+.c3wrap .chx-coins{position:absolute;left:50%;top:44%}
+/* finishes */
+.tcf.ink-l .tcname,.tcf.ink-l .tcexp b,.tcf.ink-l .tcspec b,.tcf.ink-l .tcrows b,.tcf.ink-l .tcstrip b,.tcf.ink-l .tcfoot span:first-of-type{color:#E4E0D6!important}
+.tcf.ink-l .tcrows span,.tcf.ink-l .tcspec i,.tcf.ink-l .tcexp i,.tcf.ink-l .tcfoot,.tcf.ink-l .tcstrip{color:#a5a196!important}
+.tcf.ink-l .tcrows div{border-color:rgba(228,224,214,.16)!important}.tcf.ink-l .tcstrip{background:rgba(255,255,255,.07)!important}.tcf.ink-l .tcfoot svg{stroke:#E4E0D6!important}
+.tcf.ink-l .tcframe{border-color:rgba(228,224,214,.28)}.tcf.ink-l .tcgrain{mix-blend-mode:overlay!important;opacity:.28!important}
+.tcf.paper.fin-chrome{background:linear-gradient(170deg,#f7f8fa 0%,#9aa1aa 22%,#eef0f3 34%,#5f666f 52%,#d9dce1 66%,#7d848d 84%,#f1f3f5 100%)!important}
+.tcf.fin-chrome .tcgrain{opacity:.08!important}
+.tcf.fin-chrome .tclight,.tcf.fin-rosegold .tclight,.tcf.fin-carbon .tclight,.tcf.fin-deepsea .tclight,.tcf.fin-emerald .tclight,.tcf.fin-marble .tclight,.tcf.fin-legendary .tclight,.tcf.fin-monogram .tclight{z-index:3;background-size:260% 260%!important;animation:tcsweep 3.6s ease-in-out infinite alternate!important;mix-blend-mode:normal!important}
+.tcf.fin-chrome .tclight{background-image:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.85) 44%,rgba(255,255,255,.1) 50%,transparent 60%)!important}
+.tcf.paper.fin-legendary{background:repeating-conic-gradient(from 0deg at 50% 32%,rgba(255,250,220,.28) 0 6deg,transparent 6deg 16deg),linear-gradient(160deg,#f6dc8c,#c9973a 40%,#ffeab0 55%,#b8862a 80%,#e7c46a)!important;box-shadow:inset 0 0 0 3px #8a6420,inset 0 0 0 6px #ffe08a,inset 0 0 0 8px #8a6420!important}
+.tcf.fin-legendary .tcframe{inset:11px;border:2px solid rgba(90,60,10,.55)}
+.tcf.fin-legendary .tclight{background-image:linear-gradient(115deg,transparent 30%,rgba(255,250,225,.75) 45%,transparent 60%)!important}
+.tcf.fin-legendary .tcname,.tcf.fin-legendary .tcexp b,.tcf.fin-legendary .tcspec b,.tcf.fin-legendary .tcrows b,.tcf.fin-legendary .tcstrip b{color:#3b2a08!important}.tcf.fin-legendary .tcrows span,.tcf.fin-legendary .tcspec i,.tcf.fin-legendary .tcexp i,.tcf.fin-legendary .tcfoot,.tcf.fin-legendary .tcstrip{color:#6b5220!important}
+.tcf.paper.fin-monogram{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23c9a46a' stroke-opacity='.35' stroke-width='1.2'%3E%3Cpath d='M4 14h6l2.5-7 2.5 7h6l-3 5.5H7z'/%3E%3Cpath d='M26 36h6l2.5-7 2.5 7h6l-3 5.5H29z'/%3E%3C/g%3E%3Ccircle cx='33' cy='11' r='1.4' fill='%23c9a46a' fill-opacity='.35'/%3E%3Ccircle cx='11' cy='33' r='1.4' fill='%23c9a46a' fill-opacity='.35'/%3E%3C/svg%3E"),linear-gradient(160deg,#4a3320,#2a1c10)!important;box-shadow:inset 0 0 0 1.5px #c9a46a!important}
+.tcf.fin-monogram .tcframe{border-color:rgba(201,164,106,.55)}
+.tcf.fin-monogram .tclight{background-image:linear-gradient(115deg,transparent 34%,rgba(255,230,180,.16) 46%,transparent 58%)!important}
+.tcf.paper.fin-carbon{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%),repeating-linear-gradient(45deg,#1b1c1e 0 4px,#2a2c2f 4px 8px),repeating-linear-gradient(-45deg,#1b1c1e 0 4px,#26282b 4px 8px)!important;background-blend-mode:normal,normal,lighten!important}
+.tcf.fin-carbon .tclight{background-image:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.18) 46%,transparent 60%)!important}
+.tcf.paper.fin-marble{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .02' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .47 0 0 0 -9 4.2'/%3E%3C/filter%3E%3Crect width='300' height='420' filter='url(%23m)'/%3E%3C/svg%3E") center/cover,linear-gradient(160deg,#fbfaf7,#ebe8e2)!important}
+.tcf.fin-marble .tclight{background-image:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.6) 46%,transparent 58%)!important}
+.tcf.paper.fin-rosegold{background:linear-gradient(160deg,#f6d3c6,#d29a86 40%,#fae2d8 55%,#c4836e 80%,#ecc0b0)!important}
+.tcf.fin-rosegold .tclight{background-image:linear-gradient(115deg,transparent 30%,rgba(255,240,235,.7) 45%,transparent 60%)!important}
+.tcf.fin-rosegold .tcname,.tcf.fin-rosegold .tcexp b,.tcf.fin-rosegold .tcspec b,.tcf.fin-rosegold .tcrows b{color:#4a2418!important}
+.tcf.paper.fin-deepsea{background:radial-gradient(120% 60% at 30% 0%,rgba(143,214,255,.25),transparent 60%),linear-gradient(170deg,#123a57,#071a29 60%,#04101a)!important}
+.tcf.fin-deepsea .tclight{background-image:repeating-linear-gradient(100deg,transparent 0 18px,rgba(143,214,255,.08) 18px 22px),linear-gradient(115deg,transparent 30%,rgba(143,214,255,.25) 46%,transparent 62%)!important}
+.tcf.paper.fin-emerald{background:linear-gradient(160deg,#0f4a32,#06281b 55%,#0b3a27)!important;box-shadow:inset 0 0 0 2px #c99a3c!important}
+.tcf.fin-emerald .tcframe{border-color:rgba(232,184,74,.5)}
+.tcf.fin-emerald .tclight{background-image:linear-gradient(115deg,transparent 30%,rgba(160,255,200,.22) 46%,transparent 62%)!important}
+/* overlay pack art */
+.chart.pk{height:150px}.chpkfan{position:absolute;inset:10px 0 26px;display:flex;justify-content:center;align-items:center}
+.chpkfan .ovart{position:absolute;width:52px;height:92px;border-radius:6px;filter:blur(1.2px) brightness(.8)}
+.chpkfan .ovart:nth-child(1){transform:translateX(-26px) rotate(-12deg)}.chpkfan .ovart:nth-child(3){transform:translateX(26px) rotate(12deg)}.chpkfan .ovart:nth-child(2){z-index:1}
+.chart.pk .chovl{position:absolute;bottom:8px;left:0;right:0;font-size:11px;z-index:2}
+.ovart{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:var(--display,'Inter Tight'),sans-serif;container-type:inline-size}
+.ovphoto{position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.22),transparent 70%),radial-gradient(50% 35% at 75% 65%,rgba(255,255,255,.12),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.ovart>div,.ovart>em,.ovart>i:not(.ovphoto){position:absolute;z-index:1}
+.ovart b{font-weight:900;color:#fff;line-height:1}.ovart span{font-weight:800;letter-spacing:.12em;color:var(--ac)}.ovart em{font-style:normal;font-weight:900;color:var(--ac);letter-spacing:.02em;text-transform:uppercase}
+.ovc{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}.ovc svg{width:26cqw;fill:none;stroke:var(--ac);stroke-width:1.6}.ovc b{font-size:24cqw}.ovc span{font-size:6.5cqw}.ovc em{font-size:7.5cqw;margin-top:3cqw}.ovc.sm b{font-size:20cqw}
+.ovtop{top:6cqw;left:0;right:0;text-align:center}.ovtop em{font-size:9cqw;border-bottom:1px solid var(--ac);padding-bottom:1cqw}
+.ovbot{bottom:12cqw;left:0;right:0;text-align:center;display:flex;flex-direction:column;align-items:center}.ovbot b{font-size:26cqw}.ovbot span{font-size:6.5cqw}
+.ovstamp{left:50%;top:38%;width:56cqw;height:56cqw;margin:-28cqw 0 0 -28cqw;border-radius:50%;border:1.2cqw solid var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg)}.ovstamp b{font-size:16cqw}.ovstamp span{font-size:5.5cqw}
+.ovname{bottom:14cqw;left:0;right:0;text-align:center;font-size:9cqw}
+.ovbar{left:6cqw;right:6cqw;bottom:12cqw;padding:3cqw 4cqw;border-radius:3cqw;background:rgba(0,0,0,.5);border:1px solid var(--ac);display:flex;flex-direction:column;gap:1cqw}.ovbar em{font-size:7.5cqw}.ovbar b{font-size:13cqw}.ovbar small{font-size:5.5cqw;color:var(--ac)}
+.ovrib{top:9cqw;left:-4cqw;padding:2cqw 8cqw;background:var(--ac);transform:rotate(-6deg)}.ovrib em{color:#111;font-size:8cqw}
+.ovmark{bottom:4cqw;left:0;right:0;text-align:center;font:900 5cqw Inter;letter-spacing:.3em;opacity:.7;font-style:normal}
+.ovart.bonus{box-shadow:inset 0 0 0 1.5cqw #E8B84A}.ovart.bonus:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,190,.35) 45%,transparent 60%);z-index:2}
+.ovbonus{top:4cqw;right:4cqw;padding:1.5cqw 3cqw;border-radius:2cqw;background:#E8B84A;color:#2a1a04;font:900 5.5cqw Inter;letter-spacing:.06em;font-style:normal}
+.chovt{aspect-ratio:9/16;border-radius:10px;overflow:hidden;padding:0;border:0;background:none;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.chovt .ovart{border-radius:10px}
+.chovgrid:not(.shown) .chovt{filter:blur(2px) brightness(.7)}
+.ovbigwrap{width:min(280px,70vw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+/* themes */
+.chart.th{height:150px}
+.thph,.thbig{position:relative;display:block;width:70px;height:130px;border-radius:12px;background:var(--b);box-shadow:0 0 0 1.5px rgba(255,255,255,.12);overflow:hidden}
+.thbig{width:min(200px,52vw);height:auto;aspect-ratio:9/19;border-radius:26px}
+.thph i,.thbig i{position:absolute;left:8%;right:8%;display:block;border-radius:6px;background:var(--s)}
+.thph .thh,.thbig .thh{top:6%;height:6%;right:40%;background:var(--a);opacity:.9}
+.thph .thc,.thbig .thc{top:17%;height:30%}.thph .thc.s,.thbig .thc.s{top:51%;height:22%}.thbig .thc:nth-of-type(4){top:77%;height:10%}
+.thph .thb,.thbig .thb{bottom:3%;height:7%;left:20%;right:20%;border-radius:99px;background:var(--a);opacity:.85}
+.chneed{display:grid;place-items:center;margin-bottom:6px}
+
 /* v262d: stronger finishes, moving light on fancy finishes, two-sided card in the pack burst */
 .tcf.fin-shiny .tclight,.tcf.fin-foil .tclight,.tcf.fin-gold .tclight,.tcf.fin-holo .tclight,.tcf.fin-black .tclight{z-index:3;background-size:260% 260%!important;animation:tcsweep 3.6s ease-in-out infinite alternate!important}
 @keyframes tcsweep{from{background-position:0% 30%}to{background-position:100% 70%}}
@@ -1943,7 +2049,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v262';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v263';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2862,14 +2968,14 @@ function tcData(uid){ const c=cardOf(uid)||{}, s=c.tc||{}, u=Pf.unit||'lb';
     lift:s.lift?{n:s.lift.n,w:Math.round(tcConv(s.lift.w,s.lift.u||s.unit)*10)/10}:null,
     rows:[['Longest streak',s.longest!=null?fmtN(s.longest)+(s.longest===1?' day':' days'):null],['Days aboard',s.aboard!=null?fmtN(s.aboard):(c.wcount!=null?fmtN(c.wcount):null)],['Crew',s.crew!=null?fmtN(s.crew):null]].filter(r=>r[1]!=null),
     rank:(()=>{ try{ const r=streakRank(uid); if(r.c&&r.c<=5) return {n:r.c,w:stateOf(c.town)}; if(r.g&&r.g<=5) return {n:r.g,w:''}; }catch(_){} return null; })() }; }
-function tcFront(uid,fin){ const d=tcData(uid), c=d.c; fin=fin||(uid===Social.me()&&tcAllowed()?Pf.tcFinish:'')||'paper';
-  return `<div class="tcf paper fin-${fin}"><i class="tcframe"></i>
+function tcFront(uid,fin){ const d=tcData(uid), c=d.c; fin=fin||(uid===Social.me()&&tcAllowed()?Pf.tcFinish:'')||'paper'; if(typeof TC_FINK!=='undefined'&&!TC_FINK[fin]) fin='paper'; const ink=(typeof TC_FINK!=='undefined'&&TC_FINK[fin]&&TC_FINK[fin][3]==='l')?'ink-l':'';
+  return `<div class="tcf paper fin-${fin} ${ink}"><i class="tcframe"></i>
     <div class="tchead"><b class="tcname">${esc(d.name)}</b>${d.exp!=null?`<span class="tcexp"><b class="num">${d.exp}</b><i>EXP · TOTAL LIFTED</i></span>`:''}</div>
     <div class="tcphoto">${d.ph?`<img src="${esc(d.ph)}" alt="" draggable="false">`:`<span class="tcini">${esc((d.name||'?')[0].toUpperCase())}</span>`}<i class="tcvig"></i>${d.rank?`<span class="tctrophy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z"/></svg><b>#${d.rank.n}</b>${d.rank.w?`<i>${esc(d.rank.w)}</i>`:''}</span>`:''}</div>
     <div class="tcstrip"><span><b>${d.tier.t}</b>${d.tier.n?` <span class="num">No. ${d.tier.n}</span>`:''}</span>${c.town?`<span>Home Port · ${esc(c.town)}</span>`:''}</div>
     ${d.lift?`<div class="tcspec"><i>SPECIAL</i><div><b>${esc(d.lift.n)}</b><b class="num">${fmtN(d.lift.w)}<small>${d.u}</small></b></div></div>`:''}
     ${d.rows.length?`<div class="tcrows">${d.rows.map(([l,v])=>`<div><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>`:''}
-    <div class="tcfoot"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><span>BOATS</span><em>·</em><span>${({paper:'PAPER',shiny:'SHINY',foil:'METAL',holo:'HOLO',gold:'GOLD',black:'BLACK'})[fin]||'PAPER'}</span><svg class="tcdot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></div>
+    <div class="tcfoot"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><span>BOATS</span><em>·</em><span>${(typeof TC_FINK!=='undefined'&&TC_FINK[fin]?TC_FINK[fin][1]:'Paper').toUpperCase()}</span><svg class="tcdot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></div>
     <i class="tcgrain"></i><i class="tclight"></i></div>`; }
 function tcBack(){ return `<div class="tcb"><i class="tcframe"></i><div class="tcradar"><i class="r1"></i><i class="r2"></i><i class="cx"></i><i class="cy"></i><i class="sw"></i><i class="bl b1"></i><i class="bl b2"></i><span class="hub"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg></span></div><b class="tcbw">BOATS</b><span class="tcbs">CREW CARD</span><i class="tcgrain"></i></div>`; }
 function openTradingCard(uid){ const mine=uid===Social.me(), reveal=mine, c=cardOf(uid)||{};
@@ -2951,101 +3057,90 @@ async function tcShare(uid){ const wrap=document.querySelector('.tcwrap'); if(!w
   sv.onclick=async e=>{ e.stopPropagation(); const file=new File([out.blob],'boats-card.'+out.ext,{type:out.type});
     try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text:'My BOATS crew card',url}); return; } }catch(err){ if(err&&err.name==='AbortError') return; }
     const a=document.createElement('a'); a.href=src; a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); toast('Saved'); }; }
-// ---- Treasure Chest (owner-only preview): daily chest, gold, finishes, overlay packs, themes, badges, membership ----
-const TC_FIN=[['paper','Paper',0],['shiny','Shiny',400],['foil','Flat metal',700],['holo','Holo',900],['gold','Gold',1500],['black','Black',1200]];
+// ---- Treasure Chest (owner-only preview): 3D daily chest, gold, card finishes, overlay packs, themes, membership ----
+// [key, name, gold, ink ('d' dark text / 'l' light text), description]
+const TC_FIN=[['paper','Paper',0,'d','The classic matte paper card.'],['chrome','Chrome',600,'d','Mirror-polished silver with dark reflections.'],['holo','Holo',900,'d','Rainbow holographic sheen that shifts as it moves.'],['gold','Gold',1200,'d','Solid gold stock with a warm glow.'],['legendary','Legendary',2500,'d','Gold sunburst with a double gold frame. The rarest.'],['black','Black',1000,'l','Matte black with soft light ink.'],['monogram','Monogram',1500,'l','Luxury BOATS boat monogram pattern.'],['carbon','Carbon',1100,'l','Woven carbon fiber with a satin shine.'],['marble','Marble',1300,'d','White marble with gray veins.'],['rosegold','Rose Gold',1200,'d','Soft pink metal with a warm sheen.'],['deepsea','Deep Sea',1000,'l','Deep ocean blue with light rippling across.'],['emerald','Emerald',1400,'l','Dark green gemstone with a gold edge.']];
+const TC_FINK=Object.fromEntries(TC_FIN.map(f=>[f[0],f]));
 const CH_GOLD=[['Pouch',500,'$4.99',''],['Chest',1200,'$9.99','POPULAR'],['Vault',3000,'$19.99','BEST VALUE']];
-const CH_OV=[['pirate','Pirate',5,600,'linear-gradient(160deg,#4a3418,#140d05)'],['treasure','Treasure',5,500,'linear-gradient(160deg,#6b4e12,#1d1404)'],['deepsea','Deep Sea',5,600,'linear-gradient(160deg,#14405f,#04101a)'],['gymrat','Gym Rat',5,500,'linear-gradient(160deg,#3a3a3c,#111112)'],['gymbaddie','Gym Baddie',5,500,'linear-gradient(160deg,#7a2a55,#1e0a16)']];
-const CH_TH=[['deep','Deep Sea','linear-gradient(160deg,#0e2a40,#05121c)'],['sunset','Sunset','linear-gradient(160deg,#6a2a1a,#2a0f20)'],['allgold','All Gold','linear-gradient(160deg,#5a4210,#140f04)']];
-const CH_BADGE=[['captain','Captain','⚓'],['firstmate','First Mate','🧭'],['deckhand','Deckhand','🪢']];
+const CH_OV=[['pirate','Pirate',600,'linear-gradient(160deg,#4a3418,#140d05)','#E8B84A'],['treasure','Treasure',500,'linear-gradient(160deg,#6b4e12,#1d1404)','#FFE08A'],['deepsea','Deep Sea',600,'linear-gradient(160deg,#14405f,#04101a)','#8fd6ff'],['gymrat','Gym Rat',500,'linear-gradient(160deg,#3a3a3c,#111112)','#ECE9E2'],['gymbaddie','Gym Baddie',500,'linear-gradient(160deg,#7a2a55,#1e0a16)','#ffb3d6']];
+const CH_OV_ITEMS={pirate:['Jolly Roger PR','Captain’s Log','Walk the Plank','Skull & Barbell','Black Flag Streak','Pirate King'],treasure:['Treasure Hauled','X Marks the PR','Gold Bar Stack','Doubloon Day','Loot Count','Golden Vault'],deepsea:['Deep Dive','Kraken Mode','Sonar Streak','Anchored','Below Deck','Leviathan'],gymrat:['Gym Rat','5AM Club','Plate Hoarder','Rat Race','Cheese Day','King Rat'],gymbaddie:['Gym Baddie','Glute Day','Pump Cover','Hot Girl Walk','Pilates Princess','Main Character']};
+const CH_TH=[['deep','Deep Sea',['#06131d','#0d2536','#8fd6ff']],['sunset','Sunset',['#1a0c10','#3a1820','#ff8a5c']],['allgold','All Gold',['#0f0c05','#2a210c','#E8B84A']],['midnight','Midnight',['#07070d','#15152a','#a59bff']],['jungle','Jungle',['#06110a','#123222','#7be0a0']],['ivory','Ivory',['#f4f1ea','#ffffff','#2C2B28']]];
 const CH_DAY=24*3600e3;
 function chOwned(k){ return (Pf.mockOwn||[]).includes(k)||k==='fin:paper'; }
+function chBroke(){ return !!Pf.chBroke; }
 function chCoin(s=14){ return `<i class="chcoin" style="width:${s}px;height:${s}px"></i>`; }
-function chChestSvg(){ const riv=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="url(#chRiv)"/>`, rivs=(x,ys)=>ys.map(y=>riv(x,y)).join('');
-  const coins=[[88,92],[104,86],[120,83],[136,86],[152,92],[96,98],[112,93],[128,92],[144,97],[120,97],[78,99],[162,99],[104,100],[136,101]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="4.2" fill="url(#chCoinG)" stroke="#8a5f12" stroke-width=".8"/>`).join('');
-  return `<div class="chx" id="chx"><i class="chx-rays"></i><i class="chx-halo"></i>
-  <svg class="chx-svg" viewBox="0 0 240 200" aria-hidden="true"><defs>
-    <linearGradient id="chWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5428"/><stop offset=".55" stop-color="#5e3517"/><stop offset="1" stop-color="#3b200b"/></linearGradient>
-    <linearGradient id="chWoodLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8693a"/><stop offset=".6" stop-color="#70401c"/><stop offset="1" stop-color="#4f2c10"/></linearGradient>
-    <linearGradient id="chWoodIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2210"/><stop offset="1" stop-color="#1c1006"/></linearGradient>
-    <linearGradient id="chMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5513"/><stop offset=".35" stop-color="#f3d27a"/><stop offset=".55" stop-color="#c79a33"/><stop offset="1" stop-color="#6e4b10"/></linearGradient>
-    <linearGradient id="chMetalH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset=".5" stop-color="#c39431"/><stop offset="1" stop-color="#6e4b10"/></linearGradient>
-    <radialGradient id="chRiv" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d4a53f"/><stop offset="1" stop-color="#5e3f0c"/></radialGradient>
-    <radialGradient id="chCoinG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff4c8"/><stop offset=".45" stop-color="#f0c556"/><stop offset="1" stop-color="#a87412"/></radialGradient>
-    <radialGradient id="chGlowG" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff2c0" stop-opacity="1"/><stop offset=".45" stop-color="#ffc85a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a20" stop-opacity="0"/></radialGradient>
-    <filter id="chGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .06 0 0 0 0 .02 0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <clipPath id="chBaseClip"><rect x="22" y="96" width="196" height="84" rx="6"/></clipPath>
-    <clipPath id="chLidClip"><path d="M18 100 V70 C18 38 60 26 120 26 C180 26 222 38 222 70 V100 Z"/></clipPath>
-  </defs>
-  <ellipse cx="120" cy="186" rx="104" ry="9" fill="rgba(0,0,0,.55)"/>
-  <!-- inside (seen when open) -->
-  <g class="chx-inside"><path d="M24 98 L36 78 H204 L216 98 Z" fill="url(#chWoodIn)"/>${coins}<path d="M70 96 l4 -10 4 10 -4 4z" fill="#5fd3ff" opacity=".9"/><path d="M160 95 l3 -8 3 8 -3 3z" fill="#ff5f8a" opacity=".9"/><ellipse class="chx-inglow" cx="120" cy="90" rx="96" ry="34" fill="url(#chGlowG)"/></g>
-  <!-- open lid (inner side), grows upward from the hinge -->
-  <g class="chx-lidin"><path d="M26 86 C30 46 70 22 120 22 C170 22 210 46 214 86 Z" fill="url(#chWoodIn)"/><path d="M26 86 C30 46 70 22 120 22 C170 22 210 46 214 86" fill="none" stroke="url(#chMetalH)" stroke-width="7"/><rect x="52" y="30" width="12" height="56" fill="url(#chMetal)" opacity=".85"/><rect x="176" y="30" width="12" height="56" fill="url(#chMetal)" opacity=".85"/></g>
-  <!-- base -->
-  <g><rect x="22" y="96" width="196" height="84" rx="6" fill="url(#chWood)"/><g clip-path="url(#chBaseClip)"><rect x="22" y="96" width="196" height="84" fill="#000" filter="url(#chGrain)"/>
-    <path d="M22 124 H218 M22 152 H218" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/><path d="M22 125.5 H218 M22 153.5 H218" stroke="rgba(255,200,140,.12)" stroke-width="1"/></g>
-    <rect x="20" y="94" width="200" height="9" rx="2" fill="url(#chMetalH)"/><rect x="20" y="172" width="200" height="9" rx="2" fill="url(#chMetalH)"/>
-    <rect x="50" y="94" width="14" height="87" fill="url(#chMetal)"/><rect x="176" y="94" width="14" height="87" fill="url(#chMetal)"/>
-    ${rivs(57,[110,126,142,158])}${rivs(183,[110,126,142,158])}
-    <path d="M20 103 h14 v6 h-8 v20 h-6z M220 103 h-14 v6 h8 v20 h6z M20 172 h14 v-6 h-8 v-20 h-6z M220 172 h-14 v-6 h8 v-20 h6z" fill="url(#chMetalH)"/>
-    ${riv(26,112)}${riv(214,112)}${riv(26,163)}${riv(214,163)}</g>
-  <!-- lid (closed) -->
-  <g class="chx-lid"><path d="M18 100 V70 C18 38 60 26 120 26 C180 26 222 38 222 70 V100 Z" fill="url(#chWoodLid)"/>
-    <g clip-path="url(#chLidClip)"><rect x="18" y="26" width="204" height="74" fill="#000" filter="url(#chGrain)"/><path d="M18 52 C60 44 180 44 222 52 M18 76 C60 70 180 70 222 76" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.6"/>
-      <path d="M40 36 C80 28 160 28 200 36" fill="none" stroke="rgba(255,230,190,.22)" stroke-width="3"/></g>
-    <path d="M18 70 C18 38 60 26 120 26 C180 26 222 38 222 70" fill="none" stroke="url(#chMetalH)" stroke-width="6"/>
-    <path d="M50 31 C50 31 50 100 50 100 H64 V29 Z" fill="url(#chMetal)"/><path d="M176 29 V100 H190 V31 Z" fill="url(#chMetal)"/>
-    ${rivs(57,[44,62,80])}${rivs(183,[44,62,80])}
-    <rect x="16" y="90" width="208" height="11" rx="2.5" fill="url(#chMetalH)"/>
-    <g><rect x="106" y="84" width="28" height="36" rx="5" fill="url(#chMetalH)" stroke="#6e4b10" stroke-width="1"/><circle cx="120" cy="99" r="4.2" fill="#2a1a06"/><path d="M118.3 101 h3.4 l1.2 9 h-5.8z" fill="#2a1a06"/>${riv(111,89)}${riv(129,89)}${riv(111,115)}${riv(129,115)}</g></g>
-  </svg><div class="chx-coins" id="chxcoins"></div></div>`; }
-function chMini(fin){ return `<span class="chmini"><span class="chmini-in">${tcFront(Social.me(),fin)}</span></span>`; }
 function chLeft(){ const t=CH_DAY-(Date.now()-(Pf.chestAt||0)); return t>0?t:0; }
-function chHtml(){ const g=Pf.mockGold||0, left=chLeft();
-  return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b><span class="chbal">${chCoin(16)}<span id="chbal" class="inf">∞</span></span></div>
-  <p class="chnote">Preview only you can see. Nothing here charges money.</p>
-  <div class="chhero ${left?'':'ready'}">${chChestSvg()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<button class="btn primary" id="chopen">Open daily chest</button><span class="muted small">Free gold every 24 hours</span>`}</div></div>
+function chMini(fin){ return `<span class="chmini"><span class="chmini-in">${tcFront(Social.me(),fin)}</span></span>`; }
+function ch3D(){ const slats=Array.from({length:9},(_,i)=>`<i class="c3-slat" style="transform:rotateX(${10+i*20}deg) translateZ(55px)"></i>`).join('');
+  return `<div class="c3wrap" id="chx"><i class="chx-rays"></i><i class="chx-halo"></i><i class="c3shadow"></i>
+  <div class="c3" id="c3"><div class="c3-base"><i class="c3f front"><i class="c3lock"></i></i><i class="c3f back"></i><i class="c3f left"></i><i class="c3f right"></i><i class="c3f bottom"></i><i class="c3gold"></i><i class="c3inglow"></i></div>
+    <div class="c3-lid" id="c3lid">${slats}<i class="c3cap l"></i><i class="c3cap r"></i><i class="c3hasp"></i></div></div>
+  <div class="chx-coins" id="chxcoins"></div></div>`; }
+function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k), n=(CH_OV_ITEMS[k]||[])[i]||'', ac=o[4], bonus=i===5, L=i%5;
+  const stat=[['275','LB BENCH'],['48','MIN'],['12','DAY STREAK'],['18.4K','LB MOVED'],['6','PRS']][L];
+  return `<div class="ovart l${L} ${bonus?'bonus':''} ${big?'big':''}" style="--ac:${ac};--bg:${o[3]}"><i class="ovphoto"></i>
+    ${L===0?`<div class="ovc"><svg viewBox="0 0 24 24">${TC_BOAT}</svg><b>${stat[0]}</b><span>${stat[1]}</span><em>${esc(n)}</em></div>`:''}
+    ${L===1?`<div class="ovtop"><em>${esc(n)}</em></div><div class="ovbot"><b>${stat[0]}</b><span>${stat[1]}</span></div>`:''}
+    ${L===2?`<div class="ovstamp"><b>${stat[0]}</b><span>${stat[1]}</span></div><em class="ovname">${esc(n)}</em>`:''}
+    ${L===3?`<div class="ovbar"><em>${esc(n)}</em><b>${stat[0]} <small>${stat[1]}</small></b></div>`:''}
+    ${L===4?`<div class="ovrib"><em>${esc(n)}</em></div><div class="ovc sm"><b>${stat[0]}</b><span>${stat[1]}</span></div>`:''}
+    <i class="ovmark">BOATS</i>${bonus?'<i class="ovbonus">BONUS</i>':''}</div>`; }
+function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
+  return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b><span class="chbal">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?'0':'∞'}</span></span></div>
+  <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: 0 gold':'Showing: unlimited'}</button></div>
+  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<button class="btn primary" id="chopen">Open daily chest</button><span class="muted small">Drag to spin it · 10–50 gold every 24 hours</span>`}</div></div>
+  ${owned.length?`<div class="chsec"><b>My loot</b><span>Shows up in your overlay picker</span></div><div class="chrow">${owned.map(o=>`<button class="chitem pack" data-chov="${o[0]}"><span class="chart pk" style="background:${o[3]}"><span class="chovl">${o[1].toUpperCase()}</span><em>6 OVERLAYS</em></span><b>${o[1]}</b><span class="chprice" style="color:#8d897f">Owned</span></button>`).join('')}</div>`:''}
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
-  <div class="chrow">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile n${i}">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n} · ${fmtN(a)}</b><span class="chprice usd">${p}</span></button>`).join('')}</div>
-  <div class="chsec"><b>Card finishes</b><span>Your crew card, upgraded</span></div>
-  <div class="chrow">${TC_FIN.map(([k,n,c])=>{ const own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k; return `<button class="chitem fin" data-chfin="${k}"><span class="chart card">${chMini(k)}${on?'<em>EQUIPPED</em>':own?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${own?(on?'In use':'Equip'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
-  <div class="chsec"><b>Overlay packs</b><span>For posts and stories</span></div>
-  <div class="chrow">${CH_OV.map(([k,n,cnt,c,bg])=>{ const own=chOwned('ov:'+k); return `<button class="chitem" data-chov="${k}"><span class="chart" style="background:${bg}"><span class="chovl">${n.toUpperCase()}</span>${own?'<em>OWNED</em>':''}</span><b>${n} · ${cnt}</b><span class="chprice">${own?'Owned':`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
+  <div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div>
+  <div class="chsec"><b>Card finishes</b><span>Tap to see it on your card</span></div>
+  <div class="chrow">${TC_FIN.map(([k,n,c])=>{ const own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k; return `<button class="chitem fin" data-chfin="${k}">${chMini(k)}${on?'<em class="chflag">EQUIPPED</em>':''}<b>${n}</b><span class="chprice">${own?(on?'In use':'Owned'):`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
+  <div class="chsec"><b>Overlay packs</b><span>5 overlays + 1 bonus</span></div>
+  <div class="chrow">${CH_OV.map(([k,n,c,bg])=>{ const own=chOwned('ov:'+k); return `<button class="chitem pack" data-chov="${k}"><span class="chart pk" style="background:${bg}"><span class="chpkfan">${[0,1,2].map(i=>chOvArt(k,i)).join('')}</span><span class="chovl">${n.toUpperCase()}</span>${own?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${own?'Owned':`${chCoin()}${fmtN(c)}`}</span></button>`; }).join('')}</div>
   <div class="chsec"><b>App themes</b><span>Recolor the whole app</span></div>
-  <div class="chrow">${CH_TH.map(([k,n,bg])=>`<button class="chitem" data-chbuyk="th:${k}" data-cost="800"><span class="chart" style="background:${bg}">${chOwned('th:'+k)?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${chOwned('th:'+k)?'Owned':`${chCoin()}800`}</span></button>`).join('')}</div>
-  <div class="chsec"><b>Profile badges</b><span>Next to your name</span></div>
-  <div class="chrow">${CH_BADGE.map(([k,n,e])=>`<button class="chitem" data-chbuyk="bd:${k}" data-cost="350"><span class="chart badge"><span class="chbadge">${e} ${n}</span>${chOwned('bd:'+k)?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${chOwned('bd:'+k)?'Owned':`${chCoin()}350`}</span></button>`).join('')}</div>
+  <div class="chrow">${CH_TH.map(([k,n,c])=>`<button class="chitem th" data-chth="${k}"><span class="chart th" style="background:${c[0]}"><span class="thph" style="--b:${c[0]};--s:${c[1]};--a:${c[2]}"><i class="thh"></i><i class="thc"></i><i class="thc s"></i><i class="thb"></i></span>${chOwned('th:'+k)?'<em>OWNED</em>':''}</span><b>${n}</b><span class="chprice">${chOwned('th:'+k)?'Owned':`${chCoin()}800`}</span></button>`).join('')}</div>
   <div class="chsec"><b>Membership</b><span>Optional</span></div>
-  <div class="chmember"><div><b>BOATS Gold</b><span>1,000 gold every month, every card finish, early overlay drops, gold name ring.</span></div><span class="chprice usd">$4.99/mo</span></div>
+  <div class="chmember"><div><b>BOATS Gold</b><span>777 gold every month, every card finish, early overlay drops and a gold name ring.</span></div><span class="chprice usd">$7.77/mo</span></div>
   <button class="btn" id="chcard" style="margin:18px 0 6px">${ic('me','sm')}Open my crew card</button>`; }
 function openChest(){ askEl.innerHTML=`<div class="scrim askscrim chscrim"><div class="chpage" data-stop>${chHtml()}</div></div>`; chWire(); }
 function chRefresh(){ const p=askEl.querySelector('.chpage'); if(!p) return; const y=p.scrollTop; p.innerHTML=chHtml(); p.scrollTop=y; chWire(); }
-function chWire(){ const p=askEl.querySelector('.chpage'); if(!p) return; clearInterval(chWire.t);
+function chModal(inner){ const m=document.createElement('div'); m.className='chmodal'; m.innerHTML=`<button class="tcbtn chmx" aria-label="Close">${ic('x','sm')}</button>${inner}`; askEl.querySelector('.chscrim').appendChild(m); m.querySelector('.chmx').onclick=()=>m.remove(); return m; }
+function chNeedGold(cost,then){ const m=chModal(`<div class="chm-txt"><div class="chneed">${chCoin(34)}</div><b>Not enough gold</b><span>You need ${fmtN(cost)} gold. You have 0.</span></div><div class="chrow center" style="margin:0">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chg="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div><span class="muted small">Or open the daily chest for free gold.</span>`);
+  m.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{ const [n,a,p]=CH_GOLD[+b.dataset.chg]; m.remove(); toast(`Apple / Google pay sheet for ${p} would open here. Preview: purchase goes through.`); then&&then(); }); }
+function chBuy(k,cost,then){ if(chOwned(k)) return then(true); if(chBroke()) return chNeedGold(cost,()=>{ Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),k])]; Store.save(); then(false); }); Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),k])]; Store.save(); then(false); }
+function chFinPreview(k){ const f=TC_FINK[k], own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k;
+  const m=chModal(`<div class="chm-card"><div class="tcard floating" style="width:100%;height:100%"><div class="tcface front">${tcFront(Social.me(),k)}</div></div></div><div class="chm-txt"><b>${f[1]}</b><span>${f[4]}</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary" id="chmgo">Equip</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock · ${fmtN(f[2])}</button>`}</div>`);
+  const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>{ m.remove(); chBuy('fin:'+k,f[2],owned=>{ if(owned){ Pf.tcFinish=k; Store.save(); toast(f[1]+' equipped'); chRefresh(); return; } chPackFx(k); }); }; }
+function chOvBig(k,i){ const m=chModal(`<div class="ovbigwrap">${chOvArt(k,i,true)}</div><div class="chm-txt"><b>${esc((CH_OV_ITEMS[k]||[])[i]||'')}</b><span>${i===5?'Bonus overlay':'Overlay '+(i+1)+' of 5'}</span></div>`); }
+function chOvPreview(k){ const o=CH_OV.find(x=>x[0]===k), own=chOwned('ov:'+k), items=CH_OV_ITEMS[k]||[];
+  const m=chModal(`<div class="chm-txt"><b>${o[1]} pack</b><span>5 overlays + 1 bonus for posts and stories${own?' · tap one to see it full size':''}</span></div><div class="chovgrid ${own?'shown':''}">${items.map((n,i)=>`<button class="chovt" data-ovi="${i}" style="animation-delay:${i*.09}s">${chOvArt(k,i)}</button>`).join('')}</div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock pack · ${fmtN(o[2])}</button>`}</div>`);
+  const wire=()=>m.querySelectorAll('[data-ovi]').forEach(b=>b.onclick=()=>{ if(!m.querySelector('.chovgrid').classList.contains('shown')) return; chOvBig(k,+b.dataset.ovi); });
+  wire(); const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>chBuy('ov:'+k,o[2],()=>{ const g=m.querySelector('.chovgrid'); g.classList.remove('shown'); void g.offsetWidth; g.classList.add('shown','pop'); go.outerHTML='<button class="btn" disabled>Unlocked · tap one to see it big</button>'; try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){} chRefresh(); }); }
+function chThPreview(k){ const t=CH_TH.find(x=>x[0]===k), c=t[2], own=chOwned('th:'+k);
+  const m=chModal(`<span class="thbig" style="--b:${c[0]};--s:${c[1]};--a:${c[2]}"><i class="thh"></i><i class="thc"></i><i class="thc s"></i><i class="thc"></i><i class="thb"></i></span><div class="chm-txt"><b>${t[1]}</b><span>Changes the background, cards and accent color across BOATS.</span></div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock · 800</button>`}</div>`);
+  const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>chBuy('th:'+k,800,()=>{ m.remove(); toast(t[1]+' theme unlocked (preview)'); chRefresh(); }); }
+function ch3DWire(){ const w=document.getElementById('chx'), c=document.getElementById('c3'); if(!w||!c) return; let ry=-24, rx=-14, d=null;
+  const paint=a=>{ c.style.transition=a?'transform .6s cubic-bezier(.2,.8,.2,1)':'none'; c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`; }; paint(false);
+  w.addEventListener('pointerdown',e=>{ try{ w.setPointerCapture(e.pointerId); }catch(_){} d={x:e.clientX,y:e.clientY,ry,rx,m:false}; w.classList.add('held'); });
+  w.addEventListener('pointermove',e=>{ if(!d) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; if(Math.abs(dx)+Math.abs(dy)>5) d.m=true; ry=d.ry+dx*.6; rx=Math.max(-40,Math.min(10,d.rx-dy*.35)); paint(false); });
+  const up=()=>{ if(!d) return; const tap=!d.m; d=null; w.classList.remove('held'); if(tap&&!chLeft()&&!w.classList.contains('open')) chOpenDaily(); else { ry=Math.round(ry/360)*360-24; rx=-14; paint(true); } };
+  w.addEventListener('pointerup',up); w.addEventListener('pointercancel',up); w.addEventListener('touchmove',e=>{ if(e.cancelable) e.preventDefault(); },{passive:false}); }
+function chWire(){ const p=askEl.querySelector('.chpage'); if(!p) return; clearInterval(chWire.t); ch3DWire();
   chWire.t=setInterval(()=>{ const el=document.getElementById('chtimer'); if(!el){ if(!askEl.querySelector('.chpage')) clearInterval(chWire.t); return; } const l=chLeft(); if(!l){ clearInterval(chWire.t); chRefresh(); return; } el.textContent=fmtClock(l); },1000);
   const ob=document.getElementById('chopen'); if(ob) ob.onclick=chOpenDaily;
+  const bk=document.getElementById('chbroke'); if(bk) bk.onclick=()=>{ Pf.chBroke=!Pf.chBroke; Store.save(); chRefresh(); };
   const cc=document.getElementById('chcard'); if(cc) cc.onclick=()=>openTradingCard(Social.me());
-  p.querySelectorAll('[data-chbuy]').forEach(b=>b.onclick=()=>{ const [n,a,pr]=CH_GOLD[+b.dataset.chbuy]; toast(`${n} · ${fmtN(a)} gold for ${pr}. Preview only, you already have unlimited gold.`); });
-  const spend=(k,cost,after)=>{ if(chOwned(k)) return after&&after(true); Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),k])]; Store.save(); after?after(false):(toast('Unlocked'),chRefresh()); };
+  p.querySelectorAll('[data-chbuy]').forEach(b=>b.onclick=()=>{ const [n,a,pr]=CH_GOLD[+b.dataset.chbuy]; toast(`${n}: ${fmtN(a)} gold for ${pr}. The Apple / Google pay sheet opens here.`); });
   p.querySelectorAll('[data-chfin]').forEach(b=>b.onclick=()=>chFinPreview(b.dataset.chfin));
   p.querySelectorAll('[data-chov]').forEach(b=>b.onclick=()=>chOvPreview(b.dataset.chov));
-  p.querySelectorAll('[data-chbuyk]').forEach(b=>b.onclick=()=>spend(b.dataset.chbuyk,+b.dataset.cost)); }
-const CH_FIN_TXT={paper:'The classic. Matte paper with a printed feel.',shiny:'Glossy coat that catches the light as the card moves.',foil:'Brushed flat metal, cool to the eye, no lines.',holo:'Rainbow holographic sheen that shifts as you tilt.',gold:'Legendary gold stock with a warm glow.',black:'Matte black with soft light ink.'};
-const CH_OV_ITEMS={pirate:['Jolly Roger PR','Captain’s Log','Walk the Plank','Skull & Barbell','Black Flag Streak'],treasure:['Treasure Hauled','X Marks the PR','Gold Bar Stack','Doubloon Day','Loot Count'],deepsea:['Deep Dive','Kraken Mode','Sonar Streak','Anchored','Below Deck'],gymrat:['Gym Rat','5AM Club','Plate Hoarder','Rat Race','Cheese Day'],gymbaddie:['Gym Baddie','Glute Day','Pump Cover','Hot Girl Walk','Pilates Princess']};
-function chModal(inner){ const m=document.createElement('div'); m.className='chmodal'; m.innerHTML=`<button class="tcbtn chmx" aria-label="Close">${ic('x','sm')}</button>${inner}`; askEl.querySelector('.chscrim').appendChild(m); m.querySelector('.chmx').onclick=()=>m.remove(); return m; }
-function chFinPreview(k){ const f=TC_FIN.find(x=>x[0]===k), own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k;
-  const m=chModal(`<div class="chm-card"><div class="tcard floating" style="width:100%;height:100%"><div class="tcface front">${tcFront(Social.me(),k)}</div></div></div><div class="chm-txt"><b>${f[1]}</b><span>${CH_FIN_TXT[k]||''}</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary" id="chmgo">Equip</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock · ${fmtN(f[2])}</button>`}</div>`);
-  const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>{ m.remove(); if(own){ Pf.tcFinish=k; Store.save(); toast(f[1]+' equipped'); chRefresh(); return; } Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),'fin:'+k])]; Store.save(); chPackFx(k); }; }
-function chOvPreview(k){ const o=CH_OV.find(x=>x[0]===k), own=chOwned('ov:'+k), items=CH_OV_ITEMS[k]||[];
-  const m=chModal(`<div class="chm-txt"><b>${o[1]} pack</b><span>${items.length} overlays for posts and stories</span></div><div class="chovgrid ${own?'shown':''}">${items.map((n,i)=>`<div class="chovt" style="background:${o[4]};animation-delay:${i*.09}s"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><b>${esc(n.toUpperCase())}</b><span>BOATS</span></div>`).join('')}</div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary" id="chmgo">${chCoin(15)} Unlock pack · ${fmtN(o[3])}</button>`}</div>`);
-  const go=m.querySelector('#chmgo'); if(go) go.onclick=()=>{ Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),'ov:'+k])]; Store.save(); const g=m.querySelector('.chovgrid'); g.classList.remove('shown'); void g.offsetWidth; g.classList.add('shown','pop'); go.outerHTML='<button class="btn" disabled>Unlocked</button>'; try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){} chRefresh(); }; }
-function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('chx'), box=document.getElementById('chxcoins'), amt=25+Math.floor(Math.random()*126);
-  x.classList.add('open'); try{ navigator.vibrate&&navigator.vibrate([15,60,25]); }catch(_){}
-  for(let i=0;i<14;i++){ const c=document.createElement('i'); c.className='chcoin fly'; c.style.setProperty('--dx',(Math.random()*240-120)+'px'); c.style.setProperty('--dy',(-140-Math.random()*120)+'px'); c.style.animationDelay=(.25+i*.04)+'s'; box.appendChild(c); }
+  p.querySelectorAll('[data-chth]').forEach(b=>b.onclick=()=>chThPreview(b.dataset.chth)); }
+function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('chx'), box=document.getElementById('chxcoins'), amt=10+Math.floor(Math.random()*41), c=document.getElementById('c3');
+  x.classList.add('open'); if(c){ c.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)'; c.style.transform='rotateX(-22deg) rotateY(-8deg)'; } try{ navigator.vibrate&&navigator.vibrate([15,60,25]); }catch(_){}
+  for(let i=0;i<12;i++){ const k=document.createElement('i'); k.className='chcoin fly'; k.style.setProperty('--dx',(Math.random()*220-110)+'px'); k.style.setProperty('--dy',(-130-Math.random()*110)+'px'); k.style.animationDelay=(.55+i*.05)+'s'; box.appendChild(k); }
   const cta=x.parentElement.querySelector('.chcta'); cta.innerHTML=`<b class="chwin">+<span id="chwin">0</span>${chCoin(22)}</b><span class="muted small">Come back in 24 hours</span>`;
-  const t0=performance.now(); const tick=()=>{ const f=Math.min(1,(performance.now()-t0-350)/900); const el=document.getElementById('chwin'); if(el) el.textContent=Math.max(0,Math.round(amt*Math.max(0,f))); if(f<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  Pf.mockGold=(Pf.mockGold||0)+amt; Pf.chestAt=Date.now(); Store.save();  setTimeout(chRefresh,3600); }
-function chPackFx(fin){ const p=askEl.querySelector('.chpage'); if(!p) return; const fx=document.createElement('div'); fx.className='packfx';
-  fx.innerHTML=`<div class="pfx-stage"><i class="pfx-rays"></i><div class="pfx-card"><div class="tcface front">${tcFront(Social.me(),fin)}</div><div class="tcface back">${tcBack()}</div></div><div class="pfx-body"><i class="tcsheen"></i><i class="pfx-crimp b"></i><div class="tcsl"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><b>BOATS</b><span>${(TC_FIN.find(x=>x[0]===fin)||[])[1].toUpperCase()} FINISH</span></div></div><div class="pfx-strip"><i class="tcsheen"></i><i class="pfx-crimp t"></i></div></div><div class="pfx-btns"><button class="btn primary" id="pfxeq">Equip</button><button class="btn" id="pfxdone">Done</button></div>`;
+  const t0=performance.now(); const tick=()=>{ const f=Math.min(1,(performance.now()-t0-650)/800); const el=document.getElementById('chwin'); if(el) el.textContent=Math.max(0,Math.round(amt*Math.max(0,f))); if(f<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  Pf.chestAt=Date.now(); Store.save(); setTimeout(chRefresh,4200); }
+function chPackFx(fin){ const fx=document.createElement('div'); fx.className='packfx';
+  fx.innerHTML=`<div class="pfx-stage"><i class="pfx-rays"></i><div class="pfx-card"><div class="tcface front">${tcFront(Social.me(),fin)}</div><div class="tcface back">${tcBack()}</div></div><div class="pfx-body"><i class="tcsheen"></i><i class="pfx-crimp b"></i><div class="tcsl"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><b>BOATS</b><span>${(TC_FINK[fin]||[])[1].toUpperCase()} FINISH</span></div></div><div class="pfx-strip"><i class="tcsheen"></i><i class="pfx-crimp t"></i></div></div><div class="pfx-btns"><button class="btn primary" id="pfxeq">Equip</button><button class="btn" id="pfxdone">Done</button></div>`;
   askEl.querySelector('.chscrim').appendChild(fx); requestAnimationFrame(()=>fx.classList.add('go')); try{ setTimeout(()=>navigator.vibrate&&navigator.vibrate([25,50,40]),550); }catch(_){}
   fx.querySelector('#pfxeq').onclick=()=>{ Pf.tcFinish=fin; Store.save(); fx.remove(); toast('Equipped'); chRefresh(); };
   fx.querySelector('#pfxdone').onclick=()=>{ fx.remove(); chRefresh(); }; }
