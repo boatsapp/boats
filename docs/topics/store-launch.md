@@ -19,6 +19,15 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Stories: still required at launch, or OK after (it's a web feature, can go live anytime)?
 - Final app icon (currently the BOATS word) and store name ("BOATS" alone may be taken; e.g. "BOATS: Workout Crew").
 
+## Permanent choices (can't change after first upload)
+- App ID, same on both stores: proposed `app.carrytheboats.boats` (owner to confirm).
+- Google Play: free forever once published (in-app purchases/subscriptions still allowed later).
+- Android upload key + Play App Signing: keep the keystore + passwords in the owner's password manager, never in git.
+- In-app purchase / subscription product IDs (for Gold later): permanent, can't be reused.
+- Apple SKU (internal), widget App Group ID (`group.app.carrytheboats.boats`).
+- Hard to change: the Google account / Apple ID that owns each developer account; Google Personal account type;
+  Apple seller name = legal name; keep carrytheboats.app on auto-renew; Firebase project `boats-40d0f`.
+
 ## Plan agreed
 Native shell loads the live site (web features keep shipping without review). Build order: Android shell into closed
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
