@@ -41,3 +41,11 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Gold bundles under discussion: owner suggested $5 / $10 / $20-25; preview shows $4.99 / $9.99 / $19.99.
 - Gold cannot be transferred between users or cashed out (keeps it a simple in-app purchase, avoids money-transmitter rules).
 - Share video: BOATS / CREW CARD on top, card floating, @name + carrytheboats.app under it. Share button under the card.
+
+## v263 (Dec 2, 2026, owner only)
+- Daily chest: 10-50 gold (owner: even a pouch in ~10 days may be too generous). 3D chest you can drag/spin; tap or button opens it.
+- 12 finishes: Paper, Chrome, Holo, Gold, Legendary, Black, Monogram, Carbon, Marble, Rose Gold, Deep Sea, Emerald.
+- Overlay packs: 5 + 1 bonus, blurred until unlocked, tap for full size. "My loot" row. Plan: chest icon in the overlay picker for owned packs.
+- No profile badges. Membership: BOATS Gold $7.77/mo, 777 gold monthly.
+- Preview toggle: unlimited vs 0 gold (shows the Not enough gold -> bundles flow).
+- Next: wire owned overlay packs into the post/story overlay picker; real app theme switching; owner feedback round.
