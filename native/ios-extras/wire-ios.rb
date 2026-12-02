@@ -42,7 +42,7 @@ app.build_configurations.each do |c|
   s['SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD'] = 'NO'
 end
 app_group = proj.main_group['App'] or abort 'App group missing'
-%w[BoatsViewController.swift BoatsWidgetPlugin.swift].each { |f| add_file(app_group, app, f) }
+%w[BoatsViewController.swift BoatsWidgetPlugin.swift BoatsHealthPlugin.swift].each { |f| add_file(app_group, app, f) }
 add_file(app_group, app, 'PrivacyInfo.xcprivacy', resource: true)
 # Firebase client config (not a secret; created by the 'iPhone Firebase config' GitHub job)
 add_file(app_group, app, 'GoogleService-Info.plist', resource: true) if File.exist?(File.join(ROOT, 'App/GoogleService-Info.plist'))

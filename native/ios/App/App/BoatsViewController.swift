@@ -24,6 +24,7 @@ class BoatsViewController: CAPBridgeViewController {
         // Our own plugin lives inside the app (not an npm package), so register it by hand.
         // Apple Health steps use the shared npm plugin @capgo/capacitor-health (same as Android).
         bridge?.registerPluginInstance(BoatsWidgetPlugin())
+        bridge?.registerPluginInstance(BoatsHealthPlugin())   // Health: weight, saving workouts + calories
 
         // Owner rule: BOATS sounds mix with Spotify / Apple Music and never pause or duck them.
         // No background audio: sounds stop when the phone locks.
