@@ -1,0 +1,54 @@
+<!-- BOATS: paste these keys inside the top-level <dict> of native/ios/App/App/Info.plist
+     (or add them one by one in Xcode: App target > Info). Wording is what people see in Apple's permission pop-ups. -->
+
+<key>CFBundleDisplayName</key>
+<string>BOATS</string>
+
+<!-- Camera + photos + microphone (first build, so later video features ship without review) -->
+<key>NSCameraUsageDescription</key>
+<string>BOATS uses the camera so you can take photos for your workout posts and profile.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>BOATS opens your photo library so you can add photos to your workout posts and profile.</string>
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>BOATS saves your workout cards and photos to your library when you tap Save.</string>
+<key>NSMicrophoneUsageDescription</key>
+<string>BOATS uses the microphone to record sound for short workout videos.</string>
+
+<!-- Apple Health: read steps only -->
+<key>NSHealthShareUsageDescription</key>
+<string>BOATS reads your step count from Apple Health to show progress toward your daily step goal.</string>
+
+<!-- Live Activity (rest timer on the Lock Screen and Dynamic Island) -->
+<key>NSSupportsLiveActivities</key>
+<true/>
+
+<!-- Push notifications arrive while the app is closed -->
+<key>UIBackgroundModes</key>
+<array>
+  <string>remote-notification</string>
+</array>
+
+<!-- boats://session opens the workout from a widget or the Live Activity -->
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleURLName</key>
+    <string>app.carrytheboats</string>
+    <key>CFBundleURLSchemes</key>
+    <array>
+      <string>boats</string>
+    </array>
+  </dict>
+  <!-- Google sign-in also needs one more entry here: the REVERSED_CLIENT_ID value from GoogleService-Info.plist
+       (looks like com.googleusercontent.apps.355163071345-xxxx). Add it as a second <string> above. -->
+</array>
+
+<!-- No encryption beyond Apple's HTTPS: answers the export question automatically on every upload -->
+<key>ITSAppUsesNonExemptEncryption</key>
+<false/>
+
+<!-- Portrait only, like the web app -->
+<key>UISupportedInterfaceOrientations</key>
+<array>
+  <string>UIInterfaceOrientationPortrait</string>
+</array>

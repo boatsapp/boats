@@ -14,6 +14,18 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
+## iPhone app (branch `native-ios`, started Dec 2, 2026)
+- Owner said **go** (Dec 2). Android session builds the shared Capacitor base in `native/` on `native-android`; iPhone
+  work starts from it once pushed (not pushed yet on Dec 2).
+- Done (Dec 2), in `native/ios-extras/` (see its README): widgets (Rest timer, Current set with Log set button,
+  Exercises with next/previous), Lock Screen + Dynamic Island Live Activity (countdown, +15s, Skip, Log set),
+  web↔app bridge (tested in a browser with a fake phone shell: widget taps log the right set and time the rest
+  from the tap), Apple Health steps plugin, permission texts, entitlements, native Apple/Google sign-in plan + shim patch.
+  Minimum iOS 17. Swift not compiled yet (needs the owner's Mac).
+- Sign-in inside the app: native Apple/Google sheets via `@capacitor-firebase/authentication` (skipNativeAuth) →
+  Firebase `signInWithCredential`. Website pop-ups don't work inside app web views.
+- Push sender needs a decision: Firebase Cloud Function (Blaze plan) or a GitHub Action every few minutes.
+
 ## Open questions for the owner
 - **GO for the native apps on Dec 3, 2026** (owner): finish Google + Apple verifications in the morning, then build
   Android first, then iPhone. Owner **has a Mac** (build/test iOS locally with Xcode).
@@ -46,6 +58,15 @@ Native shell loads the live site (web features keep shipping without review). Bu
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
 
 ## Next
+- **iPhone, owner (Dec 3):** install Xcode; register App ID `app.carrytheboats` with capabilities Push Notifications,
+  Sign in with Apple, HealthKit, App Groups; register App Group `group.app.carrytheboats`; create the App Store Connect
+  record (name BOATS: Workout Tracker, SKU boats-ios-001); create an **APNs key (.p8)** (Keys → +, tick Apple Push
+  Notifications service) and save it in the password manager, never in git; Firebase console: enable Apple sign-in,
+  add an iOS app `app.carrytheboats`, download GoogleService-Info.plist.
+- **iPhone, Claude:** when `native-android` has the Capacitor base, merge it into `native-ios`, run `cap add ios`,
+  wire `native/ios-extras` in, then walk the owner through the first run on their iPhone. Then: ship the bridge +
+  native sign-in to the website (needs owner OK, it touches main), push token saving + sender, Apple token revoke on
+  account deletion, TestFlight (owner's Mac, or a GitHub macOS workflow with an App Store Connect API key).
 - Owner: finish Google verification; collect 15-20 Android testers' Gmail addresses (Google needs 12 testers opted in
   for 14 days in a row before production access).
 - On "go": Capacitor wrapper for iOS + Android (Android first so the 14-day test runs during Apple review),
