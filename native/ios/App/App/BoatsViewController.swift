@@ -7,6 +7,19 @@ import Capacitor
 import AVFoundation
 
 class BoatsViewController: CAPBridgeViewController {
+    // iPhone only: draw the site edge to edge under the clock / Dynamic Island (the site already pads itself with
+    // the safe-area insets). The shared capacitor.config keeps StatusBar.overlaysWebView = false for Android,
+    // which on iPhone leaves a black bar at the top.
+    override open func instanceDescriptor() -> InstanceDescriptor {
+        let descriptor = super.instanceDescriptor()
+        var plugins = descriptor.pluginConfigurations as? [String: Any] ?? [:]
+        var statusBar = plugins["StatusBar"] as? [String: Any] ?? [:]
+        statusBar["overlaysWebView"] = true
+        plugins["StatusBar"] = statusBar
+        descriptor.pluginConfigurations = plugins
+        return descriptor
+    }
+
     override open func capacitorDidLoad() {
         // Our own plugin lives inside the app (not an npm package), so register it by hand.
         // Apple Health steps use the shared npm plugin @capgo/capacitor-health (same as Android).
