@@ -49,6 +49,8 @@ struct BoatsRest: Codable, Hashable {
     var untilDate: Date { Date(timeIntervalSince1970: until / 1000) }
     var startDate: Date { untilDate.addingTimeInterval(-max(1, total)) }
     var isRunning: Bool { untilDate > Date() }
+    /// 1 at the start of the rest, 0 when it ends.
+    func fractionLeft(at date: Date) -> Double { max(0, min(1, untilDate.timeIntervalSince(date) / max(1, total))) }
 }
 
 struct BoatsSnapshot: Codable {
@@ -106,12 +108,14 @@ struct BoatsAction: Codable {
     var ex: Int?
     var set: Int?
     var at: Double         // ms since 1970
+    var r: Int? = nil      // reps: on "log" the reps used, on "reps" the new value for that set
 
     var dictionary: [String: Any] {
         var d: [String: Any] = ["t": t, "at": at]
         if let ex { d["ex"] = ex }
         if let set { d["set"] = set }
         if let wid { d["wid"] = wid }
+        if let r { d["r"] = r }
         return d
     }
 }
@@ -182,7 +186,7 @@ enum BoatsAlerts {
 
 // MARK: - Changes made from widget / Live Activity buttons
 
-enum BoatsWidgetChange { case log, next, previous, restSkip, restAdd15 }
+enum BoatsWidgetChange: Equatable { case log, next, previous, restSkip, restAdd15, reps(Int) }
 
 enum BoatsActions {
     /// Applies a button tap to the stored snapshot, queues it for the web app, and refreshes everything.
@@ -196,7 +200,12 @@ enum BoatsActions {
             guard s.canLog, let i = s.current?.currentSet else { return }
             s.exercises[s.idx].sets[i].done = true
             s.rest = BoatsRest(until: now + s.restDefault * 1000, total: s.restDefault)
-            BoatsStore.queue(BoatsAction(t: "log", wid: s.id, ex: s.idx, set: i, at: now))
+            BoatsStore.queue(BoatsAction(t: "log", wid: s.id, ex: s.idx, set: i, at: now, r: Int(s.exercises[s.idx].sets[i].r)))
+        case .reps(let delta):
+            guard s.canLog, let i = s.current?.currentSet else { return }
+            let reps = max(0, min(99, (Int(s.exercises[s.idx].sets[i].r) ?? 0) + delta))
+            s.exercises[s.idx].sets[i].r = String(reps)
+            BoatsStore.queue(BoatsAction(t: "reps", wid: s.id, ex: s.idx, set: i, at: now, r: reps))
         case .next, .previous:
             let to = s.idx + (change == .next ? 1 : -1)
             guard s.exercises.indices.contains(to) else { return }
@@ -215,6 +224,7 @@ enum BoatsActions {
         s.updatedAt = now
         BoatsStore.save(s)
         WidgetCenter.shared.reloadAllTimelines()
+        if case .reps = change { BoatsStore.pingApp(); return }   // reps only: no rest / Live Activity change
         BoatsAlerts.syncRest(s)
         await BoatsLive.sync(s)
         BoatsStore.pingApp()

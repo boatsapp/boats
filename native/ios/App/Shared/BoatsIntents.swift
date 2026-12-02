@@ -57,3 +57,16 @@ struct AddRestIntent: LiveActivityIntent {
         return .result()
     }
 }
+
+/// − / + on the large widget: changes the reps for the set you're on (logged with Log).
+struct AdjustRepsIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Change reps"
+    static let isDiscoverable = false
+    @Parameter(title: "Change") var delta: Int
+    init() {}
+    init(delta: Int) { self.delta = delta }
+    func perform() async throws -> some IntentResult {
+        await BoatsActions.apply(.reps(delta))
+        return .result()
+    }
+}
