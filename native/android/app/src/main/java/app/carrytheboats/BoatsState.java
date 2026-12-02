@@ -35,6 +35,8 @@ public final class BoatsState {
     static final String ACTION_REST_ADD = "app.carrytheboats.widget.REST_ADD";
     static final String ACTION_REST_SKIP = "app.carrytheboats.widget.REST_SKIP";
     static final String ACTION_REFRESH = "app.carrytheboats.widget.REFRESH";
+    static final String ACTION_REPS_MINUS = "app.carrytheboats.widget.REPS_MINUS";
+    static final String ACTION_REPS_PLUS = "app.carrytheboats.widget.REPS_PLUS";
 
     static final int REST_NOTIFICATION_ID = 7002;
     static final String REST_LIVE_CHANNEL = "boats_rest_live";
@@ -109,6 +111,18 @@ public final class BoatsState {
         return -1;
     }
 
+    /** Reps shown on the large widget for this set (the planned reps, or what was dialled in on the widget). */
+    static int reps(JSONObject ex, int set) {
+        JSONArray sets = ex.optJSONArray("sets");
+        JSONObject st = sets == null ? null : sets.optJSONObject(set);
+        if (st == null) return 0;
+        try {
+            return Math.max(0, Integer.parseInt(st.optString("r", "0").replaceAll("[^0-9]", "").isEmpty() ? "0" : st.optString("r", "0").replaceAll("[^0-9]", "")));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     /** Rest end time in ms, or 0 when no rest is running. */
     static long restUntil(JSONObject s) {
         JSONObject r = s.optJSONObject("rest");
@@ -155,10 +169,25 @@ public final class BoatsState {
                     JSONObject cur = current(s);
                     int set = nextSet(cur);
                     if (set < 0 || cur.optBoolean("cardio", false)) break;
-                    cur.getJSONArray("sets").getJSONObject(set).put("done", true);
+                    JSONObject st = cur.getJSONArray("sets").getJSONObject(set);
+                    st.put("done", true);
                     int rest = s.optInt("restDefault", 90);
                     s.put("rest", new JSONObject().put("until", now + rest * 1000L).put("total", rest));
-                    enqueue(c, new JSONObject().put("t", "log").put("wid", wid).put("ex", ex).put("set", set).put("at", now));
+                    JSONObject a = new JSONObject().put("t", "log").put("wid", wid).put("ex", ex).put("set", set).put("at", now);
+                    if (st.optBoolean("rEdited", false)) a.put("r", reps(cur, set));
+                    enqueue(c, a);
+                    break;
+                }
+                case ACTION_REPS_MINUS:
+                case ACTION_REPS_PLUS: {
+                    int ex = idx(s);
+                    JSONObject cur = current(s);
+                    int set = nextSet(cur);
+                    if (set < 0 || cur.optBoolean("cardio", false)) break;
+                    int r = Math.max(0, Math.min(999, reps(cur, set) + (ACTION_REPS_PLUS.equals(action) ? 1 : -1)));
+                    JSONObject st = cur.getJSONArray("sets").getJSONObject(set);
+                    st.put("r", String.valueOf(r)).put("rEdited", true);
+                    enqueue(c, new JSONObject().put("t", "reps").put("wid", wid).put("ex", ex).put("set", set).put("r", r).put("at", now));
                     break;
                 }
                 case ACTION_PREV:
@@ -194,8 +223,7 @@ public final class BoatsState {
     // ---------- redraw everything ----------
 
     static void refreshAll(Context c) {
-        BoatsWidgetProvider.updateAll(c);
-        BoatsRestWidgetProvider.updateAll(c);
+        BoatsWidgets.updateAll(c);
         updateRestNotification(c);
         scheduleRestEnd(c);
     }
@@ -212,7 +240,7 @@ public final class BoatsState {
         return PendingIntent.getActivity(c, 7100, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** Redraw widgets the moment rest ends (the countdown would otherwise go below zero). */
+    /** While resting, redraw every 5 s (moves the progress line) and right when rest ends (countdown stops at 0). */
     private static void scheduleRestEnd(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
@@ -220,14 +248,15 @@ public final class BoatsState {
         am.cancel(pi);
         long until = restUntil(load(c));
         if (until == 0) return;
+        long at = BoatsWidgets.anyPlaced(c) ? Math.min(until + 300, System.currentTimeMillis() + 5000) : until + 300;
         try {
             if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, until + 300, pi);
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC, at, pi);
             } else {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, until + 300, pi);
+                am.setAndAllowWhileIdle(AlarmManager.RTC, at, pi);
             }
         } catch (SecurityException e) {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, until + 300, pi);
+            am.setAndAllowWhileIdle(AlarmManager.RTC, at, pi);
         }
     }
 
@@ -260,8 +289,10 @@ public final class BoatsState {
         int left = (int) Math.max(0, (until - System.currentTimeMillis()) / 1000L);
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, REST_LIVE_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_boats)
-            .setColor(0xFF3FD39A)
-            .setContentTitle("Resting")
+            .setLargeIcon(android.graphics.BitmapFactory.decodeResource(c.getResources(), R.mipmap.ic_launcher))
+            .setColor(0xFF5BC0EB)
+            .setColorized(false)
+            .setContentTitle("Rest")
             .setContentText(next)
             .setWhen(until)
             .setShowWhen(true)

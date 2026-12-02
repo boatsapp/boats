@@ -55,7 +55,15 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
-        <!-- Home-screen widgets (workout + rest timer) and their button taps -->
+        <!-- Home-screen widgets (Radar look): small, medium (Log), large (reps), compact rest timer; plus their button taps -->
+        <receiver android:name=".BoatsSmallWidgetProvider" android:exported="false" android:label="@string/widget_small_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
+        </receiver>
+        <receiver android:name=".BoatsLargeWidgetProvider" android:exported="false" android:label="@string/widget_large_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_large_info" />
+        </receiver>
         <receiver android:name=".BoatsWidgetProvider" android:exported="false" android:label="@string/widget_workout_label">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_workout_info" />
