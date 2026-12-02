@@ -42,17 +42,18 @@ GitHub Actions `.github/workflows/android.yml` (runs on pushes to `native-androi
   is iPhone-only (the Android app shows Google only).
 
 ## Widgets and lock-screen rest timer (Android)
-- `BoatsWidgetPlugin` (JS name `BoatsWidget`) has the **same interface as the iPhone plugin**: `sync({json})`,
-  `drainActions()` → `{actions:[{t:'log'|'go'|'rest-skip'|'rest-add', wid, ex, set, at}]}`, event `widgetAction`.
-  The iPhone web bridge (`ios-extras/web/native-bridge.js`) drives both phones.
-- `BoatsWidgetProvider` "BOATS workout" (4×2, "Radar" look (owner's pick for everything): deep green #0A1B14→#06110D, mint #3FD39A, radar rings): workout · n/N, exercise, "Set 2 of 4 · 135 lb × 8", Log, ‹ ›,
-  rest countdown + Skip. `BoatsRestWidgetProvider` "BOATS rest timer" (2×2): big countdown, +15s, Skip.
-- Taps update the widget instantly (optimistic) and queue an action; the website applies queued actions when it runs
-  (`drain()` on resume / `widgetAction`), counting rest from the tap time.
-- Lock-screen live rest timer: silent ongoing notification (channel `boats_rest_live`, public on the lock screen) with a
-  countdown, progress bar, +15s and Skip; it removes itself when rest ends. The rest-over alert itself is the separate
-  local notification on `boats_rest`.
-- Tapping a widget or the notification opens `boats://session` (intent filter on MainActivity).
+- **Look: Radar** (owner's pick for everything, Dec 2): deep green gradient #0A1B14→#06110D, radar rings + sweep + green
+  blips (`res/drawable-nodpi/widget_radar.png`, made by `scripts/make-radar.py`), BOATS wordmark top-left. Rest countdown and
+  progress line in **blue #5BC0EB**, label "Rest", "Ready" between rests. Buttons say "Log" (no checkmarks), mint #3FD39A.
+- Widgets (`BoatsWidgets.java` draws all of them): **BOATS current set** (small 2×2: current set + Rest),
+  **BOATS current set + Log** (medium 4×2: big Log, ‹ › between exercises, Rest), **BOATS workout** (large 4×4: reps − / +,
+  Log, ‹ ›, up next, Rest), **BOATS rest timer** (compact 2×1).
+- `BoatsWidgetPlugin` (JS `BoatsWidget`) = same interface as iPhone: `sync({json})`, `drainActions()` →
+  `{actions:[{t:'log'(+r)|'reps'|'go'|'rest-skip'|'rest-add', wid, ex, set, r, at}]}`, event `widgetAction`, link `boats://session`.
+- Taps update the widget instantly and queue an action; the website applies them when it runs, counting rest from the tap.
+  While resting, widgets redraw every 5 s so the progress line moves.
+- Lock-screen live rest timer: silent ongoing notification "Rest" (channel `boats_rest_live`, BOATS icon, blue countdown +
+  progress, +15s / Skip rest), removed when rest ends. The rest-over alert is the separate local notification.
 
 ## Regenerate after changing plugins or config
 ```

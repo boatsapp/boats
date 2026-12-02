@@ -26,9 +26,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   + removed on account deletion). The Health Connect step card + Settings toggle come from the iPhone web script (shared plugin, works on both).
   Runs after the iPhone web script; both tested together on a copy of main (syntax OK,
   Android mode smoke test OK). **Not live**: ships with the iPhone web changes when the owner says so.
-- Widgets + lock-screen rest timer (Android): "BOATS workout" widget (current set, tap to log, previous/next
-  exercise, rest countdown) and "BOATS rest timer" widget; silent lock-screen countdown with +15s/Skip while resting.
-  Same JS interface as the iPhone widgets, so the iPhone web bridge drives both. Needs the native web changes live.
+- Widgets + lock-screen rest timer (Android), owner's final picks (Dec 2): **Radar look everywhere** (not Compass).
+  Small (current set + Rest), medium (big Log, ‹ ›), large (reps − / +, Log), compact rest timer; blue Rest countdown +
+  progress line on all; lock-screen "Rest" countdown with the BOATS icon, +15s / Skip. Same JS interface as iPhone (incl. reps).
+  Build green. **iPhone still set to Compass** in BoatsWidgets.swift (owner to tell the iPhone session: switch to radar).
 - **v271 live (Dec 2):** the shared native website patch (native Google sign-in, step card for Health Connect, widget
   bridge, haptics, no Download App) is on main. Still waiting for the owner's OK: the Android extras script
   (`native/android-extras/web/apply-android-web-changes.py`: back button, rest-over alert, push token + `devices` rule).
