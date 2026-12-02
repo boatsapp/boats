@@ -45,6 +45,11 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **v278 (Dec 2, owner's native checklist), apps only:** Apple Health one sheet (read steps + body weight, write
+  workouts + active calories; Swift BoatsHealth plugin), weight syncs into weigh-ins, finished workouts saved to Health;
+  heavier rest-end vibration; workout reminders = weekly local notifications (ids 7101-7107) with Turn off; iPhone asks
+  notification permission at the first rest. Widget picker page for the owner: claude.ai/artifact/EXN446tfnATnhtHFVvbbTa
+  (12 pieces; owner picks later). Widgets + push need the paid team (App Group / aps).
 - **Google sign-in works in the iPhone test app (Dec 2).** Firebase iOS apps registered by the "iPhone Firebase config"
   GitHub job: app.carrytheboats (plist committed) and app.carrytheboats.dev (Mac test copy only). Also fixed: the
   Capacitor 8 SceneDelegate ignored the storyboard, so BoatsViewController (widget plugin, audio, full screen) never
