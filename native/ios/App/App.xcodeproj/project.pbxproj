@@ -24,6 +24,7 @@
 		5B6D77B47FACD1653DB936F8 /* BoatsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40CA40CE00C3CB119C80678 /* BoatsLiveActivity.swift */; };
 		8693C59C4CE71930DD4094FC /* BoatsShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259E724E227DF0C18A608C45 /* BoatsShared.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		B85D00E44AD1E736B22B0E6A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 91D779D0DEFB8AE0DD7AFA60 /* GoogleService-Info.plist */; };
 		B8A82465BD9CB88CCBDFE31A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F83FD11F405AF7764F41AB50 /* PrivacyInfo.xcprivacy */; };
 		BA4DC5F8BCB793EE62D0C91D /* BoatsWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2BB469BBEA8F8F512A8F8A /* BoatsWidgets.swift */; };
 		E49AD043CB93870FA4A394B0 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = F8B65B4E1AA1ADDBF1752E0F /* FirebaseCore */; };
@@ -70,6 +71,7 @@
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		55F417AD6BF0DF36ACE0374C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		91D779D0DEFB8AE0DD7AFA60 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		9826C0FB9F9E4F3F29AF81FB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -151,6 +153,7 @@
 				152BCE132D00E0CF633A2CD9 /* BoatsWidgetPlugin.swift */,
 				9826C0FB9F9E4F3F29AF81FB /* PrivacyInfo.xcprivacy */,
 				BE7307FDD925FEDC9E1A3EDF /* App.entitlements */,
+				91D779D0DEFB8AE0DD7AFA60 /* GoogleService-Info.plist */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -289,6 +292,7 @@
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
 				1A5541BAF882B92852C67D64 /* PrivacyInfo.xcprivacy in Resources */,
+				B85D00E44AD1E736B22B0E6A /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
