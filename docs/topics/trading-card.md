@@ -57,3 +57,9 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Chest icon next to overlay controls (story composer + end-workout photo) only once overlay packs are owned; opens My loot.
 - Recommendation given: finish previews use the viewer's own card/photo (fallback sample card if no photo).
 - Next: real overlay pack designs + wiring into the overlay picker; themes actually recolor the app; owner notes.
+
+## v267 (Dec 2, 2026)
+- Chest faces forward with a glow; knock 3 times to open (owner can replay). Lid geometry fixed.
+- Original Legendary finish restored (dark + holo shimmer + faint monogram); the gold sunburst one is "Gold Legendary".
+- Old coin look + balance pill (no plus). App-wide buttons are iOS style (blue primary, gray secondary).
+- Hype tally back as a bubble at the top of the chat; post drag reverted to the v255 behavior.
