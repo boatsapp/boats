@@ -1377,7 +1377,23 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .np2post{border-radius:999px!important;background:#fff!important;color:#000!important}
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
-/* v223: end workout matches the New post style *//* v266: freer post dragging */
+/* v223: end workout matches the New post style *//* v267: iOS-style buttons everywhere (no white-on-black), original Legendary, knock-to-open chest */
+html .btn.primary,html .btn.primary:hover{background:#0A84FF!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+html .btn.primary:active{background:#0071e3!important}
+html .btn.primary:disabled,html .btn.primary[disabled]{background:rgba(10,132,255,.45)!important;color:rgba(255,255,255,.7)!important}
+html .btn:not(.primary):not(.danger):not(.bad):not(.ghost){background:rgba(118,118,128,.24)!important;border-color:transparent!important;box-shadow:none!important;color:var(--fg)!important}
+html[data-theme="light"] .btn.primary{background:#007AFF!important}
+html[data-theme="light"] .btn:not(.primary):not(.danger):not(.bad):not(.ghost){background:rgba(118,118,128,.12)!important}
+.chpvt{background:rgba(118,118,128,.24)!important;border-color:transparent!important}
+.tcf.paper.fin-origleg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='rotate(-18 20 20)'%3E%3Cpath d='M4 20h7.2L14 11.5l2.8 8.5H24l-3.6 6.5H7.6z' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#1d2128,#0b0c0e 60%,#16181d)!important;box-shadow:inset 0 0 0 2px rgba(230,226,240,.75),0 0 30px rgba(170,190,230,.3)!important}
+.tcf.fin-origleg .tcphoto{box-shadow:0 0 0 2px rgba(255,255,255,.8)!important}
+.tcf.fin-origleg .tcphoto img{filter:saturate(.95) contrast(1.08)!important}
+.tcf.fin-origleg .tclight{z-index:3;background-image:linear-gradient(115deg,#6f86a8 0%,#d9d4ee 18%,#8fc4b6 34%,#f0dcc0 50%,#8ea3dc 66%,#e4e4e4 82%,#7e93b8 100%)!important;background-size:240% 240%!important;mix-blend-mode:color-dodge!important;opacity:.42;animation:tcsweep 4s ease-in-out infinite alternate!important}
+.chknock{display:flex;gap:6px;justify-content:center;margin-top:2px}.chknock i{width:9px;height:9px;border-radius:50%;background:rgba(232,184,74,.25);box-shadow:inset 0 0 0 1px rgba(232,184,74,.6)}.chknock i.on{background:#E8B84A;box-shadow:0 0 8px rgba(232,184,74,.8)}
+.glwrap.knocked .glbox{animation:chknockcss .3s}.glwrap.nogl.knocked,.glwrap:has(.glbox.nogl).knocked{animation:chknockcss .3s}
+@keyframes chknockcss{20%{transform:translateX(-5px) rotate(-1.5deg)}40%{transform:translateX(5px) rotate(1.5deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.chhero{overflow:visible!important}.chpage{overflow-x:hidden}
+/* v266: freer post dragging */
 .pgrid3 [data-ppin].dragging{box-shadow:0 14px 30px rgba(0,0,0,.55)!important;opacity:.95!important;border-radius:6px;will-change:transform}
 /* v265: store polish */
 .chitem{contain:none!important;overflow:visible}
@@ -1401,8 +1417,6 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .ovchest svg{width:20px;height:20px}
 .ovchest.sc{position:absolute;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,184,74,.5);background:rgba(20,16,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center}
 .ovchest.sc svg{width:24px;height:24px}
-/* realistic gold coins */
-.chcoin{background:radial-gradient(circle at 50% 50%,transparent 55%,rgba(110,72,8,.55) 58%,transparent 63%),radial-gradient(circle at 34% 28%,rgba(255,250,225,.95),rgba(255,250,225,0) 38%),conic-gradient(from 210deg,#fff0b0,#d9a63e,#8a5f12,#e9bf55,#b8862a,#fff0b0)!important;box-shadow:inset 0 0 0 1.2px rgba(120,78,10,.8),inset 0 -1px 2px rgba(80,50,5,.6),0 1px 2px rgba(0,0,0,.45)!important}
 /* 3D chest */
 .glwrap{cursor:pointer}.glbox{position:absolute;inset:0;z-index:1}.glbox canvas{width:100%!important;height:100%!important;display:block}
 .glwrap .glfallback{display:none}.glwrap.nogl .glfallback,.glwrap:has(.glbox.nogl) .glfallback{display:block}.glwrap .glfallback .c3wrap{width:100%;height:100%}
@@ -1556,6 +1570,7 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .chpage{overscroll-behavior:contain}
 .chtop b{text-align:center}.chtop .chbal{min-width:70px;justify-content:center}
 .chpv{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:11.5px;color:#8d897f}
+.chknocktxt{font:800 15px var(--display,'Inter Tight');color:#FFE08A}
 .chpvt{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#d9d5cc;border-radius:999px;padding:4px 10px;font:700 11px Inter}
 .chmini *{animation:none!important}.chmini .tcgrain,.chmini .tclight{display:none!important}.chitem{contain:layout paint}
 .chrow.center{justify-content:center;margin:0;padding-left:0;padding-right:0}
@@ -2134,7 +2149,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v266';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v267';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3144,7 +3159,7 @@ async function tcShare(uid){ const wrap=document.querySelector('.tcwrap'); if(!w
     const a=document.createElement('a'); a.href=src; a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); toast('Saved'); }; }
 // ---- Treasure Chest (owner-only preview): 3D daily chest, gold, card finishes, overlay packs, themes, membership ----
 // [key, name, gold, ink ('d' dark text / 'l' light text), description]
-const TC_FIN=[['paper','Paper',0,'d','The classic matte paper card.'],['chrome','Chrome',600,'d','Mirror-polished silver with dark reflections.'],['holo','Holo',900,'d','Rainbow holographic sheen that shifts as it moves.'],['gold','Gold',1200,'d','Solid gold stock with a warm glow.'],['legendary','Legendary',2500,'d','Gold sunburst with a double gold frame. The rarest.'],['black','Black',1000,'l','Matte black with soft light ink.'],['monogram','Monogram',1500,'l','Luxury BOATS boat monogram pattern.'],['carbon','Carbon',1100,'l','Woven carbon fiber with a satin shine.'],['marble','Black Marble',1300,'l','Black marble with gold veins.'],['rosegold','Rose Gold',1200,'d','Soft pink metal with a warm sheen.'],['deepsea','Deep Sea',1000,'l','Deep ocean blue with light rippling across.'],['emerald','Emerald',1400,'l','Dark green gemstone with a gold edge.'],['prism','Legendary Prism',3000,'d','Full-spectrum rainbow legendary with a prism shine.'],['monotilt','Monogram Tilt',1600,'l','Sideways BOATS monogram in cream on chocolate.'],['galaxy','Galaxy',1500,'l','Deep space purple with stars.'],['ice','Ice',1100,'d','Frosted glacier blue with a cold shine.'],['lava','Lava',1300,'l','Black rock with glowing orange cracks.']];
+const TC_FIN=[['paper','Paper',0,'d','The classic matte paper card.'],['chrome','Chrome',600,'d','Mirror-polished silver with dark reflections.'],['holo','Holo',900,'d','Rainbow holographic sheen that shifts as it moves.'],['gold','Gold',1200,'d','Solid gold stock with a warm glow.'],['origleg','Legendary',2500,'l','The original: dark card with a holographic shimmer and a faint boat monogram.'],['legendary','Gold Legendary',2500,'d','Gold sunburst with a double gold frame.'],['black','Black',1000,'l','Matte black with soft light ink.'],['monogram','Monogram',1500,'l','Luxury BOATS boat monogram pattern.'],['carbon','Carbon',1100,'l','Woven carbon fiber with a satin shine.'],['marble','Black Marble',1300,'l','Black marble with gold veins.'],['rosegold','Rose Gold',1200,'d','Soft pink metal with a warm sheen.'],['deepsea','Deep Sea',1000,'l','Deep ocean blue with light rippling across.'],['emerald','Emerald',1400,'l','Dark green gemstone with a gold edge.'],['prism','Legendary Prism',3000,'d','Full-spectrum rainbow legendary with a prism shine.'],['monotilt','Monogram Tilt',1600,'l','Sideways BOATS monogram in cream on chocolate.'],['galaxy','Galaxy',1500,'l','Deep space purple with stars.'],['ice','Ice',1100,'d','Frosted glacier blue with a cold shine.'],['lava','Lava',1300,'l','Black rock with glowing orange cracks.']];
 const TC_FINK=Object.fromEntries(TC_FIN.map(f=>[f[0],f]));
 const CH_GOLD=[['Pouch',500,'$4.99',''],['Chest',1200,'$9.99','POPULAR'],['Vault',3000,'$19.99','BEST VALUE']];
 const CH_OV=[['pirate','Pirate',600,'linear-gradient(160deg,#4a3418,#140d05)','#E8B84A'],['treasure','Treasure',500,'linear-gradient(160deg,#6b4e12,#1d1404)','#FFE08A'],['deepsea','Deep Sea',600,'linear-gradient(160deg,#14405f,#04101a)','#8fd6ff'],['gymrat','Gym Rat',500,'linear-gradient(160deg,#3a3a3c,#111112)','#ECE9E2'],['gymbaddie','Gym Baddie',500,'linear-gradient(160deg,#7a2a55,#1e0a16)','#ffb3d6']];
@@ -3171,7 +3186,7 @@ async function chMount3D(holder){ try{
   if(!holder.isConnected) return; holder.classList.add('gl');
   const W=holder.clientWidth||260, H=holder.clientHeight||230, r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.setSize(W,H); r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.outputColorSpace=T.SRGBColorSpace; holder.appendChild(r.domElement);
   const sc=new T.Scene(), pm=new T.PMREMGenerator(r); sc.environment=pm.fromScene(new RoomEnvironment(r),.04).texture;
-  const cam=new T.PerspectiveCamera(30,W/H,.1,50); cam.position.set(2.6,1.9,4.1); cam.lookAt(0,.42,0);
+  const cam=new T.PerspectiveCamera(30,W/H,.1,50); cam.position.set(0,1.55,4.9); cam.lookAt(0,.62,0);
   // wood texture (planks + grain), drawn once
   const wc=document.createElement('canvas'); wc.width=wc.height=512; const g=wc.getContext('2d'); g.fillStyle='#6a3c1a'; g.fillRect(0,0,512,512);
   for(let p=0;p<6;p++){ const y0=p*85; g.fillStyle=`hsl(24,${48+p%3*6}%,${22+((p*37)%9)}%)`; g.fillRect(0,y0,512,85);
@@ -3196,7 +3211,7 @@ async function chMount3D(holder){ try{
   const slot=new T.Mesh(new T.BoxGeometry(.03,.08,.02),mDark); slot.position.set(0,BH-.23,BD/2+.065); chest.add(slot);
   // lid: curved top + end caps, hinged at the back edge
   const hinge=new T.Group(); hinge.position.set(0,BH,-R); chest.add(hinge); const lid=new T.Group(); lid.position.set(0,0,R); hinge.add(lid);
-  const top=new T.Mesh(new T.CylinderGeometry(R,R,BW,48,1,true,0,Math.PI),mWood); top.rotation.z=Math.PI/2; top.rotation.y=Math.PI/2; lid.add(top);
+  const top=new T.Mesh(new T.CylinderGeometry(R,R,BW,48,1,true,0,Math.PI),mWood); top.rotation.z=Math.PI/2; lid.add(top);
   const capS=new T.Shape(); capS.absarc(0,0,R,0,Math.PI,false); capS.lineTo(-R,0); const capG=new T.ExtrudeGeometry(capS,{depth:.04,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:32});
   for(const sx of [-1,1]){ const c=new T.Mesh(capG,mWood); c.rotation.y=Math.PI/2; c.position.x=sx*(BW/2)-(sx>0?.04:0); lid.add(c); }
   const under=new T.Mesh(new T.PlaneGeometry(BW,BD),mDark); under.rotation.x=Math.PI/2; under.position.y=.002; lid.add(under);
@@ -3210,14 +3225,14 @@ async function chMount3D(holder){ try{
   const gc=document.createElement('canvas'); gc.width=gc.height=128; const gg=gc.getContext('2d'), rg=gg.createRadialGradient(64,64,4,64,64,64); rg.addColorStop(0,'rgba(255,236,170,1)'); rg.addColorStop(.4,'rgba(255,190,80,.55)'); rg.addColorStop(1,'rgba(255,160,40,0)'); gg.fillStyle=rg; gg.fillRect(0,0,128,128);
   const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gc),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0})); halo.scale.set(3.2,2.2,1); halo.position.set(0,BH+.35,0); chest.add(halo);
   const shadow=new T.Mesh(new T.CircleGeometry(1.6,40),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45})); shadow.rotation.x=-Math.PI/2; shadow.scale.set(1,.55,1); shadow.position.y=.001; sc.add(shadow);
-  chest.rotation.y=-.42;
+  chest.rotation.y=0;
   const st={open:0,target:0,t0:performance.now(),ready:false}; CH3.st=st; CH3.coins=coins;
   const ease=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
   let last=performance.now(), raf=0; const tick=now=>{ if(!holder.isConnected){ cancelAnimationFrame(raf); r.dispose(); pm.dispose(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; const t=(now-st.t0)/1000;
-    chest.rotation.y=-.42+Math.sin(t*.6)*.08; chest.position.y=Math.sin(t*1.3)*.025;
+    chest.position.y=Math.sin(t*1.3)*.02; chest.position.x=0; let shk=0; if(st.shake){ const s=(now-st.shake)/1000; if(s<.4){ shk=1-s/.4; chest.position.x=Math.sin(s*70)*.05*shk; chest.rotation.z=Math.sin(s*55)*.025*shk; } else chest.rotation.z=0; }
     if(st.target>st.open) st.open=Math.min(st.target,st.open+dt/0.9); else if(st.target<st.open) st.open=Math.max(st.target,st.open-dt/0.5);
-    let lidA=-ease(Math.min(1,st.open))*1.95; if(st.ready&&!st.target){ const j=(t%3.4); lidA=j>2.9?-Math.abs(Math.sin((j-2.9)*18))*.08:0; }
-    hinge.rotation.x=lidA; const o=Math.min(1,st.open*1.4); coins.visible=st.open>.05; glow.intensity=o*9; halo.material.opacity=o*.9; key.intensity=2.4-o*.4;
+    let lidA=-ease(Math.min(1,st.open))*1.95; if(st.ready&&!st.target&&shk) lidA=-Math.abs(Math.sin(shk*20))*.07*shk;
+    hinge.rotation.x=lidA; const o=Math.min(1,st.open*1.4); coins.visible=st.open>.05; glow.intensity=o*9; halo.material.opacity=Math.max(o*.9,st.target?0:(.22+Math.sin(t*2.2)*.1+(shk*.35))); key.intensity=2.4-o*.4;
     r.render(sc,cam); raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick);
   return st; }catch(e){ console.warn('3D chest unavailable',e); holder.classList.add('nogl'); return null; } }
 function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k), n=(CH_OV_ITEMS[k]||[])[i]||'', ac=o[4], bonus=i===5, L=i%5;
@@ -3230,9 +3245,9 @@ function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k), n=(CH_OV_ITEMS[k]||[
     ${L===4?`<div class="ovrib"><em>${esc(n)}</em></div><div class="ovc sm"><b>${stat[0]}</b><span>${stat[1]}</span></div>`:''}
     <i class="ovmark">BOATS</i>${bonus?'<i class="ovbonus">BONUS</i>':''}</div>`; }
 function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
-  return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b><button class="chbal" id="chbalbtn" aria-label="Get gold">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?'0':'∞'}</span><b class="chplus">+</b></button></div>
+  return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b><button class="chbal" id="chbalbtn" aria-label="Get gold">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?'0':'∞'}</span></button></div>
   <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: 0 gold':'Showing: unlimited'}</button></div>
-  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<button class="btn primary" id="chopen">Open daily chest</button><span class="muted small">10–50 gold every 24 hours${tcAllowed()?' · replay anytime (only you)':''}</span>`}</div></div>
+  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest 3 times</span><span class="chknock" id="chknockd"><i></i><i></i><i></i></span><span class="muted small">10–50 gold every 24 hours${tcAllowed()?' · replay anytime (only you)':''}</span>`}</div></div>
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
   <div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div>
   <div class="chsec"><b>Card finishes</b><span>Tap to see it on your card</span></div>
@@ -3269,7 +3284,7 @@ function ch3DWire(){ const w=document.getElementById('chx'), c=document.getEleme
   w.addEventListener('pointermove',e=>{ if(!d) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; if(Math.abs(dx)+Math.abs(dy)>5) d.m=true; ry=d.ry+dx*.6; rx=Math.max(-40,Math.min(10,d.rx-dy*.35)); paint(false); });
   const up=()=>{ if(!d) return; const tap=!d.m; d=null; w.classList.remove('held'); if(tap&&!chLeft()&&!w.classList.contains('open')) chOpenDaily(); else { ry=Math.round(ry/360)*360-24; rx=-14; paint(true); } };
   w.addEventListener('pointerup',up); w.addEventListener('pointercancel',up); w.addEventListener('touchmove',e=>{ if(e.cancelable) e.preventDefault(); },{passive:false}); }
-function chWire(){ const p=askEl.querySelector('.chpage'); if(!p) return; clearInterval(chWire.t); const gb0=document.getElementById('glbox'); if(gb0) chMount3D(gb0).then(st=>{ if(st) st.ready=!chLeft(); }); else ch3DWire(); const cx=document.getElementById('chx'); if(cx) cx.addEventListener('click',()=>{ if(!chLeft()&&!cx.classList.contains('open')) chOpenDaily(); });
+function chWire(){ const p=askEl.querySelector('.chpage'); if(!p) return; clearInterval(chWire.t); const gb0=document.getElementById('glbox'); if(gb0) chMount3D(gb0).then(st=>{ if(st) st.ready=!chLeft(); }); else ch3DWire(); const cx=document.getElementById('chx'); if(cx) cx.addEventListener('click',chKnock); CH3.knock=0;
   chWire.t=setInterval(()=>{ const el=document.getElementById('chtimer'); if(!el){ if(!askEl.querySelector('.chpage')) clearInterval(chWire.t); return; } const l=chLeft(); if(!l){ clearInterval(chWire.t); chRefresh(); return; } el.textContent=fmtClock(l); },1000);
   const ob=document.getElementById('chopen'); if(ob) ob.onclick=chOpenDaily;
   const gb=document.getElementById('chbalbtn'); if(gb) gb.onclick=()=>chGetGold(); const bk=document.getElementById('chbroke'); if(bk) bk.onclick=()=>{ Pf.chBroke=!Pf.chBroke; Store.save(); chRefresh(); };
@@ -3284,6 +3299,9 @@ function openLoot(){ const owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
   <button class="btn primary" id="lootstore" style="margin-top:18px">Open Treasure Chest</button></div></div>`;
   askEl.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{ const k=b.dataset.lk,i=+b.dataset.li; const m=chModal(`<div class="ovbigwrap">${chOvArt(k,i,true)}</div><div class="chm-txt"><b>${esc((CH_OV_ITEMS[k]||[])[i])}</b><span>Using pack overlays on posts and stories comes when packs go live.</span></div>`); });
   const ls=document.getElementById('lootstore'); if(ls) ls.onclick=()=>openChest(); }
+function chKnock(){ const cx=document.getElementById('chx'); if(!cx||chLeft()||cx.classList.contains('open')) return; CH3.knock=(CH3.knock||0)+1; if(CH3.st) CH3.st.shake=performance.now(); cx.classList.remove('knocked'); void cx.offsetWidth; cx.classList.add('knocked'); try{ navigator.vibrate&&navigator.vibrate(CH3.knock<3?18:[20,40,30]); }catch(_){} try{ if(Pf.sound) tick&&tick(); }catch(_){}
+  document.querySelectorAll('#chknockd i').forEach((d,i)=>d.classList.toggle('on',i<CH3.knock)); const tx=document.getElementById('chknocktxt'); if(tx) tx.textContent=CH3.knock<3?`Knock ${3-CH3.knock} more time${3-CH3.knock>1?'s':''}`:'';
+  if(CH3.knock>=3) setTimeout(chOpenDaily,350); }
 function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('chx'), box=document.getElementById('chxcoins'), amt=10+Math.floor(Math.random()*41), c=document.getElementById('c3');
   x.classList.add('open'); if(CH3.st&&document.getElementById('glbox')?.classList.contains('gl')){ CH3.st.target=1; } else if(c){ c.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)'; c.style.transform='rotateX(-22deg) rotateY(-8deg)'; } try{ navigator.vibrate&&navigator.vibrate([15,60,25]); }catch(_){}
   for(let i=0;i<12;i++){ const k=document.createElement('i'); k.className='chcoin fly'; k.style.setProperty('--dx',(Math.random()*220-110)+'px'); k.style.setProperty('--dy',(-130-Math.random()*110)+'px'); k.style.animationDelay=(.55+i*.05)+'s'; box.appendChild(k); }
@@ -3301,24 +3319,10 @@ document.addEventListener('touchmove',e=>{ if(!SDN) return; const dy=e.touches[0
 ['touchend','touchcancel'].forEach(k=>document.addEventListener(k,()=>{ if(!SDN) return; const go2=SDN.dy>110, s=document.querySelector('.session'); SDN=null; if(s){ s.style.transition='transform .25s ease'; s.style.transform=''; } if(go2&&S.route==='session'){ try{ navigator.vibrate&&navigator.vibrate(8); }catch(_){} go('app',{tab:'today'}); } },{passive:true}));
 // hold a post on your profile grid and drag it to reorder (hold without moving still pins)
 let PDR=null;
-// hold a post on your profile grid, then drag it anywhere: it follows your finger and the others slide out of the way.
-// Pinned posts stay on the top row and can't be moved or displaced.
-function pdrPinned(id){ return (Pf.pinnedPosts||[]).slice(0,3).includes(id); }
-function pdrFlip(g,fn){ const kids=[...g.children], r0=new Map(kids.map(k=>[k,k.getBoundingClientRect()])); fn(); kids.forEach(k=>{ if(PDR&&k===PDR.t) return; const a=r0.get(k), b=k.getBoundingClientRect(); const dx=a.left-b.left, dy=a.top-b.top; if(!dx&&!dy) return; k.style.transition='none'; k.style.transform=`translate(${dx}px,${dy}px)`; k.offsetWidth; k.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)'; k.style.transform=''; }); }
-function pdrPlace(e){ const p=PDR; const r=p.t.getBoundingClientRect(), cur=p.t.style.transform.match(/translate\(([-\d.]+)px, ?([-\d.]+)px\)/), tx=cur?+cur[1]:0, ty=cur?+cur[2]:0; const baseL=r.left-tx, baseT=r.top-ty; p.t.style.transform=`translate(${e.clientX-p.ox-baseL}px,${e.clientY-p.oy-baseT}px) scale(1.08)`; }
-document.addEventListener('pointerdown',e=>{ const t=e.target.closest&&e.target.closest('[data-ppin]'); if(!t) return; const g=t.parentElement, r=t.getBoundingClientRect(); PDR={t,g,x0:e.clientX,y0:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,on:false,moved:false,pinned:pdrPinned(t.dataset.ppin)};
-  PDR.timer=setTimeout(()=>{ if(!PDR) return; PDR.on=true; t.classList.add('dragging'); t.style.transition='transform .15s'; t.style.transform='scale(1.08)'; t.style.zIndex='5'; S.noClick=Date.now()+6e4; try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} },420); },true);
+document.addEventListener('pointerdown',e=>{ const t=e.target.closest&&e.target.closest('[data-ppin]'); if(!t) return; const g=t.parentElement; PDR={t,g,x0:e.clientX,y0:e.clientY,on:false,moved:false}; PDR.timer=setTimeout(()=>{ if(!PDR) return; PDR.on=true; t.classList.add('dragging'); S.noClick=Date.now()+6e4; try{ navigator.vibrate&&navigator.vibrate(15); }catch(_){} },450); },true);
 document.addEventListener('touchmove',e=>{ if(PDR&&PDR.on) e.preventDefault(); },{passive:false});
-document.addEventListener('pointermove',e=>{ if(!PDR) return; const p=PDR; if(!p.on){ if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>10){ clearTimeout(p.timer); PDR=null; } return; }
-  if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>8) p.moved=true; if(!p.moved) return;
-  if(p.pinned){ if(!p.warned){ p.warned=1; askInfo('Pinned posts stay on top','Unpin this post first if you want to move it.'); } return; }
-  p.t.style.transition='none'; pdrPlace(e);
-  p.t.style.pointerEvents='none'; const el=document.elementFromPoint(e.clientX,e.clientY); p.t.style.pointerEvents=''; const o=el&&el.closest&&el.closest('[data-ppin]');
-  if(!o||o===p.t||o.parentElement!==p.g) return;
-  if(pdrPinned(o.dataset.ppin)){ if(!p.warnedTop){ p.warnedTop=1; askInfo('Top row is for pins','You must unpin one of your posts to place it on the top row.'); } return; }
-  const kids=[...p.g.children], a=kids.indexOf(p.t), b=kids.indexOf(o); pdrFlip(p.g,()=>p.g.insertBefore(p.t,a<b?o.nextSibling:o)); pdrPlace(e); },true);
-['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>{ if(!PDR) return; clearTimeout(PDR.timer); const p=PDR; PDR=null; if(!p.on) return; p.t.classList.remove('dragging'); p.t.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)'; p.t.style.transform=''; setTimeout(()=>{ p.t.style.zIndex=''; p.t.style.transition=''; },260); S.noClick=Date.now()+400;
-  if(p.moved){ if(p.pinned) return; Pf.postOrder=[...p.g.querySelectorAll('[data-ppin]')].map(b=>b.dataset.ppin); Store.save(); savedNote('Post order saved'); } else A['post-pin'](p.t.dataset.ppin); },true));
+document.addEventListener('pointermove',e=>{ if(!PDR) return; if(!PDR.on){ if(Math.hypot(e.clientX-PDR.x0,e.clientY-PDR.y0)>10){ clearTimeout(PDR.timer); PDR=null; } return; } PDR.moved=true; const el=document.elementFromPoint(e.clientX,e.clientY), o=el&&el.closest&&el.closest('[data-ppin]'); if(o&&o!==PDR.t&&o.parentElement===PDR.g){ const kids=[...PDR.g.children], a=kids.indexOf(PDR.t), b=kids.indexOf(o); PDR.g.insertBefore(PDR.t,a<b?o.nextSibling:o); } },true);
+['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,()=>{ if(!PDR) return; clearTimeout(PDR.timer); const p=PDR; PDR=null; if(!p.on) return; p.t.classList.remove('dragging'); S.noClick=Date.now()+400; if(p.moved){ Pf.postOrder=[...p.g.querySelectorAll('[data-ppin]')].map(b=>b.dataset.ppin); Store.save(); savedNote('Post order saved'); } else A['post-pin'](p.t.dataset.ppin); },true));
 function tabbar(){ setTimeout(fixOwnerStreak,0);
   const t=[['friends','Feed','boat'],['plan','Plan','plan'],['today','Lift','dumbbell'],['progress','Progress','progress'],['me','Profile','me']];
   return `<div class="tabbar">${liveBar()}<nav>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic ${S.midPulse&&Date.now()-S.midPulse<650?'pulse':''}">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
@@ -4065,6 +4069,7 @@ function dmImgScan(){ if(!window.boatsDmPhoto) return; document.querySelectorAll
 function chatMsgs(u){ const msgs=chatWith(u); if(!msgs.length) return `<div class="muted small" style="text-align:center;margin:30px 0">Say hi to ${esc(Social.nameOf(u))}.</div>`;
   const tm=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}), dsep=t=>{ const d=new Date(t), today=new Date(); return (sameDay(t,Date.now())?'TODAY':d.toLocaleDateString(undefined,{month:'short',day:'numeric'}).toUpperCase())+' AT '+tm(t).toUpperCase(); };
   let out='', gStart=null;
+  const hc=hypeCounts(u); if(hc.mine||hc.theirs) out+=`<div class="hypetally" aria-label="Hypes sent ${hc.mine}, received ${hc.theirs}">💪<span>Sent <b>${hc.mine}</b></span><span>Received <b>${hc.theirs}</b></span></div>`;
   msgs.forEach((m,i)=>{ const prev=msgs[i-1], next=msgs[i+1];
     if(isHype(m)){ out+=`<div class="hypechip">${esc(m.text)}<span>${m.me?'You sent a hype':esc(Social.nameOf(u))+' sent you a hype'} · ${tm(m.at)}</span></div>`; return; }
     if(!prev||m.at-prev.at>60*60000) out+=`<div class="dsep">${dsep(m.at)}</div>`;
@@ -4075,7 +4080,7 @@ function chatMsgs(u){ const msgs=chatWith(u); if(!msgs.length) return `<div clas
   return out; }
 function vChat(){ const u=S.chatWith, msgs=chatWith(u), req=dmThreads().find(t=>t.u===u&&t.req);
   return `<div class="chatwrap"><div class="screen actpage chatpage">
-    <div class="chathead"><button class="iconbtn chback" data-a="dm-back" aria-label="Back">${ic('back')}</button><button class="whobtn" data-a="person" data-v="${esc(u)}">${avatar(Social.nameOf(u),Social.photoOf(u),null)}<span class="chwho"><b>${esc(Social.nameOf(u))}${fbadge(u)}</b>${(()=>{ const hc=hypeCounts(u); return hc.mine||hc.theirs?`<small class="hypehead" aria-label="Hypes sent ${hc.mine}, received ${hc.theirs}">💪 Sent <b>${hc.mine}</b> · Received <b>${hc.theirs}</b></small>`:`<small>${esc(((Social.people||{})[u]||{}).name||'')}</small>`; })()}</span></button><span class="spacer"></span>${Pf.friends.includes(u)?`<button class="fpill on" data-a="follow-tog" data-v="${esc(u)}" aria-label="Following ${esc(Social.nameOf(u))}, tap to unfollow">${ic('check','xs')}Following</button>`:`<button class="fpill" data-a="follow-tog" data-v="${esc(u)}">${ic('plus','xs')}Follow</button>`}</div>
+    <div class="chathead"><button class="iconbtn chback" data-a="dm-back" aria-label="Back">${ic('back')}</button><button class="whobtn" data-a="person" data-v="${esc(u)}">${avatar(Social.nameOf(u),Social.photoOf(u),null)}<span class="chwho"><b>${esc(Social.nameOf(u))}${fbadge(u)}</b><small>${esc(((Social.people||{})[u]||{}).name||'')}</small></span></button><span class="spacer"></span>${Pf.friends.includes(u)?`<button class="fpill on" data-a="follow-tog" data-v="${esc(u)}" aria-label="Following ${esc(Social.nameOf(u))}, tap to unfollow">${ic('check','xs')}Following</button>`:`<button class="fpill" data-a="follow-tog" data-v="${esc(u)}">${ic('plus','xs')}Follow</button>`}</div>
     <div class="chat" id="chat">${chatMsgs(u)}</div>
     ${req?`<div class="card stack" style="gap:8px"><span class="small"><b>${esc(Social.nameOf(u))}</b> wants to message you.</span><div class="rowx" style="gap:8px"><button class="btn sm" style="flex:1" data-a="dm-hide" data-v="${esc(u)}">Delete</button><button class="btn sm fbbtn" style="flex:1" data-a="dm-accept" data-v="${esc(u)}">Accept</button></div></div>`
       :`<div class="chatbar">${S.rec?`<div class="dmbox recbox"><button class="recx" data-a="rec-cancel" aria-label="Cancel recording">${ic('trash','sm')}</button><span class="recdot"></span><span class="rect num" id="rect">0:00</span><canvas id="recwave" width="400" height="60"></canvas><button class="recsend" data-a="rec-stop" aria-label="Send voice note">${ic('send','sm')}</button></div>`
