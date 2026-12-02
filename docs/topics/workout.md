@@ -16,6 +16,14 @@
 
 ## Status
 Shipped through v259.
+Dec 2: UI round mockups sent to owner (`docs/mockups/ui-options.html`, branch `ui-round-mockups`), NOT shipped:
+- Bottom menu: A Clear glass / B Pill with name / C Liquid lens / D BOATS wake. All: more see-through, stronger blur,
+  gray bubble behind the current tab that slides on tap (the dumbbell loses its white raised circle).
+- Active card: 1 Roomy / 2 Set strips / 3 Big bubbles. All: "Last workout" line removed, "Last N" small inside the
+  weight and reps bubbles, equipment/reps/setting bar one line from weight column to right edge, "Note – ..." label,
+  icons moved (swap → Band-Aid's spot, Band-Aid → (i)'s spot, (i) → swap's spot), more spacing.
 
 ## Next
+- Waiting on owner's pick (menu letter + card number). Then build in `tabbar()` (~3487) and `vSession()` (~4858),
+  Playwright screenshots, ship with the normal flow. Mockup CSS/DOM tweaks live in the mockup page as reference.
 - Optional: reps stepper widget mockup (for the future native widget).
