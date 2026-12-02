@@ -260,7 +260,7 @@ public final class BoatsState {
         int left = (int) Math.max(0, (until - System.currentTimeMillis()) / 1000L);
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, REST_LIVE_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_boats)
-            .setColor(0xFFE8B84A)
+            .setColor(0xFF3FD39A)
             .setContentTitle("Resting")
             .setContentText(next)
             .setWhen(until)

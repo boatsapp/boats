@@ -16,7 +16,7 @@
         android:gravity="center"
         android:singleLine="true"
         android:text="BOATS"
-        android:textColor="#C9A55A"
+        android:textColor="#8FD9B9"
         android:textSize="12sp" />
 
     <Chronometer
@@ -69,7 +69,7 @@
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
             android:text="Skip"
-            android:textColor="#1A1208"
+            android:textColor="#04140D"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
