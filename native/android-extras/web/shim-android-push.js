@@ -1,5 +1,5 @@
 // ===== Push token storage for web/shim.js (Android app) =====
-// The Android bridge calls window.boatsSavePushToken(token, 'android') after the person allows notifications.
+// The phone-app bridge calls window.boatsSavePushToken(token, 'android' | 'ios') with an FCM token on both phones, after the person allows notifications.
 // Stored at devices/{uid} (only that person and the owner can read it). Sending pushes is done later by a
 // server job (Cloud Function or GitHub Action) that reads these tokens.
 window.boatsSavePushToken = async (token, platform) => {

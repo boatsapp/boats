@@ -1,13 +1,13 @@
-// ===== BOATS Android bridge (back button, rest-over alert, notification permission + push token) =====
+// ===== BOATS phone-app bridge: push token (iPhone + Android); back button + rest-over alert (Android only) =====
 // Goes at the very END of the main <script> in index.html AND preview.html (same scope as S, Pf, A, go).
-// On the website and on iPhone the first lines return, so this is safe to ship to the web any time.
+// On the website the first lines return, so this is safe to ship to the web any time.
 (function androidBridge(){
   const C = window.Capacitor;
-  if(!C || !C.isNativePlatform || !C.isNativePlatform() || C.getPlatform() !== 'android') return;
-  const P = C.Plugins || {};
+  if(!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  const P = C.Plugins || {}, PLATFORM = C.getPlatform(), ANDROID = PLATFORM === 'android';
 
   // --- 1. Android back button / back gesture: close what's on top, then step back, never exit by surprise ---
-  if(P.App) P.App.addListener('backButton', () => {
+  if(ANDROID && P.App) P.App.addListener('backButton', () => {
     try{
       if(askEl && askEl.innerHTML){ const x = askEl.querySelector('[data-a="ask-no"]'); if(x) x.click(); else askEl.innerHTML = ''; return; }
       if(S.sheet){ A['close-sheet'](); return; }
@@ -20,7 +20,8 @@
     }catch(e){ try{ P.App.minimizeApp(); }catch(_){} }
   });
 
-  // --- 2. Notifications permission: asked once, in context (first workout), never at launch ---
+  // --- 2. Notifications (both phones): permission asked once, in context (first workout, so after sign-in),
+  //        never at launch. The token is an FCM token on both phones; saved per platform in devices/{uid}. ---
   const LN = P.LocalNotifications, PN = P.PushNotifications;
   let asked = false; try{ asked = localStorage.getItem('boatsNotifAsked') === '1'; }catch(e){}
   async function registerPush(){
@@ -32,7 +33,7 @@
     try{ if(PN){ const r = await PN.requestPermissions(); if(r.receive === 'granted') await PN.register(); } else if(LN) await LN.requestPermissions(); }catch(e){}
   }
   if(PN){
-    PN.addListener('registration', t => { try{ window.boatsSavePushToken && window.boatsSavePushToken(t.value, 'android'); }catch(e){} });
+    PN.addListener('registration', t => { try{ window.boatsSavePushToken && window.boatsSavePushToken(t.value, PLATFORM); }catch(e){} });
     PN.addListener('pushNotificationActionPerformed', ev => {
       try{ const d = (ev.notification && ev.notification.data) || {}; if(d.url && String(d.url).startsWith('https://carrytheboats.app/')) location.href = d.url; }catch(e){}
     });
@@ -40,7 +41,8 @@
   }
   setInterval(() => { if(!asked && S.route === 'session' && Pf && Pf.onboarded) askNotifications(); }, 3000);
 
-  // --- 3. Rest over while BOATS is in the background: a local notification (no background audio) ---
+  // --- 3. Android: rest over while BOATS is in the background -> a local notification (no background audio) ---
+  if(!ANDROID) return;
   const REST_ID = 7001;
   function cancelRest(){ if(LN) LN.cancel({ notifications: [{ id: REST_ID }] }).catch(() => {}); }
   function scheduleRest(){

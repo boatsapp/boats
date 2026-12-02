@@ -8,6 +8,11 @@ on:
     branches: [native-android]
     paths:
       - "native/**"
+      - "!native/**/*.md"
+      - "!native/store/**"
+      - "!native/android-extras/**"
+      - "!native/ios-extras/**"
+      - "!native/ios/**"
       - ".github/workflows/android.yml"
   workflow_dispatch:
 permissions:
