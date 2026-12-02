@@ -21,13 +21,13 @@ struct BoatsWidgetBundle: WidgetBundle {
     }
 }
 
-// MARK: - Styles (owner picked Compass; the others stay for later)
+// MARK: - Styles (owner picked Radar; the others stay for later)
 
 enum BoatsStyle: String, CaseIterable {
     case classic, night, waves, boatLine, radar, compass
 
-    /// The look used everywhere. Owner's pick (Dec 2): compass.
-    static let current: BoatsStyle = .compass
+    /// The look used everywhere. Owner's pick (Dec 2): radar.
+    static let current: BoatsStyle = .radar
 
     var top: Color {
         switch self {
