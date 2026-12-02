@@ -40,6 +40,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Push (agreed with Android, Dec 2): one sender through Firebase Cloud Messaging for both phones. iPhone gets a Firebase
   token via FirebaseMessaging in AppDelegate; tokens saved in `devices/{uid}` = {android, ios}. Still open: where the
   sender runs (Cloud Function on Blaze vs GitHub Action).
+- Website changes for the apps ship in this order (owner OK needed, it's main): first
+  `native/ios-extras/web/apply-native-web-changes.py`, then `native/android-extras/web/apply-android-web-changes.py`
+  (Android bridge, push token saving for both phones, devices/{uid} rule). Push permission is asked at the first
+  workout, never at launch.
 - Owner decisions open: reviewer demo account (recommend one email/password account just for Apple), push sender,
   confirm no tracking-prompt text until ads exist.
 
