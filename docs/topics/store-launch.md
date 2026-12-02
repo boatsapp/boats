@@ -43,6 +43,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - **Shipped Dec 2:** v270 (no "beta" anywhere on the site, owner asked) and v271 (iPhone web patch: Apple sign-in in the
   app, native Google sign-in, step card, widget bridge, haptics; inactive on the website). Android's web script is next.
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
+  **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
+  Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- Owner's Mac (Dec 2): MacBook Pro M2 Pro on macOS 13.5 → updating to macOS 27.2.1, then Xcode. Claude put the project in
+  ~/Desktop/boats (native-ios), Node 22 in ~/.boats-tools, ran npm ci + cap sync. Next: build + run on the iPhone.
 - Website changes for the apps ship in this order (owner OK needed, it's main): first
   `native/ios-extras/web/apply-native-web-changes.py`, then `native/android-extras/web/apply-android-web-changes.py`
   (Android bridge, push token saving for both phones, devices/{uid} rule). Push permission is asked at the first
