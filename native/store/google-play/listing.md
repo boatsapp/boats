@@ -57,7 +57,7 @@ Questions or feedback: boatsapplication@gmail.com
 |---|---|---|
 | App icon | `play-icon-512.png` | 512×512 PNG, made from the locked icon |
 | Feature graphic | `feature-graphic-1024x500.png` | 1024×500: wordmark + "Log your lifts. Keep your streak. Train with your crew." + two app screens. Plain-wordmark backup: `feature-graphic-wordmark-1024x500.png` |
-| Phone screenshots | `../screenshots/plain/` (look like real phone screenshots) or `../screenshots/captioned/` (headline above each) | 7 images, 1080×1920 PNG, upload in order 1-7. Pick ONE set |
+| Phone screenshots | `../screenshots/captioned/` (headline above each) or `../screenshots/plain/` | 8 images, 1080×1920 PNG, upload in order 1-8, ONE set. Order = owner's "coolest parts" (Dec 3): 1 feed with live bubbles, 2 live now (hype), 3 copy split, 4 streaks, 5 workout + rest timer, 6 workout complete (sets ring), 7 crew card, 8 chest. **7 and 8 only once `PERKS_LAUNCH` is on for everyone**; until then use 6 images or swap in `spares/` (progress, profile, chat, feed) |
 
 ## Categorization
 - App or game: **App**. Category: **Health & Fitness**.
