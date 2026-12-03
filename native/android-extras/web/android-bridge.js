@@ -1,4 +1,4 @@
-// ===== BOATS phone-app bridge: push token (iPhone + Android); back button + rest-over alert (Android only) =====
+// ===== BOATS phone-app bridge: push token (iPhone + Android); back button + rest-alert settings (Android only) =====
 // Goes at the very END of the main <script> in index.html AND preview.html (same scope as S, Pf, A, go).
 // On the website the first lines return, so this is safe to ship to the web any time.
 (function androidBridge(){
@@ -41,19 +41,15 @@
   }
   setInterval(() => { if(!asked && S.route === 'session' && Pf && Pf.onboarded) askNotifications(); }, 3000);
 
-  // --- 3. Android: rest over while BOATS is in the background -> a local notification (no background audio) ---
-  if(!ANDROID) return;
-  const REST_ID = 7001;
-  function cancelRest(){ if(LN) LN.cancel({ notifications: [{ id: REST_ID }] }).catch(() => {}); }
-  function scheduleRest(){
-    if(!LN || !S.rest || !S.rest.until || S.rest.until <= Date.now() + 1500) return;
-    LN.schedule({ notifications: [{
-      id: REST_ID, title: 'Rest over', body: 'Time for your next set.',
-      schedule: { at: new Date(S.rest.until), allowWhileIdle: true },
-      channelId: 'boats_rest', smallIcon: 'ic_stat_boats', autoCancel: true
-    }] }).catch(() => {});
-  }
-  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') scheduleRest(); else cancelRest(); });
-  if(P.App) P.App.addListener('appStateChange', s => { if(s && s.isActive) cancelRest(); else scheduleRest(); });
-  if(LN) LN.addListener('localNotificationActionPerformed', () => { try{ if(Pf && Pf.active) go('session'); }catch(e){} });
+  // --- 3. Android: the rest-over alert outside the app is native (notification + sound + strong vibration +
+  //        flashlight blink, see BoatsRestAlert.java). Keep it in step with the Sound / Vibrate / Flash settings. ---
+  if(!ANDROID || !P.BoatsWidget || !P.BoatsWidget.setPrefs) return;
+  let lastPrefs = '';
+  setInterval(() => {
+    try{
+      if(!Pf) return;
+      const p = { sound: !!Pf.sound, vibrate: !!Pf.vibrate, flash: !!Pf.flash }, k = JSON.stringify(p);
+      if(k !== lastPrefs){ lastPrefs = k; P.BoatsWidget.setPrefs(p); }
+    }catch(e){}
+  }, 2000);
 })();

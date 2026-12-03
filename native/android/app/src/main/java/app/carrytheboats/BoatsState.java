@@ -226,6 +226,7 @@ public final class BoatsState {
         BoatsWidgets.updateAll(c);
         updateRestNotification(c);
         scheduleRestEnd(c);
+        BoatsRestAlert.schedule(c);
     }
 
     static PendingIntent tapIntent(Context c, String action) {

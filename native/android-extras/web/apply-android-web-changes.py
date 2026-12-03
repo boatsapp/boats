@@ -12,8 +12,8 @@ What it does (index.html AND preview.html, plus web/shim.js and web/firestore.ru
      @capgo/capacitor-health on both phones.)
   2. (The "Continue with Apple · Coming soon" placeholder is hidden in all native apps by the iPhone script.)
   3. Android bridge: back button/gesture closes pop-ups and sheets and steps back instead of quitting;
-     notification permission asked once at the first workout; rest-over local notification when BOATS is in the
-     background; push token saved to devices/{uid}.
+     notification permission asked once at the first workout; Sound/Vibrate/Flash settings passed to the native
+     rest-over alert (notification + sound + strong vibration + flashlight blink); push token saved to devices/{uid}.
   4. web/shim.js: boatsSavePushToken + devices/{uid} removed on account deletion.
   5. web/firestore.rules: devices/{uid} readable/writable only by that person (and the owner).
 """

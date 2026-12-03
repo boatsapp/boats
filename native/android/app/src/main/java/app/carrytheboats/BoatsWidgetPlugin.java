@@ -51,6 +51,13 @@ public class BoatsWidgetPlugin extends Plugin {
         }
     }
 
+    /** Sound / Vibrate / "Flash when rest ends" from BOATS settings, used by the rest-over alert outside the app. */
+    @PluginMethod
+    public void setPrefs(PluginCall call) {
+        BoatsRestAlert.setPrefs(getContext(), call.getBoolean("sound", true), call.getBoolean("vibrate", true), call.getBoolean("flash", false));
+        call.resolve();
+    }
+
     @PluginMethod
     public void drainActions(PluginCall call) {
         JSONArray list = BoatsState.drain(getContext());

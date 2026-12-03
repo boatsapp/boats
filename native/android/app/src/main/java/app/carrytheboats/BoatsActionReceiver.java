@@ -10,6 +10,11 @@ public class BoatsActionReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         String action = intent == null ? null : intent.getAction();
         if (action == null) return;
+        if (BoatsRestAlert.ACTION_REST_DONE.equals(action)) {
+            final PendingResult pr = goAsync();
+            BoatsRestAlert.fire(context, pr::finish);
+            return;
+        }
         if (BoatsState.ACTION_REFRESH.equals(action)) {
             BoatsState.refreshAll(context);
             return;

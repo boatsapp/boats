@@ -46,6 +46,18 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception ignored) {}
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        BoatsRestAlert.appVisible = true;
+    }
+
+    @Override
+    public void onPause() {
+        BoatsRestAlert.appVisible = false;
+        super.onPause();
+    }
+
     /** Notification categories people can switch on/off one by one in Android settings. */
     private void createNotificationChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
@@ -57,12 +69,7 @@ public class MainActivity extends BridgeActivity {
         social.setDescription("When your crew hypes, comments on or messages you.");
         nm.createNotificationChannel(social);
 
-        NotificationChannel rest = new NotificationChannel(
-            "boats_rest", "Rest timer", NotificationManager.IMPORTANCE_HIGH);
-        rest.setDescription("Tells you when your rest is over.");
-        rest.enableVibration(true);
-        rest.setSound(null, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
-        nm.createNotificationChannel(rest);
+        BoatsRestAlert.ensureChannels(this);   // "Rest timer" (with sound) + "Rest timer (no sound)"
 
         NotificationChannel reminders = new NotificationChannel(
             "boats_reminders", "Workout reminders", NotificationManager.IMPORTANCE_DEFAULT);
