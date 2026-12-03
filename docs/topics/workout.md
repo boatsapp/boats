@@ -46,9 +46,10 @@ Shipped through v285 (Dec 3):
 - Mockups: `docs/mockups/ui-live.html` (branch `ui-round-mockups`).
 
 ## Next
-- **Owner to pick (Dec 3):** workout-complete screen A Radar lock / B Sets ring / C Stamp / D Receipt, and workout card
-  Now / 1 Big rows / 2 One set at a time / 3 Radar card: `docs/mockups/workout-finish-options.html`. Check should pop
-  into place with a buzz (Haptics in the apps) + sound. Current complete screen = `sh.kind==='done'` sheet.
+- **Workout complete (v295, owner):** A Radar lock, B Sets ring, C Stamp, picked at random each time (`sh.v`), all with
+  Time / Sets hit / Lifted boxes + End workout / Keep going. Check locks in with sound + `hap()` buzz (`finAnim`,
+  `finLock`); a redraw after it finishes shows the settled state (`sh.fin`). Workout cards: keep current for now;
+  owner wants more clean "big rows" options that keep ✓/✕, last reps in the boxes and all functions.
 - **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
   finished sets** (no set checked off, no cardio minutes logged) **and** lasted **under 5 minutes**. Anything with even
   one finished set, or 5+ minutes, is real. Test workouts: the finish screen leads with "Delete" (Save still there), and
