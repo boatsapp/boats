@@ -44,7 +44,7 @@ GitHub Actions `.github/workflows/android.yml` (runs on pushes to `native-androi
 ## Widgets and lock-screen rest timer (Android)
 - **Look: Radar** (owner's pick for everything, Dec 2): deep green gradient #0A1B14→#06110D, radar rings + sweep + green
   blips (`res/drawable-nodpi/widget_radar.png`, made by `scripts/make-radar.py`), BOATS wordmark top-left. Rest countdown and
-  progress line in **blue #5BC0EB**, label "Rest", "Ready" between rests. Buttons say "Log" (no checkmarks), mint #3FD39A.
+  progress line in **green #3FD39A** (owner, Dec 3: green on both apps), label "Rest", "Ready" between rests. Buttons say "Log" (no checkmarks), mint #3FD39A.
 - Widgets (`BoatsWidgets.java` draws all of them): **BOATS current set** (small 2×2: current set + Rest),
   **BOATS current set + Log** (medium 4×2: big Log, ‹ › between exercises, Rest), **BOATS workout** (large 4×4: reps − / +,
   Log, ‹ ›, up next, Rest), **BOATS rest timer** (compact 2×1).
@@ -52,7 +52,7 @@ GitHub Actions `.github/workflows/android.yml` (runs on pushes to `native-androi
   `{actions:[{t:'log'(+r)|'reps'|'go'|'rest-skip'|'rest-add', wid, ex, set, r, at}]}`, event `widgetAction`, link `boats://session`.
 - Taps update the widget instantly and queue an action; the website applies them when it runs, counting rest from the tap.
   While resting, widgets redraw every 5 s so the progress line moves.
-- Lock-screen live rest timer: silent ongoing notification "Rest" (channel `boats_rest_live`, BOATS icon, blue countdown +
+- Lock-screen live rest timer: silent ongoing notification "Rest" (channel `boats_rest_live`, BOATS icon, green countdown +
   progress, +15s / Skip rest), removed when rest ends. The rest-over alert is the separate local notification.
 
 ## Regenerate after changing plugins or config

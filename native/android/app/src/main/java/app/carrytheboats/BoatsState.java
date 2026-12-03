@@ -291,7 +291,7 @@ public final class BoatsState {
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, REST_LIVE_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_boats)
             .setLargeIcon(android.graphics.BitmapFactory.decodeResource(c.getResources(), R.mipmap.ic_launcher))
-            .setColor(0xFF5BC0EB)
+            .setColor(0xFF3FD39A)
             .setColorized(false)
             .setContentTitle("Rest")
             .setContentText(next)

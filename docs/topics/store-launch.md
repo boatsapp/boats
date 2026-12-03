@@ -27,9 +27,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   Runs after the iPhone web script; both tested together on a copy of main (syntax OK,
   Android mode smoke test OK). **Not live**: ships with the iPhone web changes when the owner says so.
 - Widgets + lock-screen rest timer (Android), owner's final picks (Dec 2): **Radar look everywhere** (not Compass).
-  Small (current set + Rest), medium (big Log, ‹ ›), large (reps − / +, Log), compact rest timer; blue Rest countdown +
-  progress line on all; lock-screen "Rest" countdown with the BOATS icon, +15s / Skip. Same JS interface as iPhone (incl. reps).
-  Build green. **iPhone still set to Compass** in BoatsWidgets.swift (owner to tell the iPhone session: switch to radar).
+  Small (current set + Rest), medium (big Log, ‹ ›), large (reps − / +, Log), compact rest timer; green Rest countdown +
+  progress line on all (owner, Dec 3: green on both apps); lock-screen "Rest" countdown with the BOATS icon, +15s / Skip. Same JS interface as iPhone (incl. reps).
+  iPhone switched to Radar too (native-ios 95a8517).
 - Notifications (owner, Dec 3, both apps): **rest-over alert outside the app** is native on Android (BoatsRestAlert:
   exact alarm → notification "Rest over" + sound if Sound on + strong vibration if Vibrate on + flashlight blinks twice if
   "Flash when rest ends" on; skipped while BOATS is on screen; no foreground service). Build green. Workout reminders =
