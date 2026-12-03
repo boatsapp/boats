@@ -50,6 +50,8 @@ Shipped through v285 (Dec 3):
   Time / Sets hit / Lifted boxes + End workout / Keep going. Check locks in with sound + `hap()` buzz (`finAnim`,
   `finLock`); a redraw after it finishes shows the settled state (`sh.fin`). Workout cards: keep current for now;
   owner wants more clean "big rows" options that keep ✓/✕, last reps in the boxes and all functions.
+  Round 2 page: `docs/mockups/workout-options-2.html` (cards R1-R4; complete screens D Sonar ping, E Water fill,
+  F Boat comes home, G Scoreboard). Owner to pick a card and which of D-G join the random A/B/C mix.
 - **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
   finished sets** (no set checked off, no cardio minutes logged) **and** lasted **under 5 minutes**. Anything with even
   one finished set, or 5+ minutes, is real. Test workouts: the finish screen leads with "Delete" (Save still there), and
