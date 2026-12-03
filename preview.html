@@ -2352,7 +2352,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v284';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v285';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2901,6 +2901,7 @@ function allLogged(a){ return a&&a.items.length&&a.items.every(it=>it.sets.lengt
 const DONE_LINES=[['Nice work today.','Every set is logged.'],['You killed it.','That’s a wrap on today’s session.'],['Boats carried.','Another load hauled ashore.'],['Ship shape.','Every set logged, captain.'],['Anchors up.','This one’s in the logbook.'],['Full steam ahead.','Your streak stays afloat.']];
 function doneLine(a){ const id=String((a&&a.id)||''); let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return DONE_LINES[h%DONE_LINES.length]; }
 function maybeCelebrate(){ const a=Pf.active; if(!allLogged(a)||a.celebrated) return; a.celebrated=true; S.rest=null; Store.save(); horn(); if(Pf.flash) flashScreen(); S.sheet={kind:'done'}; setTimeout(()=>renderSheet(),60); }
+function torchBlink(){ try{ if(!IS_NATIVE||!Pf||!Pf.torch) return; const W=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BoatsWidget; if(W&&W.torchBlink) W.torchBlink({times:3}).catch(()=>{}); }catch(e){} }
 function buzz(){ try{ navigator.vibrate&&navigator.vibrate([250,120,250]); }catch(e){} }
 function tintNudge(){ try{ const m=[...document.querySelectorAll('meta[name="theme-color"]')], c=Pf&&Pf.theme==='light'?'#F2F2F0':'#0A0A09'; m.forEach(x=>x.setAttribute('content',c==='#0A0A09'?'#0B0B0A':'#F2F2F1')); requestAnimationFrame(()=>m.forEach(x=>x.setAttribute('content',c))); }catch(e){} }
 function flashScreen(){ const f=document.createElement('div'); f.className='flash'; document.body.appendChild(f); setTimeout(()=>{ f.remove(); tintNudge(); requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=getComputedStyle(document.body).backgroundColor||''; requestAnimationFrame(()=>{ document.documentElement.style.backgroundColor=''; }); }); },1700); }
@@ -4924,7 +4925,7 @@ function vSettings(){
       ${healthRows()}
     <div class="list">
       <button class="li" data-a="sound"><span class="ico">${ic('sound')}</span><span class="grow"><span class="t">Sounds</span><br><span class="s">Workout and app sounds</span></span><span class="toggle ${Pf.sound?'on':''}"></span></button>
-      <button class="li" data-a="flash"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flash screen when rest ends</span><br><span class="s">A radar flash while BOATS is open. Skipped if rest ended while you were away</span></span><span class="toggle ${Pf.flash?'on':''}"></span></button>
+      <button class="li" data-a="flash"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flash screen when rest ends</span><br><span class="s">A radar flash while BOATS is open. Skipped if rest ended while you were away</span></span><span class="toggle ${Pf.flash?'on':''}"></span></button>${IS_NATIVE?`<button class="li" data-a="torch"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flashlight when rest ends</span><br><span class="s">${IS_IOS_APP?'Blinks your flashlight while BOATS is open. For outside the app: iPhone Settings → Accessibility → Audio &amp; Visual → LED Flash for Alerts':'Blinks your flashlight when rest ends, even outside the app'}</span></span><span class="toggle ${Pf.torch?'on':''}"></span></button>`:''}
       <button class="li" data-a="vib"><span class="ico">${ic('vibrate')}</span><span class="grow"><span class="t">Vibrate when rest ends</span><br><span class="s">${false?'':'Buzzes your phone when the timer runs out'}</span></span><span class="toggle ${Pf.vibrate?'on':''}"></span></button>
       ${tcAllowed()?`<button class="li" data-a="chest-open"><span class="ico" style="color:#E8B84A">${ic('box')}</span><span class="grow"><span class="t">Treasure Chest</span><br><span class="s">Only you see this. Store, card finishes and the daily chest, as a preview.</span></span></button>`:''}
       <button class="li" data-a="hidden-open"><span class="ico">${ic('eye')}</span><span class="grow"><span class="t">Hidden workouts</span><br><span class="s">Workouts you hid. They still count toward your stats and streak.</span></span>${(Pf.hiddenW||[]).length?`<span class="small muted">${(Pf.hiddenW||[]).length}</span>`:''}</button>
@@ -6106,6 +6107,12 @@ const A = {
     else { if(Social.postedToday()){ toast('You’ve shared 3 posts today. Restore this one tomorrow.'); return; } await Social.addPost(it); await Store.fromTrash(v); renderSheet(); render(); savedNote('Post restored to your feed'); } },
   'mkt-tog'(){ Pf.mktEmail=!Pf.mktEmail; Pf.mktAt=Date.now(); Store.save(); render(); try{ window.boatsSetMarketing&&window.boatsSetMarketing(Pf.mktEmail); }catch(e){} savedNote(Pf.mktEmail?'You’ll get emails from BOATS':'No marketing emails'); },
   flash(){ Pf.flash=!Pf.flash; Store.save(); render(); if(Pf.flash) flashScreen(); },
+  async torch(){ if(Pf.torch){ Pf.torch=false; Store.save(); render(); return; }
+    const W=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BoatsWidget;
+    if(!W||!W.torchBlink){ toast('Update the BOATS app to use the flashlight'); return; }
+    let ok=true; try{ const r=await W.torchAvailable(); ok=!!(r&&r.ok); }catch(e){}
+    if(!ok){ toast('No flashlight found on this phone'); return; }
+    askConfirm.safe=true; askConfirm('Use your flashlight?',IS_IOS_APP?'BOATS blinks your flashlight when rest ends, while the app is open. It never turns on any other time.':'BOATS blinks your flashlight when rest ends, even when the app is closed. It never turns on any other time.','Allow',()=>{ Pf.torch=true; Store.save(); render(); torchBlink(); },'Not now'); askConfirm.safe=false; },
   's-equip'(v){ S.sheet={kind:'equip',idx:+v,plan:false}; renderSheet(); },
   's-equip-plan'(){ S.sheet.plan=!S.sheet.plan; renderSheet(); },
   's-equip-set'(v){ const sh=S.sheet, a=Pf.active, it=a.items[sh.idx]; if(!it||it.equip===v){ if(v!=='Cable'){ S.sheet=null; renderSheet(); } return; }
@@ -6825,7 +6832,7 @@ async function shareOrSave(blob,preferShare){
 
 /* ---------- clock ---------- */
 function autoFinishCardio(it,quiet){ touchActive(); const m=num(it.min)||20; it.tEl=m*60000; it.tRun=0; it.tAlert=true; it.sets[0].w=String(m); it.sets[0].st='ok'; it.kcal=cardioKcal(it,m);
-  if(!quiet){ restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); } Store.save(); if(S.route==='session') render(); toast(`${exOf(it.exId).n} done · ${m} min logged · about ${it.kcal} kcal`); maybeCelebrate(); }
+  if(!quiet){ restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); torchBlink(); } Store.save(); if(S.route==='session') render(); toast(`${exOf(it.exId).n} done · ${m} min logged · about ${it.kcal} kcal`); maybeCelebrate(); }
 function tick(){
   if(Pf&&Pf.ringTier==null&&performance.now()>12000&&Store.workouts&&Store.workouts.length){ Pf.ringTier=ringTier(streak()); }
   if(Pf&&Pf.active&&checkIdle()){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } }
@@ -6839,7 +6846,7 @@ function tick(){
     const lg=document.querySelector(`[data-clog="${i}"]`); if(lg) lg.textContent=cardioLogMin(it); });
   if(S.rest){
     const left=S.rest.until-Date.now();
-    if(left<=0){ const late=document.hidden||left<-2500; S.rest=null; if(!late){ restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); } if(S.route==='session'||S.route==='app'){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } } if(!late&&!(S.sheet||askEl.innerHTML)) toast('Rest over. Next set.'); return; }
+    if(left<=0){ const late=document.hidden||left<-2500; S.rest=null; if(!late){ restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); torchBlink(); } if(S.route==='session'||S.route==='app'){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } } if(!late&&!(S.sheet||askEl.innerHTML)) toast('Rest over. Next set.'); return; }
     const r=document.querySelector('[data-rest]'); if(r) r.textContent=fmtClock(left);
     const sec=Math.ceil(left/1000); if(sec<=3&&sec>=1&&S.rest.tick!==sec){ S.rest.tick=sec; if(!document.hidden) tickCue(); }
     const f=document.getElementById('restfill'); if(f) f.style.width=Math.max(0,100*left/(S.rest.total*1000))+'%';

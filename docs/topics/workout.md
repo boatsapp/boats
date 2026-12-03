@@ -18,7 +18,9 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
-Shipped through v284 (Dec 3):
+Shipped through v285 (Dec 3):
+- v285: Settings → "Flashlight when rest ends" (apps only, `Pf.torch`, `torchBlink()`); BOATS pop-up asks first when turned on.
+  iPhone: blinks only while BOATS is open. Android: also outside the app (BoatsRestAlert).
 - Active card = **Roomy** (owner pick): "Last N" small inside the weight and reps bubbles (`.bub`), no "Last workout" line,
   "Note – ..." label, equipment/reps/setting bar on one line from the weight column to the right edge, more spacing.
   Icons stay in the ORIGINAL order (gray Band-Aid, gray (i), title, swap, X): owner changed their mind on the swap.
@@ -31,7 +33,6 @@ Shipped through v284 (Dec 3):
 - Mockups: `docs/mockups/ui-live.html` (branch `ui-round-mockups`).
 
 ## Next
-- Flashlight at rest end: owner asked for options (Dec 3). Not built; see chat answer (native-only, app open only).
 - **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
   finished sets** (no set checked off, no cardio minutes logged) **and** lasted **under 5 minutes**. Anything with even
   one finished set, or 5+ minutes, is real. Test workouts: the finish screen leads with "Delete" (Save still there), and
