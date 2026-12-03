@@ -48,7 +48,7 @@
   setInterval(() => {
     try{
       if(!Pf) return;
-      const p = { sound: !!Pf.sound, vibrate: !!Pf.vibrate, flash: !!Pf.flash }, k = JSON.stringify(p);
+      const p = { sound: !!Pf.sound, vibrate: !!Pf.vibrate, flash: !!Pf.torch }   // flashlight follows "Flashlight when rest ends" (v285), k = JSON.stringify(p);
       if(k !== lastPrefs){ lastPrefs = k; P.BoatsWidget.setPrefs(p); }
     }catch(e){}
   }, 2000);

@@ -69,4 +69,22 @@ public class BoatsWidgetPlugin extends Plugin {
         }
         call.resolve(ret);
     }
+
+    /** Flashlight for "Flashlight when rest ends" (owner, Dec 3). No Android permission is needed for the torch. */
+    @PluginMethod
+    public void torchAvailable(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("ok", BoatsRestAlert.hasTorch(getContext()));
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void torchBlink(PluginCall call) {
+        int times = call.getInt("times", 3);
+        BoatsRestAlert.blinkTorch(getContext(), times, () -> {
+            JSObject ret = new JSObject();
+            ret.put("ok", true);
+            call.resolve(ret);
+        });
+    }
 }
