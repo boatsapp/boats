@@ -30,6 +30,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   Small (current set + Rest), medium (big Log, ‹ ›), large (reps − / +, Log), compact rest timer; blue Rest countdown +
   progress line on all; lock-screen "Rest" countdown with the BOATS icon, +15s / Skip. Same JS interface as iPhone (incl. reps).
   Build green. **iPhone still set to Compass** in BoatsWidgets.swift (owner to tell the iPhone session: switch to radar).
+- Notifications (owner, Dec 3, both apps): **rest-over alert outside the app** is native on Android (BoatsRestAlert:
+  exact alarm → notification "Rest over" + sound if Sound on + strong vibration if Vibrate on + flashlight blinks twice if
+  "Flash when rest ends" on; skipped while BOATS is on screen; no foreground service). Build green. Workout reminders =
+  local notifications (iPhone patch v278, works on Android). Still to do: weigh-in reminder (shared web code) and social
+  pushes (likes batched, comments/replies, mentions, hypes, follows, DMs; per-category toggles, quiet hours) which need a
+  sender: Firebase Cloud Functions (needs the Blaze pay-as-you-go plan) or a GitHub Action every few minutes. Owner to pick.
 - **v271 live (Dec 2):** the shared native website patch (native Google sign-in, step card for Health Connect, widget
   bridge, haptics, no Download App) is on main. Still waiting for the owner's OK: the Android extras script
   (`native/android-extras/web/apply-android-web-changes.py`: back button, rest-over alert, push token + `devices` rule).
