@@ -2522,7 +2522,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v297';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v298';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -4946,7 +4946,7 @@ function findResults(noInv){ const q=(S.findQ||'').trim().toLowerCase(), me=Soci
   return hits.length?findRows(hits):`<div class="card muted small">No one matches “${esc(S.findQ.trim())}”.</div>`; }
 // v289: chest button in the feed header glows gold while today's free chest is waiting
 const CHEST_GLOW_PREVIEW=true;   // v293: owner wants to see the glow now; set false to glow only when today's free gold is waiting
-function chestBtn(){ const ready=CHEST_GLOW_PREVIEW||Date.now()-(Pf.chestAt||0)>=CH_DAY; return `<button class="iconbtn fchest ${ready?'ready':''}" data-a="chest-open" aria-label="Treasure Chest${ready?', free gold waiting':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10a8 5.5 0 0 1 16 0"/><path d="M10.5 12.5h3v3h-3z"/></svg></button>`; }
+function chestBtn(){ const ready=CHEST_GLOW_PREVIEW||Date.now()-(Pf.chestAt||0)>=CH_DAY; return `<button class="iconbtn fchest ${ready?'ready':''}" data-a="chest-open" aria-label="Treasure Chest${ready?', free gold waiting':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5h17v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10.5a8.5 6 0 0 1 17 0"/><path d="M8 5.6v14.9M16 5.6v14.9"/><rect x="10.3" y="11.8" width="3.4" height="3.6" rx=".6"/></svg></button>`; }
 function vExplore(){ return `<div class="screen">
     <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div><button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button></div>
     <div class="search expsearch">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></div>
