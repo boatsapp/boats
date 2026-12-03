@@ -46,10 +46,13 @@ Shipped through v285 (Dec 3):
 - Mockups: `docs/mockups/ui-live.html` (branch `ui-round-mockups`).
 
 ## Next
-- **Workout complete (v295, owner):** A Radar lock, B Sets ring, C Stamp, picked at random each time (`sh.v`), all with
+- **Workout complete (v296, owner):** all 7 picked at random each time (`sh.v`): A Radar lock, B Sets ring, C Stamp,
+  D Sonar ping, E Water fill, F Boat comes home, G Scoreboard; all with
   Time / Sets hit / Lifted boxes + End workout / Keep going. Check locks in with sound + `hap()` buzz (`finAnim`,
   `finLock`); a redraw after it finishes shows the settled state (`sh.fin`). Workout cards: keep current for now;
   owner wants more clean "big rows" options that keep ✓/✕, last reps in the boxes and all functions.
+  Round 2 page: `docs/mockups/workout-options-2.html` (cards R1-R4; complete screens D Sonar ping, E Water fill,
+  F Boat comes home, G Scoreboard). D-G joined the random mix (v296). Owner still to pick a card (R1-R4) or keep the current one.
 - **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
   finished sets** (no set checked off, no cardio minutes logged) **and** lasted **under 5 minutes**. Anything with even
   one finished set, or 5+ minutes, is real. Test workouts: the finish screen leads with "Delete" (Save still there), and

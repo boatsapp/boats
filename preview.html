@@ -1414,6 +1414,18 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .fin3 .fstamp em{display:block;font:800 13px var(--body);letter-spacing:.3em;color:#3FD39A;font-style:normal;margin-top:12px}
 .fin3 .fshake{animation:fin3shake .35s .55s}
 @keyframes fin3shake{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.fin3 .fstage{position:relative;width:170px;height:170px}.fin3 .fstage canvas{width:170px;height:170px;display:block}
+.fin3 .fstage.wide{width:240px;height:150px}.fin3 .fstage.wide canvas{width:240px;height:150px}
+.fin3 .fflaps{display:flex;gap:5px;justify-content:center}
+.fin3 .fflap{width:44px;height:62px;border-radius:9px;background:#1b1b18;border:1px solid #2c2b27;display:grid;place-items:center;font:900 38px var(--display);position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
+.fin3 .fflap::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.8)}
+.fin3 .fflap.flip{animation:fin3flip .09s linear}
+@keyframes fin3flip{50%{transform:scaleY(.1)}}
+.fin3 .fflapw{font:900 12px var(--body);letter-spacing:.32em;color:#3FD39A;margin-top:10px}
+.fin3 .fbadge{width:62px;height:62px;border-radius:50%;background:#3FD39A;display:grid;place-items:center;margin:14px auto 0;opacity:0;transform:scale(.2)}
+.fin3 .fbadge.on{animation:fin3pop .55s cubic-bezier(.2,1.6,.4,1) forwards}.fin3.settled .fbadge{opacity:1;transform:none;animation:none}
+.fin3 .fbadge svg{width:32px;height:32px;stroke:#04130c;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fin3.settled .fchk svg{opacity:1;transform:none;animation:none}
 .fin3.settled{animation:none}.fin3.settled .rise,.fin3.settled .fstamp,.fin3.settled .fshake{animation:none!important;opacity:1!important}.fin3.settled .rise{transform:none!important}.fin3.settled .fstamp{transform:rotate(-4deg)!important}
 .fin3.settled .fring .fmid span{opacity:0}.fin3.settled .fring .fmid svg{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.fin3 *{animation-duration:.01s!important;animation-delay:0s!important}}
@@ -2498,7 +2510,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v295';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v296';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3077,6 +3089,37 @@ function finAnim(V,hit,sets,settled){ const root=document.querySelector('.fin3.f
   if(V==='B'){ const segs=[...root.querySelectorAll('.fring .seg')], num=root.querySelector('.fmid span'), ring=root.querySelector('.fring'); if(!ring||!num) return; const lit=sets?Math.round(segs.length*hit/sets):segs.length, step=still?0:90;
     segs.slice(0,lit).forEach((g,i)=>setTimeout(()=>{ if(quiet){ g.classList.add('on'); return; } if(!g.isConnected) return; g.classList.add('on'); num.textContent=sets?Math.max(1,Math.round((i+1)/segs.length*sets)):i+1; finTone(600+i*35,0,.09,'square',.05); if(i%2===0) hap('LIGHT'); },250+i*step));
     setTimeout(()=>{ if(!ring.isConnected) return; num.textContent=hit; ring.classList.add('done'); if(!quiet) finLock(); done(); },still?0:250+lit*step+150); if(!quiet) finCount(1500+lit*step); return; }
+  if(V==='D'||V==='E'||V==='F'){ const cv=document.getElementById('fincv'); if(!cv) return; const x=cv.getContext('2d'), t0=performance.now()-(still?9000:0), BP=new Path2D('M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z'); let locked=false, n=0, last=-1;
+    const lockNow=()=>{ locked=true; root.querySelector('.fchk')?.classList.add('on'); if(!quiet) finLock(); done(); };
+    const f=t=>{ if(!cv.isConnected) return; const e=(t-t0)/1000; let more=false;
+      if(V==='D'){ const C=170; x.clearRect(0,0,340,340);
+        for(let k=0;k<3;k++){ const st=k*.5; if(e>st){ const a=Math.min(1,(e-st)/1.1); if(a<1){ x.strokeStyle=`rgba(63,211,154,${(1-a)*.9})`; x.lineWidth=4; x.beginPath(); x.arc(C,C,40+a*125,0,7); x.stroke(); } if(n<=k){ n=k+1; if(!quiet){ finTone(1200,0,.35,'sine',.09); finTone(1800,.02,.25,'sine',.04); hap('LIGHT'); } } } }
+        const p=Math.min(1,Math.max(0,(e-1.5)*4)); x.fillStyle=`rgba(63,211,154,${.15+p*.85})`; x.beginPath(); x.arc(C,C,66+6*Math.sin(p*Math.PI),0,7); x.fill();
+        if(p<1){ x.save(); x.translate(C-38,C-40); x.scale(3.2,3.2); x.strokeStyle='#F4F3EF'; x.lineWidth=.95; x.lineJoin='miter'; x.globalAlpha=1-p; x.stroke(BP); x.restore(); }
+        if(e>=1.5&&!locked) lockNow(); more=e<2.2; }
+      else if(V==='E'){ const C=170, R=150, k=Math.min(1,e/1.7); x.clearRect(0,0,340,340);
+        if(!locked){ x.save(); x.beginPath(); x.arc(C,C,R,0,7); x.clip(); x.fillStyle='#0b1a14'; x.fillRect(0,0,340,340); const lvl=C+R-(2*R+10)*(1-Math.pow(1-k,2));
+          for(const [amp,ph,al] of [[9,0,.45],[7,1.7,.85]]){ x.fillStyle=`rgba(63,211,154,${al})`; x.beginPath(); x.moveTo(0,340); for(let px=0;px<=340;px+=6) x.lineTo(px,lvl+Math.sin(px/38+e*5+ph)*amp*(1-k*.6)); x.lineTo(340,340); x.fill(); }
+          x.restore(); x.strokeStyle='rgba(63,211,154,.5)'; x.lineWidth=3; x.beginPath(); x.arc(C,C,R,0,7); x.stroke();
+          const tk=Math.floor(k*8); if(tk>last&&k<1){ last=tk; if(!quiet) finTone(500+tk*60,0,.07,'sine',.05); } }
+        if(k>=1&&!locked) lockNow();
+        if(locked){ x.fillStyle='#3FD39A'; x.beginPath(); x.arc(C,C,R,0,7); x.fill(); }
+        more=e<2.4; }
+      else { const k=Math.min(1,e/1.8), ease=1-Math.pow(1-k,3), wy=200; x.clearRect(0,0,480,300);
+        x.strokeStyle='rgba(63,211,154,.6)'; x.lineWidth=5; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+Math.sin(px/28+e*4)*7); x.stroke();
+        x.strokeStyle='rgba(63,211,154,.25)'; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+24+Math.sin(px/34-e*3)*6); x.stroke();
+        const bx=30+ease*300, by=wy-22+Math.sin(bx/28+e*4)*7; x.save(); x.translate(bx-34,by-40); x.scale(3,3); x.strokeStyle='#F4F3EF'; x.lineWidth=1.3; x.lineJoin='miter'; x.stroke(BP); x.restore();
+        const fx=420, fy=wy-30;
+        if(k>=1&&!locked){ locked=true; if(!quiet){ finTone(147,0,.7,'sawtooth',.08); finTone(220,0,.7,'sawtooth',.06); setTimeout(finLock,250); } done(); }
+        if(!locked){ x.fillStyle='#E8B84A'; x.beginPath(); x.arc(fx,fy,16,0,7); x.fill(); x.fillRect(fx-2,fy-46,4,36); }
+        else { const p=Math.min(1,Math.max(0,(e-1.8)*4)); x.fillStyle='#3FD39A'; x.beginPath(); x.arc(fx,fy,16+p*24,0,7); x.fill(); if(p>0){ x.save(); x.translate(fx-22*p,fy-22*p); x.scale(1.85*p,1.85*p); x.strokeStyle='#04130c'; x.lineWidth=3.4; x.lineCap='round'; x.lineJoin='round'; x.stroke(new Path2D('M5 12.5l4.5 4.5L19 7.5')); x.restore(); } }
+        more=e<2.6; }
+      if(more) requestAnimationFrame(f); };
+    requestAnimationFrame(f); if(!quiet) finCount(V==='D'?2200:V==='E'?2400:2500); return; }
+  if(V==='G'){ const fl=[...root.querySelectorAll('.fflap')], badge=root.querySelector('.fbadge');
+    if(still){ fl.forEach(el=>el.textContent=el.dataset.to); badge?.classList.add('on'); done(); return; }
+    fl.forEach((el,i)=>{ let k=0; const stop=8+i*4; const tk=()=>{ if(!el.isConnected) return; k++; el.textContent=k>=stop?el.dataset.to:Math.floor(Math.random()*10); el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); finTone(2600,0,.02,'square',.03); if(k<stop) setTimeout(tk,70); else hap('LIGHT'); }; setTimeout(tk,200); });
+    setTimeout(()=>{ if(!badge||!badge.isConnected) return; badge.classList.add('on'); finLock(); done(); },200+(8+Math.max(0,fl.length-1)*4)*70+150); finCount(1900); return; }
   if(!quiet) setTimeout(()=>{ finTone(90,0,.35,'sine',.45,40); finTone(200,0,.12,'square',.08); hap('HEAVY'); try{ if(!IS_NATIVE) navigator.vibrate&&navigator.vibrate([60,30,40]); }catch(_){} },still?0:560);
   setTimeout(()=>{ if(!quiet){ finTone(392,0,.5,'triangle',.14); finTone(587,.02,.5,'triangle',.1); finTone(784,.05,.7,'sine',.1); } done(); },still?0:900); if(!quiet) finCount(1100); }
 function maybeCelebrate(){ const a=Pf.active; if(!allLogged(a)||a.celebrated) return; a.celebrated=true; S.rest=null; Store.save(); if(Pf.flash) flashScreen(); S.sheet={kind:'done'}; setTimeout(()=>renderSheet(),60); }
@@ -5697,17 +5740,24 @@ function vSheet(){
        <p class="muted small" style="margin:0">This only changes today's workout. Your weekly plan stays the same.</p>`); }
   if(sh.kind==='done'){
     const a=Pf.active; if(!a) return ''; const sets=a.items.reduce((n,it)=>n+it.sets.length,0), hit=a.items.reduce((n,it)=>n+it.sets.filter(x=>x.st==='ok').length,0);
-    // v295: one of three looks, picked at random each time (owner, Dec 3): A radar lock, B sets ring, C stamp
-    if(!sh.v) sh.v='ABC'[Math.floor(Math.random()*3)];
+    // v295/v296: one of seven looks, picked at random each time (owner, Dec 3): A radar lock, B sets ring, C stamp, D sonar ping, E water fill, F boat comes home, G scoreboard
+    if(!sh.v) sh.v='ABCDEFG'[Math.floor(Math.random()*7)];
     const c=doneLine(a), lifted=Math.round(volume(a).v), V=sh.v;
     const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-    const d0=V==='A'?2.1:V==='B'?1.4+Math.min(24,Math.max(1,sets))*.09:.9;
+    const d0=({A:2.1,D:1.9,E:2.1,F:2.2,G:1.4+String(lifted).length*.28})[V]||(V==='B'?1.4+Math.min(24,Math.max(1,sets))*.09:.9);
     const stats=`<div class="fst rise" style="animation-delay:${(d0+.15).toFixed(2)}s"><div><i>Time</i><b>${fmtDur(elapsed(a))}</b></div><div><i>Sets hit</i><b>${hit}/${sets}</b></div><div><i>Lifted</i><b><span data-fcount="${lifted}">${lifted.toLocaleString()}</span><small>${esc(Pf.unit||'lb')}</small></b></div></div>`;
     const btns=`<div class="fbt rise" style="animation-delay:${(d0+.3).toFixed(2)}s"><button class="btn fpri" data-a="finish">End workout</button><button class="btn fsec" data-a="close-sheet">Keep going</button></div>`;
     const n=Math.min(24,Math.max(1,sets)), segs=Array.from({length:n},(_,i)=>{ const g=n>1?.1:0, a1=i/n*Math.PI*2, a2=(i+1)/n*Math.PI*2-g, r=42; return `<path class="seg" d="M${(50+r*Math.cos(a1)).toFixed(2)} ${(50+r*Math.sin(a1)).toFixed(2)} A${r} ${r} 0 ${a2-a1>Math.PI?1:0} 1 ${(50+r*Math.cos(a2)).toFixed(2)} ${(50+r*Math.sin(a2)).toFixed(2)}"/>`; }).join('');
-    const top=V==='A'?`<div class="fradar"><canvas id="fincv" width="340" height="340"></canvas><div class="fshock"></div><div class="fchk">${CK}</div></div><span class="feb rise" style="animation-delay:${d0}s">Workout complete</span><h2 class="ftl rise" style="animation-delay:${(d0+.05).toFixed(2)}s">${esc(c[0])}</h2><p class="fsub rise" style="margin:0;animation-delay:${(d0+.1).toFixed(2)}s">${esc(c[1])}</p>`
+    const W=(d,t,s)=>`<span class="feb rise" style="animation-delay:${d}s">Workout complete</span><h2 class="ftl rise" style="animation-delay:${(d+.05).toFixed(2)}s">${t}</h2><p class="fsub rise" style="margin:0;animation-delay:${(d+.1).toFixed(2)}s">${s}</p>`, all=hit===sets&&sets>0, unit=esc(Pf.unit||'lb');
+    const extra={
+      D:`<div class="fstage"><canvas id="fincv" width="340" height="340"></canvas><div class="fchk">${CK}</div></div>${W(d0,esc(c[0]),esc(c[1]))}`,
+      E:`<div class="fstage"><canvas id="fincv" width="340" height="340"></canvas><div class="fchk">${CK}</div></div>${W(d0,all?'Full tank.':esc(c[0]),all?'Every set in the boat.':esc(c[1]))}`,
+      F:`<div class="fstage wide"><canvas id="fincv" width="480" height="300"></canvas></div>${W(d0,'Docked.','Boats carried. See you next session.')}`,
+      G:`<div class="fflaps">${String(lifted).split('').map(ch=>`<div class="fflap" data-to="${ch}">${sh.fin?ch:'0'}</div>`).join('')}</div><div class="fflapw">${unit.toUpperCase()} LIFTED</div><div class="fbadge">${CK}</div>${W(d0,'New tally.',`${lifted.toLocaleString()} ${unit} carried today.`)}`
+    };
+    const top=extra[V]||(V==='A'?`<div class="fradar"><canvas id="fincv" width="340" height="340"></canvas><div class="fshock"></div><div class="fchk">${CK}</div></div><span class="feb rise" style="animation-delay:${d0}s">Workout complete</span><h2 class="ftl rise" style="animation-delay:${(d0+.05).toFixed(2)}s">${esc(c[0])}</h2><p class="fsub rise" style="margin:0;animation-delay:${(d0+.1).toFixed(2)}s">${esc(c[1])}</p>`
       :V==='B'?`<div class="fring"><svg viewBox="0 0 100 100" aria-hidden="true">${segs}</svg><div class="fmid"><span>0</span>${CK}</div></div><span class="feb rise" style="animation-delay:${d0}s">Workout complete</span><h2 class="ftl rise" style="animation-delay:${(d0+.05).toFixed(2)}s">${hit===sets&&sets?`${sets} for ${sets}.`:`${hit} of ${sets}.`}</h2><p class="fsub rise" style="margin:0;animation-delay:${(d0+.1).toFixed(2)}s">${hit===sets&&sets?'Every set hit. Boats carried.':esc(c[1])}</p>`
-      :`<div class="fshake"><div class="fstamp">CARRIED.<em>${esc(String(TYPES[a.type]||'Workout').toUpperCase())} · DAY ${(Store.workouts||[]).length+1}</em></div></div>`;
+      :`<div class="fshake"><div class="fstamp">CARRIED.<em>${esc(String(TYPES[a.type]||'Workout').toUpperCase())} · DAY ${(Store.workouts||[]).length+1}</em></div></div>`);
     if(!sh.ran){ sh.ran=true; setTimeout(()=>finAnim(V,hit,sets),40); } else if(sh.fin) setTimeout(()=>finAnim(V,hit,sets,true),0);
     return `<div class="fin3 fin${V} ${sh.fin?'settled':''}" role="dialog" aria-label="Workout complete"><div class="fbox">${top}${stats}${btns}</div></div>`;
   }
