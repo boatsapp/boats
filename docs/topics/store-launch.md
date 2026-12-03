@@ -119,6 +119,9 @@ Native shell loads the live site (web features keep shipping without review). Bu
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
 
 ## Next
+- **Dec 3, flashlight (v285, needs the same rebuild):** `torchAvailable` / `torchBlink` added to BoatsWidgetPlugin.swift
+  (AVFoundation torch, no iPhone permission; BOATS asks with its own pop-up when "Flashlight when rest ends" is turned on).
+  Only works while BOATS is open; outside the app = iPhone's LED Flash for Alerts.
 - **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep now turns by
   itself every 4 s (`_clockHandRotationEffect`) on Home Screen widgets and the Live Activity, instead of jumping every
   5 s / standing still; "Rest over" alert is scheduled 2.5 s early to cancel out iPhone's delivery delay (owner heard
