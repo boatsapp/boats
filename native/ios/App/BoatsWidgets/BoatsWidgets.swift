@@ -85,6 +85,9 @@ struct BoatsProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<BoatsEntry>) -> Void) {
         let s = BoatsStore.load()
         var entries = [BoatsEntry(date: .now, s: s)]
+        if s.cardioIndex != nil && s.runningRest == nil {
+            for k in 1...36 { entries.append(BoatsEntry(date: Date.now.addingTimeInterval(Double(k) * 5), s: s)) }
+        }
         if let r = s.runningRest {
             // Numbers and the progress line count down by themselves; these extra entries move the compass needle
             // and the boat on the line in small steps, and flip to "Ready" when the rest ends.
@@ -162,12 +165,13 @@ private struct Wordmark: View {
 /// Style background: gradient plus the style's decoration (waves, radar, compass).
 private struct StyleBackground: View {
     var fractionLeft: Double? = nil
+    var date: Date = .now
     var body: some View {
         ZStack {
             LinearGradient(colors: [theme.top, theme.bottom], startPoint: .top, endPoint: .bottom)
             switch theme {
             case .waves: WavesDeco()
-            case .radar: RadarDeco().frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            case .radar: RadarDeco(angle: (date.timeIntervalSince1970 / 5).rounded(.down) * 45).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             case .compass: CompassDeco(fractionLeft: fractionLeft).frame(width: 130, height: 130).offset(x: 26, y: -26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             default: EmptyView()
             }
@@ -195,13 +199,14 @@ private struct WavesDeco: View {
 }
 
 private struct RadarDeco: View {
+    var angle: Double = 0
     var body: some View {
         ZStack {
             ForEach(1..<5, id: \.self) { i in
                 Circle().stroke(theme.accent.opacity(0.16), lineWidth: 1).scaleEffect(CGFloat(i) / 4)
             }
             Circle().trim(from: 0, to: 0.2).fill(AngularGradient(colors: [theme.accent.opacity(0.35), .clear], center: .center))
-                .rotationEffect(.degrees(-90))
+                .rotationEffect(.degrees(-90 + angle))
         }
     }
 }
@@ -271,6 +276,50 @@ private struct RestLine: View {
     }
 }
 
+/// Cardio: stopwatch counting up (by itself), goal, Start / Pause.
+private struct CardioBlock: View {
+    let ex: BoatsExercise
+    let date: Date
+    var size: CGFloat = 26
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Cardio").font(.system(size: 11, weight: .bold)).foregroundStyle(dim)
+                Spacer()
+                if let g = ex.goalMin, g > 0 { Text("Goal \(Int(g)) min").font(.system(size: 11)).foregroundStyle(dim) }
+            }
+            Group {
+                if ex.cardioRunning {
+                    Text(ex.cardioZero(at: date), style: .timer)
+                } else {
+                    Text(Self.clock(ex.cardioSeconds(at: date)))
+                }
+            }
+            .font(.system(size: size, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(theme.accent)
+        }
+    }
+
+    static func clock(_ secs: Double) -> String {
+        let t = Int(secs.rounded(.down)), h = t / 3600, m = (t % 3600) / 60, sec = t % 60
+        return h > 0 ? String(format: "%d:%02d:%02d", h, m, sec) : String(format: "%d:%02d", m, sec)
+    }
+}
+
+private struct CardioButton: View {
+    let running: Bool
+    var height: CGFloat = 34
+    var size: CGFloat = 15
+    var body: some View {
+        Button(intent: CardioToggleIntent()) {
+            Text(running ? "Pause" : "Start").font(.system(size: size, weight: .heavy)).foregroundStyle(.black)
+                .frame(maxWidth: .infinity, minHeight: height)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(ink))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 private struct LogButton: View {
     var height: CGFloat = 34
     var size: CGFloat = 15
@@ -313,7 +362,7 @@ private struct NoWorkout: View {
 
 private extension View {
     func boatsWidget(_ e: BoatsEntry) -> some View {
-        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date)) }
+        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date) }
             .widgetURL(BoatsShared.deepLink)
     }
 }
@@ -353,10 +402,16 @@ private struct CurrentSetView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack { Wordmark(); Spacer(); Text(s.position).font(.system(size: 11)).foregroundStyle(dim) }
             Text(ex.name).font(.system(size: 15, weight: .bold)).foregroundStyle(ink).lineLimit(1).minimumScaleFactor(0.75)
-            Text(detail(true)).font(.system(size: 12)).foregroundStyle(dim).lineLimit(1).minimumScaleFactor(0.8)
-            RestLine(s: s, date: e.date, numberSize: 20, stacked: true).padding(.top, 2)
-            Spacer(minLength: 4)
-            if s.canLog { LogButton() }
+            if ex.isCardio {
+                CardioBlock(ex: ex, date: e.date, size: 24)
+                Spacer(minLength: 4)
+                CardioButton(running: ex.cardioRunning)
+            } else {
+                Text(detail(true)).font(.system(size: 12)).foregroundStyle(dim).lineLimit(1).minimumScaleFactor(0.8)
+                RestLine(s: s, date: e.date, numberSize: 20, stacked: true).padding(.top, 2)
+                Spacer(minLength: 4)
+                if s.canLog { LogButton() }
+            }
         }
     }
 
@@ -372,9 +427,16 @@ private struct CurrentSetView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 ArrowButton(intent: NextExerciseIntent(), symbol: "chevron.right", enabled: s.next != nil)
             }
-            RestLine(s: s, date: e.date, numberSize: 20)
-            Spacer(minLength: 0)
-            if s.canLog { LogButton(height: 40, size: 16) }
+            if ex.isCardio {
+                HStack(alignment: .bottom, spacing: 12) {
+                    CardioBlock(ex: ex, date: e.date, size: 24)
+                    CardioButton(running: ex.cardioRunning, height: 40, size: 16).frame(width: 130)
+                }
+            } else {
+                RestLine(s: s, date: e.date, numberSize: 20)
+                Spacer(minLength: 0)
+                if s.canLog { LogButton(height: 40, size: 16) }
+            }
         }
     }
 }
@@ -412,7 +474,12 @@ private struct WorkoutView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     ArrowButton(intent: NextExerciseIntent(), symbol: "chevron.right", enabled: s.next != nil)
                 }
-                if s.canLog {
+                if ex.isCardio {
+                    HStack(alignment: .bottom, spacing: 12) {
+                        CardioBlock(ex: ex, date: e.date, size: 34)
+                        CardioButton(running: ex.cardioRunning, height: 44, size: 16).frame(width: 130)
+                    }
+                } else if s.canLog {
                     HStack(spacing: 12) {
                         stepButton("minus", -1)
                         VStack(spacing: 0) {
@@ -424,7 +491,7 @@ private struct WorkoutView: View {
                         LogButton(height: 44, size: 16)
                     }
                 } else {
-                    Text(ex.isCardio ? "Cardio: log it in BOATS" : "All sets done").font(.system(size: 14, weight: .semibold)).foregroundStyle(dim)
+                    Text("All sets done").font(.system(size: 14, weight: .semibold)).foregroundStyle(dim)
                 }
                 RestLine(s: s, date: e.date, numberSize: 26)
                 Spacer(minLength: 0)
@@ -474,7 +541,10 @@ struct RestLiveActivity: Widget {
                     HStack(spacing: 6) { BoatGlyph(size: 16, color: theme.accent); Text(resting != nil ? "Rest" : st.position).font(.caption.bold()).foregroundStyle(dim) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if let r = resting {
+                    if let z = st.cardioZero, resting == nil {
+                        Text(timerInterval: z...Date.distantFuture, countsDown: false).monospacedDigit().font(.title3.bold()).foregroundStyle(theme.accent)
+                            .frame(maxWidth: 90, alignment: .trailing)
+                    } else if let r = resting {
                         Text(timerInterval: r, countsDown: true).monospacedDigit().font(.title3.bold()).foregroundStyle(theme.accent)
                             .frame(maxWidth: 80, alignment: .trailing)
                     }
@@ -486,6 +556,8 @@ struct RestLiveActivity: Widget {
             } compactTrailing: {
                 if let r = resting {
                     Text(timerInterval: r, countsDown: true).monospacedDigit().foregroundStyle(theme.accent).frame(maxWidth: 44)
+                } else if let z = st.cardioZero {
+                    Text(timerInterval: z...Date.distantFuture, countsDown: false).monospacedDigit().foregroundStyle(theme.accent).frame(maxWidth: 52)
                 } else {
                     Text(st.setLabel.replacingOccurrences(of: "Set ", with: "").replacingOccurrences(of: " of ", with: "/"))
                         .font(.caption.bold()).foregroundStyle(theme.accent).frame(maxWidth: 44)
@@ -515,6 +587,26 @@ private struct LiveLockView: View {
 
     var body: some View {
         let resting = restRange(state, stale: stale)
+        if let z = state.cardioZero, resting == nil {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack { Wordmark(); Text(state.position).font(.system(size: 11)).foregroundStyle(dim) }
+                        Text(state.exercise).font(.headline).foregroundStyle(ink).lineLimit(1)
+                        Text(["Cardio", state.cardioGoal].compactMap { $0 }.joined(separator: " · ")).font(.caption).foregroundStyle(dim)
+                    }
+                    Spacer()
+                    Text(timerInterval: z...Date.distantFuture, countsDown: false)
+                        .font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(theme.accent)
+                        .multilineTextAlignment(.trailing).frame(maxWidth: 150, alignment: .trailing)
+                }
+                Button(intent: CardioToggleIntent()) {
+                    Text("Pause").font(.system(size: 15, weight: .bold)).foregroundStyle(.black)
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(ink))
+                }.buttonStyle(.plain)
+            }
+        } else {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -535,6 +627,7 @@ private struct LiveLockView: View {
                     .tint(theme.accent)
             }
             LiveButtons(state: state, resting: resting != nil)
+        }
         }
     }
 }

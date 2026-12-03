@@ -18,6 +18,8 @@ struct RestActivityAttributes: ActivityAttributes {
         var setDetail: String      // "135 lb × 10"
         var nextExercise: String?
         var canLog: Bool
+        var cardioZero: Date? = nil    // cardio stopwatch running: the moment it read 0:00
+        var cardioGoal: String? = nil  // "Goal 20 min"
     }
     var title: String              // "Push day"
 }
@@ -25,9 +27,18 @@ struct RestActivityAttributes: ActivityAttributes {
 extension RestActivityAttributes.ContentState {
     init(_ s: BoatsSnapshot) {
         let rest = s.runningRest
+        if let ci = s.cardioIndex, rest == nil {
+            let ex = s.exercises[ci]
+            self.init(restUntil: nil, restStart: nil, exercise: ex.name, position: "\(ci + 1) of \(s.exercises.count)",
+                      setLabel: "Cardio", setDetail: "", nextExercise: nil, canLog: false,
+                      cardioZero: ex.cardioZero(), cardioGoal: (ex.goalMin ?? 0) > 0 ? "Goal \(Int(ex.goalMin!)) min" : nil)
+            return
+        }
+        // While resting, show the exercise you just logged (not the card you swiped to).
+        let ex = rest != nil ? s.restExercise : s.current
         self.init(restUntil: rest?.untilDate, restStart: rest?.startDate,
-                  exercise: s.current?.name ?? "Workout", position: s.position,
-                  setLabel: s.setLabel, setDetail: s.setDetail,
+                  exercise: ex?.name ?? "Workout", position: s.position,
+                  setLabel: rest != nil ? s.afterRestLabel : s.setLabel, setDetail: rest != nil ? "" : s.setDetail,
                   nextExercise: s.next?.name, canLog: s.canLog)
     }
 }
@@ -48,8 +59,8 @@ enum BoatsLive {
         if let a = running.first {
             await a.update(content)
             for extra in running.dropFirst() { await extra.end(nil, dismissalPolicy: .immediate) }
-        } else if s.runningRest != nil, ActivityAuthorizationInfo().areActivitiesEnabled {
-            // Start only once the first rest begins, so it doesn't pop up the moment a workout opens.
+        } else if s.runningRest != nil || s.cardioIndex != nil, ActivityAuthorizationInfo().areActivitiesEnabled {
+            // Start at the first rest (or when a cardio stopwatch starts), not the moment a workout opens.
             _ = try? Activity.request(attributes: RestActivityAttributes(title: s.title ?? "Workout"),
                                       content: content, pushType: nil)
         }

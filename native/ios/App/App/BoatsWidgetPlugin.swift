@@ -10,6 +10,7 @@
 import Foundation
 import Capacitor
 import WidgetKit
+import UIKit
 
 @objc(BoatsWidgetPlugin)
 public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -22,6 +23,14 @@ public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     ]
 
     override public func load() {
+        // Rest-over alert: scheduled when BOATS goes to the background, cancelled when you come back
+        // (inside the app the app's own sound plays, so no notification pop-up there).
+        NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
+            BoatsAlerts.syncRest(BoatsStore.load(), appActive: false)
+        }
+        NotificationCenter.default.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { _ in
+            BoatsAlerts.cancelRest()
+        }
         let observer = Unmanaged.passUnretained(self).toOpaque()
         CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), observer, { _, observer, _, _, _ in
             guard let observer else { return }
@@ -43,7 +52,7 @@ public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         BoatsStore.save(snap)
         WidgetCenter.shared.reloadAllTimelines()
-        BoatsAlerts.syncRest(snap)
+        BoatsAlerts.syncRest(snap, appActive: UIApplication.shared.applicationState == .active)
         Task {
             await BoatsLive.sync(snap)
             call.resolve()
@@ -57,7 +66,7 @@ public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func clear(_ call: CAPPluginCall) {
         BoatsStore.clear()
         WidgetCenter.shared.reloadAllTimelines()
-        BoatsAlerts.syncRest(.empty)
+        BoatsAlerts.syncRest(.empty, appActive: true)
         Task {
             await BoatsLive.sync(.empty)
             call.resolve()

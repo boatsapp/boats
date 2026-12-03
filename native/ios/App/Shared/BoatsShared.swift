@@ -36,8 +36,18 @@ struct BoatsExercise: Codable, Hashable {
     var equip: String?
     var cardio: Bool?
     var sets: [BoatsSet]
+    var tRun: Double? = nil      // cardio: ms when the stopwatch was started (0/nil = paused)
+    var tEl: Double? = nil       // cardio: ms already on the stopwatch before tRun
+    var goalMin: Double? = nil   // cardio: goal in minutes
 
     var isCardio: Bool { cardio ?? false }
+    var cardioRunning: Bool { isCardio && (tRun ?? 0) > 0 }
+    /// Seconds on the cardio stopwatch at `date`.
+    func cardioSeconds(at date: Date = Date()) -> Double {
+        ((tEl ?? 0) + (cardioRunning ? date.timeIntervalSince1970 * 1000 - (tRun ?? 0) : 0)) / 1000
+    }
+    /// The moment the stopwatch would read 0:00 (for counting-up timers).
+    func cardioZero(at date: Date = Date()) -> Date { date.addingTimeInterval(-cardioSeconds(at: date)) }
     var currentSet: Int? { sets.firstIndex { !$0.done } }
     var doneCount: Int { sets.filter(\.done).count }
 }
@@ -64,6 +74,7 @@ struct BoatsSnapshot: Codable {
     var exercises: [BoatsExercise]
     var rest: BoatsRest?
     var restDefault: Double      // seconds between sets (Settings → Rest)
+    var restIdx: Int? = nil      // exercise of the set that started the rest (not the card being looked at)
     var unit: String?            // "lb" or "kg"
 
     static let empty = BoatsSnapshot(updatedAt: 0, active: false, id: nil, title: nil, startedAt: nil, idx: 0,
@@ -74,6 +85,16 @@ struct BoatsSnapshot: Codable {
     var next: BoatsExercise? { exercises.indices.contains(idx + 1) ? exercises[idx + 1] : nil }
     var position: String { exercises.isEmpty ? "" : "\(min(idx + 1, exercises.count)) of \(exercises.count)" }
     var runningRest: BoatsRest? { (rest?.isRunning ?? false) ? rest : nil }
+    var restIndex: Int { (restIdx.map { exercises.indices.contains($0) } ?? false) ? restIdx! : idx }
+    var restExercise: BoatsExercise? { exercises.indices.contains(restIndex) ? exercises[restIndex] : nil }
+    /// What comes after this rest: "Set 2 of 3" of the same exercise, or the next exercise if it's done.
+    var afterRestLabel: String {
+        guard let ex = restExercise else { return "" }
+        if let i = ex.currentSet { return "Set \(i + 1) of \(ex.sets.count)" }
+        if exercises.indices.contains(restIndex + 1) { return "Next: \(exercises[restIndex + 1].name)" }
+        return "Last set done"
+    }
+    var cardioIndex: Int? { exercises.firstIndex { $0.cardioRunning } }
 
     /// "Set 2 of 4" (or "All sets done").
     var setLabel: String {
@@ -168,16 +189,27 @@ enum BoatsStore {
 // MARK: - "Rest over" alert when the app is closed (local notification, not audio)
 
 enum BoatsAlerts {
-    static func syncRest(_ s: BoatsSnapshot) {
+    static let lines = ["Stop scrolling, start lifting.", "Break's over. Back to the bar.", "Your next set is waiting.",
+                        "Boats don't carry themselves.", "Time to carry the boats.", "Phone down, weight up."]
+
+    static func cancelRest() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [BoatsShared.restNoteId])
+    }
+
+    /// Schedules the "Rest over" alert (sound + vibration) for when the rest ends. Only while BOATS is in the
+    /// background: inside the app the app's own sound plays, so no text pop-up there (owner, Dec 3).
+    static func syncRest(_ s: BoatsSnapshot, appActive: Bool) {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [BoatsShared.restNoteId])
-        guard s.active, let rest = s.runningRest else { return }
+        guard !appActive, s.active, let rest = s.runningRest else { return }
         let content = UNMutableNotificationContent()
         content.title = "Rest over"
-        let next = [s.current?.name, s.setLabel].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
-        content.body = next.isEmpty ? "Next set." : "Next: \(next)"
-        content.sound = .default
+        content.subtitle = [s.restExercise?.name, s.afterRestLabel].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+        content.body = lines.randomElement() ?? "Time to carry the boats."
+        content.sound = Bundle.main.url(forResource: "boats-rest", withExtension: "wav") != nil
+            ? UNNotificationSound(named: UNNotificationSoundName("boats-rest.wav")) : .default
         content.interruptionLevel = .timeSensitive
+        content.threadIdentifier = "boats-rest"
         let secs = max(1, rest.untilDate.timeIntervalSinceNow)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: secs, repeats: false)
         center.add(UNNotificationRequest(identifier: BoatsShared.restNoteId, content: content, trigger: trigger))
@@ -186,7 +218,7 @@ enum BoatsAlerts {
 
 // MARK: - Changes made from widget / Live Activity buttons
 
-enum BoatsWidgetChange: Equatable { case log, next, previous, restSkip, restAdd15, reps(Int) }
+enum BoatsWidgetChange: Equatable { case log, next, previous, restSkip, restAdd15, reps(Int), cardio }
 
 enum BoatsActions {
     /// Applies a button tap to the stored snapshot, queues it for the web app, and refreshes everything.
@@ -201,6 +233,11 @@ enum BoatsActions {
             s.exercises[s.idx].sets[i].done = true
             s.rest = BoatsRest(until: now + s.restDefault * 1000, total: s.restDefault)
             BoatsStore.queue(BoatsAction(t: "log", wid: s.id, ex: s.idx, set: i, at: now, r: Int(s.exercises[s.idx].sets[i].r)))
+        case .cardio:
+            guard var ex = s.current, ex.isCardio else { return }
+            if ex.cardioRunning { ex.tEl = (ex.tEl ?? 0) + (now - (ex.tRun ?? now)); ex.tRun = 0 } else { ex.tRun = now }
+            s.exercises[s.idx] = ex
+            BoatsStore.queue(BoatsAction(t: "cardio", wid: s.id, ex: s.idx, set: nil, at: now))
         case .reps(let delta):
             guard s.canLog, let i = s.current?.currentSet else { return }
             let reps = max(0, min(99, (Int(s.exercises[s.idx].sets[i].r) ?? 0) + delta))
@@ -225,7 +262,7 @@ enum BoatsActions {
         BoatsStore.save(s)
         WidgetCenter.shared.reloadAllTimelines()
         if case .reps = change { BoatsStore.pingApp(); return }   // reps only: no rest / Live Activity change
-        BoatsAlerts.syncRest(s)
+        BoatsAlerts.syncRest(s, appActive: false)   // widget / Lock Screen taps happen outside the app
         await BoatsLive.sync(s)
         BoatsStore.pingApp()
     }

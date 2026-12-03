@@ -70,3 +70,14 @@ struct AdjustRepsIntent: LiveActivityIntent {
         return .result()
     }
 }
+
+/// Start / pause the cardio stopwatch from a widget or the Lock Screen.
+struct CardioToggleIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Start or pause cardio"
+    static let isDiscoverable = false
+    init() {}
+    func perform() async throws -> some IntentResult {
+        await BoatsActions.apply(.cardio)
+        return .result()
+    }
+}
