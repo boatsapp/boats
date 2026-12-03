@@ -45,6 +45,13 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **Dec 3 (owner list):** rest-over alert now only fires while BOATS is in the background, with a loud BOATS ding
+  (`boats-rest.wav`), the exercise you last logged and rotating lines ("Stop scrolling, start lifting."); no pop-ups in
+  the app. Cardio stopwatch + Start/Pause in all widgets and the Live Activity; radar sweep steps every 5 s. v282: rest
+  remembers the logged exercise, auto-slide to the next exercise after its last set, audio wakes on tap/return, radar-ping
+  flash, 3 hard buzzes. v283: Save / Share to story = full 9:16 story again; share post story "I just carried the boats
+  today". Not possible on iPhone: flashlight or custom vibration while in the background, detecting the app in use,
+  sound with the ringer switch on silent. Open: card "jolt" on swipe (need a screen recording), last-workout numbers spot.
 - **Widgets round 2 built (Dec 2, owner picks):** Current set (small + medium: ‹ › arrows, big Log), Workout (large:
   −/+ reps + Log, Next/Then), Rest timer on every widget, "Log" buttons, Lock Screen Live Activity with the BOATS logo,
   Dynamic Island boat + timer (compact) / ring (minimal). Dropped: Rest-only small, Exercises medium, Lock Screen
