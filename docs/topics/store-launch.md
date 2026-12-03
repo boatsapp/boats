@@ -122,6 +122,10 @@ test first → haptics, push, camera/photos, Sign in with Apple → Apple Health
 - **Dec 3, flashlight (v285, needs the same rebuild):** `torchAvailable` / `torchBlink` added to BoatsWidgetPlugin.swift
   (AVFoundation torch, no iPhone permission; BOATS asks with its own pop-up when "Flashlight when rest ends" is turned on).
   Only works while BOATS is open; outside the app = iPhone's LED Flash for Alerts.
+- **Dec 3 (latest), radar v3 (needs a rebuild):** owner didn't like v2 (layered rings) and wants the plain green line
+  from the widget picker page (rings + line with a 70° fading glow). Smooth spinning isn't possible in widgets, so
+  the line steps once per second during rest (timeline entries every 1 s, one turn per 12 s, like a second hand).
+  Live Activity shows the line still (no timeline there). v2 code removed. Earlier note kept below for history.
 - **Dec 3 (later), radar sweep v2 (needs a rebuild):** owner: the timer ring "fills in like an Activity ring", wants the
   sweeping arm from the example page. New `RadarSweep`: concentric timer rings = a wedge; each turn is a bright wedge
   plus 3 later-starting copies in the background colour that wipe it out just behind the edge = arm + fading tail.
