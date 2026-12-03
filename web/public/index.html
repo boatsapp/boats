@@ -1401,6 +1401,12 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v290: Explore - small invite sticker next to the title, full-width search */
+.exphead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.invsticker{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px 8px 9px;border-radius:999px;background:var(--fg);color:var(--bg);font:800 13px/1 var(--body);transform:rotate(-3deg);box-shadow:0 4px 14px rgba(0,0,0,.35);margin-bottom:4px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.invsticker svg{width:15px;height:15px;stroke-width:2.6}
+.invsticker:active{transform:rotate(-3deg) scale(.94)}
+.expsearch{width:100%}
 /* v289: new navigation (Feed, Explore, Train, Progress, Profile), boat logo header, glowing chest */
 .flogo{justify-self:center;display:grid;place-items:center;padding:4px 8px;color:var(--fg);background:none;border:0}
 .flogo svg{width:30px;height:30px;stroke-width:2.1}
@@ -4754,16 +4760,16 @@ function findSuggestions(){ const me=Social.me(), fol=new Set(Pf.friends||[]), o
     out.push({id,c,score,why:followsMe?'Follows you':via.length?`Followed by ${Social.nameOf(via[0])}${via.length>1?` + ${via.length-1}`:''}`:id===Social.officialUid?'Official BOATS account':pop?`Popular · ${pop} follower${pop===1?'':'s'}`:'New on BOATS'}); }
   return out.sort((a,b)=>b.score-a.score).slice(0,20); }
 function findRows(list){ return list.length?`<div class="list">${list.map(({id,c,why})=>`<div class="li"><button class="whobtn" style="flex:1;min-width:0" data-a="person" data-v="${esc(id)}">${avatar(c.username||'?',c.photo,null)}<span class="grow" style="min-width:0;text-align:left"><span class="t">${esc(c.username)}${fbadge(id)}</span>${c.name?`<br><span class="s">${esc(c.name)}</span>`:''}</span></button>${Pf.friends.includes(id)?`<span class="muted small" style="flex:none">Following</span>`:`<button class="pfollow" data-a="follow-sug" data-v="${esc(id)}">Follow</button>`}</div>`).join('')}</div>`:''; }
-function findResults(){ const q=(S.findQ||'').trim().toLowerCase(), me=Social.me();
-  if(!q) return `<button class="findinv" data-a="text-invite">${ic('plus','sm')}<span><b>Invite friends to BOATS</b><em>Carrying the boats is better with your crew</em></span>${ic('right','sm')}</button><span class="flabel">Suggested for you</span>${findRows(findSuggestions())||'<div class="card muted small">No suggestions yet. Invite friends to BOATS.</div>'}`;
+function findResults(noInv){ const q=(S.findQ||'').trim().toLowerCase(), me=Social.me();
+  if(!q) return `${noInv?'':`<button class="findinv" data-a="text-invite">${ic('plus','sm')}<span><b>Invite friends to BOATS</b><em>Carrying the boats is better with your crew</em></span>${ic('right','sm')}</button>`}<span class="flabel">Suggested for you</span>${findRows(findSuggestions())||'<div class="card muted small">No suggestions yet. Invite friends to BOATS.</div>'}`;
   const hits=Object.entries(Social.people||{}).filter(([id,c])=>id!==me&&c&&c.username&&!blockedWith(id)&&pm(c,q)&&!goatHid(c,q)).map(([id,c])=>({id,c,why:Pf.friends.includes(id)?'Following':followersOf(id)+' follower'+(followersOf(id)===1?'':'s'),s:(String(c.username).toLowerCase().startsWith(q)?10:0)+followersOf(id)})).sort((a,b)=>b.s-a.s).slice(0,30);
   return hits.length?findRows(hits):`<div class="card muted small">No one matches “${esc(S.findQ.trim())}”.</div>`; }
 // v289: chest button in the feed header glows gold while today's free chest is waiting
 function chestBtn(){ const ready=Date.now()-(Pf.chestAt||0)>=CH_DAY; return `<button class="iconbtn fchest ${ready?'ready':''}" data-a="chest-open" aria-label="Treasure Chest${ready?', free gold waiting':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10a8 5.5 0 0 1 16 0"/><path d="M10.5 12.5h3v3h-3z"/></svg></button>`; }
 function vExplore(){ return `<div class="screen">
-    <div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div>
+    <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div><button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button></div>
     <div class="search expsearch">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></div>
-    <div class="stack" id="findres" style="gap:8px">${findResults()}</div>
+    <div class="stack" id="findres" style="gap:8px">${findResults(true)}</div>
   </div>${tabbar()}`; }
 function vFind(){ return `<div class="screen">
     <div class="rowx" style="gap:6px;margin:-4px 0 -4px -8px"><button class="iconbtn" data-a="act-back" aria-label="Back">${ic('back')}</button><div class="search" style="flex:1">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off"></div></div>
@@ -5882,7 +5888,7 @@ let TSW=null;
 document.addEventListener('touchstart',e=>{ const c=e.target.closest('#chat'); if(!c) return; TSW={c,x:e.touches[0].clientX,y:e.touches[0].clientY,on:false}; },{passive:true});
 document.addEventListener('touchmove',e=>{ if(!TSW) return; const dx=TSW.x-e.touches[0].clientX, dy=e.touches[0].clientY-TSW.y; if(!TSW.on){ if(Math.abs(dx)<10) return; if(Math.abs(dy)>Math.abs(dx)){ TSW=null; return; } TSW.on=true; TSW.c.classList.add('dragging'); } TSW.c.style.setProperty('--tx',Math.max(0,Math.min(72,dx))+'px'); },{passive:true});
 document.addEventListener('touchend',()=>{ if(!TSW) return; TSW.c.classList.remove('dragging'); TSW.c.style.setProperty('--tx','0px'); TSW=null; },{passive:true});
-document.addEventListener('input',e=>{ if(e.target&&e.target.id==='find-q'){ S.findQ=e.target.value; const r=document.getElementById('findres'); if(r) r.innerHTML=findResults(); } },true);
+document.addEventListener('input',e=>{ if(e.target&&e.target.id==='find-q'){ S.findQ=e.target.value; const r=document.getElementById('findres'); if(r) r.innerHTML=findResults(S.tab==='explore'); } },true);
 document.addEventListener('input',e=>{ const t=e.target; if(!t||!(t.tagName==='INPUT'||t.tagName==='TEXTAREA')||!(t.maxLength>0)||t.type==='range') return; let n=t.nextElementSibling; if(!(n&&n.classList.contains('limitnote'))) n=null;
   if(t.value.length>=t.maxLength){ if(!n){ n=document.createElement('span'); n.className='limitnote'; n.textContent='Max reached'; t.after(n); } } else if(n) n.remove(); },true);
 document.addEventListener('scroll',e=>{ const c=e.target; if(c&&c.classList&&c.classList.contains('chips')&&c.parentElement&&c.parentElement.classList.contains('chipscroll')) c.parentElement.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4); },true);
