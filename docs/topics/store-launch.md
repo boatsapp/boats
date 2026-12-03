@@ -9,9 +9,14 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 
 ## Status (Dec 2, 2026)
 - Apple Developer Program: owner enrolled and paid (Individual, $99/yr).
-- Google Play Console (corrected Dec 2): owner has **not paid the $25 / no developer account yet**; Google blocks the BOATS Gmail with a "make sure it's really you" security check. Owner filed the Play support form (new developer → creating a developer account). Fix plan: BOATS Gmail in its own browser profile, recovery phone + 2-Step Verification, retry daily. Do NOT switch to another Gmail. Old note: ("can't verify it's you"), retrying Dec 3.
+- Google Play Console (corrected Dec 2): owner has **not paid the $25 / no developer account yet**; Google blocks the BOATS Gmail with a "make sure it's really you" security check. Owner filed the Play support form (new developer → creating a developer account). Fix plan: BOATS Gmail in its own browser profile, recovery phone + 2-Step Verification, retry daily. (Superseded Dec 3: another established Gmail is OK, see below.) Old note: ("can't verify it's you"), retrying Dec 3.
   Likely fixes: payments profile name/address must match the ID exactly (middle name, accents); clear photo; proof of
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
+- **Dec 3, Gmail question (owner):** the BOATS Gmail still fails Google's "make sure it's you" check. Since no Play developer
+  account exists yet (nothing paid), using another Gmail is fine: pick an **established** Gmail with a phone number and
+  2-Step Verification (a brand-new Gmail tends to hit the same check), make the Play developer account there once, then
+  add the BOATS Gmail as an Admin user. Developer name / contact email on the listing are separate and changeable. Apple:
+  "can't upload files" = documents already submitted; wait for Apple's email, don't re-enroll.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## iPhone app (branch `native-ios`, started Dec 2, 2026)
