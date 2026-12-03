@@ -24,6 +24,9 @@
 
 ## Status
 v289: Train tab combines Lift + Plan.
+v290: solo suite / stopwatch (`isSolo()`): top right shows only the camera, the big End at the bottom is the only End.
+  Train overview day (week strip, `week-day`) → Back says "Train" and returns to the overview (`S.dayBack`); days opened
+  from Edit split still go back to the week.
 Shipped through v285 (Dec 3):
 - v285: Settings → "Flashlight when rest ends" (apps only, `Pf.torch`, `torchBlink()`); BOATS pop-up asks first when turned on.
   iPhone: blinks only while BOATS is open. Android: also outside the app (BoatsRestAlert).

@@ -2408,7 +2408,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v289';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v290';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3996,7 +3996,7 @@ function vPlan(){
 function vPlanDay(k){
   const plan=Pf.plans[k]||[], t=Pf.split[k];
   return `<div class="screen">
-    <div><button class="link rowx" style="gap:4px" data-a="plan-back">${ic('back','sm')}Week</button></div>
+    <div><button class="link rowx" style="gap:4px" data-a="plan-back">${ic('back','sm')}${S.dayBack==='today'?'Train':'Week'}</button></div>
     <div class="stack" style="gap:4px"><span class="eyebrow">${TYPES[t]}</span><h1 class="h1">${DAYN[k]}</h1></div>
     ${typeGrid('split:'+k,t)}
     <div class="stack">
@@ -5273,7 +5273,7 @@ function vSession(){
       <div class="center">${r
         ?`<div class="eyebrow" style="color:var(--accent)">Rest</div><div class="clock rest num" data-rest>${fmtClock(r.until-Date.now())}</div><div class="muted small num" style="margin-top:2px">Workout <span data-timer>${fmtUp(elapsed(a))}</span></div>`
         :(!a.startedAt&&a.items.length===1&&a.items[0].cardio&&cardioOpen(a.items[0]))?(()=>{ const it0=a.items[0], el0=cardioEl(it0), run0=!!it0.tRun, nm0=esc(suiteOf(it0)?suiteOf(it0).t:exOf(it0.exId).n); return `<button class="clock num toptap ${run0?'':'paused'}" data-a="c-clock" data-v="0" data-cup="0" aria-label="${run0?'Pause':el0?'Resume':'Start'} ${nm0}">${fmtUp(el0)}</button><div class="muted small" style="margin-top:2px">${run0?`${nm0} · tap to pause`:el0?'Paused · tap to resume':nm0}</div>`; })():`<div class="clock num ${a.startedAt?'':'idle'}" data-timer>${fmtUp(elapsed(a))}</div><div class="muted small" style="margin-top:2px">${a.startedAt?`${esc(DAYN[a.day])} · ${TYPES[a.type]}`:'Add an exercise to start'}</div>`}</div>
-      <div class="rowx" style="gap:6px;flex:none"><button class="iconbtn ${a.pump?'on':''}" data-a="pump-mid" aria-label="${a.pump?'Pump picture added, tap to change':'Take a pump picture'}">${ic('camera','sm')}</button><button class="btn sm primary endbtn" data-a="finish">End</button></div>
+      <div class="rowx" style="gap:6px;flex:none"><button class="iconbtn ${a.pump?'on':''}" data-a="pump-mid" aria-label="${a.pump?'Pump picture added, tap to change':'Take a pump picture'}">${ic('camera','sm')}</button>${isSolo()?'':`<button class="btn sm primary endbtn" data-a="finish">End</button>`}</div>
     </div>
     ${a.pausedAt?`<div class="pausebar"><div style="flex:1;min-width:0"><b>Workout paused</b><div class="small">No activity for a while, so the clock stopped at ${fmtUp(elapsed(a))}.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="w-resume">${ic('play','sm')}Resume</button></div>`:''}
     ${r?`<div class="restctl"><div class="bar"><i id="restfill" style="width:${Math.max(0,100*(r.until-Date.now())/(r.total*1000))}%"></i></div><button class="btn sm" data-a="rest-add">+15s</button><button class="btn sm" data-a="rest-skip">Skip</button></div>`:''}
@@ -6126,8 +6126,8 @@ const A = {
   'day-copy'(v){ S.copyFrom=S.copyFrom===v?null:v; render(); },
   'edit-day'(v){ if(S.copyFrom&&S.route==='app'&&!S.planDay){ const from=S.copyFrom; if(v===from){ S.copyFrom=null; render(); return; }
       askConfirm(`Copy ${DAYN[from]} to ${DAYN[v]}?`,`All exercises on ${DAYN[v]} will be replaced with ${DAYN[from]}’s ${(Pf.plans[from]||[]).length} exercise${(Pf.plans[from]||[]).length===1?'':'s'}.`,'Copy',()=>{ Pf.split[v]=Pf.split[from]; Pf.plans[v]=(Pf.plans[from]||[]).map(p=>({...clone(p),pid:'p'+uid()})); S.copyFrom=null; Store.save(); render(); savedNote(`${DAYN[from]} copied to ${DAYN[v]}`); },'Cancel'); return; }
-     S.tab='plan'; S.planDay=v; window.scrollTo(0,0); render(); },
-  'plan-back'(){ S.planDay=null; render(); },
+     S.dayBack=null; S.tab='plan'; S.planDay=v; window.scrollTo(0,0); render(); },
+  'plan-back'(){ S.planDay=null; if(S.dayBack==='today'){ S.dayBack=null; S.tab='today'; window.scrollTo(0,0); } render(); },
   'add-ex'(){ openPicker({mode:'plan',day:S.planDay},Pf.split[S.planDay]); },
   'edit-ex'(v){ const i=+v, p=clone(Pf.plans[S.planDay][i]); p.repMin=p.repMin||Pf.repMin; p.repMax=p.repMax||Pf.repMax; S.sheet={kind:'picker',step:'config',ctx:{mode:'plan',day:S.planDay,index:i},type:Pf.split[S.planDay],q:'',cat:'all',draft:p}; renderSheet(); },
   cat(v){ S.sheet.cat=v; S.sheet.delEx=null; renderSheet(); },
@@ -6301,8 +6301,8 @@ const A = {
   async 'mod-workouts'(v){ if(!window.boatsAdmin||!window.boatsAdmin.userData) return; S.sheet={kind:'modw',uid:v,data:null}; renderSheet(); try{ const d=await window.boatsAdmin.userData(v); if(S.sheet&&S.sheet.kind==='modw') { S.sheet.data={workouts:d.workouts.sort((a,b)=>b.startedAt-a.startedAt)}; renderSheet(); } }catch(e){ if(S.sheet) { S.sheet.data={error:'Could not load ('+((e&&e.code)||'error')+'). The new database rules may still be deploying.'}; renderSheet(); } } },
   async 'mod-dms'(v){ if(!window.boatsAdmin||!window.boatsAdmin.userThreads) return; S.sheet={kind:'modm',uid:v,data:null}; renderSheet(); try{ const t=await window.boatsAdmin.userThreads(v); if(S.sheet&&S.sheet.kind==='modm'){ S.sheet.data={threads:t}; renderSheet(); } }catch(e){ if(S.sheet){ S.sheet.data={error:'Could not load ('+((e&&e.code)||'error')+').'}; renderSheet(); } } },
   'find-open'(){ S.findQ=''; A.tab('explore'); },
-  'week-day'(v){ S.sheet=null; renderSheet(); S.route='app'; S.tab='plan'; S.planDay=v; S.copyFrom=null; window.scrollTo(0,0); render(); },
-  'edit-split'(){ S.sheet=null; renderSheet(); S.route='app'; S.personId=null; S.tab='plan'; S.planDay=null; window.scrollTo(0,0); render(); },
+  'week-day'(v){ S.dayBack=S.tab==='today'?'today':null; S.sheet=null; renderSheet(); S.route='app'; S.tab='plan'; S.planDay=v; S.copyFrom=null; window.scrollTo(0,0); render(); },
+  'edit-split'(){ S.dayBack=null; S.sheet=null; renderSheet(); S.route='app'; S.personId=null; S.tab='plan'; S.planDay=null; window.scrollTo(0,0); render(); },
   'sp-day'(v){ S.splitDay=v; render(); },
   'sp-type'(v){ const d=S.splitDay||'mon', T=(S.obSet||(S.obSet=new Set())), ob=S.route==='onboard'; if(v==='rest'&&!(Pf.split[d]==='rest'&&(!ob||T.has(d)))&&DAYS.filter(([k])=>Pf.split[k]==='rest'&&(!ob||T.has(k))).length>=6){ toast('Max 6 rest days a week'); return; } T.add(d); if(false){ toast('Max 6 rest days a week'); return; } Pf.split[d]=v; if(Pf.active&&Pf.active.day===d) Pf.active.type=v; const ks=DAYS.map(x=>x[0]), i=ks.indexOf(d); if(i<ks.length-1) S.splitDay=ks[i+1]; Store.save(); render(); },
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
