@@ -26,6 +26,8 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Owner liked the tear and split best; wants it to feel like a realistic pack opening.
 - Pack-opening options + Treasure Chest store mockup: `docs/mockups/packs-and-store.html` (A tear, B split, C peel, D tear + burst).
 
+- v302: buying a theme when short on gold: after the gold purchase the app re-checks; still short reopens the Not enough gold sheet, enough unlocks the theme and plays the water fill.
+
 ## Next
 - App launch day: set `PERKS_LAUNCH = true` (index.html + preview.html), ship.
 - Owner picks a pack-opening option (A-D) to build into the app.
