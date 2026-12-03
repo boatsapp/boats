@@ -1,0 +1,77 @@
+<title>App Themes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800;900&display=swap">
+<style>/*@APP_CSS@*/</style>
+<style>
+/* Layout: the current look first, then each rough theme as a phone plus its three changes; later list and the sounds idea at the end.
+   Fixed dark page tokens (the store look); the phones switch between each theme's dark and light versions. */
+:root,:root[data-theme],:root[data-theme="light"],:root[data-theme="dark"]{
+  --bg:#0d0d0c; --surface:#1C1C1B; --surface-2:#262624; --line:#2E2D2B; --fg:#EDECE8; --muted:#9C9992; --faint:#66635E;
+  --accent:#5BC0EB; --gold:#E8B84A; --gold-soft:rgba(232,184,74,.14); color-scheme:dark }
+html,body{height:auto;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;overflow-x:hidden}
+.x-pg{max-width:1000px;margin:0 auto;padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+.x-hd{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.x-eb{font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:900 34px/1.02 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
+.x-sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0;max-width:62ch}
+.x-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);align-self:flex-start}
+.x-seg button{padding:8px 16px;border-radius:999px;font:700 13px var(--body);color:var(--muted)}
+.x-seg button[aria-pressed="true"]{background:var(--gold);color:#241a04}
+.x-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.x-th{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 14px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.x-th.x-base{background:transparent;border-style:dashed}
+.x-th .thm{width:min(210px,100%);max-width:100%}
+.x-th-t{align-self:stretch;display:flex;flex-direction:column;gap:4px}
+.x-th-t b{font:900 18px var(--display);letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.x-th-t b small{font:800 11px var(--body);color:var(--gold);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.x-th-t span{font-size:13px;color:var(--muted);line-height:1.45}
+.x-sw{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.x-sw div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.x-sw i{height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
+.x-sw span{font:600 10.5px var(--body);color:var(--muted);line-height:1.2}
+.x-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.x-card{padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
+.x-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.x-later{display:flex;gap:8px;flex-wrap:wrap}
+.x-later span{padding:7px 12px;border-radius:999px;background:var(--surface-2);font:700 12.5px var(--body)}
+.x-play{align-self:stretch;display:flex;flex-wrap:wrap;gap:6px}.x-play button{flex:1 1 40%;padding:8px 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font:700 12px var(--body);color:var(--fg)}.x-play button:active{background:var(--gold);color:#241a04}
+.x-snd{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.x-snd li{font-size:13px;line-height:1.45;color:var(--muted)}.x-snd li b{color:var(--fg)}
+.x-tag{align-self:flex-start;font:800 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:4px 8px;border-radius:999px;background:var(--gold-soft)}
+@media (max-width:620px){ .x-row2{grid-template-columns:1fr} }
+</style>
+
+<div class="x-pg">
+  <header class="x-hd">
+    <span class="x-eb">BOATS · Treasure Chest · @BUILD@</span>
+    <h1>App themes</h1>
+    <p class="x-sub">Rough versions of four themes. Each one stays subtle: a tinted feed background, a different workout-card surface and a matching accent color. The colors come straight from the app, where the owner preview can already turn them on (Treasure Chest → App themes → Use theme).</p>
+  </header>
+  <div class="x-seg" role="group" aria-label="Phone mode"><button id="m-d" aria-pressed="true">Dark mode</button><button id="m-l" aria-pressed="false">Light mode</button></div>
+  <div class="x-grid" id="grid"></div>
+  <div class="x-row2">
+    <div class="x-card"><span class="x-tag">Later list</span><h2>Coming after these four</h2><div class="x-later" id="later"></div><p>Kept for a later round so the first set stays small.</p></div>
+    <div class="x-card"><span class="x-tag">Built in v300</span><h2>Theme sounds</h2><p>Each theme now has its own sounds in the app for set done, rest over, new PR, start, workout saved and the last seconds of rest. Tap the buttons on each theme to hear them. What they sound like:</p>
+      <ul class="x-snd"><li><b>All Gold</b>: coin clinks; rest over is a cascade of coins, saving pours a handful.</li><li><b>Midnight</b>: soft low synths; rest over is a quiet three-note pad.</li><li><b>Jungle</b>: a wooden knock for each set; marimba for rest over and PRs.</li><li><b>Sunset</b>: warm bells; rest over is a falling three-bell chime.</li><li><b>Deep Sea</b> (later): sonar pings.</li></ul>
+      <p>They follow the app's sound switch and the iPhone silent switch like every other app sound. Turning a theme off brings back the normal sounds.</p></div>
+  </div>
+</div>
+
+<script>
+/*@APP_JS@*/
+let AC=null, NOISE=null; const Pf={sound:true};
+function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
+function noiseBuf(c){ if(NOISE) return NOISE; const b=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NOISE=b; }
+let dark=true; const $=s=>document.querySelector(s);
+function draw(){ const pal=(k)=>{ const t=CH_TH.find(x=>x[0]===k); return t?(dark?t[4].d:t[4].l):(dark?TH_BASE.d:TH_BASE.l); };
+  const one=(k,n,blurb,price)=>{ const p=pal(k); return `<article class="x-th ${k?'':'x-base'}"><div class="x-th-t"><b>${esc(n)}${price!=null?`<small>${fmtN(price)} gold</small>`:'<small style="color:var(--muted)">Now</small>'}</b><span>${esc(blurb)}</span></div>${thMock(k,dark)}<div class="x-sw"><div><i style="background:${p.bg}"></i><span>Feed background</span></div><div><i style="background:${p.surface}"></i><span>Workout card</span></div><div><i style="background:${p.accent}"></i><span>Accent</span></div></div>${k?`<div class="x-play">${Object.entries(TH_SFX_NAMES).map(([s,nm])=>`<button data-k="${k}" data-s="${s}">▶ ${nm}</button>`).join('')}</div>`:''}</article>`; };
+  $('#grid').innerHTML=one('','Current BOATS','The look everyone has today, for comparison.',null)+CH_TH.map(t=>one(t[0],t[1],t[5],t[3])).join('');
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>thPlay(b.dataset.k,b.dataset.s));
+  $('#later').innerHTML=CH_TH_LATER.map(t=>`<span>${esc(t[1])}</span>`).join('');
+  $('#m-d').setAttribute('aria-pressed',dark); $('#m-l').setAttribute('aria-pressed',!dark); }
+$('#m-d').onclick=()=>{ dark=true; draw(); }; $('#m-l').onclick=()=>{ dark=false; draw(); };
+draw();
+</script>

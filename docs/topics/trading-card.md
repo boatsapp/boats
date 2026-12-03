@@ -116,6 +116,33 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
 
 ## Status
+- v300-v301 (Dec 3, same branch, NOT on main yet):
+  - 20 overlay concepts PER PACK (100): `OV_LAYOUTS` (ring, corner, stack, badge, ticket, receipt, stamp, sticker, split, outline, tape,
+    scoreboard, arc, frame, marquee, gauge, bars, polaroid, headline, emblem) x `CH_OV_CONCEPTS[pack].w` words + `.ic` icons (`OV_ICON`).
+    Ids k-<pack>-5..24, drawn by `drawOvConcept`. Owner picks 5 per pack in the overlays preview (Copy picks), then they go into the packs.
+  - Theme sounds (`TH_SFX`): All Gold coins, Midnight soft synths, Jungle wood knock + marimba, Sunset warm bells. `thSfx(kind)` hooks
+    ding (set), restDone (rest), prCue, startCue, saveCue, tickCue; normal sounds when no theme. Hear-it buttons in the theme preview.
+  - `thSwitch(k)`: water fills the screen bottom to top in the new theme's colors ("Changing to Jungle"), theme applies while covered,
+    "Jungle is on", drains. My loot themes row: Classic BOATS + owned themes, tap = switch the whole app. Buying a theme also uses it.
+- v299 (Dec 3, branch `claude/jolly-curie-urpgmx`, NOT on main yet): cosmetics round.
+  - Three previews built from the app's own code: `docs/mockups/crew-card-cosmetics.html`, `overlay-packs.html`, `app-themes.html`.
+    Published privately: crew card https://claude.ai/artifact/4XpPGrMemBVkzZq7VZyNAp · overlays https://claude.ai/artifact/C12MvazytW6tgHeg7GritL · themes https://claude.ai/artifact/DpLBYtjv2GRkrLsqGovF3H
+    Rebuild after any cosmetics change: `python3 tools/build-cosmetics-previews.py` (templates in `tools/cosmetics-previews/`).
+  - Finishes (`TC_FIN`, tier in field 6): Paper free; Medium 1,000 (Chrome, Carbon, Rose Gold, Deep Sea Blue, Black, Starlight);
+    Medium-high 1,500 (Emerald, Fire, Gold, Monogram Tilt, Legendary Prism); Very high 2,500 (Legendary, Gold Legendary); Holo + Ice price open (null).
+    Removed: upright Monogram, Black Marble, Lava, Galaxy.
+  - Backs (`CH_BK` is now the one list; `chMatchBacks()` returns []): Radar free; Low 400; Medium 700; Medium-high 1,000; High 1,500-2,000
+    (Gold V2 = `f:gold` steering wheel 1,800 > Gold 1,500; Legendary Monochrome = `f:origleg`). Holo back price open. Removed Paper back, `f:monogram`, Marble, Lava, Galaxy.
+    Removed/unknown equipped keys fall back to Radar / Paper.
+  - Tilt: `tcTiltVars(el,rx,ry)` sets --rx/--ry/--mx/--my/--ang; `.tcard.tilty` materials follow the angle (deck + real card).
+    Deck (`chDeck`) auto-tilts the top card on arrival; vertical drag = tilt, horizontal = swipe. Holo = obvious rainbow foil; Ice = frost + drops (`tcDrops()`);
+    Prism = white lettering, logo in a dark pill / disc.
+  - Overlay packs: order Gym Rat, Gym Baddie, Pirate, Treasure, Deep Sea. Pack detail = original 3 + 2 grid again (`chOvPreview` on `chPager`), deck
+    pack cover and the 4-up back removed (`chOvOpen`/`chPackCover` deleted). `drawPackOv` = ONE renderer for store art (`chOvArt` -> `ovPkImg` image)
+    and the real photo; layouts 0-4 copy the original preview CSS; 5-8 = 20 new concepts (`CH_OV_CONCEPTS`), not in packs until the owner picks five.
+  - Themes (`CH_TH`): All Gold, Midnight, Jungle, Sunset, 800 each, light + dark palettes; `cthApply()` (called in render) sets `data-cth` on the root
+    (owner only via `tcAllowed`). Later list `CH_TH_LATER`: Ivory, Deep Sea. Idea for later: theme packs that also change app sounds.
+  - Verified: all 16 finishes, 23 backs and 25 pack overlays show the same thing in the preview and when equipped.
 - v298: feed header chest icon = option B (banded chest), white with gold glow.
 - v297: deck opens on the tapped card (no card peeking on the left); lag fix = no CSS filter while moving (dark
   `.chdk-shade` layer instead), hologram animations paused on cards that aren't on top, only 4 cards built. Feed header chest
@@ -131,6 +158,8 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - v292 live for the owner only (app-only since v287). Store-in-app mockup waiting on the owner's OK.
 
 ## Next
+- Owner reviews the three v299 previews: picks 5 of the 20 overlay concepts, sees Holo + Ice and sets their prices, OKs the gold numbers per tier,
+  confirms "Legendary Monochrome" = the original Legendary back. Then merge the branch to main (owner-only in the apps).
 - Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,
   pack overlays become real overlays in the swipe list, and the Feed top-bar daily chest icon + sheet.
 - Gold Legendary / Chrome / Rose Gold rows are low contrast (not changed this round).
