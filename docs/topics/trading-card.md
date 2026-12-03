@@ -93,8 +93,17 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Chest lid logo: gold inlaid BOATS boat (carved groove, gold gradient, sparkle flecks) replaces the red ink boat.
 - Daily chest explained under the chest: "Free every day. No purchase needed." plus 3 steps (Knock to open / Get 10-50 free gold / A new chest every 24 hours). While waiting: "Your next free chest opens in" + countdown, step 3 highlighted.
 
+## v286 (Dec 3, 2026, owner only)
+- Feed top bar (owner): chest icon next to the plus (gold dot when the daily chest is ready) -> Treasure Chest. Search moved to the right group for now; owner deciding where search goes.
+- Treasure Chest: title centered, "My loot | Store" tabs under it. My loot is a page to the LEFT: swipe right (or tap the tab) to see it; pages slide with a motion blur. Previews (`chPager`) blur while swiping too.
+- Faint gold sparkles fall down the Treasure Chest (`chSparkle`, canvas). More grain on the chest wood and its glow (+ noise over the hero). 1-2-3 explainer moved up.
+- Store order: Gold, Card finishes, Card backs, Overlay packs, App themes, Membership.
+- Pump pic: simple white chest above the overlay name (floating gold chest removed). End-workout photo: chest left, dots middle, change photo right.
+  Tapping it opens only overlay packs (`ovPacksOpen`); tapping an overlay puts it on the photo. Pack overlays are real overlays now (`packOvs()` appended to the swipe lists, `drawPackOv()` draws them with this workout's numbers inside the 4:5 feed area).
+- Cardio bug fixed: the X on a cardio card skipped the "are you sure" (the click passed the button as the 2nd argument). Now 5+ min asks "End this cardio? ... this cardio log will be lost".
+
 ## Status
-- v280 live for the owner only. Store-in-app mockup waiting on the owner's OK.
+- v286 live for the owner only. Store-in-app mockup waiting on the owner's OK.
 
 ## Next
 - Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,
