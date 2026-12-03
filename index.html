@@ -1384,6 +1384,10 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 .chhow span.on{border-color:rgba(232,184,74,.5);background:rgba(232,184,74,.13)}
 .chcta .chhow b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;font:900 11px/1 Inter,sans-serif}
 
+/* v281: step goal picker */
+.stepgoal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.progress:has(i:nth-child(5)){grid-template-columns:repeat(5,1fr)}
+.stepgoal .stepadj{width:44px;height:44px}.stepgoal .sgv{display:flex;flex-direction:column;align-items:center;gap:2px}.stepgoal .sgv b{font-size:28px;font-weight:800;line-height:1}
 /* v277: grid drag, resume row */
 .pgrid3 [data-ppin].dragging{transform:none;z-index:5;transition:none;box-shadow:0 14px 30px rgba(0,0,0,.5)!important;opacity:.96!important;border-radius:6px;will-change:transform}
 body.pdragging,body.pdragging *{-webkit-user-select:none!important;user-select:none!important}
@@ -2308,7 +2312,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v280';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v281';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2497,6 +2501,7 @@ const P = {
   progress:'<path d="M4 19.5h16"/><path d="M5 15l4.5-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/>',
   scale:'<rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M8.5 9.5a4.5 4.5 0 0 1 7 0L12 12"/>',
   heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  steps:'<path d="M8.3 2.8c1.8 0 2.8 1.9 2.8 4.4 0 2.1-.8 3.8-1 5.3H6.3c-.3-1.6-1.1-3.2-1.1-5.1 0-2.6 1.3-4.6 3.1-4.6z"/><path d="M6.3 15h3.8v1.2a1.9 1.9 0 0 1-3.8 0z"/><path d="M15.7 6.8c1.8 0 3.1 2 3.1 4.6 0 1.9-.8 3.5-1.1 5.1h-3.8c-.2-1.5-1-3.2-1-5.3 0-2.5 1-4.4 2.8-4.4z"/><path d="M13.9 19h3.8v1.2a1.9 1.9 0 0 1-3.8 0z"/>',
   apple:'<path d="M12 7c0-2 1.5-3.5 3-3.5M8 7.5c-2.5 0-4 2.2-4 5 0 4 2.5 8 4.5 8 1.2 0 1.7-.6 3.5-.6s2.3.6 3.5.6c2 0 4.5-4 4.5-8 0-2.8-1.5-5-4-5-1.6 0-2.6.8-4 .8s-2.4-.8-4-.8z"/>',
   friends:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.9-3.2 3.3-4.6 6-4.6s5.1 1.4 6 4.6"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.9c1.8.5 3 1.9 3.5 4.1"/>',
   me:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/>',
@@ -3174,21 +3179,23 @@ function vSplash(){
     </div>
 ${document.getElementById('sitefoot')?'':`<p class="legal">By continuing you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>`}</div>`;
 }
+function stepGoalPicker(){ const g=Pf.stepGoal||10000; return `<div class="stepgoal"><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><span class="sgv"><b class="num" data-stepgoal>${g.toLocaleString()}</b><span class="muted small">steps a day</span></span><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div>`; }
 function vOnboard(){
   const s=S.ob;
-  const titles=['About you','Your current goal','Workout defaults','Your weekly split'];
-  const subs=['You can change this anytime.','Helps tailor your workouts.','Rest time and reps. Picked for your goal.','Pick what you train each day.'];
+  const titles=['About you','Your current goal','Workout defaults','Daily step goal','Your weekly split'];
+  const subs=['You can change this anytime.','Helps tailor your workouts.','Rest time and reps. Picked for your goal.','How many steps you want each day. Change it anytime.','Pick what you train each day.'];
   const body = s===0 ? `<div class="obcompact">${idFields(false,true)}${bodyFields()}</div>`
     : s===1 ? `<div class="stack">${goalCards()}</div><div class="field"><span class="flabel">Experience</span>${levelPicker()}</div>`
     : s===2 ? `<div class="card small" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px">${ic('bolt','sm')}<span>${esc(REC_WHY[Pf.goal]||REC_WHY.maintain)} Recommended picks are already selected.</span></div><div class="field"><span class="flabel">Rest between sets</span>${restRange()}</div><div class="field"><span class="flabel">Rep range</span>${repPicker()}</div><div class="muted small">Every new exercise starts with this target. Tick ✓ when you hit it and ✕ when you don't, and Boats suggests when to go heavier or lighter. You can change both for any exercise later.</div>`
+    : s===3 ? `${stepGoalPicker()}<div class="card small" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px">${ic('steps','sm')}<span>10,000 is a good start. Your steps show on the Lift tab. In the iPhone and Android apps they come from ${IS_NATIVE?HEALTH_NAME:'Apple Health or Health Connect'}.</span></div>`
     : splitList()+splitShareRow()+popularSplits();
   return `<div class="screen" style="padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))">
-    <div class="progress">${[0,1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>
-    <div class="stack" style="gap:6px"><span class="eyebrow">Step ${s+1} of 4</span><h1 class="h1">${titles[s]}</h1><p class="muted" style="margin:0">${subs[s]}</p></div>
+    <div class="progress">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>
+    <div class="stack" style="gap:6px"><span class="eyebrow">Step ${s+1} of 5</span><h1 class="h1">${titles[s]}</h1><p class="muted" style="margin:0">${subs[s]}</p></div>
     <div class="stack" style="gap:16px">${body}</div>
     <div class="footer-actions">
       ${s>0?`<button class="btn" style="flex:none" data-a="ob-back" aria-label="Back">${ic('back')}</button>`:''}
-      <button class="btn primary" data-a="ob-next">${s<3?'Continue':'Build my week'}</button>
+      <button class="btn primary" data-a="ob-next">${s<4?'Continue':'Build my week'}</button>
     </div>${s===0?`<p class="fine muted obterms">By continuing you confirm you’re at least 13 (16 in the EU and UK) and agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>, including zero tolerance for objectionable content and abusive users.</p>`:''}</div>`;
 }
 
@@ -3702,8 +3709,8 @@ function healthAPI(){ const H=IS_NATIVE&&window.Capacitor.Plugins.Health; if(!H)
   return { request:()=>{ const B=IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth; return B?B.requestAccess().then(()=>({})):H.requestAuthorization({read:['steps']}); },
     today:()=>{ const s=new Date(); s.setHours(0,0,0,0); return H.queryAggregated({dataType:'steps',startDate:s.toISOString(),endDate:new Date().toISOString(),bucket:'day',aggregation:'sum'}).then(r=>Math.round(((r&&r.samples)||[]).reduce((t,x)=>t+(+x.value||0),0))); } }; }
 function healthRows(){
-  if(IS_NATIVE&&healthAPI()) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('heart')}</span><span class="grow"><span class="t">${HEALTH_NAME}</span><br><span class="s">${IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth?'Steps, body weight, workouts and calories':'Reads your steps for your daily step goal'}</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
-  return `<div class="list">${[['heart','Apple Health','Body weight, workouts, steps, calories'],['heart','Android Health','Health Connect, including Samsung Health']].filter(r=>!IS_NATIVE||r[1]!=='Apple Health').map(([i,n,d])=>`<div class="li"><span class="ico">${ic(i)}</span><span class="grow"><span class="t">${n}</span><br><span class="s">${d}</span></span><span class="tag">Soon</span></div>`).join('')}</div>`;
+  if(IS_NATIVE&&healthAPI()) return `<div class="list"><button class="li" data-a="steps-toggle"><span class="ico">${ic('steps')}</span><span class="grow"><span class="t">${HEALTH_NAME}</span><br><span class="s">${IS_IOS_APP&&window.Capacitor.Plugins.BoatsHealth?'Steps, body weight, workouts and calories':'Reads your steps for your daily step goal'}</span></span><span class="toggle ${Pf.stepsOn?'on':''}"></span></button></div>`;
+  return `<div class="list">${[['steps','Apple Health','Body weight, workouts, steps, calories'],['steps','Android Health','Health Connect, including Samsung Health']].filter(r=>!IS_NATIVE||r[1]!=='Apple Health').map(([i,n,d])=>`<div class="li"><span class="ico">${ic(i)}</span><span class="grow"><span class="t">${n}</span><br><span class="s">${d}</span></span><span class="tag">Soon</span></div>`).join('')}</div>`;
 }
 function stepsRefresh(force){
   const H=healthAPI(); if(!H||!Pf.stepsOn) return;
@@ -3717,10 +3724,10 @@ function stepsRefresh(force){
 }
 function stepsCard(){
   if(!Pf.onboarded||!healthAPI()) return '';
-  if(!Pf.stepsOn) return Pf.stepsAskOff?'':`<section class="card rowx stepcard" style="gap:10px;padding:12px 14px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b>Daily steps</b><div class="muted small">Connect ${HEALTH_NAME} to see your steps and set a goal.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="steps-toggle">Connect</button><button class="iconbtn" data-a="steps-later" aria-label="Hide the steps card">${ic('x','sm')}</button></section>`;
+  if(!Pf.stepsOn) return Pf.stepsAskOff?'':`<section class="card rowx stepcard" style="gap:10px;padding:12px 14px"><span class="ico">${ic('steps','sm')}</span><div style="flex:1;min-width:0"><b>Daily steps</b><div class="muted small">Connect ${HEALTH_NAME} to see your steps and set a goal.</div></div><button class="btn sm primary" style="width:auto;flex:none" data-a="steps-toggle">Connect</button><button class="iconbtn" data-a="steps-later" aria-label="Hide the steps card">${ic('x','sm')}</button></section>`;
   stepsRefresh();
   const n=(S.steps&&S.steps.n)||0, g=Pf.stepGoal||10000, pct=Math.min(100,Math.round(100*n/g));
-  return `<section class="card stack stepcard" style="gap:8px;padding:12px 14px"><div class="rowx" style="gap:10px"><span class="ico">${ic('heart','sm')}</span><div style="flex:1;min-width:0"><b class="num">${n.toLocaleString()}</b> <span class="muted small">of ${g.toLocaleString()} steps</span></div><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div><div class="stepbar ${n>=g?'hit':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><span class="muted small">${n>=g?'Goal hit today.':'Steps from '+HEALTH_NAME}</span></section>`;
+  return `<section class="card stack stepcard" style="gap:8px;padding:12px 14px"><div class="rowx" style="gap:10px"><span class="ico">${ic('steps','sm')}</span><div style="flex:1;min-width:0"><b class="num">${n.toLocaleString()}</b> <span class="muted small">of ${g.toLocaleString()} steps</span></div><button class="iconbtn stepadj" data-a="steps-goal" data-v="-1000" aria-label="Lower step goal">&minus;</button><button class="iconbtn stepadj" data-a="steps-goal" data-v="1000" aria-label="Raise step goal">+</button></div><div class="stepbar ${n>=g?'hit':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><span class="muted small">${n>=g?'Goal hit today.':'Steps from '+HEALTH_NAME}</span></section>`;
 }
 // v278: Apple Health extras (iPhone app): body weight in, finished workouts + calories out (BoatsHealth plugin)
 function healthWeightSync(){
@@ -4864,6 +4871,7 @@ function vSettings(){
     <div class="field"><span class="flabel">Goal weight</span><div class="grid2"><div class="inwrap"><input class="input num" id="f-gw" inputmode="decimal" placeholder="0" value="${esc(Pf.goalWeight)}" data-f="goalWeight"><span class="suf">${Pf.unit}</span></div><input class="input" id="f-gby" maxlength="20" placeholder="By when" value="${esc(Pf.goalBy)}" data-f="goalBy"></div></div>
     <div class="field"><span class="flabel">Default rep range</span>
       ${repPicker()}</div>
+    <div class="field"><span class="flabel">Daily step goal</span>${stepGoalPicker()}</div>
     <div class="field"><span class="flabel">Appearance</span>${seg('theme',Pf.theme==='light'?'light':'dark',{light:'Light',dark:'Dark'})}</div>
     <div class="stack" style="gap:8px"><span class="flabel">Connections</span>
       ${healthRows()}
@@ -5934,8 +5942,9 @@ const A = {
       document.querySelectorAll('.input.bad,.field.bad').forEach(n=>n.classList.remove('bad')); if(bad.length){ bad.forEach(id=>document.getElementById(id)?.classList.add('bad')); const f=document.getElementById(bad[0]); if(f){ f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true}); } return; }
       if(window.boatsClaimName){ const r=await window.boatsClaimName(Pf.username,Pf.nameClaimed); if(r==='taken'){ const i=document.getElementById('f-user'), m=document.getElementById('u-msg'); i?.classList.add('bad'); if(m) m.innerHTML=`<span style="color:var(--bad)">@${esc(Pf.username)} is already taken. Try another.</span>`; i?.focus(); return; } if(r==='ok') Pf.nameClaimed=Pf.username; } }
     if(S.ob===1&&!S.obDefTouched){ const r=recReps(); Pf.repMin=r.min; Pf.repMax=r.max; Pf.rest=recRest(); }
-    if(S.ob===3){ const T=S.obSet||new Set(), miss=DAYS.find(([k])=>!T.has(k)); if(miss){ S.splitDay=miss[0]; render(); toast('Pick a day type for '+DAYN[miss[0]]+' first.'); return; } }
-    if(S.ob<3){ S.ob++; window.scrollTo(0,0); render(); } else { Pf.onboarded=true; if(!Pf.bwLog.length&&num(Pf.bodyweight)) Pf.bwLog.push({t:Date.now(),w:num(Pf.bodyweight)}); Store.save(); if(window.boatsClaimFounder) window.boatsClaimFounder(); go('app',{tab:'plan'}); } },
+    if(S.ob===3) Pf.stepGoal=Pf.stepGoal||10000;
+    if(S.ob===4){ const T=S.obSet||new Set(), miss=DAYS.find(([k])=>!T.has(k)); if(miss){ S.splitDay=miss[0]; render(); toast('Pick a day type for '+DAYN[miss[0]]+' first.'); return; } }
+    if(S.ob<4){ S.ob++; window.scrollTo(0,0); render(); } else { Pf.onboarded=true; if(!Pf.bwLog.length&&num(Pf.bodyweight)) Pf.bwLog.push({t:Date.now(),w:num(Pf.bodyweight)}); Store.save(); if(window.boatsClaimFounder) window.boatsClaimFounder(); go('app',{tab:'plan'}); } },
   tab(v){ if(S.route==='app'&&S.tab===v&&v!=='today'&&!S.menu&&!S.confirmErase&&tabRoot()){ if(window.scrollY>4){ window.scrollTo({top:0,behavior:'smooth'}); return; } const now=Date.now(); if(v==='friends'&&now-(S.feedTapAt||0)>4000){ S.feedTapAt=now; try{ refreshSocial(); }catch(_){} } return; } NAVH.length=0; S.viaAdmin=false; document.body.classList.remove('barmini'); S.plist=null; if(v==='me') S.meView=null; S.sheet=null; S.sheetFull=false; S.fview=null; S.personId=null; S.postsOf=null; renderSheet(); if(v==='today'&&Pf.active&&S.tab==='today'){ go('session'); return; } if(v==='today'&&Pf.active&&S.route==='app'){ go('session'); return; } if(v!=='me'||S.tab!=='me') S.meView=null; S.tab=v; S.planDay=null; S.confirmErase=false; S.menu=null; S.route='app'; window.scrollTo(0,0); render(); },
   'day-copy'(v){ S.copyFrom=S.copyFrom===v?null:v; render(); },
   'edit-day'(v){ if(S.copyFrom&&S.route==='app'&&!S.planDay){ const from=S.copyFrom; if(v===from){ S.copyFrom=null; render(); return; }
@@ -6118,7 +6127,7 @@ const A = {
     H.request().then(r=>{ if(!IS_IOS_APP&&r&&(r.readDenied||[]).includes('steps')) throw 0; Pf.healthV2=1; Pf.stepsOn=true; Pf.stepsAskOff=false; Pf.stepGoal=Pf.stepGoal||10000; Store.save(); stepsRefresh(true); render(); }).catch(()=>toast(IS_IOS_APP?'Apple Health isn’t available on this device.':'Allow steps in Health Connect, or install Health Connect from Google Play.')); },
   'remind-off'(){ const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications; if(L) L.cancel({notifications:REMIND_IDS}).catch(()=>{}); Pf.remind=null; Store.save(); S.sheet=null; renderSheet(); render(); toast('Workout reminders off'); },
   'steps-later'(){ Pf.stepsAskOff=true; Store.save(); render(); toast('You can connect '+HEALTH_NAME+' later in Settings.'); },
-  'steps-goal'(v){ Pf.stepGoal=Math.max(1000,Math.min(50000,(Pf.stepGoal||10000)+(+v||0))); Store.save(); render(); },
+  'steps-goal'(v){ Pf.stepGoal=Math.max(1000,Math.min(50000,(Pf.stepGoal||10000)+(+v||0))); Store.save(); const els=document.querySelectorAll('[data-stepgoal]'); if(els.length){ els.forEach(e=>e.textContent=Pf.stepGoal.toLocaleString()); return; } render(); },
   'a-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('apple').finally(()=>{ S.signing=false; render(); }); },
   finish(){ const a=Pf.active; if(a&&!a.startedAt&&a.items.length){ a.startedAt=Date.now()-Math.max(60000,...a.items.map(x=>cardioEl(x)||0)); } S.sheetBottom=true; S.sheetFull=false; S.sheet={kind:'finish',pov:a.pov||0,sov:a.sov||0,view:'feed',bg:'photo',pump:a.pump||'',title:`${DAYN[a.day]} ${a.type==='rest'?'Session':TYPES[a.type]}`,share:Pf.autoShare!==false&&!Social.postedToday()}; renderSheet(); },
   'fin-editw'(){ if(!S.sheet) return; readTitle(); S.sheet.editW=!S.sheet.editW; Store.save(); renderSheet(); },

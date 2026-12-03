@@ -8,6 +8,9 @@
 - Mid-workout overview: "Resume" + "Change" (same 52px height since v277, `.rcrow`); changing day asks "are you sure" (deletes the current workout).
   Swipe down on the session screen opens the overview (`SDN` handler).
 - Profile streak ring: filled glowing flame, lowercase "streak" wordmark, "Ring 1 / Ring 2" under it. Glow only, no dots.
+- Daily step goal (v281): its own sign-up step (Step 4 of 5, before the weekly split), same −/+ 1,000 control in
+  Settings (`stepGoalPicker()`, default 10,000, range 1,000-50,000), and on the Lift step card. Steps/Apple Health use
+  the footprints icon `ic('steps')` (step card + Settings health rows), not the heart.
 - Workouts are hidden, never deleted: `Pf.hiddenW`, `visW()`; Settings → Hidden workouts (Unhide / Delete for good).
 - Owner's streak was restored once (`fixOwnerStreak()`, one-time `Pf.streakKeep` add).
 
@@ -15,7 +18,7 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
-Shipped through v277 (Resume/Change same height).
+Shipped through v281 (step goal in sign-up + Settings, footprints icon for steps).
 
 ## Next
 - **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
