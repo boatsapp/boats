@@ -23,6 +23,7 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v297: finished-day dots on the Train week strip are red (`.wd .dot.done`).
 v289: Train tab combines Lift + Plan.
 v293: equipment/reps/setting bar spans the whole card (under all 4 icons); the attachment (`.att`) is hidden by
   `fitEquip()` when it doesn't fit. Save fix: Firestore refuses docs over 1 MB ("invalid-argument"); a mid-workout pump
