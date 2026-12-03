@@ -1401,6 +1401,41 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v294: card deck (owner's inspiration videos): stacked cards you drag, glide and flip; packs deal out with a spin reveal */
+.chdk{--cw:min(250px,62vw);--ar:5/7;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:58px 0 50px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.chdk.ov{--cw:min(220px,54vw);--ar:9/16}
+.chdk-stage{position:relative;width:var(--cw);aspect-ratio:var(--ar);perspective:1400px;flex:none}
+.chdk-card{position:absolute;inset:0;transform-origin:50% 62%;will-change:transform;cursor:grab;transition:transform .58s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease}
+.chdk.drag .chdk-card{transition:none;cursor:grabbing}
+.chdk-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,1.25,.5,1)}
+.chdk-in.flip,.chdk-in.down{transform:rotateY(180deg)}
+.chdk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;transform-style:flat;box-shadow:0 22px 46px rgba(0,0,0,.55)}
+.chdk-face.b{transform:rotateY(180deg)}
+.chdk-face .tcard{transform-style:flat;cursor:inherit;animation:none}
+.chdk-face .tcface{box-shadow:none}
+.chdk-in.spin{animation:chdkspin 1.2s cubic-bezier(.12,.8,.3,1) both}
+.chdk-in.spin .chdk-face.f{animation:chdkshow 1.35s ease-out both}
+@keyframes chdkspin{0%{transform:rotateY(900deg) scale(.88)}62%{transform:rotateY(40deg) scale(1.05)}100%{transform:rotateY(0deg) scale(1)}}
+@keyframes chdkshow{0%,40%{filter:brightness(.12) saturate(.3)}100%{filter:none}}
+.chdk-card.cur.lit::after{content:'';position:absolute;inset:-18%;z-index:-1;border-radius:40%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow,#E8B84A) 45%,transparent),transparent);animation:chdkglow 1.6s ease-out both;pointer-events:none}
+@keyframes chdkglow{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.chdk-hint{font:600 11.5px Inter,sans-serif;color:#8d897f;letter-spacing:.02em}
+.chdk-info{width:min(340px,86vw);display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .18s ease;touch-action:auto}
+.chdk-info.fade{opacity:0}
+.chdk-ov{position:absolute;inset:0}.chdk-ov .ovart{border-radius:16px}
+@media (prefers-reduced-motion:reduce){.chdk-card,.chdk-in{transition:none}.chdk-in.spin,.chdk-in.spin .chdk-face.f{animation:none}}
+/* v294: overlay pack cover */
+.chpkcov{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 14px;color:#fff;gap:3px;border-radius:16px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 55%,transparent);overflow:hidden}
+.chpkcov-sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);pointer-events:none}
+.chpkcov-top{position:absolute;top:14px;left:0;right:0;text-align:center;font:800 8.5px Inter,sans-serif;letter-spacing:.2em;color:var(--ac)}
+.chpkcov-fan{position:absolute;left:50%;top:43%;width:0;height:0}
+.chpkcov-fan>span{position:absolute;width:76px;aspect-ratio:9/16;left:-38px;top:-68px;border-radius:9px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.chpkcov-fan .f0,.chpkcov-fan .f2{filter:brightness(.62)}.chpkcov-fan .f0{transform:translateX(-40px) rotate(-13deg)}.chpkcov-fan .f1{transform:translateY(-8px);z-index:2}.chpkcov-fan .f2{transform:translateX(40px) rotate(13deg)}
+.chpkcov b{position:relative;font:900 21px/1 var(--display,'Inter Tight'),sans-serif;letter-spacing:-.01em}
+.chpkcov-n{position:relative;font:700 10.5px Inter,sans-serif;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+.chpkback{position:absolute;inset:0;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px;align-content:center}
+.chpkback>span{aspect-ratio:9/16;border-radius:8px;overflow:hidden}
+
 /* v293: equipment / reps / setting bar spans the whole card (under all 4 icons); attachment drops if it can't fit */
 html:root body #car .ex-card:has(.sets) .sessline{margin:0!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)!important}
 html:root body #car .ex-card:has(.sets) .sessline .tag{justify-content:safe center}
@@ -2454,7 +2489,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v293';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v294';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3667,18 +3702,56 @@ function chPager(keys,idx,pane,wire){ const m=chModal(`<div class="chpg"><div cl
   al.onclick=()=>slide(-1); ar.onclick=()=>slide(1);
   const key=e=>{ if(!m.isConnected){ document.removeEventListener('keydown',key); return; } if(m.nextElementSibling&&m.nextElementSibling.classList.contains('chmodal')) return; if(e.key==='ArrowRight') slide(1); else if(e.key==='ArrowLeft') slide(-1); else if(e.key==='Escape') m.remove(); }; document.addEventListener('keydown',key);
   build(); return m; }
-function chFinPreview(k,keys){ keys=keys||chFinKeys();
-  chPager(keys,keys.indexOf(k),k=>{ const f=TC_FINK[k], own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k; return `<div class="chm-card"><div class="tcard floating" style="width:100%;height:100%"><div class="tcface front">${tcFront(Social.me(),k)}</div></div></div><div class="chm-txt"><b>${f[1]}</b><span>${f[4]}</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary ios" data-go>Equip</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock · ${fmtN(f[2])}</button>`}</div>`; },
-  (k,el,m)=>{ const f=TC_FINK[k], go=el.querySelector('[data-go]'); if(go) go.onclick=()=>{ m.remove(); chBuy('fin:'+k,f[2],owned=>{ if(owned){ Pf.tcFinish=k; Store.save(); toast(f[1]+' equipped'); chRefresh(); return; } chPackFx('fin',k); }); }; }); }
-function chBkPreview(k,keys){ keys=keys||chBkKeys();
-  chPager(keys,keys.indexOf(k),k=>{ const b=chBkItem(k), own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<div class="chm-card"><div class="tcard floating" style="width:100%;height:100%"><div class="tcface front" style="transform:none">${tcBack(k)}</div></div></div><div class="chm-txt"><b>${b[1]} back</b><span>The back of your crew card when someone flips it.</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary ios" data-go>Equip</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock · ${fmtN(b[2])}</button>`}</div>`; },
-  (k,el,m)=>{ const b=chBkItem(k), go=el.querySelector('[data-go]'); if(go) go.onclick=()=>{ m.remove(); const eq=()=>{ Pf.tcBack=k; Store.save(); toast(b[1]+' back equipped'); chRefresh(); }; if(k==='radar') return eq(); chBuy('bk:'+k,b[2],owned=>{ if(owned) eq(); else chPackFx('bk',k); }); }; }); }
+// v294: stacked card deck: drag the top card, it glides off and the next one comes forward; tap to flip.
+// o = { card(k), back(k)?, info(k), wire(k,infoEl,modal)?, cls?, hint?, reveal? (cards start face down and spin in), onReveal(i)? }
+const chDkCard=h=>`<div class="tcard" style="width:100%;height:100%"><div class="tcface front" style="transform:none">${h}</div></div>`;
+function chDeck(keys,idx,o){ const m=chModal(`<div class="chdk ${o.cls||''}"><div class="chdk-stage"></div><span class="chdk-hint">${o.hint||'Tap to flip · swipe for more'}</span><div class="chdk-info"></div><span class="chpg-n"></span></div>`); m.classList.add('paged');
+  const root=m.querySelector('.chdk'), st=root.querySelector('.chdk-stage'), info=root.querySelector('.chdk-info'), n=root.querySelector('.chpg-n'); let i=Math.max(0,Math.min(keys.length-1,idx)), d=null, noClick=0; const els=new Map(), seen=new Set();
+  const P=[[-150,.78,-9,0,.45],[-98,.84,-5,1,.5],[0,1,0,1,1],[8,.93,0,1,.62],[15,.86,0,1,.42],[20,.8,0,0,.3]];
+  const pose=x=>{ x=Math.max(-2,Math.min(3,x)); const a=Math.min(2,Math.floor(x)), t=x-a, A=P[a+2], B=P[a+3], L=k=>A[k]+(B[k]-A[k])*t; return {x:L(0),s:L(1),r:L(2),op:L(3),br:L(4),ry:x<0&&x>-1.5?-Math.sin(Math.min(1,-x)*Math.PI)*24:0}; };
+  const mk=j=>{ const el=document.createElement('div'); el.className='chdk-card'; if(o.glow) el.style.setProperty('--glow',o.glow);
+    el.innerHTML=`<div class="chdk-in ${o.reveal&&!seen.has(j)?'down':''}"><div class="chdk-face f">${o.card(keys[j])}</div>${o.back?`<div class="chdk-face b">${o.back(keys[j])}</div>`:''}</div>`;
+    const inn=el.firstElementChild; inn.addEventListener('animationend',e=>{ if(e.target===inn) inn.classList.remove('spin'); });
+    el.onclick=()=>{ if(Date.now()-noClick<350) return; if(j!==i){ go(j-i); return; } if(!o.back||inn.classList.contains('down')||inn.classList.contains('spin')) return; inn.classList.toggle('flip'); try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} }; return el; };
+  const place=f=>{ f=f||0;
+    for(let j=Math.max(0,i-2);j<=Math.min(keys.length-1,i+3);j++) if(!els.has(j)){ const el=mk(j); els.set(j,el); st.appendChild(el); el.style.transition='none'; el.dataset.fresh='1'; }
+    for(const [j,el] of els){ const x=j-i+f; if(x<-2.6||x>3.6){ el.remove(); els.delete(j); continue; } const q=pose(x);
+      el.style.transform=`translate3d(${q.x}%,0,0) scale(${q.s}) rotateZ(${q.r}deg) rotateY(${q.ry}deg)`; el.style.opacity=q.op; el.style.filter=q.br<.99?`brightness(${q.br})`:''; el.style.zIndex=String(Math.round(x<0?100+x*8:100-x*10)); el.classList.toggle('cur',j===i);
+      if(el.dataset.fresh){ void el.offsetWidth; el.style.transition=''; delete el.dataset.fresh; } } };
+  const mark=()=>{ n.textContent=keys.length>1?`${i+1} of ${keys.length}`:''; info.classList.add('fade'); clearTimeout(mark.t); const k=keys[i];
+    mark.t=setTimeout(()=>{ info.innerHTML=o.info?o.info(k):''; if(o.wire) o.wire(k,info,m); info.classList.remove('fade'); },150);
+    if(o.reveal&&!seen.has(i)){ seen.add(i); const j=i, el=els.get(j), inn=el&&el.firstElementChild; if(inn) setTimeout(()=>{ inn.classList.remove('down'); inn.classList.add('spin'); el.classList.remove('lit'); setTimeout(()=>{ el.classList.add('lit'); },700); try{ navigator.vibrate&&navigator.vibrate([10,40,18]); }catch(_){} if(o.onReveal) o.onReveal(j); },200); } };
+  const go=dir=>{ const j=Math.max(0,Math.min(keys.length-1,i+dir)); if(j===i){ place(0); return; } i=j; els.forEach((el,k)=>{ if(k!==i) el.firstElementChild.classList.remove('flip'); }); place(0); mark(); try{ navigator.vibrate&&navigator.vibrate(6); SFX.tick(.5); }catch(_){} };
+  root.addEventListener('pointerdown',e=>{ if(e.button>0||e.target.closest('.chdk-info')) return; d={x:e.clientX,y:e.clientY,dx:0,v:0,lx:e.clientX,lt:performance.now(),ax:''}; });
+  root.addEventListener('pointermove',e=>{ if(!d) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; if(!d.ax){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; d.ax=Math.abs(dx)>Math.abs(dy)?'x':'y'; if(d.ax==='x'){ try{ root.setPointerCapture(e.pointerId); }catch(_){} root.classList.add('drag'); } } if(d.ax!=='x') return;
+    const now=performance.now(); d.v=d.v*.5+((e.clientX-d.lx)/Math.max(1,now-d.lt))*.5; d.lx=e.clientX; d.lt=now; d.dx=dx; const w=st.offsetWidth||250; let f=dx/(w*1.1); if((f>0&&i===0)||(f<0&&i===keys.length-1)) f*=.28; place(f); });
+  const up=()=>{ if(!d) return; const q=d; d=null; root.classList.remove('drag'); if(q.ax!=='x') return; noClick=Date.now(); const w=st.offsetWidth||250; go((q.dx<-w*.2||q.v<-.4)?1:(q.dx>w*.2||q.v>.4)?-1:0); };
+  root.addEventListener('pointerup',up); root.addEventListener('pointercancel',up);
+  const key=e=>{ if(!m.isConnected){ document.removeEventListener('keydown',key); return; } if(m.nextElementSibling&&m.nextElementSibling.classList.contains('chmodal')) return; if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1); else if(e.key==='Escape') m.remove(); }; document.addEventListener('keydown',key);
+  // opening: the deck slides in from the right and fans into place
+  root.classList.add('drag'); place(1.25); void root.offsetWidth; root.classList.remove('drag'); requestAnimationFrame(()=>{ place(0); mark(); }); m._go=go; return m; }
+function chPackCover(k){ const o=CH_OV.find(x=>x[0]===k); return `<div class="chpkcov" style="--bg:${o[3]};--ac:${o[4]}"><i class="chpkcov-sh"></i><span class="chpkcov-top">BOATS · OVERLAY PACK</span><div class="chpkcov-fan">${[0,1,2].map(j=>`<span class="f${j}">${chOvArt(k,j)}</span>`).join('')}</div><b>${esc(o[1])}</b><span class="chpkcov-n">${(CH_OV_ITEMS[k]||[]).length} overlays</span></div>`; }
+function chOvOpen(k){ const o=CH_OV.find(x=>x[0]===k), items=CH_OV_ITEMS[k]||[];
+  chDeck(items.map((_,j)=>j),0,{cls:'ov',reveal:true,glow:o[4],hint:'Swipe to reveal the next one',card:j=>`<div class="chdk-ov">${chOvArt(k,j,true)}</div>`,back:()=>chPackCover(k),
+    info:j=>`<div class="chm-txt"><b>${esc(items[j]||'')}</b><span>${esc(o[1])} pack · ${j+1} of ${items.length}</span></div>`,
+    onReveal:j=>{ try{ SFX.rip(.25,.35); if(j===items.length-1) setTimeout(()=>SFX.aah(),500); }catch(_){} }}); }
+function chFinPreview(k,keys){ keys=keys||chFinKeys(); const me=Social.me();
+  chDeck(keys,keys.indexOf(k),{card:k=>chDkCard(tcFront(me,k)),back:()=>chDkCard(tcBack()),
+    info:k=>{ const f=TC_FINK[k], own=chOwned('fin:'+k), on=(Pf.tcFinish||'paper')===k; return `<div class="chm-txt"><b>${f[1]}</b><span>${f[4]}</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary ios" data-go>Equip</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock · ${fmtN(f[2])}</button>`}</div>`; },
+    wire:(k,el,m)=>{ const f=TC_FINK[k], go=el.querySelector('[data-go]'); if(go) go.onclick=()=>{ m.remove(); chBuy('fin:'+k,f[2],owned=>{ if(owned){ Pf.tcFinish=k; Store.save(); toast(f[1]+' equipped'); chRefresh(); return; } chPackFx('fin',k); }); }; }}); }
+function chBkPreview(k,keys){ keys=keys||chBkKeys(); const me=Social.me();
+  chDeck(keys,keys.indexOf(k),{card:k=>chDkCard(tcBack(k)),back:()=>chDkCard(tcFront(me)),
+    info:k=>{ const b=chBkItem(k), own=k==='radar'||chOwned('bk:'+k), on=(Pf.tcBack||'radar')===k; return `<div class="chm-txt"><b>${b[1]} back</b><span>The back of your crew card when someone flips it.</span></div><div class="chm-btns">${on?`<button class="btn" disabled>In use</button>`:own?`<button class="btn primary ios" data-go>Equip</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock · ${fmtN(b[2])}</button>`}</div>`; },
+    wire:(k,el,m)=>{ const b=chBkItem(k), go=el.querySelector('[data-go]'); if(go) go.onclick=()=>{ m.remove(); const eq=()=>{ Pf.tcBack=k; Store.save(); toast(b[1]+' back equipped'); chRefresh(); }; if(k==='radar') return eq(); chBuy('bk:'+k,b[2],owned=>{ if(owned) eq(); else chPackFx('bk',k); }); }; }}); }
 function chOvBig(k,i){ const o=CH_OV.find(x=>x[0]===k), items=CH_OV_ITEMS[k]||[];
   chPager(items.map((_,j)=>j),i,j=>`<div class="ovbigwrap">${chOvArt(k,j,true)}</div><div class="chm-txt"><b>${esc(items[j]||'')}</b><span>${o?o[1]+' pack':''}</span></div>`,()=>{}); }
 function chOvPreview(k,keys){ keys=keys||chOvKeys();
-  chPager(keys,keys.indexOf(k),k=>{ const o=CH_OV.find(x=>x[0]===k), own=chOwned('ov:'+k), items=CH_OV_ITEMS[k]||[]; return `<div class="chm-txt"><b>${o[1]} pack</b><span>5 overlays for posts and stories${own?' · tap one to see it full size':''}</span></div><div class="chovgrid ${own?'shown':''}">${items.map((n,i)=>`<button class="chovt" data-ovi="${i}" style="animation-delay:${i*.09}s">${chOvArt(k,i)}</button>`).join('')}</div><div class="chm-btns">${own?`<button class="btn" disabled>Owned</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock pack · ${fmtN(o[2])}</button>`}</div>`; },
-  (k,el,m)=>{ const o=CH_OV.find(x=>x[0]===k); el.querySelectorAll('[data-ovi]').forEach(b=>b.onclick=()=>{ if(!el.querySelector('.chovgrid').classList.contains('shown')) return; chOvBig(k,+b.dataset.ovi); });
-    const go=el.querySelector('[data-go]'); if(go) go.onclick=()=>chBuy('ov:'+k,o[2],()=>{ const g=el.querySelector('.chovgrid'); g.classList.remove('shown'); void g.offsetWidth; g.classList.add('shown','pop'); go.outerHTML='<button class="btn" disabled>Unlocked · tap one to see it big</button>'; SFX.rip(.4,.6); setTimeout(()=>SFX.aah(),350); try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){} chRefresh(); }); }); }
+  chDeck(keys,keys.indexOf(k),{cls:'ov',hint:'Tap to see what’s inside · swipe for more packs',card:k=>chPackCover(k),
+    back:k=>{ const o=CH_OV.find(x=>x[0]===k); return `<div class="chpkback" style="--bg:${o[3]}">${(CH_OV_ITEMS[k]||[]).slice(0,4).map((_,j)=>`<span>${chOvArt(k,j)}</span>`).join('')}</div>`; },
+    info:k=>{ const o=CH_OV.find(x=>x[0]===k), own=chOwned('ov:'+k); return `<div class="chm-txt"><b>${o[1]} pack</b><span>${(CH_OV_ITEMS[k]||[]).length} overlays for posts and stories</span></div><div class="chm-btns">${own?`<button class="btn primary ios" data-open>Open pack</button>`:`<button class="btn primary ios" data-go>${chCoin(15)} Unlock pack · ${fmtN(o[2])}</button>`}</div>`; },
+    wire:(k,el,m)=>{ const o=CH_OV.find(x=>x[0]===k), op=el.querySelector('[data-open]'), go=el.querySelector('[data-go]');
+      if(op) op.onclick=()=>chOvOpen(k);
+      if(go) go.onclick=()=>chBuy('ov:'+k,o[2],()=>{ chRefresh(); go.outerHTML='<button class="btn primary ios" data-open>Open pack</button>'; const op2=el.querySelector('[data-open]'); if(op2) op2.onclick=()=>chOvOpen(k); try{ navigator.vibrate&&navigator.vibrate([20,40,30]); }catch(_){} chOvOpen(k); }); }}); }
 // matching backs: same material as each card front, with an emblem that varies by finish
 const BK_EM={ boat:`<path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>`,
   ring:`<circle cx="12" cy="12" r="10.5"/><g transform="translate(4.4 4.6) scale(.63)"><path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/></g>`,

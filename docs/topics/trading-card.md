@@ -116,6 +116,10 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
 
 ## Status
+- v294: chest previews are a card deck (`chDeck`, inspired by owner's Wrapped-style videos): drag the top card, it
+  tilts and glides off, next ones stacked behind on the right, previous peeks left, tap flips. Used by card finishes,
+  card backs and overlay packs (`chPackCover`). Opening a pack (`chOvOpen`) deals its overlays face down; each one spins in
+  and fades up with a glow when it becomes the top card. Old `chPager` still used for themes / big overlay view.
 - v293: chest Card finishes / Card backs show the whole card (no rounded box trimming the corners). Chest glow forced on
   for the owner to preview: `CHEST_GLOW_PREVIEW = true` in `chestBtn()`; set false to glow only when free gold waits.
 - v287 (Dec 3): card, chests, overlay packs and gold are app-only. `tcAllowed()` = false on the website for everyone
