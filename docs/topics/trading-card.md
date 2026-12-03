@@ -89,8 +89,12 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - No stars outside the Constellation back: Holo, Legendary, Orig Legendary, Prism, Galaxy, Starlight matching backs now use the boat logo.
 - Tilt drives `--tilt` on `.tcard` (set in `tcWire` paint); store tiles stay still, previews and the real card animate.
 
+## v280 (Dec 3, 2026, owner only)
+- Chest lid logo: gold inlaid BOATS boat (carved groove, gold gradient, sparkle flecks) replaces the red ink boat.
+- Daily chest explained under the chest: "Free every day. No purchase needed." plus 3 steps (Knock to open / Get 10-50 free gold / A new chest every 24 hours). While waiting: "Your next free chest opens in" + countdown, step 3 highlighted.
+
 ## Status
-- v276 live for the owner only. Store-in-app mockup waiting on the owner's OK.
+- v280 live for the owner only. Store-in-app mockup waiting on the owner's OK.
 
 ## Next
 - Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,

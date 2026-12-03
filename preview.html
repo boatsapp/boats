@@ -1378,6 +1378,12 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v280: how the daily chest works, at a glance */
+.chhow{display:flex;justify-content:center;gap:8px;margin:12px auto 0;max-width:360px}
+.chhow span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;border-radius:14px;background:rgba(232,184,74,.07);border:1px solid rgba(232,184,74,.16);font:600 11.5px/1.25 Inter,sans-serif;color:#d9d3c4;text-align:center}
+.chhow span.on{border-color:rgba(232,184,74,.5);background:rgba(232,184,74,.13)}
+.chcta .chhow b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;font:900 11px/1 Inter,sans-serif}
+
 /* v277: grid drag, resume row */
 .pgrid3 [data-ppin].dragging{transform:none;z-index:5;transition:none;box-shadow:0 14px 30px rgba(0,0,0,.5)!important;opacity:.96!important;border-radius:6px;will-change:transform}
 body.pdragging,body.pdragging *{-webkit-user-select:none!important;user-select:none!important}
@@ -2303,7 +2309,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v279';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v280';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3406,8 +3412,8 @@ async function chMount3D(holder){ try{
   for(const cx of [-1,1]) for(const cz of [-1,1]){ const c=strap(.2,.2,.2,cx*(BW/2-.06),.1,cz*(BD/2-.06),mGoldD); }
   const riv=new T.SphereGeometry(.028,12,8); for(const sx of [-.62,.62]) for(const yy of [.28,.52,.76]){ const m=new T.Mesh(riv,mGold); m.position.set(sx,yy,BD/2+.035); chest.add(m); }
   { const lc=document.createElement('canvas'); lc.width=lc.height=256; const lg=lc.getContext('2d'); lg.lineJoin='miter'; lg.miterLimit=8; const P=new Path2D('M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z'); lg.translate(28,40); lg.scale(8.3,8.3);
-    for(let k=0;k<5;k++){ lg.save(); lg.translate((Math.random()-.5)*.25,(Math.random()-.5)*.25); lg.lineWidth=1.1+Math.random()*.5; lg.strokeStyle=`rgba(${120+Math.random()*25|0},${18+Math.random()*12|0},${12},${.35+Math.random()*.25})`; lg.stroke(P); lg.restore(); } lg.setTransform(1,0,0,1,0,0); for(let k=0;k<60;k++){ lg.fillStyle='rgba(120,20,12,.35)'; lg.fillRect(20+Math.random()*216,30+Math.random()*190,Math.random()*2,Math.random()*2); }
-    const lt=new T.CanvasTexture(lc); lt.colorSpace=T.SRGBColorSpace; const lgG=new T.PlaneGeometry(.46,.46,1,14), lp=lgG.attributes.position; for(let i=0;i<lp.count;i++){ const a=.52+lp.getY(i)/R; lp.setXYZ(i,lp.getX(i),(R+.007)*Math.sin(a),(R+.007)*Math.cos(a)); } lgG.computeVertexNormals(); const logo=new T.Mesh(lgG,new T.MeshStandardMaterial({map:lt,transparent:true,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2})); chest.userData.logo=logo; }
+    lg.setTransform(1,0,0,1,0,0); const gp=new Path2D('M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z'); lg.translate(18,30); lg.scale(9.2,9.2); lg.lineJoin='round'; lg.lineWidth=.9; lg.strokeStyle='rgba(28,14,4,.85)'; lg.stroke(gp); const gg=lg.createLinearGradient(2,3,22,19); gg.addColorStop(0,'#e9c565'); gg.addColorStop(.3,'#b8862a'); gg.addColorStop(.55,'#dcae4c'); gg.addColorStop(.8,'#7d5818'); gg.addColorStop(1,'#c99a3a'); lg.fillStyle=gg; lg.fill(gp); lg.lineWidth=.35; lg.strokeStyle='#8a6220'; lg.stroke(gp); lg.save(); lg.clip(gp); lg.lineWidth=.5; lg.strokeStyle='rgba(255,236,170,.55)'; lg.beginPath(); lg.moveTo(3,12.4); lg.lineTo(9.4,12.4); lg.lineTo(12,4.6); lg.stroke(); for(let k=0;k<26;k++){ lg.fillStyle=`rgba(255,240,190,${.2+Math.random()*.45})`; lg.beginPath(); lg.arc(4+Math.random()*16,6+Math.random()*12,.12+Math.random()*.22,0,7); lg.fill(); } lg.restore(); lg.setTransform(1,0,0,1,0,0);
+    const lt=new T.CanvasTexture(lc); lt.colorSpace=T.SRGBColorSpace; const lgG=new T.PlaneGeometry(.56,.56,1,14), lp=lgG.attributes.position; for(let i=0;i<lp.count;i++){ const a=.52+lp.getY(i)/R; lp.setXYZ(i,lp.getX(i),(R+.007)*Math.sin(a),(R+.007)*Math.cos(a)); } lgG.computeVertexNormals(); const logo=new T.Mesh(lgG,new T.MeshStandardMaterial({map:lt,transparent:true,alphaTest:.05,color:0xc48a2c,metalness:.4,roughness:.5,polygonOffset:true,polygonOffsetFactor:-2})); chest.userData.logo=logo; }
   const plate=new T.Mesh(new RoundedBoxGeometry(.3,.38,.06,3,.03),mGold); plate.position.set(0,BH-.2,BD/2+.03); chest.add(plate);
   const hole=new T.Mesh(new T.CylinderGeometry(.035,.035,.02,16),mDark); hole.rotation.x=Math.PI/2; hole.position.set(0,BH-.17,BD/2+.065); chest.add(hole);
   const slot=new T.Mesh(new T.BoxGeometry(.03,.08,.02),mDark); slot.position.set(0,BH-.23,BD/2+.065); chest.add(slot);
@@ -3449,7 +3455,7 @@ function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k), n=(CH_OV_ITEMS[k]||[
 function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
   return `<div class="chtop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><b>Treasure Chest</b>`+`<button class="tcbtn chlootbtn" id="chlootbtn" aria-label="My loot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 9a8 5 0 0 1 16 0"/><path d="M10.5 12h3v3h-3z" fill="currentColor"/></svg><i></i></button>`+`<button class="chbal" id="chbalbtn" aria-label="Get gold">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?fmtN(chBal()):'∞'}</span></button></div>
   <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: real balance':'Showing: unlimited'}</button></div>
-  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Next chest in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">10–50 gold every 24 hours${tcAllowed()?' · replay anytime (only you)':''}</span>`}</div></div>
+  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Your next free chest opens in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`}<div class="chhow"><span class="${left?'':'on'}"><b>1</b>Knock on the chest to open it</span><span class="${left?'':'on'}"><b>2</b>Get 10–50 free gold</span><span class="${left?'on':''}"><b>3</b>A new chest every 24 hours</span></div></div></div>
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
   <div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div>
   <div class="chsec"><b>Card finishes</b><span>Tap to see it on your card</span></div>
