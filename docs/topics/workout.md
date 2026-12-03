@@ -14,10 +14,16 @@
 - Workouts are hidden, never deleted: `Pf.hiddenW`, `visW()`; Settings → Hidden workouts (Unhide / Delete for good).
 - Owner's streak was restored once (`fixOwnerStreak()`, one-time `Pf.streakKeep` add).
 
+- **Train tab (v289):** the old Lift tab, renamed, is the whole training section. Plan is no longer its own tab:
+  tapping a day in the week strip opens that day of the split, "Choose a workout" has an "Edit split" button next to
+  the X, and the Weekly split page has "‹ Train" at the top. While on the split pages the Train tab stays highlighted.
+  Actions: `week-day`, `edit-split`. The split pages themselves are unchanged.
+
 ## Code pointers (index.html)
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v289: Train tab combines Lift + Plan.
 Shipped through v285 (Dec 3):
 - v285: Settings → "Flashlight when rest ends" (apps only, `Pf.torch`, `torchBlink()`); BOATS pop-up asks first when turned on.
   iPhone: blinks only while BOATS is open. Android: also outside the app (BoatsRestAlert).

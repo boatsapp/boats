@@ -1378,6 +1378,16 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v289: new navigation (Feed, Explore, Train, Progress, Profile), boat logo header, glowing chest */
+.flogo{justify-self:center;display:grid;place-items:center;padding:4px 8px;color:var(--fg);background:none;border:0}
+.flogo svg{width:30px;height:30px;stroke-width:2.1}
+.fchest.ready{color:#F2D27A}
+.fchest.ready svg{filter:drop-shadow(0 0 3px rgba(232,184,74,.75));animation:chglow 2.6s ease-in-out infinite}
+@keyframes chglow{0%,100%{filter:drop-shadow(0 0 3px rgba(232,184,74,.65))}50%{filter:drop-shadow(0 0 7px rgba(232,184,74,1))}}
+@media (prefers-reduced-motion:reduce){.fchest.ready svg{animation:none}}
+.week button.wd{width:100%;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.week button.wd:active{transform:scale(.96)}
+.expsearch{margin-top:2px}
 /* v287: card corners always clipped round (iPhone lets animated shine layers escape border-radius) */
 .tcf,.tcb{clip-path:inset(0 round 16px)}
 .chduo .chpage{transition:none}
@@ -2397,7 +2407,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v288';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v289';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -2626,6 +2636,7 @@ const P = {
   reqq:'<circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3.2-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M16.2 13.6a2.3 2.3 0 1 1 3.3 2.1c-.7.3-1 .8-1 1.4v.4"/><path d="M18.5 20.6v.01"/>',
   mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/>',
   boat:'<path style="stroke-linejoin:miter;stroke-miterlimit:8" d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 5.5v2M12 16.5v2M5.5 12h2M16.5 12h2"/>',
   health:'<path d="M3 12h4l2-4 3.5 8 2-4H21"/>',
   bandage:'<g transform="rotate(-45 12 12)"><rect x="2.2" y="7.6" width="19.6" height="8.8" rx="4.4"/><rect x="8.6" y="7.6" width="6.8" height="8.8" fill="currentColor" stroke="none"/><circle cx="5.4" cy="10.4" r=".75" fill="currentColor" stroke="none"/><circle cx="5.4" cy="13.6" r=".75" fill="currentColor" stroke="none"/><circle cx="18.6" cy="10.4" r=".75" fill="currentColor" stroke="none"/><circle cx="18.6" cy="13.6" r=".75" fill="currentColor" stroke="none"/></g>',
@@ -3276,7 +3287,7 @@ function vOnboard(){
   const body = s===0 ? `<div class="obcompact">${idFields(false,true)}${bodyFields()}</div>`
     : s===1 ? `<div class="stack">${goalCards()}</div><div class="field"><span class="flabel">Experience</span>${levelPicker()}</div>`
     : s===2 ? `<div class="card small" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px">${ic('bolt','sm')}<span>${esc(REC_WHY[Pf.goal]||REC_WHY.maintain)} Recommended picks are already selected.</span></div><div class="field"><span class="flabel">Rest between sets</span>${restRange()}</div><div class="field"><span class="flabel">Rep range</span>${repPicker()}</div><div class="muted small">Every new exercise starts with this target. Tick ✓ when you hit it and ✕ when you don't, and Boats suggests when to go heavier or lighter. You can change both for any exercise later.</div>`
-    : s===3 ? `${stepGoalPicker()}<div class="card small" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px">${ic('steps','sm')}<span>10,000 is a good start. Your steps show on the Lift tab. In the iPhone and Android apps they come from ${IS_NATIVE?HEALTH_NAME:'Apple Health or Health Connect'}.</span></div>`
+    : s===3 ? `${stepGoalPicker()}<div class="card small" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px">${ic('steps','sm')}<span>10,000 is a good start. Your steps show on the Train tab. In the iPhone and Android apps they come from ${IS_NATIVE?HEALTH_NAME:'Apple Health or Health Connect'}.</span></div>`
     : splitList()+splitShareRow()+popularSplits();
   return `<div class="screen" style="padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))">
     <div class="progress">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>
@@ -3775,7 +3786,7 @@ function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('ch
   for(let i=0;i<12;i++){ const k=document.createElement('i'); k.className='chcoin fly'; k.style.setProperty('--dx',(Math.random()*220-110)+'px'); k.style.setProperty('--dy',(-130-Math.random()*110)+'px'); k.style.animationDelay=(.55+i*.05)+'s'; box.appendChild(k); }
   const cta=x.parentElement.querySelector('.chcta'); cta.innerHTML=`<b class="chwin">+<span id="chwin">0</span>${chCoin(22)}</b><span class="muted small">${tcAllowed()?'Everyone else waits 24 hours. You can replay it.':'Come back in 24 hours'}</span>`;
   const t0=performance.now(); const tick=()=>{ const f=Math.min(1,(performance.now()-t0-650)/800); const el=document.getElementById('chwin'); if(el){ const nv=Math.max(0,Math.round(amt*Math.max(0,f))); if(nv!==+el.textContent&&f>0&&(!tick.l||performance.now()-tick.l>55)){ tick.l=performance.now(); SFX.tick(f); } el.textContent=nv; } if(f<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  Pf.chestAt=Date.now(); const was0=chBal(); Pf.mockGold=was0+amt; Store.save(); if(chBroke()) setTimeout(()=>chCountUp(was0,Pf.mockGold,2400),1400); setTimeout(chRefresh,tcAllowed()?5200:4200); }
+  Pf.chestAt=Date.now(); document.querySelectorAll('.fchest.ready').forEach(b=>b.classList.remove('ready')); const was0=chBal(); Pf.mockGold=was0+amt; Store.save(); if(chBroke()) setTimeout(()=>chCountUp(was0,Pf.mockGold,2400),1400); setTimeout(chRefresh,tcAllowed()?5200:4200); }
 function chPackFx(kind,k){ const me=Social.me(), isF=kind==='fin', nm=isF?(TC_FINK[k]||[])[1]:(chBkItem(k)||[])[1]; if(!nm) return;
   const fx=document.createElement('div'); fx.className='packfx v2';
   fx.innerHTML=`<button class="tcbtn chmx" aria-label="Close">${ic('x','sm')}</button><div class="pfx2-hint">Swipe across the top to tear it open</div><div class="pfx2-stage"><i class="pfx-rays"></i><i class="pkglow"></i><div class="pkfloat"><div class="tcard sealed"><div class="tcface front">${isF?tcBack():tcFront(me)}</div><div class="tcface back">${isF?tcFront(me,k):tcBack(k)}</div></div></div>${tcSleeveHtml('BOATS',esc(nm.toUpperCase())+(isF?' FINISH':' BACK'))}</div><div class="pfx2-name"><b>${esc(nm)}${isF?'':' back'}</b><span>New ${isF?'card finish':'card back'} unlocked</span></div><div class="pfx-btns"><button class="btn primary ios" id="pfxeq">Equip</button><button class="btn ios" id="pfxdone">Done</button></div>`;
@@ -3816,14 +3827,15 @@ document.addEventListener('pointermove',e=>{ if(!PDR) return; PDR.x=e.clientX; P
 let TBI=null;
 function tabSlide(cur){ const prev=TBI; TBI=cur; if(prev==null||prev===cur) return; setTimeout(()=>document.querySelectorAll('.tabbar .tblob').forEach(b=>{ void b.offsetWidth; b.classList.toggle('edge',cur===0||cur===4); b.style.setProperty('--ti',cur); b.classList.remove('moving'); void b.offsetWidth; b.classList.add('moving'); }),0); }
 function tabbar(){ setTimeout(fixOwnerStreak,0);
-  const t=[['friends','Feed','boat'],['plan','Plan','plan'],['today','Lift','dumbbell'],['progress','Progress','progress'],['me','Profile','me']];
-  const cur=Math.max(0,t.findIndex(([k])=>S.route==='session'?k==='today':S.tab===k)), from=TBI==null?cur:TBI; tabSlide(cur);
-  return `<div class="tabbar">${liveBar()}<nav><i class="tblob ${from===0||from===4?'edge':''}" style="--ti:${from}" aria-hidden="true"></i>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic ${S.midPulse&&Date.now()-S.midPulse<650?'pulse':''}">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
+  const t=[['friends','Feed','boat'],['explore','Explore','compass'],['today','Train','dumbbell'],['progress','Progress','progress'],['me','Profile','me']];
+  const isOn=k=>S.route==='session'?k==='today':(S.tab===k||(k==='today'&&S.tab==='plan'));
+  const cur=Math.max(0,t.findIndex(([k])=>isOn(k))), from=TBI==null?cur:TBI; tabSlide(cur);
+  return `<div class="tabbar">${liveBar()}<nav><i class="tblob ${from===0||from===4?'edge':''}" style="--ti:${from}" aria-hidden="true"></i>${t.map(([k,l,icn])=>`<button class="tab ${isOn(k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic ${S.midPulse&&Date.now()-S.midPulse<650?'pulse':''}">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
 }
 function weekStrip(){
   const ws=weekStart(), today=dayKey(new Date());
   const doneDays=new Set(Store.workouts.filter(w=>w.startedAt>=ws.getTime()).map(w=>dayKey(new Date(w.startedAt))));
-  return `<div class="week">${DAYS.map(([k,l])=>{const t=Pf.split[k];return `<div class="wd ${k===today?'today':''} ${t==='rest'||!(Pf.plans[k]||[]).length?'rest':''}"><b>${l[0]}</b><span>${t==='full'?'Full':TYPES[t]}</span><i class="dot ${doneDays.has(k)?'done':''}"></i></div>`}).join('')}</div>`;
+  return `<div class="week">${DAYS.map(([k,l])=>{const t=Pf.split[k];return `<button class="wd ${k===today?'today':''} ${t==='rest'||!(Pf.plans[k]||[]).length?'rest':''}" data-a="week-day" data-v="${k}" aria-label="Edit ${DAYN[k]} in your split"><b>${l[0]}</b><span>${t==='full'?'Full':TYPES[t]}</span><i class="dot ${doneDays.has(k)?'done':''}"></i></button>`}).join('')}</div>`;
 }
 function planLine(p){
   const e=exOf(p.exId); if(!e) return '';
@@ -3970,6 +3982,7 @@ function vToday(){
 function vPlan(){
   if(S.planDay) return vPlanDay(S.planDay);
   return `<div class="screen">
+    <div><button class="link rowx" style="gap:4px" data-a="tab" data-v="today">${ic('back','sm')}Train</button></div>
     <div class="rowx" style="align-items:flex-start"><div class="stack" style="gap:4px;flex:1;min-width:0"><span class="eyebrow">Your week</span><h1 class="h1">Weekly split</h1></div><button class="meav" data-a="tab" data-v="me" aria-label="Your profile">${avatar(Pf.username,Pf.photo,myStatusCls())}</button></div>
     ${DAYS.some(([k])=>Pf.split[k]!=='rest'&&!(Pf.plans[k]||[]).length)?`<div class="card rowx" style="gap:12px;padding:14px 16px"><span class="ico">${ic('clock','sm')}</span><div style="flex:1;min-width:0"><b>Set up once and never have to again.</b><div class="muted small">Tap a day to add its exercises. 5–10 min total setup.</div></div></div>`:''}
     ${S.copyFrom?`<div class="card rowx copybar" style="gap:10px;padding:12px 14px"><span class="ico">${ic('clip','sm')}</span><div style="flex:1;min-width:0"><b>Copying ${esc(DAYN[S.copyFrom])}</b><div class="muted small">Tap the day to paste it into.</div></div><button class="btn sm" style="width:auto;flex:none" data-a="day-copy" data-v="${S.copyFrom}">Cancel</button></div>`:''}
@@ -4715,6 +4728,13 @@ function findResults(){ const q=(S.findQ||'').trim().toLowerCase(), me=Social.me
   if(!q) return `<button class="findinv" data-a="text-invite">${ic('plus','sm')}<span><b>Invite friends to BOATS</b><em>Carrying the boats is better with your crew</em></span>${ic('right','sm')}</button><span class="flabel">Suggested for you</span>${findRows(findSuggestions())||'<div class="card muted small">No suggestions yet. Invite friends to BOATS.</div>'}`;
   const hits=Object.entries(Social.people||{}).filter(([id,c])=>id!==me&&c&&c.username&&!blockedWith(id)&&pm(c,q)&&!goatHid(c,q)).map(([id,c])=>({id,c,why:Pf.friends.includes(id)?'Following':followersOf(id)+' follower'+(followersOf(id)===1?'':'s'),s:(String(c.username).toLowerCase().startsWith(q)?10:0)+followersOf(id)})).sort((a,b)=>b.s-a.s).slice(0,30);
   return hits.length?findRows(hits):`<div class="card muted small">No one matches “${esc(S.findQ.trim())}”.</div>`; }
+// v289: chest button in the feed header glows gold while today's free chest is waiting
+function chestBtn(){ const ready=Date.now()-(Pf.chestAt||0)>=CH_DAY; return `<button class="iconbtn fchest ${ready?'ready':''}" data-a="chest-open" aria-label="Treasure Chest${ready?', free gold waiting':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10a8 5.5 0 0 1 16 0"/><path d="M10.5 12.5h3v3h-3z"/></svg></button>`; }
+function vExplore(){ return `<div class="screen">
+    <div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div>
+    <div class="search expsearch">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></div>
+    <div class="stack" id="findres" style="gap:8px">${findResults()}</div>
+  </div>${tabbar()}`; }
 function vFind(){ return `<div class="screen">
     <div class="rowx" style="gap:6px;margin:-4px 0 -4px -8px"><button class="iconbtn" data-a="act-back" aria-label="Back">${ic('back')}</button><div class="search" style="flex:1">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off"></div></div>
     <div class="stack" id="findres" style="gap:8px">${findResults()}</div>
@@ -4726,7 +4746,7 @@ function vFriends(){
   if(S.fview==='chat') return vChat();
   if(S.fview==='newpost'){ setTimeout(npLive,0); return vNewPost(); }
   return `<div class="screen">
-    <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button>${tcAllowed()?`<button class="iconbtn fchest ${Date.now()-(Pf.chestAt||0)>=CH_DAY?'dot':''}" data-a="chest-open" aria-label="Treasure Chest"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10a8 5.5 0 0 1 16 0"/><path d="M10.5 12.5h3v3h-3z"/></svg></button>`:`<button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button>`}</div><span class="wordmark">BOATS</span><div class="fhr">${tcAllowed()?`<button class="iconbtn" data-a="find-open" aria-label="Search people">${ic('search')}</button>`:''}<button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('send')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
+    <div class="fhead fhead3"><div class="fhl"><button class="iconbtn" data-a="np-open" aria-label="New post">${ic('plus')}</button>${tcAllowed()?chestBtn():''}</div><button class="flogo" data-a="tab" data-v="friends" aria-label="BOATS feed, back to top">${ic('boat')}</button><div class="fhr"><button class="iconbtn dmicon" data-a="dms" aria-label="Messages${dmUnreadCount()?`, ${dmUnreadCount()} unread`:''}">${ic('send')}${dmUnreadCount()?`<span class="nbadge">${dmUnreadCount()>99?'99+':dmUnreadCount()}</span>`:''}</button><button class="iconbtn ${actUnread()?'dot':''}" data-a="activity" aria-label="Activity: new followers and comments">${ic('heart')}</button></div></div>
     ${storyRow()}
     <div class="stack" id="feed" style="gap:14px">${feedList()}</div>
 
@@ -5509,7 +5529,7 @@ function vSheet(){
     return wrap(`<div class="rowx"><span class="h2">${esc(dayWord(w.type))}</span><span class="spacer"></span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `${vHistory([w])}`); }
   if(sh.kind==='pickday'){ const tk=dayKey(new Date()), cur=S.pick||tk;
-    return wrap(`<div class="rowx"><span class="h2">Choose a workout</span><span class="spacer"></span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
+    return wrap(`<div class="rowx"><span class="h2">Choose a workout</span><span class="spacer"></span><button class="btn sm" style="width:auto;flex:none;margin-right:6px" data-a="edit-split">${ic('plan','sm')}Edit split</button><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `<div class="list">${DAYS.map(([k,l])=>`<button class="li ${k===cur?'sel':''}" data-a="pick" data-v="${k}"><span class="ico">${ic(typeIcon(Pf.split[k]))}</span><span class="grow"><span class="t">${esc(workoutLabel(k))}</span>${k===tk?' <span class="tag accent">Today</span>':''}<br><span class="s">${l}${(Pf.plans[k]||[]).length?' · '+exNames(k,3):''}</span></span>${k===cur?ic('check','sm'):''}</button>`).join('')}</div>
        <p class="muted small" style="margin:0">This only changes today's workout. Your weekly plan stays the same.</p>`); }
   if(sh.kind==='done'){
@@ -5748,7 +5768,7 @@ function render(){ if(document.body.classList.contains('swipeback')){ render._pe
   else if(S.postsOf) app.innerHTML=vPosts();
   else if(S.plist) app.innerHTML=vPeopleList();
   else if(S.personId) app.innerHTML=vPerson();
-  else app.innerHTML = ({today:vToday,plan:vPlan,progress:vProgress,friends:vFriends,me:vMe}[S.tab]||vToday)();
+  else app.innerHTML = ({today:vToday,plan:vPlan,explore:vExplore,progress:vProgress,friends:vFriends,me:vMe}[S.tab]||vToday)();
   const c2=document.getElementById('car');
   if(c2){ c2.scrollLeft = sl!=null ? sl : (Pf.active.idx||0)*(c2.querySelector('.ex-card').offsetWidth+10); c2.addEventListener('scroll',onCarScroll,{passive:true}); }
   window.scrollTo(0,wy);
@@ -5779,7 +5799,7 @@ document.addEventListener('focusin',e=>{ const t=e.target; if(S.route!=='session
   const fix=()=>{ if(document.activeElement!==t) return; window.scrollTo(0,y); const vv=window.visualViewport, r=t.getBoundingClientRect(), top=vv?vv.offsetTop:0, h=vv?vv.height+vv.offsetTop:innerHeight; if(r.bottom>h-12) window.scrollBy(0,r.bottom-h+24); else if(r.top<top+70) window.scrollBy(0,r.top-top-90); };
   setTimeout(fix,60); setTimeout(fix,320); setTimeout(fix,650); });
 // Swipe left or right on a main page to move between Feed, Plan, Lift, Progress and Profile
-const TABS=['friends','plan','today','progress','me']; let TSWP=null;
+const TABS=['friends','explore','today','progress','me']; let TSWP=null;
 function tabRoot(){ return S.route==='app'&&!S.sheet&&!askEl.innerHTML&&!S.personId&&!S.postsOf&&!S.plist&&!S.fview&&!S.meView&&!S.planDay&&TABS.includes(S.tab); }
 function tabLeftOnly(){ return S.route==='app'&&!S.sheet&&!askEl.innerHTML&&!!S.postsOf&&TABS.includes(S.tab); }
 document.addEventListener('touchstart',e=>{ TSWP=null; const lo=tabLeftOnly(); if(!(tabRoot()||lo)||e.touches.length>1) return; if(e.target.closest('.slides,.carousel,#car,#dots,input,textarea,select,[data-sw],.npthumbs,#cropcv,#npcv,.npstage,#avcv,.chat,.seg,.chips,.chipscroll,.gymrow,.actchips,.tagline,.wkpick,.splitchips,.tabbar,.range,[type=range],.heat,.sheet,.fhead3')) return;
@@ -6279,7 +6299,9 @@ const A = {
     S.sheet=null; renderSheet(); saveCue(); savedNote('Report sent. Thank you'); },
   async 'mod-workouts'(v){ if(!window.boatsAdmin||!window.boatsAdmin.userData) return; S.sheet={kind:'modw',uid:v,data:null}; renderSheet(); try{ const d=await window.boatsAdmin.userData(v); if(S.sheet&&S.sheet.kind==='modw') { S.sheet.data={workouts:d.workouts.sort((a,b)=>b.startedAt-a.startedAt)}; renderSheet(); } }catch(e){ if(S.sheet) { S.sheet.data={error:'Could not load ('+((e&&e.code)||'error')+'). The new database rules may still be deploying.'}; renderSheet(); } } },
   async 'mod-dms'(v){ if(!window.boatsAdmin||!window.boatsAdmin.userThreads) return; S.sheet={kind:'modm',uid:v,data:null}; renderSheet(); try{ const t=await window.boatsAdmin.userThreads(v); if(S.sheet&&S.sheet.kind==='modm'){ S.sheet.data={threads:t}; renderSheet(); } }catch(e){ if(S.sheet){ S.sheet.data={error:'Could not load ('+((e&&e.code)||'error')+').'}; renderSheet(); } } },
-  'find-open'(){ navPush(); S.findQ=''; S.fview='find'; S.tab='friends'; S.route='app'; window.scrollTo(0,0); render(); },
+  'find-open'(){ S.findQ=''; A.tab('explore'); },
+  'week-day'(v){ S.sheet=null; renderSheet(); S.route='app'; S.tab='plan'; S.planDay=v; S.copyFrom=null; window.scrollTo(0,0); render(); },
+  'edit-split'(){ S.sheet=null; renderSheet(); S.route='app'; S.personId=null; S.tab='plan'; S.planDay=null; window.scrollTo(0,0); render(); },
   'sp-day'(v){ S.splitDay=v; render(); },
   'sp-type'(v){ const d=S.splitDay||'mon', T=(S.obSet||(S.obSet=new Set())), ob=S.route==='onboard'; if(v==='rest'&&!(Pf.split[d]==='rest'&&(!ob||T.has(d)))&&DAYS.filter(([k])=>Pf.split[k]==='rest'&&(!ob||T.has(k))).length>=6){ toast('Max 6 rest days a week'); return; } T.add(d); if(false){ toast('Max 6 rest days a week'); return; } Pf.split[d]=v; if(Pf.active&&Pf.active.day===d) Pf.active.type=v; const ks=DAYS.map(x=>x[0]), i=ks.indexOf(d); if(i<ks.length-1) S.splitDay=ks[i+1]; Store.save(); render(); },
   's-add'(){ openPicker({mode:'session'},Pf.active.type); },
