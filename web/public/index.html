@@ -2639,7 +2639,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v301';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v302';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3973,7 +3973,7 @@ function openChest(tab){ askEl.innerHTML=`<div class="scrim askscrim chscrim chd
 function chRefresh(){ const sp=askEl.querySelector('.chpage.stpg'), lp=askEl.querySelector('.chpage.lootpg'); if(lp){ const y=lp.scrollTop; lp.innerHTML=lootHtml(); lp.scrollTop=y; lootWire(); } if(sp){ const y=sp.scrollTop; sp.innerHTML=chHtml(); sp.scrollTop=y; chWire(); } chTabsWire(); }
 function chModal(inner){ const m=document.createElement('div'); m.className='chmodal'; m.innerHTML=`<button class="tcbtn chmx" aria-label="Close">${ic('x','sm')}</button>${inner}`; askEl.querySelector('.chscrim').appendChild(m); m.querySelector('.chmx').onclick=()=>m.remove(); return m; }
 function chNeedGold(cost,then){ const m=chModal(`<div class="chm-txt"><div class="chneed">${chCoin(34)}</div><b>Not enough gold</b><span>You need ${fmtN(cost)} gold. You have ${fmtN(chBal())}.</span></div><div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chg="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div><span class="muted small">Or open the daily chest for free gold.</span>`);
-  m.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{ m.remove(); chBuyGold(+b.dataset.chg,null,()=>{ if(chBal()>=cost&&then) then(); }); }); }
+  m.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{ m.remove(); chBuyGold(+b.dataset.chg,null,()=>{ if(then) then(); }); }); }
 function chGetGold(){ const m=chModal(`<div class="chm-txt"><b>Get gold</b><span>Spend it on finishes, overlay packs and themes.</span></div><div class="chgoldbig">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chgb" data-chg="${i}">${t?`<em>${t}</em>`:''}<span class="chgbart g${i}">${'<i class="chcoin"></i>'.repeat([3,7,12][i])}</span><b>${n}</b><span class="chamt">${chCoin(13)}${fmtN(a)}</span><span class="chgbp">${p}</span></button>`).join('')}</div><span class="muted small">Opens the Apple / Google payment sheet. Preview only.</span>`); m.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{ m.remove(); chBuyGold(+b.dataset.chg,null); }); }
 function chBuy(k,cost,then){ if(chOwned(k)) return then(true); if(chBroke()){ if(chBal()<cost) return chNeedGold(cost,()=>chBuy(k,cost,then)); const was=chBal(); Pf.mockGold=was-cost; Store.save(); chCountUp(was,Pf.mockGold,900); } Pf.mockOwn=[...new Set([...(Pf.mockOwn||[]),k])]; Store.save(); then(false); }
 // ---- v274: previews you can swipe through (left / right to the next option) ----
