@@ -2322,7 +2322,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v282';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v283';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -4272,6 +4272,7 @@ async function postStoryImage(key){ const [uid,id]=key.split(':'); const p=(((So
   x.save(); x.beginPath(); x.arc(ax+ar,ay,ar,0,Math.PI*2); x.clip(); let drew=false; if(aph){ try{ const ai=await loadImg(aph); x.drawImage(ai,ax,ay-ar,ar*2,ar*2); drew=true; }catch(e){} }
   if(!drew){ x.fillStyle='#5b4a5e'; x.fillRect(ax,ay-ar,ar*2,ar*2); x.fillStyle='#fff'; x.font='800 30px Inter,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText((nm[0]||'?').toUpperCase(),ax+ar,ay+1); } x.restore();
   x.fillStyle='#fff'; x.textAlign='left'; x.textBaseline='middle'; x.font='800 34px "Inter Tight",Inter,sans-serif'; x.fillText('@'+nm,ax+ar*2+20,ay+1);
+  if(uid===Social.me()){ x.save(); x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle'; x.font='900 60px "Inter Tight",Inter,sans-serif'; x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=24; x.fillText('I just carried the boats today',W/2,Math.max(120,Math.round(cy/2)),W-120); x.restore(); }
   { const my=Math.min(H-190,cy+ch+(H-cy-ch)/2-50); boatsMark(x,W/2,my,52,'Check out this post on BOATS'); x.save(); x.fillStyle='#fff'; x.globalAlpha=.6; x.textAlign='center'; x.textBaseline='middle'; x.font='600 24px Inter,sans-serif'; x.shadowColor='rgba(0,0,0,.4)'; x.shadowBlur=20; x.fillText('Follow on @theboatsapp',W/2,my+52*2.05); x.restore(); }
   let q=.88, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
 function storyMeta(w,plain){ if(!w||!w.items||!w.id||!w.items.length) return {}; const {v}=volume(w); return {plain:!!plain, wid:w.id, sum:{t:dayWord(w.type),d:fmtDur(durOf(w)),v:v>0?`${fmtN(Math.round(v))} ${w.unit||Pf.unit}`:''}}; }
@@ -5186,7 +5187,7 @@ function vSheet(){
       <button class="li" data-a="pmine-go" data-v="post-del|${esc(id)}"><span class="ico" style="color:var(--bad)">${ic('trash')}</span><span class="grow"><span class="t" style="color:var(--bad)">Delete post</span><br><span class="s">Kept in Recently deleted for 30 days.</span></span></button></div>`); }
   if(sh.kind==='pmore'||sh.kind==='umore'){ const u=sh.uid, n=esc(Social.nameOf(u)), bl=(Pf.blocked||[]).includes(u), mu=isMuted(u);
     return wrap(`<span class="h2" style="flex:1">${sh.kind==='pmore'?'Post options':'@'+n}</span>`,`<div class="list">
-      ${sh.kind==='pmore'?`<button class="li" data-a="post-ig" data-v="${esc(sh.key)}|story"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share post</span><br><span class="s">Saves a story-size image for Instagram or Snapchat</span></span></button>
+      ${sh.kind==='pmore'?`<button class="li" data-a="post-ig" data-v="${esc(sh.key)}|story"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share post</span><br><span class="s">Saves a story for Instagram or Snapchat</span></span></button>
       <button class="li" data-a="share-post" data-v="${esc(sh.key)}"><span class="ico">${ic('link','sm')}</span><span class="grow"><span class="t">Share link</span></span></button>`:''}
       <button class="li" data-a="share-profile" data-v="${esc(u)}"><span class="ico">${ic('share','sm')}</span><span class="grow"><span class="t">Share profile</span></span></button>
       <button class="li" data-a="user-mute" data-v="${esc(u)}"><span class="ico" style="color:var(--warn)">${ic('eye','sm')}</span><span class="grow"><span class="t" style="color:var(--warn)">${mu?'Show':'Hide'} @${n}’s posts</span><br><span class="s">${mu?'Show them in your feed again':'They won’t know'}</span></span></button>
@@ -5346,7 +5347,7 @@ function vSheet(){
        ${isShared(w.id)?`<div class="rowx" style="gap:8px;color:var(--muted);font-size:13px"><span style="color:var(--good);display:inline-flex">${ic('check','sm')}</span>Public on your feed. Change the look and update it.</div>${w.pump?`<button class="btn primary" data-a="ex-update" data-v="${esc(w.id)}">${ic('reset','sm')}Update post</button>`:''}`
          :w.pump?`<button class="btn primary" data-a="ex-post" data-v="${esc(w.id)}" ${Social.postedToday()?'disabled':''}>${ic('send','sm')}Post to feed</button>${Social.postedToday()?'<div class="muted small">You’ve shared 3 posts today. Post this one tomorrow.</div>':''}`
          :`<button class="btn primary" data-a="pump-add" data-v="${esc(w.id)}">${ic('camera','sm')}Add a photo to post it</button>`}
-       <button class="btn ghost" data-a="ov-save">${ic('dl','sm')}Save image</button>`); }
+       <button class="btn ghost" data-a="ov-save">${ic('dl','sm')}Save story</button>`); }
   if(sh.kind==='remind'){ const days=DAYS.filter(([d])=>Pf.split[d]&&Pf.split[d]!=='rest');
     return wrap(`<div class="rowx"><span class="h2" style="flex:1">Workout reminders</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `<p class="muted" style="margin:0">${IS_NATIVE?'Get a notification on each training day at this time, even when BOATS is closed.':'Get a reminder on each training day. It goes into your phone’s calendar, so it pops up even when BOATS is closed.'}</p>
@@ -6151,9 +6152,9 @@ const A = {
   'discard-ask'(){ askConfirm('Delete this workout?','Nothing from this session will be saved.','Delete',()=>A.discard(),'Keep it'); },
   'save-private'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=false; sh.storyDone=true; return A['save-workout'](); },
   'fin-post'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; if(textBlocked((document.getElementById('f-cap')||{}).value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit. Save it and post tomorrow.'); return; } readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); const b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
+  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); let b=null; try{ b=await storyFromPortraitBlob(); }catch(e){} if(!b) b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
   async 'fin-share'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); const b=ovIdOf(sh)==='none'?null:await overlayBlob(); if(b){ try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){} } if(S.sheet!==sh) S.sheet=sh; sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  async 'fin-dl'(){ dlTrack(); const sh=S.sheet; readTitle(); const b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
+  async 'fin-dl'(){ dlTrack(); const sh=S.sheet; readTitle(); let b=null; try{ b=await storyFromPortraitBlob(); }catch(e){} if(!b) b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'save-workout'(){
     if(!Pf.active||S.saving) return; S.saving=true; try{ await saveWorkoutNow(); } finally{ S.saving=false; } setTimeout(()=>{ try{ checkRing(); }catch(e){} },1200); },
   adj(v){ const [i,n]=v.split('.').length===3?[v.split('.')[0],v.split('.').slice(1).join('.')]:v.split('.'); const g=S.sheet.items[+i];
@@ -6175,7 +6176,7 @@ const A = {
   'ov-tone'(v){ if(!S.sheet) return; readTitle(); S.sheet.tone=v; renderSheet(); },
   'ov-bg'(v){ if(!S.sheet) return; S.sheet.bg=v; renderSheet(); },
   async 'ov-share'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,true); },
-  async 'ov-save'(){ dlTrack(); const b=await overlayBlob(); if(b) shareOrSave(b,false); },
+  async 'ov-save'(){ dlTrack(); let b=null; try{ b=await storyFromPortraitBlob(); }catch(e){} if(!b) b=await overlayBlob(); if(b) shareOrSave(b,false); },
   'post-menu'(v){ S.menu=v||null; render(); },
   'loot-open'(){ if(tcAllowed()) openLoot(); },
   'chest-open'(){ if(tcAllowed()) openChest(); },
@@ -6762,6 +6763,23 @@ async function drawFinishLayers(){ const sh=S.sheet, bg=document.getElementById(
   if(!sh._bg||sh._bgFor!==sh.pump){ const comp=await storyComposite(sh.pump,'none',w); const c2=feedCrop(comp,document.createElement('canvas')); sh._bg=c2; sh._bgFor=sh.pump; } bg.getContext('2d').drawImage(sh._bg,0,0);
   await ovFonts(); const id=ovIdOf(sh); const t=document.createElement('canvas'); t.width=1080; t.height=1920; let tone='light'; try{ tone=await autoTone(sh.pump); }catch(e){} if(w.items&&id&&id!=='none') drawOvAny(t.getContext('2d'),1080,1920,id,ovData(w),tone); const x=oc.getContext('2d'); oc.width=1080; oc.height=1350; x.clearRect(0,0,1080,1350); x.drawImage(t,0,285,1080,1350,0,0,1080,1350); }
 async function storyCanvasData(){ const c=document.createElement('canvas'); await drawOverlayInto(c,'story'); let q=.84, u=c.toDataURL('image/jpeg',q); while(u.length>780000&&q>.5){ q-=.08; u=c.toDataURL('image/jpeg',q); } return u; }
+// v283: "Save story" — the 4:5 post (photo + overlay) as a full 9:16 story: blurred backdrop, the post in the middle,
+// BOATS logo above it and carrytheboats.app below it (outside the post, so the post itself stays clean)
+async function storyFromPortraitBlob(){
+  const pc=document.createElement('canvas'); await drawOverlayInto(pc,null); if(!pc.width||!pc.height) return null;
+  const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const t=document.createElement('canvas'); t.width=9; t.height=16; const tg=t.getContext('2d'), k0=Math.max(9/pc.width,16/pc.height);
+  tg.drawImage(pc,(9-pc.width*k0)/2,(16-pc.height*k0)/2,pc.width*k0,pc.height*k0);
+  x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.drawImage(t,0,0,W,H);
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(0,0,0,.22)'); g.addColorStop(.5,'rgba(0,0,0,.12)'); g.addColorStop(1,'rgba(0,0,0,.42)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  const cw=900, ch=Math.round(cw*pc.height/pc.width), cx=Math.round((W-cw)/2), cy=Math.round((H-ch)/2), r=40;
+  x.save(); x.shadowColor='rgba(0,0,0,.42)'; x.shadowBlur=70; x.shadowOffsetY=24; x.fillStyle='#000'; x.beginPath(); x.roundRect(cx,cy,cw,ch,r); x.fill(); x.restore();
+  x.save(); x.beginPath(); x.roundRect(cx,cy,cw,ch,r); x.clip(); x.drawImage(pc,cx,cy,cw,ch); x.restore();
+  x.strokeStyle='rgba(255,255,255,.22)'; x.lineWidth=2; x.beginPath(); x.roundRect(cx+1,cy+1,cw-2,ch-2,r); x.stroke();
+  await ovFonts(); boatsMark(x,W/2,Math.round(cy/2)+6,58);
+  x.save(); x.fillStyle='#fff'; x.globalAlpha=.72; x.textAlign='center'; x.textBaseline='middle'; x.font='600 30px Inter,sans-serif'; x.shadowColor='rgba(0,0,0,.4)'; x.shadowBlur=20; x.fillText('carrytheboats.app',W/2,Math.round(cy+ch+(H-cy-ch)/2)); x.restore();
+  return new Promise(res=>c.toBlob(b=>res(b),'image/jpeg',.9));
+}
 async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
 function dlTrack(){ try{ const now=Date.now(); Pf.dls=[...(Pf.dls||[]).filter(t=>now-t<30*864e5),now].slice(-200); Pf.dlTotal=(Pf.dlTotal||0)+1; Store.save(); Social.publish(); }catch(e){} }
 async function shareOrSave(blob,preferShare){
