@@ -24,6 +24,10 @@
 
 ## Status
 v289: Train tab combines Lift + Plan.
+v293: equipment/reps/setting bar spans the whole card (under all 4 icons); the attachment (`.att`) is hidden by
+  `fitEquip()` when it doesn't fit. Save fix: Firestore refuses docs over 1 MB ("invalid-argument"); a mid-workout pump
+  photo (1920 px) made every profile save fail. `cloudProfile()` / `cloudWorkout()` send photos over 380 KB as a smaller
+  copy (`cloudPic`), the phone keeps the full one, and on reload the phone's full photo wins for the same workout.
 v290: solo suite / stopwatch (`isSolo()`): top right shows only the camera, the big End at the bottom is the only End.
   Train overview day (week strip, `week-day`) → Back says "Train" and returns to the overview (`S.dayBack`); days opened
   from Edit split still go back to the week.
