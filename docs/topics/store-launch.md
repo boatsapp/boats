@@ -28,6 +28,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   To do: trader status = **Not a trader** for now (switch to Trader before Gold/purchases, ideally with LLC or PO box
   address); Android device check = sign in to the Play Console app on a borrowed Android phone, then remove the account;
   phone number unlocks after ID approval.
+- **Store listing ready (Dec 3):** on branch `native-android`, `native/store/google-play/`: listing.md (name, short + full
+  description updated for Train/Explore), play-icon-512, new feature graphic (wordmark + 2 app screens), 7 screenshots
+  1080x1920 in `screenshots/plain` (realistic) and `screenshots/captioned`. Owner to pick plain vs captioned.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## Open questions for the owner
