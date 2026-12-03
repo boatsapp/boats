@@ -22,6 +22,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   trying the BOATS Gmail, add BOATS Gmail as Admin later. If it was only a g.dev / Google Developer Program profile, it's unrelated.
   Owner had only gotten the welcome email; now at Individual vs Organization. Advice: keep the old personal Gmail
   (trusted, private, apps can be transferred later), choose **Individual/Personal**, developer name BOATS.
+- **Google Play setup (Dec 3, owner):** Personal account on the personal Gmail, developer name BOATS, public contact
+  email = BOATS Gmail, website carrytheboats.app, money: in-app purchases + subscriptions (no ads, not paid), app types:
+  none. Other Play login disclosed (the blocked BOATS Gmail attempt). **ID documents uploaded, waiting on Google.**
+  To do: trader status = **Not a trader** for now (switch to Trader before Gold/purchases, ideally with LLC or PO box
+  address); Android device check = sign in to the Play Console app on a borrowed Android phone, then remove the account;
+  phone number unlocks after ID approval.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## Open questions for the owner
