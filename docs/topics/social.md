@@ -12,7 +12,7 @@
   (tap = back to top / refresh); right: DMs, notifications (heart). Search left the header.
   Bottom tabs = Feed, **Explore** (compass, `vExplore()`: search people + "Suggested for you"), **Train** (middle),
   Progress, Profile. Explore later: trending splits, popular public posts (not for launch). Leaderboards stay on the
-  streak tap. v290: the big "Invite friends" box became a small tilted sticker next to the Explore title; the
+  streak tap. v291: the big "Invite friends" box became a small tilted sticker next to the Explore title; the
   search bar runs full width under it. Chest "gold waiting" look options: `docs/mockups/chest-icon-options.html` (A glow is live; owner to pick).
 
 ## Code pointers (index.html)
@@ -33,7 +33,7 @@
   place and slides back up with the boat fading at the same time. Code: `PTR`, `ptrPaint()`.
 
 ## Status
-v290: new header + Explore tab live (invite sticker next to the title).
+v291: new header + Explore tab live (invite sticker next to the title).
 - v284: post menu "Remove photo" is now **Hide post**: takes it off the feed, workout + photo stay private in history.
 Shipped through v277 (feed tab cooldown, sharper grid photos, smoother pull to refresh, post drag fixes). **Stories** are built on the `stories-preview` branch but not live yet.
 
