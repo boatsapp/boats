@@ -124,8 +124,8 @@ test first → haptics, push, camera/photos, Sign in with Apple → Apple Health
   Only works while BOATS is open; outside the app = iPhone's LED Flash for Alerts.
 - **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep is a timer ring that
   travels once around the radar during each rest, moving by itself (Home Screen + Live Activity). `_clockHandRotationEffect`
-  is private and FAILED the build (don't retry it). Owner to confirm the look from a screenshot; "Rest over" alert is scheduled 2.5 s early to cancel out iPhone's delivery delay (owner heard
-  3-4 s late). If it now rings early, lower the 2.5 in `BoatsAlerts.syncRest`. Website v284 stopped the in-app
+  is private and FAILED the build (don't retry it). Owner to confirm the look from a screenshot; "Rest over" alert is scheduled 3.5 s early (was 2.5 s; owner still heard it 3-4 s late, Dec 3) to cancel out iPhone's delivery delay (owner heard
+  3-4 s late). If it now rings early, lower the 3.5 in `BoatsAlerts.syncRest`. Website v284 stopped the in-app
   double chime/flash on return and the stopwatch "Goal" line (no rebuild needed for those).
 - **iPhone, owner (Dec 3):** install Xcode; register App ID `app.carrytheboats` with capabilities Push Notifications,
   Sign in with Apple, HealthKit, App Groups; register App Group `group.app.carrytheboats`; create the App Store Connect
