@@ -167,12 +167,15 @@ private struct StyleBackground: View {
     var fractionLeft: Double? = nil
     var date: Date = .now
     var sweep: ClosedRange<Date>? = nil
+    /// Seconds per turn of the radar arm. nil = one slow turn over the whole rest (Live Activity, which can't get
+    /// new timeline entries every few seconds).
+    var sweepPeriod: TimeInterval? = nil
     var body: some View {
         ZStack {
             LinearGradient(colors: [theme.top, theme.bottom], startPoint: .top, endPoint: .bottom)
             switch theme {
             case .waves: WavesDeco()
-            case .radar: RadarDeco(sweep: sweep).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            case .radar: RadarDeco(sweep: sweep, date: date, period: sweepPeriod).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             case .compass: CompassDeco(fractionLeft: fractionLeft).frame(width: 130, height: 130).offset(x: 26, y: -26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             default: EmptyView()
             }
@@ -199,30 +202,87 @@ private struct WavesDeco: View {
     }
 }
 
-/// Radar rings. During rest a sweep travels once around the edge from start to end of the rest, moving smoothly by
-/// itself (owner, Dec 3). Widgets can't run free animations; a timer-driven circular ProgressView is the motion Apple
-/// allows (the private clock-hand rotation does not build).
+/// Radar rings with a sweeping arm and a fading trail, like the example page (owner, Dec 3: "not a circle that
+/// fills in"). Widgets can't run free animations and the clock-hand rotation no longer builds, so the arm is made
+/// only from timer progress rings (which move by themselves):
+///  - TimerPie: a few concentric timer rings with the same timer = a filled wedge that grows from 12 o'clock.
+///  - One turn = a bright wedge, then three copies that start a little later, painted in the background colour
+///    (half see-through, then solid). They wipe the wedge out just behind the moving edge, which leaves a bright
+///    arm with a fading tail that travels around.
+///  - Each turn is drawn on top of the previous one, so turns chain smoothly. Home Screen widgets get a new
+///    timeline entry every 5 s and draw the next few turns from it; the Live Activity does one turn per rest.
 private struct RadarDeco: View {
     var sweep: ClosedRange<Date>? = nil
+    var date: Date = .now
+    var period: TimeInterval? = nil
     var body: some View {
         ZStack {
+            if let r = sweep { RadarSweep(range: r, date: date, period: period).frame(width: 140, height: 140) }
             ForEach(1..<5, id: \.self) { i in
                 Circle().stroke(theme.accent.opacity(0.16), lineWidth: 1).scaleEffect(CGFloat(i) / 4)
             }
             Rectangle().fill(theme.accent.opacity(0.12)).frame(height: 1)
             Rectangle().fill(theme.accent.opacity(0.12)).frame(width: 1)
-            if let r = sweep {
-                ProgressView(timerInterval: r, countsDown: false, label: { EmptyView() }, currentValueLabel: { EmptyView() })
-                    .progressViewStyle(.circular)
-                    .tint(theme.accent)
-                    .frame(width: 128, height: 128)
-            } else {
+            if sweep == nil {
                 Circle().trim(from: 0, to: 0.2)
                     .fill(AngularGradient(colors: [theme.accent.opacity(0.0), theme.accent.opacity(0.35)], center: .center,
                                           startAngle: .degrees(0), endAngle: .degrees(72)))
                     .rotationEffect(.degrees(-90))
             }
             Circle().fill(theme.accent).frame(width: 5, height: 5).shadow(color: theme.accent, radius: 3)
+        }
+    }
+}
+
+/// Concentric timer rings sharing one timer: together they read as a filled wedge growing clockwise from 12.
+private struct TimerPie: View {
+    let range: ClosedRange<Date>
+    let color: Color
+    private static let sizes: [CGFloat] = [140, 105, 70, 35]
+    var body: some View {
+        ZStack {
+            ForEach(Self.sizes, id: \.self) { d in
+                ProgressView(timerInterval: range, countsDown: false, label: { EmptyView() }, currentValueLabel: { EmptyView() })
+                    .progressViewStyle(.circular)
+                    .tint(color)
+                    .frame(width: d, height: d)
+            }
+        }
+    }
+}
+
+private struct RadarSweep: View {
+    let range: ClosedRange<Date>
+    let date: Date
+    let period: TimeInterval?
+    /// How far behind the arm each wipe starts (share of one turn) and how strongly it wipes.
+    private static let lags: [Double] = [0.08, 0.16, 0.26]
+    private static let wipes: [Double] = [0.45, 0.7, 1.0]
+    private var turn: TimeInterval { max(1, period ?? range.upperBound.timeIntervalSince(range.lowerBound)) }
+    private var turns: [Int] {
+        guard period != nil else { return [0] }
+        let k = Int(floor(max(0, date.timeIntervalSince(range.lowerBound)) / turn))
+        return Array(max(0, k - 1)...(k + 2)).filter { Double($0) * turn < range.upperBound.timeIntervalSince(range.lowerBound) }
+    }
+    var body: some View {
+        ZStack {
+            ForEach(turns, id: \.self) { k in
+                OneTurn(start: range.lowerBound.addingTimeInterval(Double(k) * turn), turn: turn)
+            }
+        }
+    }
+    private struct OneTurn: View {
+        let start: Date
+        let turn: TimeInterval
+        var body: some View {
+            ZStack {
+                TimerPie(range: start...start.addingTimeInterval(turn), color: theme.accent.opacity(0.5))
+                ForEach(0..<RadarSweep.lags.count, id: \.self) { j in
+                    let lag = RadarSweep.lags[j] * turn
+                    TimerPie(range: start.addingTimeInterval(lag)...start.addingTimeInterval(turn + lag),
+                             color: theme.top.opacity(RadarSweep.wipes[j]))
+                }
+            }
         }
     }
 }
@@ -378,7 +438,7 @@ private struct NoWorkout: View {
 
 private extension View {
     func boatsWidget(_ e: BoatsEntry) -> some View {
-        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date, sweep: e.s.runningRest.map { $0.startDate...$0.untilDate }) }
+        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date, sweep: e.s.runningRest.map { $0.startDate...$0.untilDate }, sweepPeriod: 4) }
             .widgetURL(BoatsShared.deepLink)
     }
 }

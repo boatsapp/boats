@@ -122,6 +122,11 @@ test first → haptics, push, camera/photos, Sign in with Apple → Apple Health
 - **Dec 3, flashlight (v285, needs the same rebuild):** `torchAvailable` / `torchBlink` added to BoatsWidgetPlugin.swift
   (AVFoundation torch, no iPhone permission; BOATS asks with its own pop-up when "Flashlight when rest ends" is turned on).
   Only works while BOATS is open; outside the app = iPhone's LED Flash for Alerts.
+- **Dec 3 (later), radar sweep v2 (needs a rebuild):** owner: the timer ring "fills in like an Activity ring", wants the
+  sweeping arm from the example page. New `RadarSweep`: concentric timer rings = a wedge; each turn is a bright wedge
+  plus 3 later-starting copies in the background colour that wipe it out just behind the edge = arm + fading tail.
+  Home Screen: one turn every 4 s (next turns drawn from each 5 s timeline entry); Live Activity: one slow turn per
+  rest. Not compiled here (no Swift on Linux). If it fails to build or looks wrong, the old ring is commit 6b054c2.
 - **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep is a timer ring that
   travels once around the radar during each rest, moving by itself (Home Screen + Live Activity). `_clockHandRotationEffect`
   is private and FAILED the build (don't retry it). Owner to confirm the look from a screenshot; "Rest over" alert is scheduled 3.5 s early (was 2.5 s; owner still heard it 3-4 s late, Dec 3) to cancel out iPhone's delivery delay (owner heard
