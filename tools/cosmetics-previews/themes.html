@@ -37,6 +37,7 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
 .x-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .x-later{display:flex;gap:8px;flex-wrap:wrap}
 .x-later span{padding:7px 12px;border-radius:999px;background:var(--surface-2);font:700 12.5px var(--body)}
+.x-play{align-self:stretch;display:flex;flex-wrap:wrap;gap:6px}.x-play button{flex:1 1 40%;padding:8px 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font:700 12px var(--body);color:var(--fg)}.x-play button:active{background:var(--gold);color:#241a04}
 .x-snd{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .x-snd li{font-size:13px;line-height:1.45;color:var(--muted)}.x-snd li b{color:var(--fg)}
 .x-tag{align-self:flex-start;font:800 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:4px 8px;border-radius:999px;background:var(--gold-soft)}
@@ -53,18 +54,22 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
   <div class="x-grid" id="grid"></div>
   <div class="x-row2">
     <div class="x-card"><span class="x-tag">Later list</span><h2>Coming after these four</h2><div class="x-later" id="later"></div><p>Kept for a later round so the first set stays small.</p></div>
-    <div class="x-card"><span class="x-tag">Future update</span><h2>Theme sounds</h2><p>A later version of theme packs could also change the app's sounds, so the whole theme feels different, not only the colors. Rough ideas:</p>
-      <ul class="x-snd"><li><b>All Gold</b>: a soft coin clink when you finish a set.</li><li><b>Midnight</b>: a low, quiet synth tone at the end of rest.</li><li><b>Jungle</b>: a wooden knock for set complete.</li><li><b>Sunset</b>: a warm chime when a workout is saved.</li><li><b>Deep Sea</b> (later): a sonar ping for the rest timer.</li></ul>
-      <p>Sounds would still follow the app's sound switch and the iPhone silent switch.</p></div>
+    <div class="x-card"><span class="x-tag">Built in v300</span><h2>Theme sounds</h2><p>Each theme now has its own sounds in the app for set done, rest over, new PR, start, workout saved and the last seconds of rest. Tap the buttons on each theme to hear them. What they sound like:</p>
+      <ul class="x-snd"><li><b>All Gold</b>: coin clinks; rest over is a cascade of coins, saving pours a handful.</li><li><b>Midnight</b>: soft low synths; rest over is a quiet three-note pad.</li><li><b>Jungle</b>: a wooden knock for each set; marimba for rest over and PRs.</li><li><b>Sunset</b>: warm bells; rest over is a falling three-bell chime.</li><li><b>Deep Sea</b> (later): sonar pings.</li></ul>
+      <p>They follow the app's sound switch and the iPhone silent switch like every other app sound. Turning a theme off brings back the normal sounds.</p></div>
   </div>
 </div>
 
 <script>
 /*@APP_JS@*/
+let AC=null, NOISE=null; const Pf={sound:true};
+function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
+function noiseBuf(c){ if(NOISE) return NOISE; const b=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NOISE=b; }
 let dark=true; const $=s=>document.querySelector(s);
 function draw(){ const pal=(k)=>{ const t=CH_TH.find(x=>x[0]===k); return t?(dark?t[4].d:t[4].l):(dark?TH_BASE.d:TH_BASE.l); };
-  const one=(k,n,blurb,price)=>{ const p=pal(k); return `<article class="x-th ${k?'':'x-base'}"><div class="x-th-t"><b>${esc(n)}${price!=null?`<small>${fmtN(price)} gold</small>`:'<small style="color:var(--muted)">Now</small>'}</b><span>${esc(blurb)}</span></div>${thMock(k,dark)}<div class="x-sw"><div><i style="background:${p.bg}"></i><span>Feed background</span></div><div><i style="background:${p.surface}"></i><span>Workout card</span></div><div><i style="background:${p.accent}"></i><span>Accent</span></div></div></article>`; };
+  const one=(k,n,blurb,price)=>{ const p=pal(k); return `<article class="x-th ${k?'':'x-base'}"><div class="x-th-t"><b>${esc(n)}${price!=null?`<small>${fmtN(price)} gold</small>`:'<small style="color:var(--muted)">Now</small>'}</b><span>${esc(blurb)}</span></div>${thMock(k,dark)}<div class="x-sw"><div><i style="background:${p.bg}"></i><span>Feed background</span></div><div><i style="background:${p.surface}"></i><span>Workout card</span></div><div><i style="background:${p.accent}"></i><span>Accent</span></div></div>${k?`<div class="x-play">${Object.entries(TH_SFX_NAMES).map(([s,nm])=>`<button data-k="${k}" data-s="${s}">▶ ${nm}</button>`).join('')}</div>`:''}</article>`; };
   $('#grid').innerHTML=one('','Current BOATS','The look everyone has today, for comparison.',null)+CH_TH.map(t=>one(t[0],t[1],t[5],t[3])).join('');
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>thPlay(b.dataset.k,b.dataset.s));
   $('#later').innerHTML=CH_TH_LATER.map(t=>`<span>${esc(t[1])}</span>`).join('');
   $('#m-d').setAttribute('aria-pressed',dark); $('#m-l').setAttribute('aria-pressed',!dark); }
 $('#m-d').onclick=()=>{ dark=true; draw(); }; $('#m-l').onclick=()=>{ dark=false; draw(); };

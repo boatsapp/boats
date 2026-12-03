@@ -30,9 +30,10 @@ def decl(name):
 SHARED = ['esc', 'num', 'fmtN', 'TC_BOAT']
 CARD = ['TC_FIN', 'TC_TIER', 'TC_FINK', 'CH_BK', 'chMatchBacks', 'chBkItem', 'BK_EM', 'BK_FOR', 'tcBack', 'tcBackMatch', 'tcFront',
         'tcDrops', 'chDkCard', 'tcTiltVars', 'chDeck', 'fmtKK']
-OVER = ['CH_OV', 'CH_OV_ITEMS', 'CH_OV_CONCEPTS', 'OV_SAMPLE', 'chOvArt', 'ovPkImg', 'ovPkBg', 'ovPkStats', 'drawPackOv',
+OVER = ['CH_OV', 'CH_OV_ITEMS', 'CH_OV_CONCEPTS', 'OV_LAYOUTS', 'OV_ICON', 'OV_SAMPLE', 'chOvArt', 'ovPkImg', 'ovPkBg', 'ovPkStats', 'drawPackOv',
         'drawOvConcept', 'ovPkName']
-THEME = ['CH_TH', 'CH_TH_LATER', 'TH_BASE', 'cthCss', 'thMock']
+THEME = ['CH_TH', 'CH_TH_LATER', 'TH_BASE', 'cthCss', 'thMock', 'thTone', 'thNoise', 'thBus', 'thCoin', 'thMarimba', 'thKnock',
+         'thSynth', 'thBell', 'TH_SFX', 'TH_SFX_NAMES', 'thPlay']
 BUILD = re.search(r"const BUILD = '(v\d+)'", SRC).group(1)
 
 

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800;900&display=swap">
 <style>/*@APP_CSS@*/</style>
 <style>
-/* Layout: store row of packs -> the pack's original 3 + 2 detail -> the same overlay on a real post and story -> 20 new concepts to pick five.
+/* Layout: store row of packs -> the pack's original 3 + 2 detail -> the same overlay on a real post and story -> 20 new concepts per pack, pick five per pack.
    Fixed dark tokens: this is the app's store look. */
 :root,:root[data-theme],:root[data-theme="light"],:root[data-theme="dark"]{
   --bg:#0d0d0c; --surface:#1C1C1B; --surface-2:#262624; --line:#2E2D2B; --fg:#EDECE8; --muted:#9C9992; --faint:#66635E;
@@ -33,7 +33,7 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
 .x-shot span{font:700 12px var(--body);color:var(--muted)}
 .x-cgroup{display:flex;flex-direction:column;gap:8px}
 .x-cgroup b{font:800 13px var(--body)}
-.x-cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.x-cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .x-ctile{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0}
 .x-ctile .x-art{aspect-ratio:9/16;max-width:100%;border-radius:10px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.5);position:relative;transition:transform .15s}
 .x-ctile .x-art .ovart{position:absolute;inset:0}
@@ -55,14 +55,14 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
 .x-lb .ovbigwrap .ovart{position:absolute;inset:0}
 .x-lb b{font:900 20px var(--display);letter-spacing:-.02em}.x-lb span{color:var(--muted);font-size:13px}
 .x-lb .x-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;background:var(--surface-2);font:700 18px var(--body)}
-@media (max-width:480px){ .x-cgrid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:600px){ .x-cgrid{grid-template-columns:repeat(3,1fr)} } @media (max-width:380px){ .x-cgrid{grid-template-columns:repeat(2,1fr)} }
 </style>
 
 <div class="x-pg">
   <header class="x-hd">
     <span class="x-eb">BOATS · Treasure Chest · @BUILD@</span>
     <h1>Overlay packs</h1>
-    <p class="x-sub">The first five packs with their original overlays, drawn by the same code the app uses on your photo. Below them are 20 new concepts; pick the five you like best.</p>
+    <p class="x-sub">The first five packs with their original overlays, drawn by the same code the app uses on your photo. Below them are 20 new concepts for each pack (100 in all); pick five per pack.</p>
   </header>
 
   <section class="x-sec" aria-labelledby="sh">
@@ -79,8 +79,8 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
   </section>
 
   <section class="x-sec" aria-labelledby="ch">
-    <h2 id="ch">20 new concepts</h2>
-    <p>Four per pack, sleek and simple, using the lowercase lettering from under the profile streak ring. Tap to pick up to five.</p>
+    <h2 id="ch">20 new concepts · <span id="chpk">Gym Rat</span></h2>
+    <p>Tickets, receipts, rubber stamps, stickers, tape, scoreboards, gauges, week charts, magazine covers, crests and more, all in the lowercase lettering from under the profile streak ring. Switch packs in the Store row above. Tap to pick up to five per pack; long-press (or right-click) to see one big.</p>
     <div id="concepts" class="x-sec" style="gap:18px"></div>
   </section>
 
@@ -97,7 +97,7 @@ let pk='gymrat', sel=0;
 const $=s=>document.querySelector(s);
 const coin='<i class="chcoin" style="width:12px;height:12px;display:inline-block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#E8B84A 45%,#9a6a10);vertical-align:-1px;margin-right:4px"></i>';
 function packs(){ $('#packs').innerHTML=CH_OV.map(([k,n,c,bg])=>`<button class="chitem pack ${k===pk?'on':''}" data-k="${k}" aria-pressed="${k===pk}"><span class="chart pk" style="background:${bg}"><span class="chpkfan">${[0,1,2].map(i=>chOvArt(k,i)).join('')}</span><span class="chovl">${n.toUpperCase()}</span></span><b>${n}</b><span class="chprice">${coin}${fmtN(c)}</span></button>`).join('');
-  $('#packs').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ pk=b.dataset.k; sel=0; packs(); detail(); shots(); }); }
+  $('#packs').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ pk=b.dataset.k; sel=0; packs(); detail(); shots(); concepts(); }); }
 function detail(){ const o=CH_OV.find(x=>x[0]===pk), items=CH_OV_ITEMS[pk];
   $('#detail').innerHTML=`<div class="chm-txt"><b>${o[1]} pack</b><span>${items.length} overlays for posts and stories · tap one to see it full size</span></div><div class="chovgrid shown">${items.map((n,i)=>`<button class="chovt ${i===sel?'x-sel':''}" data-i="${i}" aria-label="${esc(n)}">${chOvArt(pk,i)}</button>`).join('')}</div><div class="x-names">${items.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`;
   $('#detail').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ sel=+b.dataset.i; detail(); shots(); big(pk,sel); }); }
@@ -109,15 +109,17 @@ function shots(){ if(!img) return; const id=`k-${pk}-${sel}`;
   // story: same as the app's drawOvAny - the overlay sits in the 4:5 feed area in the middle of the 9:16 frame
   const s=$('#cstory'), y=s.getContext('2d'), W=s.width, H=s.height, h=Math.round(W*1.25); cover(y,W,H); y.save(); y.translate(0,Math.round((H-h)/2)); drawPackOv(y,W,h,id,OV_SAMPLE); y.restore();
   $('#phs').textContent=`${ovPkName(pk,sel)} (${CH_OV.find(o=>o[0]===pk)[1]} pack). The app draws it with this workout's numbers; here it uses sample numbers.`; }
-let picks=[]; try{ picks=JSON.parse(localStorage.getItem('boats-ov-picks')||'[]').filter(p=>/^k-\w+-[5-8]$/.test(p)); }catch(e){ picks=[]; }
+let picks=[]; try{ picks=JSON.parse(localStorage.getItem('boats-ov-picks')||'[]').filter(p=>/^k-\w+-([5-9]|1\d|2[0-4])$/.test(p)); }catch(e){ picks=[]; }
 const save=()=>{ try{ localStorage.setItem('boats-ov-picks',JSON.stringify(picks)); }catch(e){} };
 const label=id=>{ const [,k,i]=id.split('-'); return `${ovPkName(k,+i)} (${CH_OV.find(o=>o[0]===k)[1]})`; };
-function concepts(){ $('#concepts').innerHTML=CH_OV.map(([k,n])=>`<div class="x-cgroup"><b>${n}</b><div class="x-cgrid">${[5,6,7,8].map(i=>{ const id=`k-${k}-${i}`, on=picks.includes(id); return `<button class="x-ctile" data-id="${id}" aria-pressed="${on}" ${!on&&picks.length>=5?'disabled':''}><span class="x-art">${chOvArt(k,i)}<i class="x-pick">${on?picks.indexOf(id)+1:''}</i></span><span>${esc(ovPkName(k,i))}</span></button>`; }).join('')}</div></div>`).join('');
-  $('#concepts').querySelectorAll('[data-id]').forEach(b=>{ let t=0; b.onclick=()=>{ const id=b.dataset.id; picks=picks.includes(id)?picks.filter(p=>p!==id):picks.length<5?[...picks,id]:picks; save(); concepts(); };
+function concepts(){ const n=CH_OV.find(o=>o[0]===pk)[1], mine=picks.filter(p=>p.split('-')[1]===pk); $('#chpk').textContent=n;
+  $('#concepts').innerHTML=`<div class="x-cgrid">${Array.from({length:20},(_,j)=>j+5).map(i=>{ const id=`k-${pk}-${i}`, on=picks.includes(id); return `<button class="x-ctile" data-id="${id}" aria-pressed="${on}" ${!on&&mine.length>=5?'disabled':''}><span class="x-art">${chOvArt(pk,i)}<i class="x-pick">${on?mine.indexOf(id)+1:''}</i></span><span>${esc(ovPkName(pk,i))}</span></button>`; }).join('')}</div>`;
+  $('#concepts').querySelectorAll('[data-id]').forEach(b=>{ b.onclick=()=>{ const id=b.dataset.id; picks=picks.includes(id)?picks.filter(p=>p!==id):mine.length<5?[...picks,id]:picks; save(); concepts(); };
     b.oncontextmenu=e=>{ e.preventDefault(); const [,k,i]=b.dataset.id.split('-'); big(k,+i); }; });
-  $('#pkn').textContent=`${picks.length} of 5 picked`; $('#pkl').textContent=picks.length?picks.map(label).join(' · '):'Tap concepts to pick them (long-press to see one big)'; }
+  const per=CH_OV.map(o=>`${o[1]} ${picks.filter(p=>p.split('-')[1]===o[0]).length}/5`).join(' · ');
+  $('#pkn').textContent=`${mine.length} of 5 picked for ${n}`; $('#pkl').textContent=per; }
 $('#clr').onclick=()=>{ picks=[]; save(); concepts(); };
-$('#cpy').onclick=()=>{ const t='My overlay picks: '+(picks.length?picks.map(label).join(', '):'none yet'); const done=()=>{ $('#cpy').textContent='Copied'; setTimeout(()=>$('#cpy').textContent='Copy picks',1400); };
+$('#cpy').onclick=()=>{ const t='My overlay picks:\n'+CH_OV.map(o=>`${o[1]}: `+(picks.filter(p=>p.split('-')[1]===o[0]).map(p=>ovPkName(o[0],+p.split('-')[2])).join(', ')||'none yet')).join('\n'); const done=()=>{ $('#cpy').textContent='Copied'; setTimeout(()=>$('#cpy').textContent='Copy picks',1400); };
   try{ navigator.clipboard.writeText(t).then(done,()=>{ $('#pkl').textContent=t; }); }catch(e){ $('#pkl').textContent=t; } };
 (async()=>{ try{ await document.fonts.load('900 20px "Inter Tight"'); await document.fonts.load('800 20px "Inter Tight"'); await document.fonts.load('900 20px Inter'); await document.fonts.load('700 20px Inter'); }catch(e){}
   packs(); detail(); concepts(); img=new Image(); img.src=PHOTO; try{ await img.decode(); }catch(e){} shots(); })();

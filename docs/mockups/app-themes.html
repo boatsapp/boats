@@ -1378,6 +1378,31 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v301: theme switch water fill */
+.thfill{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:all;transition:opacity .55s ease}
+.thfill-w{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 1.25s cubic-bezier(.5,.05,.25,1)}
+.thfill.on .thfill-w{height:calc(100% + 60px)}
+.thfill-b{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--a) 22%,var(--b)) 0,var(--b) 140px,var(--b))}
+.thwave{position:absolute;left:0;top:-26px;width:200%;height:28px;fill:color-mix(in srgb,var(--a) 22%,var(--b));animation:thwv 1.6s linear infinite}
+.thwave.w2{top:-34px;opacity:.45;fill:var(--a);animation-duration:2.4s;animation-direction:reverse}
+@keyframes thwv{to{transform:translateX(-50%)}}
+.thbub{position:absolute;bottom:-12px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--a) 70%,transparent);animation:thbub 2.6s ease-in infinite}
+@keyframes thbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-75vh) translateX(10px);opacity:0}}
+.thfill-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);opacity:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 26px;border-radius:22px;background:var(--b);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);box-shadow:0 18px 50px rgba(0,0,0,.35);color:var(--f);text-align:center;transition:opacity .35s ease .15s,transform .5s cubic-bezier(.2,1.4,.4,1) .15s;white-space:nowrap}
+.thfill.on .thfill-t{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.thfill-t b{font:900 24px/1.05 var(--display);letter-spacing:-.035em}.thfill-t span{font:600 13px var(--body);opacity:.75}
+.thfill-dots{display:flex;gap:5px;margin-top:4px}.thfill-dots i{width:6px;height:6px;border-radius:50%;background:var(--a);animation:thdot 1s ease-in-out infinite}.thfill-dots i:nth-child(2){animation-delay:.15s}.thfill-dots i:nth-child(3){animation-delay:.3s}
+@keyframes thdot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.thfill.done .thfill-dots{visibility:hidden}.thfill.done .thfill-t b{color:var(--a)}
+.thfill.out{opacity:0}.thfill.out .thfill-t{transform:translate(-50%,-62%) scale(.96)}
+.thfill.rm .thfill-w,.thfill.rm .thfill-t{transition:none}.thfill.rm .thwave,.thfill.rm .thbub,.thfill.rm .thfill-dots i{animation:none}
+.chitem.th .chflag{z-index:2}
+
+/* v300 */
+.thsnd{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:340px}.thsnd .btn{width:auto!important;flex:0 0 auto!important;min-height:0!important;height:auto!important;padding:7px 12px!important;font-size:12.5px!important;gap:5px;border-radius:999px!important;color:#ECE9E2!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.12)!important}.thsnd .btn svg{width:15px;height:15px}
+.thmwrap .thm{width:min(170px,42vw)}
+.chmodal .thsnd .btn.ios,.chmodal .thsnd .btn.ios *{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff}.chmodal .thsnd .btn.ios{background:#2a2a28!important}
+
 /* v299: cosmetics - reflections follow the card angle (--rx/--ry/--mx/--my set by tcTiltVars) */
 .tcard.tilty{--mx:50%;--my:42%;--ang:115deg}
 .chdk-card.cur .tcard.tilty .tclight,.tcard.tilty .tclight{display:block!important;animation:none!important;background-position:var(--mx) var(--my)!important;transition:none}
@@ -2594,6 +2619,7 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
 .x-card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .x-later{display:flex;gap:8px;flex-wrap:wrap}
 .x-later span{padding:7px 12px;border-radius:999px;background:var(--surface-2);font:700 12.5px var(--body)}
+.x-play{align-self:stretch;display:flex;flex-wrap:wrap;gap:6px}.x-play button{flex:1 1 40%;padding:8px 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font:700 12px var(--body);color:var(--fg)}.x-play button:active{background:var(--gold);color:#241a04}
 .x-snd{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .x-snd li{font-size:13px;line-height:1.45;color:var(--muted)}.x-snd li b{color:var(--fg)}
 .x-tag{align-self:flex-start;font:800 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:4px 8px;border-radius:999px;background:var(--gold-soft)}
@@ -2602,7 +2628,7 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
 
 <div class="x-pg">
   <header class="x-hd">
-    <span class="x-eb">BOATS · Treasure Chest · v299</span>
+    <span class="x-eb">BOATS · Treasure Chest · v301</span>
     <h1>App themes</h1>
     <p class="x-sub">Rough versions of four themes. Each one stays subtle: a tinted feed background, a different workout-card surface and a matching accent color. The colors come straight from the app, where the owner preview can already turn them on (Treasure Chest → App themes → Use theme).</p>
   </header>
@@ -2610,14 +2636,14 @@ h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
   <div class="x-grid" id="grid"></div>
   <div class="x-row2">
     <div class="x-card"><span class="x-tag">Later list</span><h2>Coming after these four</h2><div class="x-later" id="later"></div><p>Kept for a later round so the first set stays small.</p></div>
-    <div class="x-card"><span class="x-tag">Future update</span><h2>Theme sounds</h2><p>A later version of theme packs could also change the app's sounds, so the whole theme feels different, not only the colors. Rough ideas:</p>
-      <ul class="x-snd"><li><b>All Gold</b>: a soft coin clink when you finish a set.</li><li><b>Midnight</b>: a low, quiet synth tone at the end of rest.</li><li><b>Jungle</b>: a wooden knock for set complete.</li><li><b>Sunset</b>: a warm chime when a workout is saved.</li><li><b>Deep Sea</b> (later): a sonar ping for the rest timer.</li></ul>
-      <p>Sounds would still follow the app's sound switch and the iPhone silent switch.</p></div>
+    <div class="x-card"><span class="x-tag">Built in v300</span><h2>Theme sounds</h2><p>Each theme now has its own sounds in the app for set done, rest over, new PR, start, workout saved and the last seconds of rest. Tap the buttons on each theme to hear them. What they sound like:</p>
+      <ul class="x-snd"><li><b>All Gold</b>: coin clinks; rest over is a cascade of coins, saving pours a handful.</li><li><b>Midnight</b>: soft low synths; rest over is a quiet three-note pad.</li><li><b>Jungle</b>: a wooden knock for each set; marimba for rest over and PRs.</li><li><b>Sunset</b>: warm bells; rest over is a falling three-bell chime.</li><li><b>Deep Sea</b> (later): sonar pings.</li></ul>
+      <p>They follow the app's sound switch and the iPhone silent switch like every other app sound. Turning a theme off brings back the normal sounds.</p></div>
   </div>
 </div>
 
 <script>
-// ---- copied from index.html (v299) by tools/build-cosmetics-previews.py ----
+// ---- copied from index.html (v301) by tools/build-cosmetics-previews.py ----
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(String(v??'').replace(',','.')); return isFinite(n)?n:0; };
 const fmtN = n => (Math.round(n*10)/10).toLocaleString();
@@ -2631,10 +2657,49 @@ const TH_BASE={l:{bg:'#F5F5F3',surface:'#FFFFFF','surface-2':'#EEEDEA',line:'#E3
 function cthCss(){ const v=p=>Object.entries(p).map(([a,b])=>`--${a}:${b}`).join(';'); return CH_TH.map(([k,,,,p])=>`:root[data-cth="${k}"]{${v(p.l)}}@media (prefers-color-scheme:dark){:root[data-cth="${k}"]:not([data-theme="light"]){${v(p.d)}}}:root[data-cth="${k}"][data-theme="dark"]{${v(p.d)}}`).join('\n'); }
 function thMock(k,dark){ dark=dark!==false; const t=CH_TH.find(x=>x[0]===k), p=t?(dark?t[4].d:t[4].l):(dark?TH_BASE.d:TH_BASE.l);
   return `<div class="thm" style="--b:${p.bg};--s:${p.surface};--s2:${p['surface-2']};--l:${p.line};--f:${p.fg};--m:${p.muted};--a:${p.accent}"><div class="thm-h"><i></i><span>BOATS</span><i></i></div><div class="thm-st"><i></i><i></i><i></i><i></i><i></i></div><div class="thm-post"><i></i><span><b>24 hypes</b> · 3 comments</span></div><div class="thm-wk"><b>Push day</b><span>Bench press · 3 × 8 · 185 lb</span><div class="thm-row"><i class="on"></i><i class="on"></i><i></i></div></div><span class="thm-btn">Start workout</span><div class="thm-tab"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>`; }
+const thTone=(c,t,f,dur,g,type,f2,dest,att)=>{ const o=c.createOscillator(), v=c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur); v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+(att||.006)); v.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(v).connect(dest||c.destination); o.start(t); o.stop(t+dur+.05); return o; };
+const thNoise=(c,t,dur,g,fq,q,type,dest)=>{ const s=c.createBufferSource(); s.buffer=noiseBuf(c); const b=c.createBiquadFilter(); b.type=type||'bandpass'; b.frequency.value=fq; b.Q.value=q||1; const v=c.createGain(); v.gain.setValueAtTime(g,t); v.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(b).connect(v).connect(dest||c.destination); s.start(t,Math.random()); s.stop(t+dur+.02); };
+const thBus=(c,gain,lp)=>{ const comp=c.createDynamicsCompressor(); comp.threshold.value=-12; comp.ratio.value=4; const o=c.createGain(); o.gain.value=gain||1.3; if(lp){ const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=lp; comp.connect(f).connect(o); } else comp.connect(o); o.connect(c.destination); return comp; };
+const thCoin=(c,t,g,d,p)=>{ const f=(p||2500)*(0.96+Math.random()*.08); [[1,.9,.42],[2.76,.45,.22],[5.4,.22,.1],[8.9,.1,.05]].forEach(([m,gg,du])=>thTone(c,t,f*m,du,g*gg,'sine',0,d,.002)); thNoise(c,t,.02,g*.5,7000,1,'highpass',d); };
+const thMarimba=(c,t,f,g,d)=>{ thTone(c,t,f,.45,g,'sine',0,d,.003); thTone(c,t,f*4,.08,g*.35,'sine',0,d,.002); thTone(c,t,f*10,.03,g*.1,'sine',0,d,.001); };
+const thKnock=(c,t,g,d,fq)=>{ thNoise(c,t,.05,g,fq||1100,6,'bandpass',d); thTone(c,t,190,.09,g*.8,'sine',140,d,.002); };
+const thSynth=(c,t,f,dur,g,d)=>{ const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=4; lp.frequency.setValueAtTime(2200,t); lp.frequency.exponentialRampToValueAtTime(380,t+dur*.8); lp.connect(d||c.destination); thTone(c,t,f,dur,g,'sawtooth',0,lp,.01); thTone(c,t,f*1.006,dur,g*.8,'sawtooth',0,lp,.01); thTone(c,t,f/2,dur,g*.6,'sine',0,d,.01); };
+const thBell=(c,t,f,dur,g,d)=>{ thTone(c,t,f,dur,g,'triangle',0,d,.018); thTone(c,t,f*2,dur*.5,g*.25,'sine',0,d,.02); thTone(c,t,f*3,dur*.3,g*.08,'sine',0,d,.02); };
+const TH_SFX={
+  allgold:{ set:(c,t)=>{ const d=thBus(c,1.2); thCoin(c,t,.35,d); thCoin(c,t+.075,.25,d,2900); },
+    rest:(c,t)=>{ const d=thBus(c,1.6); for(const r of [0,.8]) [2300,2600,2900,3300,3700].forEach((p,k)=>thCoin(c,t+r+k*.085,.4,d,p)); },
+    pr:(c,t)=>{ const d=thBus(c,1.4); [2000,2400,2800,3400,4200].forEach((p,k)=>thCoin(c,t+k*.07,.3,d,p)); thBell(c,t+.35,1046.5,.9,.18,d); },
+    start:(c,t)=>{ const d=thBus(c,1.3); thTone(c,t,110,.25,.5,'sine',60,d); thCoin(c,t+.05,.3,d,2200); thCoin(c,t+.16,.3,d,2800); },
+    save:(c,t)=>{ const d=thBus(c,1.3); for(let k=0;k<12;k++) thCoin(c,t+Math.random()*.55,.22,d,1900+Math.random()*1800); },
+    tick:(c,t)=>thCoin(c,t,.12,null,3200) },
+  midnight:{ set:(c,t)=>{ const d=thBus(c,1.1); thSynth(c,t,329.6,.55,.12,d); },
+    rest:(c,t)=>{ const d=thBus(c,1.5,2600); for(const r of [0,.9]) [220,261.6,329.6].forEach((f,k)=>{ thTone(c,t+r+k*.12,f,1.1,.22,'triangle',0,d,.06); thTone(c,t+r+k*.12,f*2,.8,.06,'sine',0,d,.06); }); },
+    pr:(c,t)=>{ const d=thBus(c,1.2,3200); [440,523.3,659.3,880].forEach((f,k)=>thSynth(c,t+k*.09,f,.5,.08,d)); thTone(c,t+.36,1760,1.1,.05,'sine',0,d,.08); },
+    start:(c,t)=>{ const d=thBus(c,1.2); thTone(c,t,110,.6,.25,'sine',220,d,.05); thSynth(c,t+.18,440,.5,.09,d); },
+    save:(c,t)=>{ const d=thBus(c,1.2,2400); [329.6,493.9].forEach((f,k)=>thTone(c,t+k*.1,f,1,.2,'triangle',0,d,.05)); },
+    tick:(c,t)=>thTone(c,t,660,.06,.08,'sine') },
+  jungle:{ set:(c,t)=>{ const d=thBus(c,1.3); thKnock(c,t,.6,d); },
+    rest:(c,t)=>{ const d=thBus(c,1.6); for(const r of [0,.7]) [523.3,659.3,784].forEach((f,k)=>thMarimba(c,t+r+k*.13,f,.45,d)); },
+    pr:(c,t)=>{ const d=thBus(c,1.4); [523.3,587.3,659.3,784,1046.5].forEach((f,k)=>thMarimba(c,t+k*.08,f,.38,d)); },
+    start:(c,t)=>{ const d=thBus(c,1.3); thKnock(c,t,.55,d); thKnock(c,t+.12,.45,d,1400); thMarimba(c,t+.26,392,.4,d); },
+    save:(c,t)=>{ const d=thBus(c,1.3); thMarimba(c,t,659.3,.4,d); thMarimba(c,t+.12,987.8,.4,d); },
+    tick:(c,t)=>thNoise(c,t,.03,.35,1900,8) },
+  sunset:{ set:(c,t)=>{ const d=thBus(c,1.2); thBell(c,t,784,1.1,.24,d); thBell(c,t+.04,1174.7,.8,.08,d); },
+    rest:(c,t)=>{ const d=thBus(c,1.6); for(const r of [0,.8]) [1046.5,880,659.3].forEach((f,k)=>thBell(c,t+r+k*.17,f,.8,.42,d)); },
+    pr:(c,t)=>{ const d=thBus(c,1.3); [659.3,784,987.8,1318.5].forEach((f,k)=>thBell(c,t+k*.09,f,.7,.24,d)); },
+    start:(c,t)=>{ const d=thBus(c,1.2); [523.3,659.3].forEach(f=>thTone(c,t,f,.9,.16,'triangle',0,d,.12)); },
+    save:(c,t)=>{ const d=thBus(c,1.2); [523.3,659.3,784].forEach((f,k)=>thBell(c,t+k*.05,f,1.2,.18,d)); },
+    tick:(c,t)=>thTone(c,t,1200,.05,.07,'sine') }};
+const TH_SFX_NAMES={set:'Set done',rest:'Rest over',pr:'New PR',save:'Workout saved'};
+function thPlay(k,kind){ const c=ac(); if(!c) return false; const f=(TH_SFX[k]||{})[kind]; if(!f) return false; try{ f(c,c.currentTime+.01); }catch(e){ return false; } return true; }
+let AC=null, NOISE=null; const Pf={sound:true};
+function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
+function noiseBuf(c){ if(NOISE) return NOISE; const b=c.createBuffer(1,c.sampleRate*1.5,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NOISE=b; }
 let dark=true; const $=s=>document.querySelector(s);
 function draw(){ const pal=(k)=>{ const t=CH_TH.find(x=>x[0]===k); return t?(dark?t[4].d:t[4].l):(dark?TH_BASE.d:TH_BASE.l); };
-  const one=(k,n,blurb,price)=>{ const p=pal(k); return `<article class="x-th ${k?'':'x-base'}"><div class="x-th-t"><b>${esc(n)}${price!=null?`<small>${fmtN(price)} gold</small>`:'<small style="color:var(--muted)">Now</small>'}</b><span>${esc(blurb)}</span></div>${thMock(k,dark)}<div class="x-sw"><div><i style="background:${p.bg}"></i><span>Feed background</span></div><div><i style="background:${p.surface}"></i><span>Workout card</span></div><div><i style="background:${p.accent}"></i><span>Accent</span></div></div></article>`; };
+  const one=(k,n,blurb,price)=>{ const p=pal(k); return `<article class="x-th ${k?'':'x-base'}"><div class="x-th-t"><b>${esc(n)}${price!=null?`<small>${fmtN(price)} gold</small>`:'<small style="color:var(--muted)">Now</small>'}</b><span>${esc(blurb)}</span></div>${thMock(k,dark)}<div class="x-sw"><div><i style="background:${p.bg}"></i><span>Feed background</span></div><div><i style="background:${p.surface}"></i><span>Workout card</span></div><div><i style="background:${p.accent}"></i><span>Accent</span></div></div>${k?`<div class="x-play">${Object.entries(TH_SFX_NAMES).map(([s,nm])=>`<button data-k="${k}" data-s="${s}">▶ ${nm}</button>`).join('')}</div>`:''}</article>`; };
   $('#grid').innerHTML=one('','Current BOATS','The look everyone has today, for comparison.',null)+CH_TH.map(t=>one(t[0],t[1],t[5],t[3])).join('');
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>thPlay(b.dataset.k,b.dataset.s));
   $('#later').innerHTML=CH_TH_LATER.map(t=>`<span>${esc(t[1])}</span>`).join('');
   $('#m-d').setAttribute('aria-pressed',dark); $('#m-l').setAttribute('aria-pressed',!dark); }
 $('#m-d').onclick=()=>{ dark=true; draw(); }; $('#m-l').onclick=()=>{ dark=false; draw(); };

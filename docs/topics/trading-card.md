@@ -116,6 +116,14 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
 
 ## Status
+- v300-v301 (Dec 3, same branch, NOT on main yet):
+  - 20 overlay concepts PER PACK (100): `OV_LAYOUTS` (ring, corner, stack, badge, ticket, receipt, stamp, sticker, split, outline, tape,
+    scoreboard, arc, frame, marquee, gauge, bars, polaroid, headline, emblem) x `CH_OV_CONCEPTS[pack].w` words + `.ic` icons (`OV_ICON`).
+    Ids k-<pack>-5..24, drawn by `drawOvConcept`. Owner picks 5 per pack in the overlays preview (Copy picks), then they go into the packs.
+  - Theme sounds (`TH_SFX`): All Gold coins, Midnight soft synths, Jungle wood knock + marimba, Sunset warm bells. `thSfx(kind)` hooks
+    ding (set), restDone (rest), prCue, startCue, saveCue, tickCue; normal sounds when no theme. Hear-it buttons in the theme preview.
+  - `thSwitch(k)`: water fills the screen bottom to top in the new theme's colors ("Changing to Jungle"), theme applies while covered,
+    "Jungle is on", drains. My loot themes row: Classic BOATS + owned themes, tap = switch the whole app. Buying a theme also uses it.
 - v299 (Dec 3, branch `claude/jolly-curie-urpgmx`, NOT on main yet): cosmetics round.
   - Three previews built from the app's own code: `docs/mockups/crew-card-cosmetics.html`, `overlay-packs.html`, `app-themes.html`.
     Published privately: crew card https://claude.ai/artifact/4XpPGrMemBVkzZq7VZyNAp · overlays https://claude.ai/artifact/C12MvazytW6tgHeg7GritL · themes https://claude.ai/artifact/DpLBYtjv2GRkrLsqGovF3H
