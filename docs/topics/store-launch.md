@@ -122,9 +122,9 @@ test first → haptics, push, camera/photos, Sign in with Apple → Apple Health
 - **Dec 3, flashlight (v285, needs the same rebuild):** `torchAvailable` / `torchBlink` added to BoatsWidgetPlugin.swift
   (AVFoundation torch, no iPhone permission; BOATS asks with its own pop-up when "Flashlight when rest ends" is turned on).
   Only works while BOATS is open; outside the app = iPhone's LED Flash for Alerts.
-- **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep now turns by
-  itself every 4 s (`_clockHandRotationEffect`) on Home Screen widgets and the Live Activity, instead of jumping every
-  5 s / standing still; "Rest over" alert is scheduled 2.5 s early to cancel out iPhone's delivery delay (owner heard
+- **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep is a timer ring that
+  travels once around the radar during each rest, moving by itself (Home Screen + Live Activity). `_clockHandRotationEffect`
+  is private and FAILED the build (don't retry it). Owner to confirm the look from a screenshot; "Rest over" alert is scheduled 2.5 s early to cancel out iPhone's delivery delay (owner heard
   3-4 s late). If it now rings early, lower the 2.5 in `BoatsAlerts.syncRest`. Website v284 stopped the in-app
   double chime/flash on return and the stopwatch "Goal" line (no rebuild needed for those).
 - **iPhone, owner (Dec 3):** install Xcode; register App ID `app.carrytheboats` with capabilities Push Notifications,
