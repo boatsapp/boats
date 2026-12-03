@@ -111,7 +111,7 @@ final class BoatsRestAlert {
         boolean flash = prefs(c).getBoolean(KEY_FLASH, false);
 
         ensureChannels(c);
-        JSONObject ex = BoatsState.current(s);
+        JSONObject ex = BoatsState.restExercise(s);
         int set = BoatsState.nextSet(ex);
         String body = set < 0 ? "Time for your next exercise." : ex.optString("name", "Next set") + " · " + BoatsState.setLine(s, ex, set);
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, sound ? CH_SOUND : CH_QUIET)

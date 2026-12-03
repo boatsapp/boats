@@ -100,6 +100,15 @@ public final class BoatsState {
         return e == null ? new JSONObject() : e;
     }
 
+    /** The exercise to name in rest alerts: the one whose set started the rest (restIdx) if it still has sets left. */
+    static JSONObject restExercise(JSONObject s) {
+        if (s.has("restIdx")) {
+            JSONObject e = exercises(s).optJSONObject(s.optInt("restIdx", -1));
+            if (e != null && nextSet(e) >= 0) return e;
+        }
+        return current(s);
+    }
+
     /** Index of the first set not done yet in the current exercise, or -1. */
     static int nextSet(JSONObject ex) {
         JSONArray sets = ex.optJSONArray("sets");
@@ -283,7 +292,7 @@ public final class BoatsState {
             return;
         }
         ensureLiveChannel(c);
-        JSONObject ex = current(s);
+        JSONObject ex = restExercise(s);
         int set = nextSet(ex);
         String next = set < 0 ? ex.optString("name", "Workout") : "Next: " + ex.optString("name", "") + " · " + setLine(s, ex, set);
         int total = Math.max(1, s.optJSONObject("rest") == null ? 90 : s.optJSONObject("rest").optInt("total", 90));
