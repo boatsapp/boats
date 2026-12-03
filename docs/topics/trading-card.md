@@ -116,9 +116,10 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
 
 ## Status
+- v298: feed header chest icon = option B (banded chest), white with gold glow.
 - v297: deck opens on the tapped card (no card peeking on the left); lag fix = no CSS filter while moving (dark
   `.chdk-shade` layer instead), hologram animations paused on cards that aren't on top, only 4 cards built. Feed header chest
-  icon white with a gold glow; 6 chest icon options at docs/mockups/chest-icon-options-2.html (owner to pick a letter).
+  icon white with a gold glow; 6 chest icon options at docs/mockups/chest-icon-options-2.html (owner picked B, v298).
 - v294: chest previews are a card deck (`chDeck`, inspired by owner's Wrapped-style videos): drag the top card, it
   tilts and glides off, next ones stacked behind on the right, previous peeks left, tap flips. Used by card finishes,
   card backs and overlay packs (`chPackCover`). Opening a pack (`chOvOpen`) deals its overlays face down; each one spins in
