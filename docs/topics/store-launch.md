@@ -35,7 +35,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   "Flash when rest ends" on; skipped while BOATS is on screen; no foreground service). Build green. Workout reminders =
   local notifications (iPhone patch v278, works on Android). Still to do: weigh-in reminder (shared web code) and social
   pushes (likes batched, comments/replies, mentions, hypes, follows, DMs; per-category toggles, quiet hours) which need a
-  sender: Firebase Cloud Functions (needs the Blaze pay-as-you-go plan) or a GitHub Action every few minutes. Owner to pick.
+  sender. **Owner picked Firebase (Dec 3).** Built on native-android: `web/functions` (4 functions: likes batched 30 min,
+  comments/replies/mentions, follows, DMs + hypes; per-category switches + quiet hours in devices/{uid}.prefs; tested with
+  fake data) + `.github/workflows/push-functions.yml` (deploys on main, separate from the site). Owner steps in
+  `web/functions/README.md` (Blaze plan, service-account roles, APNs key). Settings screen for the switches: still to add.
 - **v271 live (Dec 2):** the shared native website patch (native Google sign-in, step card for Health Connect, widget
   bridge, haptics, no Download App) is on main. Still waiting for the owner's OK: the Android extras script
   (`native/android-extras/web/apply-android-web-changes.py`: back button, rest-over alert, push token + `devices` rule).
