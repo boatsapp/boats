@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workout finish options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A09;--fg:#F4F3EF;--muted:#9a978f;--faint:#5d5b55;--line:#26251f;--s1:#151513;--s2:#1d1d1a;--good:#3FD39A;--bad:#ff4d5e;--gold:#E8B84A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Inter,system-ui,sans-serif;padding:28px 16px 60px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:900 30px/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:0 0 6px}
+h2{font:900 22px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:44px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:640px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.opt{display:flex;flex-direction:column;gap:10px}
+.opt h3{margin:0;font-size:16px}.opt h3 b{color:var(--good);margin-right:6px}.opt p{margin:0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#222;color:var(--muted);margin-left:6px;vertical-align:2px}
+.phone{position:relative;width:100%;max-width:300px;aspect-ratio:9/18.5;border-radius:38px;background:#000;border:1px solid #2b2a26;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.phone .scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.replay{align-self:flex-start;border:1px solid var(--line);background:var(--s1);color:var(--fg);font:700 13px Inter;padding:8px 14px;border-radius:999px;cursor:pointer}
+.replay:active{transform:scale(.96)}
+.eb{font:800 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--good)}
+.ttl{font:900 30px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
+.mut{color:var(--muted);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:16px}
+.stats div{background:var(--s2);border-radius:12px;padding:8px 4px}.stats i{display:block;font-style:normal;font-size:10px;color:var(--muted)}.stats b{font:800 17px/1.2 Inter;font-variant-numeric:tabular-nums}
+.btns{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.btn{height:44px;border-radius:13px;display:grid;place-items:center;font:700 14px Inter;background:var(--s2);color:var(--fg)}
+.btn.pri{background:var(--fg);color:#0A0A09}
+.rise{opacity:0;transform:translateY(14px)}
+.go .rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* A radar lock */
+.radar{position:relative;width:150px;height:150px}
+.radar canvas{width:150px;height:150px;display:block}
+.chk{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.chk svg{width:62px;height:62px;stroke:#04130c;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.2)}
+.chk.on svg{animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+.shock{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid var(--good);opacity:0}
+.shock.on{animation:shock .8s ease-out forwards}
+@keyframes shock{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+/* B sets ring */
+.ringb{position:relative;width:150px;height:150px}
+.ringb svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ringb .seg{stroke:#2a2a26;stroke-width:12;fill:none;transition:stroke .15s}
+.ringb .seg.on{stroke:var(--good);filter:drop-shadow(0 0 4px rgba(63,211,154,.7))}
+.ringb .mid{position:absolute;inset:0;display:grid;place-items:center;font:900 30px 'Inter Tight',Inter;font-variant-numeric:tabular-nums}
+.ringb .mid svg{position:absolute;width:56px;height:56px;transform:none;stroke:var(--good);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.ringb.done .mid span{opacity:0;transition:opacity .2s}.ringb.done .mid svg{animation:draw .45s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* C stamp */
+.stampscr{background:radial-gradient(120% 80% at 50% 40%,#10241a,#000 70%)}
+.stamp{font:900 64px/0.9 'Inter Tight',Inter;letter-spacing:-.05em;opacity:0;transform:scale(2.6) rotate(-8deg)}
+.go .stamp{animation:slam .42s cubic-bezier(.3,1.3,.5,1) .2s forwards}
+@keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(-8deg)}70%{opacity:1;transform:scale(.94) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+.go .shake{animation:shake .35s .55s}
+@keyframes shake{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.stamp em{display:block;font:800 13px Inter;letter-spacing:.3em;color:var(--good);font-style:normal;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:18px}
+.chips span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 10px;font:700 12px Inter}
+/* D receipt */
+.rcpt{width:100%;background:#F4F3EF;color:#111;border-radius:6px 6px 0 0;padding:14px 14px 52px;font:600 11.5px/1.5 ui-monospace,Menlo,monospace;text-align:left;clip-path:inset(0 0 100% 0);position:relative}
+.go .rcpt{animation:print 1.6s steps(14) forwards}
+@keyframes print{to{clip-path:inset(0 0 0 0)}}
+.rcpt h4{margin:0 0 6px;font:900 18px 'Inter Tight',Inter;letter-spacing:-.02em;text-align:center}
+.rcpt .l{display:flex;justify-content:space-between}.rcpt hr{border:0;border-top:1px dashed #999;margin:6px 0}
+.rcpt .tot{font-weight:800;font-size:13px}
+.teeth{width:100%;height:10px;background:linear-gradient(-45deg,transparent 6px,#F4F3EF 0) 0 0/12px 12px,linear-gradient(45deg,transparent 6px,#F4F3EF 0) 0 0/12px 12px;opacity:0}
+.go .teeth{animation:rise .2s 1.6s forwards}
+.rstamp{position:absolute;left:50%;margin-left:-52px;width:104px;text-align:center;bottom:12px;border:3px solid #1e9e6a;color:#1e9e6a;font:900 15px 'Inter Tight',Inter;padding:4px 8px;border-radius:6px;transform:rotate(-12deg) scale(2);opacity:0}
+.go .rstamp{animation:rst .35s 1.8s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes rst{to{opacity:.95;transform:rotate(-12deg) scale(1)}}
+/* cards */
+.card{width:100%;max-width:340px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:14px;text-align:left}
+.ch{display:flex;align-items:center;gap:8px}.ch b{flex:1;font:800 16px Inter;text-align:center}
+.ib{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.ib svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;justify-content:space-around;background:var(--s2);border-radius:10px;padding:7px;margin:10px 0;font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:separate;border-spacing:4px 5px;font-size:12px}
+th{font-size:10px;color:var(--muted);font-weight:700}
+td{text-align:center}
+.cell{background:var(--s2);border-radius:9px;padding:6px 2px;font:800 15px Inter}.cell small{display:block;font:600 9px Inter;color:var(--muted)}
+.ok{background:rgba(63,211,154,.16)}.no{background:rgba(255,77,94,.16)}
+.tk{width:26px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--s2);color:var(--faint);font-weight:800}
+.tk.g{background:var(--good);color:#04130c}.tk.r{background:var(--bad);color:#fff}
+/* card 1 big rows */
+.sr{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:14px;padding:10px 12px;margin-top:8px}
+.sr .n{width:22px;color:var(--muted);font-weight:800}.sr .w{flex:1;font:800 20px Inter}.sr .w small{font:600 11px Inter;color:var(--muted);margin-left:6px}
+.sr .c{width:38px;height:38px;border-radius:50%;border:2px solid #3a3934;display:grid;place-items:center}
+.sr.done{background:rgba(63,211,154,.12)}.sr.done .c{background:var(--good);border-color:var(--good)}
+.sr .c svg{width:18px;height:18px;stroke:#04130c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}.sr.done .c svg{opacity:1}
+.sr.cur{outline:2px solid var(--fg)}
+/* card 2 one set */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stp{background:var(--s2);border-radius:16px;padding:10px;text-align:center}.stp i{font-style:normal;font-size:10px;color:var(--muted);letter-spacing:.1em;font-weight:800}
+.stp b{display:block;font:900 40px/1.1 'Inter Tight',Inter}.stp .pm{display:flex;justify-content:space-between}.stp .pm span{width:34px;height:30px;border-radius:9px;background:#2a2a26;display:grid;place-items:center;font-weight:800}
+.log{height:50px;border-radius:15px;background:var(--good);color:#04130c;display:grid;place-items:center;font:900 16px Inter;margin-top:10px}
+.prev{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.prev span{font:700 11.5px Inter;background:var(--s2);border-radius:999px;padding:5px 9px;color:var(--muted)}.prev span.g{color:var(--good)}
+/* card 3 radar header */
+.rh{display:flex;align-items:center;gap:12px}
+.mini{width:46px;height:46px;flex:none}
+.rh .t b{display:block;font:800 16px Inter}.rh .t span{font-size:12px;color:var(--muted)}
+.cr{display:grid;grid-template-columns:22px 1fr 1fr 38px;gap:6px;align-items:center;margin-top:7px}
+.cr .v{background:var(--s2);border-radius:10px;padding:7px 8px;font:800 16px Inter;text-align:left}.cr .v small{font:600 10px Inter;color:var(--faint);margin-left:4px}
+.cr .n{color:var(--muted);font-weight:800;font-size:12px}
+.cr .d{height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center}.cr .d.g{background:var(--good)}
+.cr .d svg{width:16px;height:16px;stroke:#04130c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cr.g .v{background:rgba(63,211,154,.12)}
+/* widget preview */
+.wid{width:170px;height:170px;border-radius:26px;background:linear-gradient(#0A1B14,#06110D);position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.wid canvas{position:absolute;right:-30px;top:-30px;width:150px;height:150px}
+.wid .wt{position:absolute;left:14px;bottom:14px;text-align:left}.wid .wt i{font-style:normal;font-size:10px;letter-spacing:.14em;color:#3FD39A;font-weight:800}.wid .wt b{display:block;font:900 30px 'Inter Tight',Inter;color:#F4F3EF;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);max-width:640px}
+</style></head><body><div class="wrap">
+
+<h1>Workout complete: options</h1>
+<p class="sub">Tap <b>Replay</b> on each one. In the app, the check "pops into place" with a strong buzz and the BOATS sound (iPhone can only buzz inside the app, not on a web page). Pick a letter, or mix (e.g. "A's animation with D's receipt").</p>
+
+<div class="row" id="fin"></div>
+
+<h2>Workout card: options</h2>
+<p class="sub">The card you log sets on during a workout. Same info in each, just laid out differently. Tap the sets to try them.</p>
+<div class="row" id="cards"></div>
+
+<h2>Widget radar: what the new build should look like</h2>
+<p class="note">This copies the trick the iPhone widget now uses (several timer rings layered so the edge sweeps and the trail fades). Home Screen widget: one turn every 4 seconds. Lock Screen: one slow turn over the whole rest. The faint gaps between rings are expected; they read as radar bands.</p>
+<div class="row"><div class="opt"><div class="wid"><canvas id="wcv" width="300" height="300"></canvas><div class="wt"><i>REST</i><b id="wtime">1:24</b></div></div></div></div>
+
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let ARMED=false; document.addEventListener('pointerdown',()=>{ ARMED=true; },true);
+let AC=null; function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume(); }catch(e){} return AC; }
+function tone(f,t0,d,type='sine',g=.18,f2){ if(!ARMED) return; const c=ac(); if(!c) return; const o=c.createOscillator(), v=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,c.currentTime+t0); if(f2) o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t0+d); v.gain.setValueAtTime(0,c.currentTime+t0); v.gain.linearRampToValueAtTime(g,c.currentTime+t0+.01); v.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t0+d); o.connect(v).connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+d+.05); }
+function ping(t){ tone(1320,t,.25,'sine',.08); }
+function lock(t){ tone(392,t,.5,'triangle',.16); tone(587,t+.02,.5,'triangle',.12); tone(784,t+.05,.7,'sine',.12); tone(120,t,.18,'sine',.3,60); }
+function buzz(p){ if(!ARMED) return; try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
+function stats(){ return `<div class="stats rise" style="animation-delay:VAR"><div><i>Time</i><b data-c="23">0</b><b>m</b></div><div><i>Sets hit</i><b>12/12</b></div><div><i>Lifted</i><b data-c="6265">0</b></div></div>`; }
+function btns(d){ return `<div class="btns rise" style="animation-delay:${d}"><div class="btn pri">Post workout</div><div class="btn">Done</div></div>`; }
+function countUp(root,delay){ setTimeout(()=>root.querySelectorAll('[data-c]').forEach(el=>{ const to=+el.dataset.c, t0=performance.now(); const f=t=>{ const k=Math.min(1,(t-t0)/700); el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString(); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }),delay); }
+
+const FIN=[
+ {k:'A',t:'Radar lock',d:'A radar sweeps and fills the circle green, blips ping, then the check pops into place with a shockwave, buzz and lock-on sound.',
+  html:()=>`<div class="radar"><canvas width="300" height="300"></canvas><div class="shock"></div><div class="chk">${CHECK}</div></div><span class="eb rise" style="animation-delay:2.1s;margin-top:16px">Workout complete</span><div class="ttl rise" style="animation-delay:2.2s">Boats carried.</div><div class="mut rise" style="animation-delay:2.25s">Another load hauled ashore.</div>${stats().replace('VAR','2.35s')}${btns('2.5s')}`,
+  run:(s)=>{ const cv=$('canvas',s), x=cv.getContext('2d'), W=300, C=150, R=140, t0=performance.now(), dur=1800; let pinged=[];
+   const blips=[[.3,-.5,.25],[-.45,.2,.55],[.15,.55,.8],[-.2,-.6,1.05]];
+   const draw=t=>{ const e=(t-t0)/dur, k=Math.min(1,e); x.clearRect(0,0,W,W);
+     x.fillStyle='#071510'; x.beginPath(); x.arc(C,C,R,0,7); x.fill();
+     const ang=-Math.PI/2+k*Math.PI*2*1.0;
+     // filled swept area
+     x.fillStyle='rgba(63,211,154,.22)'; x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,-Math.PI/2,ang); x.closePath(); x.fill();
+     // trail
+     for(let i=0;i<24;i++){ const a2=ang-i*.035; x.fillStyle=`rgba(63,211,154,${.5*(1-i/24)})`; x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,a2-.036,a2); x.closePath(); x.fill(); }
+     x.strokeStyle='rgba(63,211,154,.25)'; x.lineWidth=2; for(let i=1;i<=4;i++){ x.beginPath(); x.arc(C,C,R*i/4,0,7); x.stroke(); }
+     x.beginPath(); x.moveTo(C-R,C); x.lineTo(C+R,C); x.moveTo(C,C-R); x.lineTo(C,C+R); x.stroke();
+     blips.forEach(([bx,by,at],i)=>{ if(k>=at){ if(!pinged[i]){ pinged[i]=1; ping(0); buzz(8); } const age=Math.min(1,(e-at)*2); x.fillStyle=`rgba(63,211,154,${1-age*.5})`; x.beginPath(); x.arc(C+bx*R,C+by*R,5+age*4,0,7); x.fill(); } });
+     if(e>=1){ const f=Math.min(1,(e-1)*4); x.fillStyle=`rgba(63,211,154,${f})`; x.beginPath(); x.arc(C,C,R*(.92+.08*f),0,7); x.fill(); }
+     if(e<1.3) s._raf=requestAnimationFrame(draw);
+     if(e>=1&&!s._locked){ s._locked=1; $('.chk',s).classList.add('on'); $('.shock',s).classList.add('on'); lock(0); buzz([30,40,70]); } };
+   s._locked=0; s._raf=requestAnimationFrame(draw); countUp(s,2400); }},
+ {k:'B',t:'Sets ring',d:'Every set you hit lights up a piece of the ring with a tick. When it closes, the number turns into a check that draws itself.',
+  html:()=>`<div class="ringb"><svg viewBox="0 0 100 100">${Array.from({length:12},(_,i)=>{ const a=i/12*Math.PI*2, b=(i+1)/12*Math.PI*2-.12, r=42; return `<path class="seg" d="M${50+r*Math.cos(a)} ${50+r*Math.sin(a)} A${r} ${r} 0 0 1 ${50+r*Math.cos(b)} ${50+r*Math.sin(b)}"/>`; }).join('')}</svg><div class="mid"><span>0</span>${CHECK}</div></div><span class="eb rise" style="animation-delay:1.9s;margin-top:16px">Workout complete</span><div class="ttl rise" style="animation-delay:2s">12 for 12.</div><div class="mut rise" style="animation-delay:2.05s">Every set hit. Boats carried.</div>${stats().replace('VAR','2.15s')}${btns('2.3s')}`,
+  run:(s)=>{ const segs=s.querySelectorAll('.seg'), num=$('.mid span',s); segs.forEach((g,i)=>setTimeout(()=>{ g.classList.add('on'); num.textContent=i+1; tone(600+i*45,0,.09,'square',.05); buzz(6); },250+i*110)); setTimeout(()=>{ $('.ringb',s).classList.add('done'); lock(0); buzz([30,40,70]); },250+12*110+150); countUp(s,2200); }},
+ {k:'C',t:'Stamp',d:'Bold and loud: "CARRIED." slams onto the screen, it shakes, and the highlights pop in as chips. Very streetwear.',
+  html:()=>`<div class="shake" style="display:flex;flex-direction:column;align-items:center"><div class="stamp">CARRIED.<em>PUSH · DAY 41</em></div></div><div class="chips rise" style="animation-delay:.9s"><span>23 min</span><span>12/12 sets</span><span>6,265 lb</span><span style="color:var(--gold)">★ PR bench</span></div>${btns('1.1s')}`,
+  cls:'stampscr', run:(s)=>{ setTimeout(()=>{ tone(90,0,.35,'sine',.45,40); tone(200,0,.12,'square',.08); buzz([60,30,40]); },560); setTimeout(()=>lock(0),900); }},
+ {k:'D',t:'Receipt',d:'Your workout prints out like a receipt (every exercise and total weight), then a green "CARRIED" stamp hits it. Easy to screenshot and share.',
+  html:()=>`<div style="width:100%;position:relative"><div class="rcpt"><h4>BOATS</h4><div class="l"><span>PUSH · MON</span><span>DEC 3</span></div><hr><div class="l"><span>Bench press</span><span>3×8 · 185</span></div><div class="l"><span>Incline DB press</span><span>3×10 · 60</span></div><div class="l"><span>Cable fly</span><span>3×12 · 40</span></div><div class="l"><span>Tricep pushdown</span><span>3×12 · 50</span></div><hr><div class="l"><span>SETS HIT</span><span>12/12</span></div><div class="l"><span>TIME</span><span>23:41</span></div><div class="l tot"><span>TOTAL LIFTED</span><span>6,265 LB</span></div><div class="rstamp">CARRIED</div></div><div class="teeth"></div></div>${btns('2.1s')}`,
+  run:(s)=>{ for(let i=0;i<14;i++) setTimeout(()=>tone(2400+Math.random()*400,0,.03,'square',.025),i*115); setTimeout(()=>{ tone(110,0,.25,'sine',.4,55); buzz([40,30,60]); },1850); }},
+];
+$('#fin').innerHTML=FIN.map((o,i)=>`<div class="opt"><h3><b>${o.k}</b>${o.t}${i===0?'<span class="tag">Radar check you asked for</span>':''}</h3><p>${o.d}</p><div class="phone"><div class="scr ${o.cls||''}" data-i="${i}"></div></div><button class="replay" data-i="${i}">Replay ${o.k} (sound + buzz)</button></div>`).join('')
+ +`<div class="opt"><h3>Now<span class="tag">current</span></h3><p>For comparison: the glass card that's in the app today.</p><div class="phone"><div class="scr" style="background:linear-gradient(#1b2a22,#0b0b0a)"><div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px;width:100%;backdrop-filter:blur(10px)"><div style="width:44px;height:44px;border-radius:50%;background:var(--good);display:grid;place-items:center;margin:0 auto"><div class="chk" style="position:static"><svg style="opacity:1;transform:none;width:26px;height:26px" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><div class="eb" style="margin-top:10px">Workout complete</div><div class="ttl" style="font-size:24px">Boats carried.</div><div class="mut">Another load hauled ashore.</div><div class="stats"><div><i>Time</i><b>23m</b></div><div><i>Sets hit</i><b>12/12</b></div><div><i>Calories</i><b>~157</b></div></div><div class="btns"><div class="btn">End workout</div><div class="btn" style="color:var(--muted)">Keep going</div></div></div></div></div></div>`;
+function play(i){ const s=document.querySelector(`.scr[data-i="${i}"]`), o=FIN[i]; cancelAnimationFrame(s._raf); s.classList.remove('go'); s.innerHTML=o.html(); void s.offsetWidth; s.classList.add('go'); o.run(s); }
+document.querySelectorAll('.replay').forEach(b=>b.onclick=()=>{ ac(); play(+b.dataset.i); });
+FIN.forEach((_,i)=>setTimeout(()=>play(i),300+i*150));
+
+// ---------- workout cards ----------
+const IC={band:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/></svg>',info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',swap:'<svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const head=t=>`<div class="ch"><span class="ib">${IC.band}</span><span class="ib">${IC.info}</span><b>${t}</b><span class="ib">${IC.swap}</span><span class="ib">${IC.x}</span></div>`;
+const CARDS=[
+ {t:'Now',tag:'current',d:'Today\'s card: a table with weight, reps and Hit / Miss buttons per set.',html:()=>`<div class="card">${head('Incline Chest Press')}<div class="bar"><span>Dumbbell ▾</span><span>8–10 reps ▾</span><span>+ Setting</span></div><table><tr><th>#</th><th>LB</th><th>REPS</th><th>HIT</th><th>MISS</th></tr>
+ <tr><td class="mut">1</td><td><div class="cell ok">60<small>Last 60</small></div></td><td><div class="cell ok">9<small>Last 8</small></div></td><td><div class="tk g">✓</div></td><td><div class="tk">✕</div></td></tr>
+ <tr><td class="mut">2</td><td><div class="cell no">60<small>Last 60</small></div></td><td><div class="cell no">6<small>Last 7</small></div></td><td><div class="tk">✓</div></td><td><div class="tk r">✕</div></td></tr>
+ <tr><td class="mut">3</td><td><div class="cell">60<small>Last 60</small></div></td><td><div class="cell" style="color:var(--faint)">7<small>Last 8</small></div></td><td><div class="tk">✓</div></td><td><div class="tk">✕</div></td></tr></table></div>`},
+ {t:'1. Big rows',d:'One wide row per set: weight × reps in big text and one round check on the right. Tap the circle to log it. Hold it to mark a miss. Fewer, bigger buttons.',html:()=>`<div class="card">${head('Incline Chest Press')}<div class="bar"><span>Dumbbell</span><span>8–10 reps</span><span>Last: 60 × 8</span></div>${[['60','9',1],['60','8',0,1],['60','8',0]].map(([w,r,d,c],i)=>`<div class="sr ${d?'done':''} ${c?'cur':''}" data-tog><span class="n">${i+1}</span><span class="w">${w} × ${r}<small>lb × reps</small></span><span class="c">${CHECK}</span></div>`).join('')}<div class="mut" style="text-align:center;margin-top:10px">Tap a number to change it · hold ✓ for a miss</div></div>`},
+ {t:'2. One set at a time',d:'Focus mode: the set you\'re on is huge with − / + buttons and one big Log set button. Finished sets shrink into chips underneath.',html:()=>`<div class="card">${head('Incline Chest Press')}<div class="mut" style="text-align:center;margin-top:6px">Set 2 of 3 · last time 60 × 7</div><div class="big"><div class="stp"><i>LB</i><b>60</b><div class="pm"><span>−</span><span>+</span></div></div><div class="stp"><i>REPS</i><b data-reps>8</b><div class="pm"><span data-r="-1">−</span><span data-r="1">+</span></div></div></div><div class="log" data-log>Log set 2</div><div class="prev"><span class="g">✓ 60 × 9</span><span>Set 3</span></div></div>`},
+ {t:'3. Radar card',d:'Keeps today\'s layout but cleaner: a small radar ring in the header fills as you hit sets, last time shows faintly inside each box, one check per set.',html:()=>`<div class="card"><div class="rh"><svg class="mini" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#26251f" stroke-width="5"/><circle data-ring cx="23" cy="23" r="19" fill="none" stroke="#3FD39A" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="79.6" transform="rotate(-90 23 23)" style="transition:stroke-dashoffset .4s"/><text x="23" y="27.5" text-anchor="middle" fill="#F4F3EF" font-size="12" font-weight="800" font-family="Inter" data-rn>1/3</text></svg><div class="t"><b>Incline Chest Press</b><span>Dumbbell · 8–10 reps</span></div></div>${[['60','9',1],['60','8',0],['60','8',0]].map(([w,r,d],i)=>`<div class="cr ${d?'g':''}" data-tog3><span class="n">${i+1}</span><span class="v">${w}<small>lb · last 60</small></span><span class="v">${r}<small>reps · last 8</small></span><span class="d ${d?'g':''}">${d?CHECK:''}</span></div>`).join('')}</div>`},
+];
+$('#cards').innerHTML=CARDS.map(o=>`<div class="opt"><h3>${o.t}${o.tag?`<span class="tag">${o.tag}</span>`:''}</h3><p>${o.d}</p>${o.html()}</div>`).join('');
+document.addEventListener('click',e=>{ const r=e.target.closest('[data-tog]'); if(r){ r.classList.toggle('done'); tone(r.classList.contains('done')?880:440,0,.08,'sine',.08); buzz(10); }
+ const r3=e.target.closest('[data-tog3]'); if(r3){ const on=!r3.classList.contains('g'); r3.classList.toggle('g',on); const d=r3.querySelector('.d'); d.classList.toggle('g',on); d.innerHTML=on?CHECK:''; const card=r3.closest('.card'), n=card.querySelectorAll('[data-tog3].g').length; card.querySelector('[data-ring]').style.strokeDashoffset=119.4*(1-n/3); card.querySelector('[data-rn]').textContent=n+'/3'; tone(on?880:440,0,.08,'sine',.08); buzz(10); }
+ const pm=e.target.closest('[data-r]'); if(pm){ const b=pm.closest('.card').querySelector('[data-reps]'); b.textContent=Math.max(0,+b.textContent+ +pm.dataset.r); }
+ const lg=e.target.closest('[data-log]'); if(lg){ const card=lg.closest('.card'), p=card.querySelector('.prev'); if(lg.dataset.done) return; lg.dataset.done=1; p.firstElementChild.insertAdjacentHTML('afterend',`<span class="g">✓ 60 × ${card.querySelector('[data-reps]').textContent}</span>`); lg.textContent='Log set 3'; tone(880,0,.08,'sine',.08); buzz(10); }
+});
+
+// ---------- widget radar simulation (layered timer rings, like the Swift code) ----------
+(()=>{ const cv=$('#wcv'), x=cv.getContext('2d'), C=150, P=4000, lags=[.08,.16,.26], wipes=[.45,.7,1], sizes=[140,105,70,35], top='#0A1B14'; const t0=performance.now(); const REST=90;
+ const pie=(prog,col)=>{ if(prog<=0) return; sizes.forEach(d=>{ const r=d, lw=Math.max(5,d*.11); x.strokeStyle=col; x.lineWidth=lw; x.lineCap='round'; x.beginPath(); x.arc(C,C,r-lw/2,-Math.PI/2,-Math.PI/2+Math.min(1,prog)*Math.PI*2); x.stroke(); }); };
+ const f=t=>{ const el=(t-t0)%(REST*1000); x.clearRect(0,0,300,300); const k=Math.floor(el/P);
+   for(let q=Math.max(0,k-1);q<=k+1;q++){ const s=q*P; pie((el-s)/P,'rgba(63,211,154,.5)'); lags.forEach((l,j)=>{ const a=wipes[j]; pie((el-s-l*P)/P,`rgba(10,27,20,${a})`); }); }
+   x.strokeStyle='rgba(63,211,154,.16)'; x.lineWidth=2; for(let i=1;i<=4;i++){ x.beginPath(); x.arc(C,C,140*i/4,0,7); x.stroke(); }
+   x.fillStyle='rgba(63,211,154,.12)'; x.fillRect(10,C-1,280,2); x.fillRect(C-1,10,2,280);
+   x.fillStyle='#3FD39A'; x.beginPath(); x.arc(C,C,5,0,7); x.fill();
+   const left=Math.max(0,REST-Math.floor(el/1000)); $('#wtime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+   requestAnimationFrame(f); };
+ requestAnimationFrame(f); })();
+</script>
+</body></html>
