@@ -27,6 +27,9 @@ Dec 2: UI round mockups sent to owner (`docs/mockups/ui-options.html`, branch `u
 - Dec 3: owner asked for a hybrid menu (C's glass bubble + glossier, warping, lightly frosted bar) = option E, and a
   live/interactive page for everything: `docs/mockups/ui-live.html` (menus A-E, live workout cards Now/1/2/3).
   The warp uses an SVG `backdrop-filter:url()` that only Chrome/Android shows; iPhone Safari gets the glossy frosted version.
+- Dec 3 (later): added menu F = today's live bar, but the white pill glows and slides to the current tab
+  (icon on it turns dark). Fixed mockup glitch: glass bubble overshot ~64px past the bar on Profile; first/last tab
+  now use no-overshoot easing + a smaller squish (`.blob.edge`). Use the same rule when building it for real.
 - Waiting on owner's pick (menu letter + card number). Then build in `tabbar()` (~3487) and `vSession()` (~4858),
   Playwright screenshots, ship with the normal flow. Mockup CSS/DOM tweaks live in the mockup page as reference.
 - Optional: reps stepper widget mockup (for the future native widget).
