@@ -56,8 +56,8 @@ Questions or feedback: boatsapplication@gmail.com
 | Asset | File | Spec |
 |---|---|---|
 | App icon | `play-icon-512.png` | 512×512 PNG, made from the locked icon |
-| Feature graphic | `feature-graphic-1024x500.png` | 1024×500: wordmark + "Log your lifts. Keep your streak. Train with your crew." + two app screens. Plain-wordmark backup: `feature-graphic-wordmark-1024x500.png` |
-| Phone screenshots | `../screenshots/captioned/` (headline above each) or `../screenshots/plain/` | 8 images, 1080×1920 PNG, upload in order 1-8, ONE set. Owner's order (Dec 3, "Strava for gym rats"): 1 Show off your gym stats (gold card, #1 Global), 2 Share your workout to stories, 3 Lift with your crew (live bubbles), 4 Take a pump pic mid-workout, 5 Copy a friend's split, 6 Keep your streak, 7 Log every set, 8 Swap exercises effortlessly. **1 (card) and the chest icon in 3 only once `PERKS_LAUNCH` is on**; until then swap 1 for `spares/` (workout complete, progress, live now) |
+| Feature graphic | `feature-graphic-1024x500.png` | 1024×500: wordmark + "Lift with your crew. See who's live. Share your stats." + crew feed and share screens (older logger version: `feature-graphic-logger-1024x500.png`). Plain-wordmark backup: `feature-graphic-wordmark-1024x500.png` |
+| Phone screenshots | `../screenshots/captioned/` (headline above each) or `../screenshots/plain/` | 8 images (Google's max), 1080×1920 PNG, upload in order 1-8, ONE set. Owner's final order (Dec 3): 1 Lift with your crew (live bubbles), 2 Hype them mid-set, 3 Copy a friend's split, 4 Keep your streak, 5 Log every set, 6 Show off your gym stats (gold card, #1 Global), 7 Share your workout to stories (sub: Take a pump pic mid-workout), 8 Swap exercises effortlessly. **6 (card) and the chest icon in 1 only once `PERKS_LAUNCH` is on**; until then swap 6 for a spare. Apple needs its own set (6.9" 1290×2796, iPhone status bar, up to 10) |
 
 ## Categorization
 - App or game: **App**. Category: **Health & Fitness**.
