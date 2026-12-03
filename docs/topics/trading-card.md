@@ -103,10 +103,17 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
   Tapping it opens only overlay packs (`ovPacksOpen`); tapping an overlay puts it on the photo. Pack overlays are real overlays now (`packOvs()` appended to the swipe lists, `drawPackOv()` draws them with this workout's numbers inside the 4:5 feed area).
 - Cardio bug fixed: the X on a cardio card skipped the "are you sure" (the click passed the button as the 2nd argument). Now 5+ min asks "End this cardio? ... this cardio log will be lost".
 
+## v288 (Dec 3, 2026, owner only)
+- Falling gold sparkles removed (owner prefers the plain gold tint at the top). Boxy grain overlay and glow grain removed; chest shadow is a soft round fade.
+- Store is on the LEFT, My loot on the RIGHT (swipe left for loot). Tabs "Store | My loot". Plain smooth slide, no blur.
+- Previews swipe without blur; panes are reused so the floating card never restarts mid-swipe (that was the choppiness).
+- Card corners: `.tcf,.tcb{clip-path:inset(0 round 16px)}` so animated shine layers can't show square corners on iPhone.
+- Daily chest gold: opens on knock 1-5 (20% each). Gold range by knock it opened on: 1st 0-50, 2nd 20-50, 3rd 25-50, 4th 30-50, 5th 35-50. Explainer says "Get up to 50 free gold".
+
 ## Status
 - v287 (Dec 3): card, chests, overlay packs and gold are app-only. `tcAllowed()` = false on the website for everyone
   (owner too); in the iPhone/Android apps owner-only until `PERKS_LAUNCH = true` (flip on app launch day).
-- v286 live for the owner only. Store-in-app mockup waiting on the owner's OK.
+- v288 live for the owner only (app-only since the other session's v287). Store-in-app mockup waiting on the owner's OK.
 
 ## Next
 - Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,
