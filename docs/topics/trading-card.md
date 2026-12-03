@@ -118,6 +118,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 ## Status
 - v299 (Dec 3, branch `claude/jolly-curie-urpgmx`, NOT on main yet): cosmetics round.
   - Three previews built from the app's own code: `docs/mockups/crew-card-cosmetics.html`, `overlay-packs.html`, `app-themes.html`.
+    Published privately: crew card https://claude.ai/artifact/4XpPGrMemBVkzZq7VZyNAp · overlays https://claude.ai/artifact/C12MvazytW6tgHeg7GritL · themes https://claude.ai/artifact/DpLBYtjv2GRkrLsqGovF3H
     Rebuild after any cosmetics change: `python3 tools/build-cosmetics-previews.py` (templates in `tools/cosmetics-previews/`).
   - Finishes (`TC_FIN`, tier in field 6): Paper free; Medium 1,000 (Chrome, Carbon, Rose Gold, Deep Sea Blue, Black, Starlight);
     Medium-high 1,500 (Emerald, Fire, Gold, Monogram Tilt, Legendary Prism); Very high 2,500 (Legendary, Gold Legendary); Holo + Ice price open (null).
