@@ -14,6 +14,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
+- **Dec 3: owner's Google Play account is approved/verified.** Firebase Android setup + upload key secrets not done yet (builds still warn).
+
 ## Android app (branch `native-android`, Dec 2, 2026)
 - **Built and working in GitHub Actions** (first build green): Capacitor 8 shell loading carrytheboats.app, BOATS icon
   (adaptive/round/monochrome), black launch screen with the wordmark, offline page. Test APK + Play bundle (.aab) come out
