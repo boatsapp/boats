@@ -57,7 +57,7 @@ Questions or feedback: boatsapplication@gmail.com
 |---|---|---|
 | App icon | `play-icon-512.png` | 512×512 PNG, made from the locked icon |
 | Feature graphic | `feature-graphic-1024x500.png` | 1024×500: wordmark + "Log your lifts. Keep your streak. Train with your crew." + two app screens. Plain-wordmark backup: `feature-graphic-wordmark-1024x500.png` |
-| Phone screenshots | `../screenshots/captioned/` (headline above each) or `../screenshots/plain/` | 8 images, 1080×1920 PNG, upload in order 1-8, ONE set. Order = owner's "coolest parts" (Dec 3): 1 feed with live bubbles, 2 live now (hype), 3 copy split, 4 streaks, 5 workout + rest timer, 6 workout complete (sets ring), 7 crew card, 8 chest. **7 and 8 only once `PERKS_LAUNCH` is on for everyone**; until then use 6 images or swap in `spares/` (progress, profile, chat, feed) |
+| Phone screenshots | `../screenshots/captioned/` (headline above each) or `../screenshots/plain/` | 8 images, 1080×1920 PNG, upload in order 1-8, ONE set. Owner's order (Dec 3, "Strava for gym rats"): 1 Show off your gym stats (gold card, #1 Global), 2 Share your workout to stories, 3 Lift with your crew (live bubbles), 4 Take a pump pic mid-workout, 5 Copy a friend's split, 6 Keep your streak, 7 Log every set, 8 Swap exercises effortlessly. **1 (card) and the chest icon in 3 only once `PERKS_LAUNCH` is on**; until then swap 1 for `spares/` (workout complete, progress, live now) |
 
 ## Categorization
 - App or game: **App**. Category: **Health & Fitness**.
