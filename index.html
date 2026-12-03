@@ -1378,6 +1378,36 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v284: Roomy workout card (owner pick): Last inside the bubbles, Note label, one-line equipment/reps/setting bar */
+html body #car .ex-card{gap:18px!important;padding:20px 16px!important}
+html body #car .ex-card .exnote b{color:var(--fg);font-weight:700}
+html body #car .ex-card:has(.sets) .sessline{display:grid!important;grid-template-columns:1.25fr 1fr 1fr;width:auto!important;max-width:none!important;margin:0 0 0 32px!important;padding:5px!important;gap:5px!important;flex-wrap:nowrap!important}
+html body #car .ex-card:has(.sets) .sessline .tag{justify-content:center;padding:0 6px;font-size:13.5px;white-space:nowrap;min-width:0;overflow:hidden}
+html body #car .ex-card:has(.sets) .sessline .tag svg{flex:none}
+html body #car .ex-card:has(.sets) .sessline .tag+.tag::before{display:none!important}
+html body #car .sets{gap:10px 8px!important}
+html body #car .sets .bub{position:relative;display:block;width:100%!important;min-width:0;max-width:none!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;justify-self:stretch!important}
+html body #car .sets .bub .input{width:100%!important;display:block;height:58px!important;padding:0 4px 14px!important;font-size:19px}
+html body #car .sets .bub i{position:absolute;left:0;right:0;bottom:8px;font-style:normal;text-align:center;pointer-events:none;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+html body #car .sets .bub i b{color:color-mix(in srgb,var(--fg) 80%,transparent);font-weight:700}
+html body #car .sets .mk{height:58px!important}
+/* v284: liquid lens menu (owner pick C): frosted glass bar, shiny glass bubble slides to the tab you're on */
+html body .tabbar nav{position:relative;isolation:isolate;background:rgba(20,20,22,.22)!important;backdrop-filter:blur(20px) saturate(1.5)!important;-webkit-backdrop-filter:blur(20px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.5)!important}
+html[data-theme="light"] body .tabbar nav{background:rgba(255,255,255,.4)!important;border-color:rgba(255,255,255,.65)!important;box-shadow:inset 0 1.5px 0 #fff,inset 0 -8px 16px rgba(0,0,0,.05),0 12px 30px rgba(20,20,18,.16)!important}
+html body .tabbar .tab{position:relative;z-index:1}
+html body .tabbar .tblob{position:absolute;z-index:0;top:50%;left:calc(6px + (100% - 12px) * (var(--ti,2) + .5) / 5);width:min(64px,calc((100% - 12px) / 5));height:50px;margin-top:-25px;translate:-50% 0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14));backdrop-filter:blur(2px) brightness(1.25);-webkit-backdrop-filter:blur(2px) brightness(1.25);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.2),0 4px 14px rgba(0,0,0,.35);transition:left .45s cubic-bezier(.3,1.25,.45,1)}
+html[data-theme="light"] body .tabbar .tblob{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55) 55%,rgba(255,255,255,.75));box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.14)}
+html body .tabbar .tblob.moving{animation:tbsquish .45s ease}
+html body .tabbar .tblob.edge{transition-timing-function:cubic-bezier(.25,1,.4,1)}
+html body .tabbar .tblob.edge.moving{animation-name:tbsquishe}
+@keyframes tbsquish{0%{scale:1 1}40%{scale:1.25 .86}75%{scale:.95 1.05}100%{scale:1 1}}
+@keyframes tbsquishe{0%{scale:1 1}40%{scale:1.06 .94}100%{scale:1 1}}
+@media (prefers-reduced-motion:reduce){html body .tabbar .tblob{transition:none;animation:none!important}}
+html body .tab.mid .midic{background:none!important;box-shadow:none!important;color:inherit!important;transform:none!important;width:auto!important;height:auto!important}
+html body .tab.mid .midic svg{filter:none!important}
+html body .tabbar .tab.on svg{transform:scale(1.14)}
+html body .tabbar .tab.mid.on{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 45%,transparent))}
+
 /* v282: rest-over flash is a radar ping (rings + sweep, like the logo) instead of a white flash */
 .flash{display:grid;place-items:center;background:radial-gradient(60% 45% at 50% 50%,rgba(91,192,235,.30),rgba(91,192,235,0) 75%)!important;animation:flashfade 1.7s ease-out forwards!important}
 .flash::before,.flash::after{content:'';position:absolute;left:50%;top:50%;width:92vmin;height:92vmin;margin:-46vmin 0 0 -46vmin;border-radius:50%}
@@ -2321,7 +2351,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v283';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v284';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3673,9 +3703,12 @@ document.addEventListener('pointermove',e=>{ if(!PDR) return; PDR.x=e.clientX; P
   if(p.i!==p.i0){ hap('HEAVY'); const ids=[...p.g.querySelectorAll('[data-ppin]')].map(b=>b.dataset.ppin); Pf.postOrder=ids;
     if(p.pinned){ const pins=Pf.pinnedPosts||[], top=ids.slice(0,p.np); Pf.pinnedPosts=[...top.filter(id=>pins.includes(id)),...pins.filter(id=>!top.includes(id))]; }
     Store.save(); if(p.pinned){ try{ Social.publish(); }catch(_){} } savedNote('Post order saved'); } },true));
+let TBI=null;
+function tabSlide(cur){ const prev=TBI; TBI=cur; if(prev==null||prev===cur) return; setTimeout(()=>document.querySelectorAll('.tabbar .tblob').forEach(b=>{ void b.offsetWidth; b.classList.toggle('edge',cur===0||cur===4); b.style.setProperty('--ti',cur); b.classList.remove('moving'); void b.offsetWidth; b.classList.add('moving'); }),0); }
 function tabbar(){ setTimeout(fixOwnerStreak,0);
   const t=[['friends','Feed','boat'],['plan','Plan','plan'],['today','Lift','dumbbell'],['progress','Progress','progress'],['me','Profile','me']];
-  return `<div class="tabbar">${liveBar()}<nav>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic ${S.midPulse&&Date.now()-S.midPulse<650?'pulse':''}">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
+  const cur=Math.max(0,t.findIndex(([k])=>S.route==='session'?k==='today':S.tab===k)), from=TBI==null?cur:TBI; tabSlide(cur);
+  return `<div class="tabbar">${liveBar()}<nav><i class="tblob ${from===0||from===4?'edge':''}" style="--ti:${from}" aria-hidden="true"></i>${t.map(([k,l,icn])=>`<button class="tab ${(S.route==='session'?k==='today':S.tab===k)?'on':''} ${k==='today'?'mid':''}" data-a="tab" data-v="${k}" aria-label="${l}">${k==='today'?`<span class="midic ${S.midPulse&&Date.now()-S.midPulse<650?'pulse':''}">${ic(icn)}</span>`:k==='me'?tabAvatar():ic(icn)}${l}</button>`).join('')}</nav></div>`;
 }
 function weekStrip(){
   const ws=weekStart(), today=dayKey(new Date());
@@ -4890,7 +4923,7 @@ function vSettings(){
       ${healthRows()}
     <div class="list">
       <button class="li" data-a="sound"><span class="ico">${ic('sound')}</span><span class="grow"><span class="t">Sounds</span><br><span class="s">Workout and app sounds</span></span><span class="toggle ${Pf.sound?'on':''}"></span></button>
-      <button class="li" data-a="flash"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flash screen when rest ends</span><br><span class="s">A quick screen flash you can see without sound</span></span><span class="toggle ${Pf.flash?'on':''}"></span></button>
+      <button class="li" data-a="flash"><span class="ico">${ic('bolt')}</span><span class="grow"><span class="t">Flash screen when rest ends</span><br><span class="s">A radar flash while BOATS is open. Skipped if rest ended while you were away</span></span><span class="toggle ${Pf.flash?'on':''}"></span></button>
       <button class="li" data-a="vib"><span class="ico">${ic('vibrate')}</span><span class="grow"><span class="t">Vibrate when rest ends</span><br><span class="s">${false?'':'Buzzes your phone when the timer runs out'}</span></span><span class="toggle ${Pf.vibrate?'on':''}"></span></button>
       ${tcAllowed()?`<button class="li" data-a="chest-open"><span class="ico" style="color:#E8B84A">${ic('box')}</span><span class="grow"><span class="t">Treasure Chest</span><br><span class="s">Only you see this. Store, card finishes and the daily chest, as a preview.</span></span></button>`:''}
       <button class="li" data-a="hidden-open"><span class="ico">${ic('eye')}</span><span class="grow"><span class="t">Hidden workouts</span><br><span class="s">Workouts you hid. They still count toward your stats and streak.</span></span>${(Pf.hiddenW||[]).length?`<span class="small muted">${(Pf.hiddenW||[]).length}</span>`:''}</button>
@@ -5089,13 +5122,13 @@ function vSession(){
     return `<section class="ex-card ${it.inj?'injcard':''}" data-idx="${i}">
       <div class="rowx cardtop"><button class="iconbtn hurtbtn ${it.hurt?'on':''}" data-a="s-hurt" data-v="${i}" aria-pressed="${!!it.hurt}" aria-label="${it.hurt?'Marked as felt pain':'Mark this exercise as felt pain'}">${ic('bandage','sm')}</button><button class="iconbtn infobtn" data-a="ex-info" data-v="${esc(it.exId+'|'+(it.equip||''))}" aria-label="About ${esc(e.n)}"><span class="infoi">i</span></button><div class="cthead">${suiteOf(it)?'<span class="suitelbl">Suite</span>':''}<h2 class="extitle">${esc(e.n)}</h2></div><button class="iconbtn" data-a="s-swap" data-v="${i}" aria-label="Swap exercise">${ic('cycle','sm')}</button><button class="iconbtn" data-a="s-remove" data-v="${i}" aria-label="Remove exercise">${ic('x','sm')}</button></div>
         ${it.inj?`<div class="injbox">${ic('bandage','xs')} ${it.cardio?'Injury mode · take it easy this week':'Injury mode · weight lowered this week'}</div>`:''}
-        ${it.note?`<div class="exnote small">${esc(it.note)}</div>`:''}
+        ${it.note?`<div class="exnote small"><b>Note</b> – ${esc(it.note)}</div>`:''}
         <div class="rowx tagline sessline" style="gap:6px;margin-top:-6px;justify-content:center">${it.cardio?(suiteOf(it)?'':`<span class="tag">${cardioOpen(it)?'Stopwatch':'Cardio'}</span>`):`<button class="tag tagbtn" data-a="s-equip" data-v="${i}" aria-label="Change equipment, now ${it.equip}${it.attach?', '+it.attach:''}">${it.equip==='Plate'?'Plate loaded':it.equip}${it.attach?' · '+esc(it.attach):''}${ic('down','xs')}</button><button class="tag tagbtn" data-a="s-reps" data-v="${i}" aria-label="Change rep range, now ${it.repMin} to ${it.repMax}">${it.repMin}–${it.repMax} reps${ic('down','xs')}</button><button class="tag tagbtn ${it.setting?'':'ghost'}" data-a="s-setting" data-v="${i}" aria-label="${it.setting?'Machine setting '+esc(it.setting)+', tap to change':'Add a machine setting'}">${it.setting?'Setting '+esc(it.setting):'+ Setting'}</button>`}</div>
       ${it.swapped?`<div class="rowx" style="gap:6px;margin-top:-6px;justify-content:center"><span class="tag">Swapped for today</span></div>`:''}
       ${it.injAsk?`<div class="injask"><b>Still feeling it?</b><span class="small">Last week you marked pain here. If it’s better, go back to your normal ${fmtN(((Pf.injured||{})[keyOf(it.exId,it.equip)]||{}).w||0)} ${Pf.unit}.</span><div class="rowx" style="gap:8px"><button class="btn sm" style="flex:1" data-a="inj-still" data-v="${i}">Still injured</button><button class="btn sm primary" style="flex:1" data-a="inj-ok" data-v="${i}">I’m good</button></div></div>`:''}
       ${it.cardio?cardioCard(it,i)
       :`<div class="sets ${isBW(it)?'bw':''} ${it.inj?'injured':''}"><span class="hd">#</span>${isBW(it)?'':`<span class="hd">${Pf.unit}</span>`}<span class="hd">Reps</span><span class="hd">Hit</span><span class="hd">Miss</span>
-        ${it.sets.map((s,j)=>{const c=s.st==='ok'?'ok':s.st==='fail'?'no':''; return `<span class="n">${j+1}</span>${isBW(it)?'':`<input class="input num ${c}" inputmode="decimal" value="${esc(s.w)}" data-set="${i}.${j}.w" aria-label="Weight set ${j+1}">`}<input class="input num ${c}" inputmode="numeric" value="${esc(s.r)}" placeholder="${esc(s.pr||it.repMax)}" data-set="${i}.${j}.r" aria-label="Reps set ${j+1}"><button class="mk ok ${s.st==='ok'?'on':''}" data-a="s-mark" data-v="${i}.${j}.ok" aria-label="Set ${j+1} hit the rep range">${ic('check','sm')}</button><button class="mk no ${s.st==='fail'?'on':''}" data-a="s-mark" data-v="${i}.${j}.fail" aria-label="Set ${j+1} missed the rep range">${ic('x','sm')}</button>${(()=>{ const cur=it.sets.findIndex(x=>!x.st); if(j!==cur) return ''; const li=lastItem(it.exId,it.equip), ls=li&&li.sets[j]; return ls?`<span class="lastrow num">Last workout: <b>${isBW(it)?esc(ls.r)+' reps':fmtN(num(ls.w))+' '+Pf.unit+' × '+esc(ls.r)}</b>${ls.st==='fail'?' (missed)':''}${li.hurt?` · <span style="color:var(--bad)">felt pain</span>`:''}</span>`:''; })()}`}).join('')}
+        ${it.sets.map((s,j)=>{const c=s.st==='ok'?'ok':s.st==='fail'?'no':'', ls=((lastItem(it.exId,it.equip)||{}).sets||[])[j], lw=ls&&num(ls.w)?fmtN(num(ls.w)):'', lr=ls&&ls.r?esc(ls.r):''; return `<span class="n">${j+1}</span>${isBW(it)?'':`<div class="bub"><input class="input num ${c}" inputmode="decimal" value="${esc(s.w)}" data-set="${i}.${j}.w" aria-label="Weight set ${j+1}${lw?', last time '+lw:''}">${lw?`<i>Last <b>${lw}</b></i>`:''}</div>`}<div class="bub"><input class="input num ${c}" inputmode="numeric" value="${esc(s.r)}" placeholder="${esc(s.pr||it.repMax)}" data-set="${i}.${j}.r" aria-label="Reps set ${j+1}${lr?', last time '+lr:''}">${lr?`<i>Last <b>${lr}</b></i>`:''}</div><button class="mk ok ${s.st==='ok'?'on':''}" data-a="s-mark" data-v="${i}.${j}.ok" aria-label="Set ${j+1} hit the rep range">${ic('check','sm')}</button><button class="mk no ${s.st==='fail'?'on':''}" data-a="s-mark" data-v="${i}.${j}.fail" aria-label="Set ${j+1} missed the rep range">${ic('x','sm')}</button>`}).join('')}
       </div>
       <div class="setpm"><button class="pmb" data-a="s-delset" data-v="${i}" aria-label="Remove the last set" ${it.sets.length>1?'':'disabled'}>−</button><button class="pmb" data-a="s-addset" data-v="${i}" aria-label="Add a set">${ic('plus','sm')}</button></div>`}
     </section>`;
@@ -5182,7 +5215,7 @@ function vSheet(){
       <button class="li" data-a="pmine-go" data-v="post-edit|${esc(id)}"><span class="ico">${ic('edit')}</span><span class="grow"><span class="t">Edit caption</span></span></button>
       <button class="li" data-a="pmine-go" data-v="post-to-story|${esc(Social.me()+':'+id)}"><span class="ico">${ic('plus')}</span><span class="grow"><span class="t">Add post to your voyage</span></span></button>
       <button class="li" data-a="pmine-go" data-v="share-post|${esc(Social.me()+':'+id)}"><span class="ico">${ic('share')}</span><span class="grow"><span class="t">Share this post</span></span></button>
-      <button class="li" data-a="pmine-go" data-v="post-nophoto|${esc(id)}"><span class="ico">${ic('camera')}</span><span class="grow"><span class="t">Remove photo</span><br><span class="s">Takes it off the feed. The workout stays private in your history.</span></span></button>
+      <button class="li" data-a="pmine-go" data-v="post-nophoto|${esc(id)}"><span class="ico">${ic('lock')}</span><span class="grow"><span class="t">Hide post</span><br><span class="s">Takes it off the feed. The workout stays in your history, private.</span></span></button>
       <button class="li" data-a="pmine-go" data-v="post-del|${esc(id)}"><span class="ico" style="color:var(--bad)">${ic('trash')}</span><span class="grow"><span class="t" style="color:var(--bad)">Delete post</span><br><span class="s">Kept in Recently deleted for 30 days.</span></span></button></div>`); }
   if(sh.kind==='pmore'||sh.kind==='umore'){ const u=sh.uid, n=esc(Social.nameOf(u)), bl=(Pf.blocked||[]).includes(u), mu=isMuted(u);
     return wrap(`<span class="h2" style="flex:1">${sh.kind==='pmore'?'Post options':'@'+n}</span>`,`<div class="list">
@@ -6016,7 +6049,7 @@ const A = {
   },
   's-addset'(v){ const it=Pf.active.items[+v], last=it.sets[it.sets.length-1]||{w:'',r:'',pr:String(it.repMax)}; it.sets.push({w:last.w,r:'',pr:last.r||last.pr||String(it.repMax),st:null}); Store.save(); render(); },
   's-delset'(v){ const it=Pf.active.items[+v]; if(it.sets.length>1){ it.sets.pop(); Store.save(); render(); } },
-  's-remove'(v){ Pf.active.items.splice(+v,1); Pf.active.idx=Math.min(Pf.active.idx,Pf.active.items.length); Store.save(); render(); },
+  's-remove'(v,sure){ const rit=Pf.active.items[+v]; if(!sure&&rit&&rit.cardio&&cardioEl(rit)>=5*60000){ const mm=Math.floor(cardioEl(rit)/60000); askConfirm.safe=false; askConfirm('Delete this cardio?',`You've done ${mm} min. Deleting removes it for good. To save it, tap End instead.`,'Delete',()=>A['s-remove'](v,true),'Keep it'); return; } Pf.active.items.splice(+v,1); Pf.active.idx=Math.min(Pf.active.idx,Pf.active.items.length); Store.save(); render(); },
   's-reps'(v){ const it=Pf.active.items[+v]; S.sheet={kind:'reps',idx:+v,plan:false,min:it.repMin,max:it.repMax}; renderSheet(); },
   'r-step'(_,el){ const sh=S.sheet, d=+el.dataset.d; if(el.dataset.f==='min') sh.min=Math.max(1,Math.min(sh.max,sh.min+d)); else sh.max=Math.max(sh.min,Math.min(50,sh.max+d)); document.getElementById('r-min').value=sh.min; document.getElementById('r-max').value=sh.max; },
   'r-plan'(){ S.sheet.plan=!S.sheet.plan; renderSheet(); },
@@ -6183,7 +6216,7 @@ const A = {
   async 'wk-hide'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; Pf.hiddenW=[...new Set([...(Pf.hiddenW||[]),v])]; if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(); if(mine.some(x=>x.wid===v)){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } Store.save(); S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); render(); savedNote('Hidden · Settings → Hidden workouts'); },
   'wk-unhide'(v){ Pf.hiddenW=(Pf.hiddenW||[]).filter(x=>x!==v); Store.save(); renderSheet(); render(); savedNote('Back in your history'); },
   'wk-del-ask'(v){ askConfirm('Delete this workout for good?','It leaves your stats and history. It stays in Recently deleted for 30 days.','Delete',async()=>{ Pf.hiddenW=(Pf.hiddenW||[]).filter(x=>x!==v); await Store.removeWorkout(v); Store.save(); S.sheet={kind:'hidden'}; renderSheet(); render(); },'Keep it'); },
-  async 'post-nophoto'(v){ const w=Store.workouts.find(x=>x.id===v); boatLoading(true,'Updating…'); try{ await Social.delPost(v,true); if(w){ try{ await Store.updateWorkout(w,{pump:null}); }catch(e){} } }catch(e){ toast('Could not update the post.'); } boatLoading(false); S.sheet=null; renderSheet(); render(); savedNote('Photo removed · workout is private now'); },
+  async 'post-nophoto'(v){ const w=Store.workouts.find(x=>x.id===v); boatLoading(true,'Hiding…'); try{ await Social.delPost(v,true); }catch(e){ toast('Could not update the post.'); } boatLoading(false); S.sheet=null; renderSheet(); render(); savedNote('Post hidden · workout is private now'); },
   async 'vis-tog'(v){ const w=Store.workouts.find(x=>x.id===v); if(!w) return; if(isShared(v)) return A['wk-unshare'](v); return A.export(v);
     if(!w.pump){ S.shareAfterPhoto=v; toast('Add a pump picture to share it'); S.photoFor=v; document.getElementById('photo-in').click(); return; } return A['wk-share'](v); },
   async 'del-all'(v){ S.menu=null; if(S.sheet&&S.sheet.kind==='wk') S.sheet=null; renderSheet(); if(isShared(v)) try{ await Social.delPost(v,true); }catch(e){} const mine=Social.myStories(), drop=mine.filter(x=>x.wid===v); if(drop.length){ try{ await Social.saveStories(mine.filter(x=>x.wid!==v)); }catch(e){} } await Store.removeWorkout(v); render(); toast('Deleted from your history, feed and voyage'); },
@@ -6790,24 +6823,24 @@ async function shareOrSave(blob,preferShare){
 }
 
 /* ---------- clock ---------- */
-function autoFinishCardio(it){ touchActive(); const m=num(it.min)||20; it.tEl=m*60000; it.tRun=0; it.tAlert=true; it.sets[0].w=String(m); it.sets[0].st='ok'; it.kcal=cardioKcal(it,m);
-  restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); Store.save(); if(S.route==='session') render(); toast(`${exOf(it.exId).n} done · ${m} min logged · about ${it.kcal} kcal`); maybeCelebrate(); }
+function autoFinishCardio(it,quiet){ touchActive(); const m=num(it.min)||20; it.tEl=m*60000; it.tRun=0; it.tAlert=true; it.sets[0].w=String(m); it.sets[0].st='ok'; it.kcal=cardioKcal(it,m);
+  if(!quiet){ restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); } Store.save(); if(S.route==='session') render(); toast(`${exOf(it.exId).n} done · ${m} min logged · about ${it.kcal} kcal`); maybeCelebrate(); }
 function tick(){
   if(Pf&&Pf.ringTier==null&&performance.now()>12000&&Store.workouts&&Store.workouts.length){ Pf.ringTier=ringTier(streak()); }
   if(Pf&&Pf.active&&checkIdle()){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } }
   if(Pf && Pf.active && Pf.active.startedAt && !Pf.active.pausedAt){ const s=fmtUp(elapsed(Pf.active)); document.querySelectorAll('[data-timer]').forEach(n=>n.textContent=s); }
   if(Pf&&Pf.active) Pf.active.items.forEach((it,i)=>{ if(!it.cardio||!it.tRun) return; const target=(num(it.min)||20)*60000, el=cardioEl(it);
     if(cardioOpen(it)){ if(el>=6*3600e3){ it.tEl=el; it.tRun=0; Store.save(); } if(S.route!=='session') return; const u=document.querySelector(`[data-cup="${i}"]`); if(u) u.textContent=fmtUp(el); const kc=document.querySelector(`[data-ckcal="${i}"]`); if(kc) kc.textContent=openKcal(it); const r2=document.querySelector(`[data-cring2="${i}"]`); if(r2){ const C=2*Math.PI*52; r2.setAttribute('stroke-dashoffset',C*(1-(el%3600000)/3600000)); } return; }
-    if(el>=target){ autoFinishCardio(it); return; }
+    if(el>=target){ autoFinishCardio(it,document.hidden||el-target>2500); return; }
     if(S.route!=='session') return;
     const t=document.querySelector(`[data-cleft="${i}"]`); if(t) t.textContent=fmtClock(target-el);
     const r=document.querySelector(`[data-cring="${i}"]`); if(r){ const C=2*Math.PI*52; r.setAttribute('stroke-dashoffset',C*(1-Math.min(1,el/target))); }
     const lg=document.querySelector(`[data-clog="${i}"]`); if(lg) lg.textContent=cardioLogMin(it); });
   if(S.rest){
     const left=S.rest.until-Date.now();
-    if(left<=0){ S.rest=null; restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); if(S.route==='session'||S.route==='app'){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } } if(!(S.sheet||askEl.innerHTML)) toast('Rest over. Next set.'); return; }
+    if(left<=0){ const late=document.hidden||left<-2500; S.rest=null; if(!late){ restDone(); if(Pf.vibrate) buzz(); if(Pf.flash) flashScreen(); } if(S.route==='session'||S.route==='app'){ S.keepSheet=true; try{ render(); }finally{ S.keepSheet=false; } } if(!late&&!(S.sheet||askEl.innerHTML)) toast('Rest over. Next set.'); return; }
     const r=document.querySelector('[data-rest]'); if(r) r.textContent=fmtClock(left);
-    const sec=Math.ceil(left/1000); if(sec<=3&&sec>=1&&S.rest.tick!==sec){ S.rest.tick=sec; tickCue(); }
+    const sec=Math.ceil(left/1000); if(sec<=3&&sec>=1&&S.rest.tick!==sec){ S.rest.tick=sec; if(!document.hidden) tickCue(); }
     const f=document.getElementById('restfill'); if(f) f.style.width=Math.max(0,100*left/(S.rest.total*1000))+'%';
   }
 }
@@ -6860,7 +6893,7 @@ window.addEventListener('unhandledrejection',e=>reportErr('background',e.reason)
     return { ...base, active: true, id: String(a.id), title: TYPES[a.type] || 'Workout', startedAt: a.startedAt || null,
       idx: Math.max(0, Math.min(a.idx || 0, a.items.length - 1)),
       exercises: a.items.map(it => ({ name: exOf(it.exId).n, equip: it.equip || '', cardio: !!it.cardio,
-        sets: (it.sets || []).map(s => ({ w: String(s.w ?? ''), r: String(s.r || s.pr || ''), done: !!s.st })), tRun: it.tRun || 0, tEl: it.cardio ? (it.tEl || 0) : 0, goalMin: it.cardio ? (num(it.min) || 0) : 0 })),
+        sets: (it.sets || []).map(s => ({ w: String(s.w ?? ''), r: String(s.r || s.pr || ''), done: !!s.st })), tRun: it.tRun || 0, tEl: it.cardio ? (it.tEl || 0) : 0, goalMin: it.cardio && !cardioOpen(it) ? (num(it.min) || 0) : 0 })),
       restIdx: S.rest && S.rest.ex != null ? S.rest.ex : null,
       rest: S.rest ? { until: S.rest.until, total: S.rest.total } : null };
   }

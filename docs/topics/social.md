@@ -25,6 +25,7 @@
   place and slides back up with the boat fading at the same time. Code: `PTR`, `ptrPaint()`.
 
 ## Status
+- v284: post menu "Remove photo" is now **Hide post**: takes it off the feed, workout + photo stay private in history.
 Shipped through v277 (feed tab cooldown, sharper grid photos, smoother pull to refresh, post drag fixes). **Stories** are built on the `stories-preview` branch but not live yet.
 
 ## Next

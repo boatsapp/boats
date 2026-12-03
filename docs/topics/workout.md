@@ -18,9 +18,20 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
-Shipped through v281 (step goal in sign-up + Settings, footprints icon for steps).
+Shipped through v284 (Dec 3):
+- Active card = **Roomy** (owner pick): "Last N" small inside the weight and reps bubbles (`.bub`), no "Last workout" line,
+  "Note – ..." label, equipment/reps/setting bar on one line from the weight column to the right edge, more spacing.
+  Icons stay in the ORIGINAL order (gray Band-Aid, gray (i), title, swap, X): owner changed their mind on the swap.
+- Menu = **liquid lens** (owner pick C): frosted glass bar, shiny glass bubble `.tblob` slides to the current tab
+  (`tabbar()` + `tabSlide()`, `--ti` = tab index), squish on move, no overshoot on Feed/Profile. White mid pill removed.
+- Rest end: chime / buzz / radar flash only when BOATS is open and on time. If rest ended while away (hidden, or >2.5 s
+  late) it ends silently (the phone alert already rang). Same for timed cardio auto-finish.
+- X on cardio with 5+ min asks "Delete this cardio?" (Keep it / Delete).
+- Widgets: stopwatch cardio sends no goal (`goalMin` only for timed cardio).
+- Mockups: `docs/mockups/ui-live.html` (branch `ui-round-mockups`).
 
 ## Next
+- Flashlight at rest end: owner asked for options (Dec 3). Not built; see chat answer (native-only, app open only).
 - **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
   finished sets** (no set checked off, no cardio minutes logged) **and** lasted **under 5 minutes**. Anything with even
   one finished set, or 5+ minutes, is real. Test workouts: the finish screen leads with "Delete" (Save still there), and
