@@ -110,10 +110,15 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Card corners: `.tcf,.tcb{clip-path:inset(0 round 16px)}` so animated shine layers can't show square corners on iPhone.
 - Daily chest gold: opens on knock 1-5 (20% each). Gold range by knock it opened on: 1st 0-50, 2nd 20-50, 3rd 25-50, 4th 30-50, 5th 35-50. Explainer says "Get up to 50 free gold".
 
+## v292 (Dec 3, 2026, owner only, apps)
+- Swipe between Store and My loot works anywhere: on gold, the chest, empty space and short rows. Only rows that actually scroll sideways keep the swipe for themselves. Page text can't be selected (it was turning swipes into drags).
+- My loot ends with the BOATS Gold membership card (no "Go to the store" button).
+- Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
+
 ## Status
 - v287 (Dec 3): card, chests, overlay packs and gold are app-only. `tcAllowed()` = false on the website for everyone
   (owner too); in the iPhone/Android apps owner-only until `PERKS_LAUNCH = true` (flip on app launch day).
-- v288 live for the owner only (app-only since the other session's v287). Store-in-app mockup waiting on the owner's OK.
+- v292 live for the owner only (app-only since v287). Store-in-app mockup waiting on the owner's OK.
 
 ## Next
 - Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,
