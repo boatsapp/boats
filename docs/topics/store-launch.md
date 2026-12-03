@@ -20,6 +20,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - **Dec 3 (later):** owner found an earlier Google developer email on their **personal** Gmail (no info submitted on either).
   Plan: use the personal Gmail for Google Play (finish that account if it exists, else create it there as Personal), stop
   trying the BOATS Gmail, add BOATS Gmail as Admin later. If it was only a g.dev / Google Developer Program profile, it's unrelated.
+  Owner had only gotten the welcome email; now at Individual vs Organization. Advice: keep the old personal Gmail
+  (trusted, private, apps can be transferred later), choose **Individual/Personal**, developer name BOATS.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## Open questions for the owner
