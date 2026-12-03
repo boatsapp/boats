@@ -210,7 +210,8 @@ enum BoatsAlerts {
             ? UNNotificationSound(named: UNNotificationSoundName("boats-rest.wav")) : .default
         content.interruptionLevel = .timeSensitive
         content.threadIdentifier = "boats-rest"
-        let secs = max(1, rest.untilDate.timeIntervalSinceNow)
+        // iPhone delivers scheduled alerts a few seconds late (owner heard ~3-4 s, Dec 3), so ask for it 2.5 s early.
+        let secs = max(1, rest.untilDate.timeIntervalSinceNow - 2.5)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: secs, repeats: false)
         center.add(UNNotificationRequest(identifier: BoatsShared.restNoteId, content: content, trigger: trigger))
     }

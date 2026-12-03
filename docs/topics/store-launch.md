@@ -119,6 +119,11 @@ Native shell loads the live site (web features keep shipping without review). Bu
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
 
 ## Next
+- **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep now turns by
+  itself every 4 s (`_clockHandRotationEffect`) on Home Screen widgets and the Live Activity, instead of jumping every
+  5 s / standing still; "Rest over" alert is scheduled 2.5 s early to cancel out iPhone's delivery delay (owner heard
+  3-4 s late). If it now rings early, lower the 2.5 in `BoatsAlerts.syncRest`. Website v284 stopped the in-app
+  double chime/flash on return and the stopwatch "Goal" line (no rebuild needed for those).
 - **iPhone, owner (Dec 3):** install Xcode; register App ID `app.carrytheboats` with capabilities Push Notifications,
   Sign in with Apple, HealthKit, App Groups; register App Group `group.app.carrytheboats`; create the App Store Connect
   record (name BOATS: Workout Tracker, SKU boats-ios-001); create an **APNs key (.p8)** (Keys → +, tick Apple Push

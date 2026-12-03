@@ -171,7 +171,7 @@ private struct StyleBackground: View {
             LinearGradient(colors: [theme.top, theme.bottom], startPoint: .top, endPoint: .bottom)
             switch theme {
             case .waves: WavesDeco()
-            case .radar: RadarDeco(angle: (date.timeIntervalSince1970 / 5).rounded(.down) * 45).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            case .radar: RadarDeco().frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             case .compass: CompassDeco(fractionLeft: fractionLeft).frame(width: 130, height: 130).offset(x: 26, y: -26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             default: EmptyView()
             }
@@ -198,15 +198,23 @@ private struct WavesDeco: View {
     }
 }
 
+/// Radar rings with a sweep that turns by itself, once every 4 seconds, like the example page (owner, Dec 3).
+/// Widgets can't run normal animations; `_clockHandRotationEffect` is the system's clock-hand rotation, which
+/// keeps turning on the Home Screen, Lock Screen and in the Live Activity without app updates.
 private struct RadarDeco: View {
-    var angle: Double = 0
     var body: some View {
         ZStack {
             ForEach(1..<5, id: \.self) { i in
                 Circle().stroke(theme.accent.opacity(0.16), lineWidth: 1).scaleEffect(CGFloat(i) / 4)
             }
-            Circle().trim(from: 0, to: 0.2).fill(AngularGradient(colors: [theme.accent.opacity(0.35), .clear], center: .center))
-                .rotationEffect(.degrees(-90 + angle))
+            Rectangle().fill(theme.accent.opacity(0.12)).frame(height: 1)
+            Rectangle().fill(theme.accent.opacity(0.12)).frame(width: 1)
+            Circle().trim(from: 0, to: 0.22)
+                .fill(AngularGradient(colors: [theme.accent.opacity(0.0), theme.accent.opacity(0.45)], center: .center,
+                                      startAngle: .degrees(0), endAngle: .degrees(79)))
+                .rotationEffect(.degrees(-90))
+                ._clockHandRotationEffect(.custom(4), in: .current, anchor: .center)
+            Circle().fill(theme.accent).frame(width: 5, height: 5).shadow(color: theme.accent, radius: 3)
         }
     }
 }
