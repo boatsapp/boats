@@ -166,12 +166,13 @@ private struct Wordmark: View {
 private struct StyleBackground: View {
     var fractionLeft: Double? = nil
     var date: Date = .now
+    var sweep: ClosedRange<Date>? = nil
     var body: some View {
         ZStack {
             LinearGradient(colors: [theme.top, theme.bottom], startPoint: .top, endPoint: .bottom)
             switch theme {
             case .waves: WavesDeco()
-            case .radar: RadarDeco().frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            case .radar: RadarDeco(sweep: sweep).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             case .compass: CompassDeco(fractionLeft: fractionLeft).frame(width: 130, height: 130).offset(x: 26, y: -26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             default: EmptyView()
             }
@@ -198,10 +199,11 @@ private struct WavesDeco: View {
     }
 }
 
-/// Radar rings with a sweep that turns by itself, once every 4 seconds, like the example page (owner, Dec 3).
-/// Widgets can't run normal animations; `_clockHandRotationEffect` is the system's clock-hand rotation, which
-/// keeps turning on the Home Screen, Lock Screen and in the Live Activity without app updates.
+/// Radar rings. During rest a sweep travels once around the edge from start to end of the rest, moving smoothly by
+/// itself (owner, Dec 3). Widgets can't run free animations; a timer-driven circular ProgressView is the motion Apple
+/// allows (the private clock-hand rotation does not build).
 private struct RadarDeco: View {
+    var sweep: ClosedRange<Date>? = nil
     var body: some View {
         ZStack {
             ForEach(1..<5, id: \.self) { i in
@@ -209,11 +211,17 @@ private struct RadarDeco: View {
             }
             Rectangle().fill(theme.accent.opacity(0.12)).frame(height: 1)
             Rectangle().fill(theme.accent.opacity(0.12)).frame(width: 1)
-            Circle().trim(from: 0, to: 0.22)
-                .fill(AngularGradient(colors: [theme.accent.opacity(0.0), theme.accent.opacity(0.45)], center: .center,
-                                      startAngle: .degrees(0), endAngle: .degrees(79)))
-                .rotationEffect(.degrees(-90))
-                ._clockHandRotationEffect(.custom(4), in: .current, anchor: .center)
+            if let r = sweep {
+                ProgressView(timerInterval: r, countsDown: false, label: { EmptyView() }, currentValueLabel: { EmptyView() })
+                    .progressViewStyle(.circular)
+                    .tint(theme.accent)
+                    .frame(width: 128, height: 128)
+            } else {
+                Circle().trim(from: 0, to: 0.2)
+                    .fill(AngularGradient(colors: [theme.accent.opacity(0.0), theme.accent.opacity(0.35)], center: .center,
+                                          startAngle: .degrees(0), endAngle: .degrees(72)))
+                    .rotationEffect(.degrees(-90))
+            }
             Circle().fill(theme.accent).frame(width: 5, height: 5).shadow(color: theme.accent, radius: 3)
         }
     }
@@ -370,7 +378,7 @@ private struct NoWorkout: View {
 
 private extension View {
     func boatsWidget(_ e: BoatsEntry) -> some View {
-        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date) }
+        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date, sweep: e.s.runningRest.map { $0.startDate...$0.untilDate }) }
             .widgetURL(BoatsShared.deepLink)
     }
 }
@@ -537,7 +545,7 @@ struct RestLiveActivity: Widget {
         ActivityConfiguration(for: RestActivityAttributes.self) { context in
             LiveLockView(state: context.state, stale: context.isStale)
                 .padding(16)
-                .background(StyleBackground(fractionLeft: nil))
+                .background(StyleBackground(fractionLeft: nil, sweep: restRange(context.state, stale: context.isStale)))
                 .activityBackgroundTint(theme.bottom)
                 .activitySystemActionForegroundColor(ink)
                 .widgetURL(BoatsShared.deepLink)
