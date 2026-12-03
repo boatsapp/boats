@@ -24,6 +24,9 @@ Dec 2: UI round mockups sent to owner (`docs/mockups/ui-options.html`, branch `u
   icons moved (swap → Band-Aid's spot, Band-Aid → (i)'s spot, (i) → swap's spot), more spacing.
 
 ## Next
+- Dec 3: owner asked for a hybrid menu (C's glass bubble + glossier, warping, lightly frosted bar) = option E, and a
+  live/interactive page for everything: `docs/mockups/ui-live.html` (menus A-E, live workout cards Now/1/2/3).
+  The warp uses an SVG `backdrop-filter:url()` that only Chrome/Android shows; iPhone Safari gets the glossy frosted version.
 - Waiting on owner's pick (menu letter + card number). Then build in `tabbar()` (~3487) and `vSession()` (~4858),
   Playwright screenshots, ship with the normal flow. Mockup CSS/DOM tweaks live in the mockup page as reference.
 - Optional: reps stepper widget mockup (for the future native widget).
