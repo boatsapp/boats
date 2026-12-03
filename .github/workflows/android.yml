@@ -56,8 +56,13 @@ jobs:
         if: env.HAS_UPLOAD_KEY == 'true'
         env:
           KS_B64: ${{ secrets.BOATS_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.BOATS_UPLOAD_STORE_PASSWORD }}
         run: |
-          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          # tolerate spaces / line breaks picked up while pasting the secret
+          printf '%s' "$KS_B64" | tr -d ' \r\n\t' | base64 -d --ignore-garbage > "$RUNNER_TEMP/upload.jks" \
+            || { echo "::error::BOATS_UPLOAD_KEYSTORE_BASE64 is not valid base64 - re-copy it with: base64 -i ~/Desktop/boats-upload.jks | pbcopy"; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass "$STORE_PW" >/dev/null 2>&1 \
+            || { echo "::error::The upload key secret decoded but did not open with BOATS_UPLOAD_STORE_PASSWORD (wrong file or password)."; exit 1; }
           echo "BOATS_UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
       - name: Warn if upload key is missing
         if: env.HAS_UPLOAD_KEY != 'true'
