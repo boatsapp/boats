@@ -1,5 +1,11 @@
 # Google Play screenshots plan
 
+**Made Dec 3, 2026:** `screenshots/plain/` and `screenshots/captioned/`, 1080×1920 (9:16), dark mode, demo data from the
+preview (no real users), demo post photos drawn as BOATS workout overlays, clean 9:41 status bar. Order (owner, Dec 3): 1 feed + live bubbles,
+2 live now, 3 copy split, 4 streaks, 5 workout + rest timer, 6 workout complete, 7 crew card, 8 chest (7-8 only after
+PERKS_LAUNCH). Captioned set has a phone edge so corners don't clip. Spares in `screenshots/spares/`. Remake after big UI
+changes (scratch scripts: capture the preview at 412×706 CSS px with a viewport meta, then add the status bar).
+
 Google needs **2 to 8 phone screenshots** (we'll make 6), PNG/JPEG, 16:9 or 9:16, each side 320-3840 px.
 Size: **1080×2340** (most Android phones). The same screens get reused for iPhone sizes by the iPhone session.
 

@@ -138,23 +138,35 @@ final class BoatsRestAlert {
     }
 
     /** Flashlight on-off twice (no camera permission needed for the torch). */
-    private static void blinkTorch(Context c, Runnable done) {
+    private static void blinkTorch(Context c, Runnable done) { blinkTorch(c, 2, done); }
+
+    /** True when this phone has a flashlight. */
+    static boolean hasTorch(Context c) { return torchId(c) != null; }
+
+    private static String torchId(Context c) {
         CameraManager cm = (CameraManager) c.getSystemService(Context.CAMERA_SERVICE);
-        String id = null;
         try {
             if (cm != null) for (String cid : cm.getCameraIdList()) {
                 Boolean has = cm.getCameraCharacteristics(cid).get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
-                if (has != null && has) { id = cid; break; }
+                if (has != null && has) return cid;
             }
         } catch (Exception ignored) {}
-        if (id == null) { done.run(); return; }
+        return null;
+    }
+
+    /** Flashlight on-off `times` times (in-app rest end uses 3, outside-the-app alert uses 2). */
+    static void blinkTorch(Context c, int times, Runnable done) {
+        CameraManager cm = (CameraManager) c.getSystemService(Context.CAMERA_SERVICE);
+        String id = torchId(c);
+        if (cm == null || id == null) { done.run(); return; }
         final String cid = id;
         Handler h = new Handler(Looper.getMainLooper());
-        long[] steps = {0, 180, 360, 540};   // on, off, on, off
-        for (int k = 0; k < steps.length; k++) {
+        int n = Math.max(1, Math.min(6, times));
+        for (int k = 0; k < n * 2; k++) {
             final boolean on = k % 2 == 0;
-            h.postDelayed(() -> { try { cm.setTorchMode(cid, on); } catch (Exception ignored) {} }, steps[k]);
+            h.postDelayed(() -> { try { cm.setTorchMode(cid, on); } catch (Exception ignored) {} }, k * 180L);
         }
-        h.postDelayed(done, 700);
+        h.postDelayed(done, n * 360L + 20);
     }
+
 }
