@@ -27,6 +27,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Pack-opening options + Treasure Chest store mockup: `docs/mockups/packs-and-store.html` (A tear, B split, C peel, D tear + burst).
 
 ## Next
+- App launch day: set `PERKS_LAUNCH = true` (index.html + preview.html), ship.
 - Owner picks a pack-opening option (A-D) to build into the app.
 - Treasure Chest store: gold chest button top right of the Feed; gold packs, card finishes, overlay packs, card backs,
   ring colors, streak shield, themes, badges, daily chest, BOATS Gold subscription. Real-money gold must use in-app purchase.
@@ -103,6 +104,8 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Cardio bug fixed: the X on a cardio card skipped the "are you sure" (the click passed the button as the 2nd argument). Now 5+ min asks "End this cardio? ... this cardio log will be lost".
 
 ## Status
+- v287 (Dec 3): card, chests, overlay packs and gold are app-only. `tcAllowed()` = false on the website for everyone
+  (owner too); in the iPhone/Android apps owner-only until `PERKS_LAUNCH = true` (flip on app launch day).
 - v286 live for the owner only. Store-in-app mockup waiting on the owner's OK.
 
 ## Next
