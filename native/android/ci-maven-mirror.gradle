@@ -1,0 +1,13 @@
+// CI only (passed with --init-script): Maven Central returns "429 Too Many Requests" to GitHub's runners,
+// so every project (app + Capacitor plugins) downloads Central artifacts from Google's mirror of Central instead.
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def swap = { RepositoryHandler repos ->
+    repos.withType(MavenArtifactRepository).configureEach { r ->
+        if (r.url.toString().contains('repo.maven.apache.org') || r.url.toString().contains('repo1.maven.org')) r.url = MIRROR
+    }
+}
+settingsEvaluated { s -> swap(s.pluginManagement.repositories) }
+allprojects { p ->
+    swap(p.buildscript.repositories)
+    swap(p.repositories)
+}

@@ -81,7 +81,7 @@ jobs:
         run: |
           chmod +x gradlew
           # retry once: Maven downloads on the runners sometimes fail for a moment
-          ./gradlew --no-daemon assembleDebug bundleRelease || { echo "Retrying after a download hiccup..."; sleep 20; ./gradlew --no-daemon --refresh-dependencies assembleDebug bundleRelease; }
+          M="--init-script ci-maven-mirror.gradle"; ./gradlew --no-daemon $M assembleDebug bundleRelease || { echo "Retrying after a download hiccup..."; sleep 30; ./gradlew --no-daemon $M assembleDebug bundleRelease; }
       - name: Check permissions in the built app
         run: |
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
