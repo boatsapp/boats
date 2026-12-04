@@ -1378,6 +1378,16 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v309: invite pop-up in its own layer (no longer closes the Chest), X to close, one-line buttons; chest invite row under the 1-2-3 steps with a big X */
+#refl .scrim{z-index:220}
+.refpop{position:relative}.refpop .refx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.14);border:0;color:inherit;padding:0}
+.refpop .refx svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.refpop .askbtns .btn{white-space:nowrap}
+.chref2{display:flex;align-items:stretch;gap:0;width:100%;max-width:360px;margin:8px auto 0;border-radius:14px;background:rgba(232,184,74,.07);border:1px solid rgba(232,184,74,.16);overflow:hidden}
+.chref2 .chrefgo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:none;border:0;color:#d9d3c4;font:600 12.5px/1.25 Inter,sans-serif;text-align:left}
+.chref2 .chrefgo b{flex:none;padding:5px 8px;border-radius:9px;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;font:900 13px/1 Inter,sans-serif}
+.chref2 .chrefx{flex:none;width:48px;display:grid;place-items:center;background:none;border:0;border-left:1px solid rgba(232,184,74,.16);color:#d9d3c4;padding:0}
+.chref2 .chrefx svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
 /* v308: overlay previews are portrait (4:5), the same shape the overlay lands on in the feed and in the story */
 html body .chovt{aspect-ratio:4/5!important}
 html body .ovbigwrap{aspect-ratio:4/5!important;width:min(300px,76vw)!important}
@@ -2636,7 +2646,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v308';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v309';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3267,11 +3277,14 @@ function refCheck(){ try{ if(!Pf||!Pf.onboarded||!Social.me) return; const me=So
 function refPop(uid){ if(askEl.innerHTML){ setTimeout(()=>refPop(uid),4000); return; } ASKFN=null; try{ saveCue(); }catch(e){}
   askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="dialog" aria-label="Invite bonus"><span class="refpopg">+500</span><b>Invite bonus!</b><span class="muted small">@${esc(Social.nameOf(uid))} joined BOATS and finished their first workout. 500 gold is in your chest.</span><div class="askbtns"><button class="btn" data-a="ask-no">Nice</button><button class="btn primary" data-a="ref-chest">Open chest</button></div></div></div>`; }
 function refOpen(){ ASKFN=null; const young=refYoung()&&!Pf.refBy&&!Pf.refNo;
-  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox refpop" data-stop role="dialog" aria-label="Invite a friend, get 500 gold"><span class="refpopg">+500</span><b>Invite a friend, get 500 gold</b><p class="refhow">Share your link. When a friend signs up with it and finishes their first workout, 500 gold goes to your chest. One time only.</p><div class="askbtns"><button class="btn" data-a="ask-no">Not now</button><button class="btn primary" data-a="ref-share">Share my link</button></div>${young?`<details><summary>Were you invited? Enter their username</summary><div class="refin2"><input class="input" id="ref-in" placeholder="Their username" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm" data-a="ref-set">Save</button></div></details>`:''}</div></div>`; }
+  reflEl().innerHTML=`<div class="scrim askscrim" data-a="ref-close"><div class="askbox refpop" data-stop role="dialog" aria-label="Invite a friend, get 500 gold"><button class="refx" data-a="ref-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="refpopg">+500</span><b>Invite a friend, get 500 gold</b><p class="refhow">Share your link. When a friend signs up with it and finishes their first workout, 500 gold goes to your chest. One time only.</p><div class="askbtns"><button class="btn" data-a="ref-close">Not now</button><button class="btn primary" data-a="ref-share">Share link</button></div>${young?`<details><summary>Were you invited? Enter their username</summary><div class="refin2"><input class="input" id="ref-in" placeholder="Their username" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm" data-a="ref-set">Save</button></div></details>`:''}</div></div>`; }
 function refPromo(){ let h=''; if(refYoung()&&!Pf.refBy&&!Pf.refNo) h+=`<div class="refin"><span>Invited by a friend?</span><input class="input" id="ref-in" placeholder="Their username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(Pf.refName||'')}"><button class="btn sm" data-a="ref-set">Save</button></div>`;
   if(tcAllowed()) h+=Pf.refGold?`<div class="refcard done"><b>Invite bonus earned</b><span>+500 gold went to your chest</span></div>`:`<button class="refcard" data-a="text-invite"><span class="refg">+500</span><span class="reft"><b>Invite a friend, get 500 gold</b><span>When they join and finish their first workout. One time only.</span></span>${ic('right','sm')}</button>`;
   return h; }
-function refStoreRow(){ return Pf.refGold?'':`<button class="chref" data-a="ref-open"><b>+500</b><span>Invite a friend. When they finish their first workout, 500 gold is yours. One time only.</span></button>`; }
+// v309: invite pop-up lives in its own layer above the Chest, so opening or closing it never closes the Chest
+function reflEl(){ let e=document.getElementById('refl'); if(!e){ e=document.createElement('div'); e.id='refl'; document.body.appendChild(e); } return e; }
+function refMark(){ if(Pf.refShared) return; Pf.refShared=Date.now(); Store.save(); document.querySelectorAll('.chref2').forEach(x=>x.remove()); }
+function refStoreRow(){ return (Pf.refGold||Pf.refShared||Pf.refHide)?'':`<div class="chref2"><button class="chrefgo" data-a="ref-open"><b>+500</b><span>Invite a friend, get 500 gold</span></button><button class="chrefx" data-a="ref-hide" aria-label="Hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`; }
 // v306: share links: the post if it's on your feed, otherwise your profile
 function shareLinkOf(sh){ try{ const me=Social.me(); if(sh&&sh.kind==='export'&&sh.id&&typeof isShared==='function'&&isShared(sh.id)) return `https://carrytheboats.app/?p=${me}:${sh.id}`; return `https://carrytheboats.app/?u=${me}`; }catch(e){ return 'https://carrytheboats.app/'; } }
 function copyLinkNote(link){ try{ if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>savedNote('Link copied. Add it as a link on your story')).catch(()=>{}); }catch(e){} }
@@ -4001,9 +4014,9 @@ function ovPkBg(x,W,H,k){ const o=CH_OV.find(z=>z[0]===k)||CH_OV[0], st=o[5]||['
   const rg=(cx,cy,rx,ry,al)=>{ x.save(); x.translate(cx,cy); x.scale(rx,ry); const r=x.createRadialGradient(0,0,0,0,0,1); r.addColorStop(0,`rgba(255,255,255,${al})`); r.addColorStop(.7,'rgba(255,255,255,0)'); r.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=r; x.fillRect(-1,-1,2,2); x.restore(); };
   rg(W*.3,H*.3,W*.6,H*.4,.22); rg(W*.75,H*.65,W*.5,H*.35,.12); const v=x.createLinearGradient(0,H*.4,0,H); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.55)'); x.fillStyle=v; x.fillRect(0,H*.4,W,H*.6); }
 function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
-  return `${chHead(false)}${refStoreRow()}
+  return `${chHead(false)}
   <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: real balance':'Showing: unlimited'}</button></div>
-  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Your next free chest opens in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`}<div class="chhow"><span class="${left?'':'on'}"><b>1</b>Knock on the chest to open it</span><span class="${left?'':'on'}"><b>2</b>Get up to 50 free gold</span><span class="${left?'on':''}"><b>3</b>A new chest every 24 hours</span></div></div></div>
+  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Your next free chest opens in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`}<div class="chhow"><span class="${left?'':'on'}"><b>1</b>Knock on the chest to open it</span><span class="${left?'':'on'}"><b>2</b>Get up to 50 free gold</span><span class="${left?'on':''}"><b>3</b>A new chest every 24 hours</span></div>${refStoreRow()}</div></div>
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
   <div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div>
   <div class="chsec"><b>Card finishes</b><span>Tap to see it on your card</span></div>
@@ -5285,7 +5298,7 @@ function findResults(noInv){ const q=(S.findQ||'').trim().toLowerCase(), me=Soci
 const CHEST_GLOW_PREVIEW=true;   // v293: owner wants to see the glow now; set false to glow only when today's free gold is waiting
 function chestBtn(){ const ready=CHEST_GLOW_PREVIEW||Date.now()-(Pf.chestAt||0)>=CH_DAY; return `<button class="iconbtn fchest ${ready?'ready':''}" data-a="chest-open" aria-label="Treasure Chest${ready?', free gold waiting':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5h17v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10.5a8.5 6 0 0 1 17 0"/><path d="M8 5.6v14.9M16 5.6v14.9"/><rect x="10.3" y="11.8" width="3.4" height="3.6" rx=".6"/></svg></button>`; }
 function vExplore(){ return `<div class="screen">
-    <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div>${tcAllowed()&&!Pf.refGold?`<button class="invsticker gold" data-a="ref-open" aria-label="Invite a friend, get 500 gold">+500 gold · Invite</button>`:`<button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button>`}</div>
+    <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div>${tcAllowed()&&!Pf.refGold?`<button class="invsticker gold" data-a="ref-open" aria-label="Invite a friend, get 500 gold">Invite a friend, get gold</button>`:`<button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button>`}</div>
     <div class="search expsearch">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></div>
     <div class="stack" id="findres" style="gap:8px">${findResults(true)}</div>
   </div>${tabbar()}`; }
@@ -7032,11 +7045,13 @@ const A = {
     const sh=S.sheet, tr=sh.newTrack||'weight'; if(tr!=='time'&&!sh.newCat){ toast('Pick a muscle group.'); return; } if(tr==='weight'&&!(sh.newEq||[]).length){ toast('Pick the equipment you use.'); return; }
     const e={id:'c_'+uid(),n:n.slice(0,60),c:tr==='time'?'cardio':sh.newCat,m:(m||'Custom').slice(0,60),p:50,own:true,track:tr}; if(tr==='weight') e.eq=[...sh.newEq]; if(tr==='reps') e.eq=['Bodyweight']; Pf.custom.push(e); rebuildEx(); Store.save();
     S.sheet.step='config'; S.sheet.draft=newDraft(e.id); renderSheet(); toast('Saved to your exercises. Only you can see it.'); },
-  'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy){ askEl.innerHTML=''; savedNote('Thanks! Your friend gets a bonus after your first workout'); } else glassNote('No one with that username yet'); render(); },
+  'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy){ reflEl().innerHTML=''; savedNote('Thanks! Your friend gets a bonus after your first workout'); } else glassNote('No one with that username yet'); render(); },
   'ref-open'(){ refOpen(); },
-  'ref-share'(){ askEl.innerHTML=''; A['text-invite'](); },
+  'ref-share'(){ reflEl().innerHTML=''; A['text-invite'](); },
+  'ref-close'(){ reflEl().innerHTML=''; },
+  'ref-hide'(){ Pf.refHide=Date.now(); Store.save(); document.querySelectorAll('.chref2').forEach(x=>x.remove()); },
   'ref-chest'(){ askEl.innerHTML=''; A['chest-open'](); },
-  async 'text-invite'(){ const txt=inviteText()+'\n'+inviteLink(); if(navigator.share){ try{ await navigator.share({text:txt}); return; }catch(e){ if(e&&e.name==='AbortError') return; } } try{ await navigator.clipboard.writeText(txt); toast('Invite copied. Paste it in a text.'); }catch(e){ toast('Copy failed. Long-press the message above to copy it.'); } if(matchMedia('(pointer:coarse)').matches) location.href='sms:?&body='+encodeURIComponent(txt); },
+  async 'text-invite'(){ const txt=inviteText()+'\n'+inviteLink(); if(navigator.share){ try{ await navigator.share({text:txt}); refMark(); return; }catch(e){ if(e&&e.name==='AbortError') return; } } try{ await navigator.clipboard.writeText(txt); refMark(); toast('Invite copied. Paste it in a text.'); }catch(e){ toast('Copy failed. Long-press the message above to copy it.'); } if(matchMedia('(pointer:coarse)').matches) location.href='sms:?&body='+encodeURIComponent(txt); },
   'copy-invite'(){ const txt=inviteText()+'\n'+inviteLink(), box=document.getElementById('invite-msg'); const sel=()=>{ const r=document.createRange(); r.selectNodeContents(box); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Text selected. Copy it to send.'); };
     try{ navigator.clipboard.writeText(txt).then(()=>toast('Invite copied. Paste it in a text.'),sel); }catch(e){ sel(); } },
   person(v){ if(v!==Social.me()) navPush(); if(S.meView==='admin') S.viaAdmin=true; S.backComments=S.sheet&&(S.sheet.kind==='comments')?S.sheet.key:null; S.backLikers=S.sheet&&S.sheet.kind==='likers'?S.sheet.key:null; S.sheetBottom=false; S.plist=null; S.postsOf=null; S.sheet=null; S.sheetFull=false; renderSheet(); if(v===Social.me()){ S.personId=null; A.tab('me'); return; } S.personFrom=window.scrollY; S.personId=v; S.unfAsk=false; S.route='app'; window.scrollTo(0,0); render(); },
