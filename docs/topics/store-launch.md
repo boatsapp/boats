@@ -28,6 +28,14 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   To do: trader status = **Not a trader** for now (switch to Trader before Gold/purchases, ideally with LLC or PO box
   address); Android device check = sign in to the Play Console app on a borrowed Android phone, then remove the account;
   phone number unlocks after ID approval.
+- **App Review account (Dec 4):** username `applereviewer` (email sign-in, v305). Hidden from every other user since v307
+  (`HIDE_USERS`), never claims a Founding Crew number. Its #099 was taken back by the `reviewer-setup` job (next real
+  person gets #099) and it has 2 sample posts only it can see. Put its email + password in App Store Connect → App Review.
+- **Widget radar line (Dec 4):** the line only moves during a rest, and widgets only get live workout data with the
+  paid Apple team (App Group). Free Personal Team builds show the widget without rest data, so no line. After Apple
+  approves: on the Mac `cd ~/Desktop/boats`, `git checkout -- native/ios/App/App.xcodeproj`, delete the two
+  `.dev.entitlements`, `git pull`, `npx cap sync ios`, open `native/ios/App/App.xcodeproj`, pick the paid team on both
+  targets, Run; delete the old ".dev" BOATS from the phone and re-add the widget.
 - **Final store art (Dec 3, high quality):** Google: `native-android` → `native/store/google-play/` (8 screenshots
   1440x2560 captioned + plain, banner "Lift with your crew / See who's live / Share your stats / Copy your friends'
   splits", icon, listing.md). Apple: `native-ios` → `native/store/app-store/` (10 screenshots 1290x2796 with iPhone
