@@ -22,6 +22,11 @@
   pop-up when a friend's `refDone` is true. Promo card in Explore + row in the chest store (only where gold shows,
   `tcAllowed()`). Client-side for now (a determined cheater could fake a friend); a Cloud Function can verify later.
   Invite sticker tilted again.
+- **v307:** Explore stays simple: no "Invited by" box; where gold shows, the top sticker is a gold "+500 gold · Invite" that
+  opens a pop-up (Share my link; "Were you invited? Enter their username" tucked in a fold for new accounts). Store row
+  opens the same pop-up. Link tracking works when the friend opens the link and signs up (web or same browser); a
+  fresh App Store install loses the link, hence the tucked-away username box. App Review account `applereviewer` is
+  hidden from everyone else (`HIDE_USERS`) and never claims a Founding Crew number.
 
 ## Code pointers (index.html)
 - `myActivity` (~3272): likes, comments, follows, hypes (kind `'hype'`).
