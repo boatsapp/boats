@@ -9,5 +9,9 @@
     ]
   },
   "firestore": { "rules": "firestore.rules" },
+<<<<<<< HEAD
   "functions": { "source": "functions", "runtime": "nodejs22" }
+=======
+  "functions": { "source": "functions" }
+>>>>>>> origin/main
 }

@@ -40,8 +40,8 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - **Dec 4 (v304, iPhone session): Android extras script is LIVE on main** (back button, rest-alert settings, push token
   -> devices/{uid}, devices rule). Do not run it again. v304 also added a 5-minute GitHub job (`tools/push-sender.mjs`,
   `.github/workflows/push.yml`) that sends pushes via FCM. My Firebase Cloud Functions (`web/functions`, instant, batching,
-  quiet hours, per-category switches) are NOT deployed: deploy only one of the two, or people get every push twice.
-  When the Functions go live, disable push.yml in the same change.
+  quiet hours, per-category switches) **went LIVE Dec 4** (owner: "instant"; Blaze plan + deploy-account roles done);
+  push.yml (5-minute job) removed in the same change. Deploys via `.github/workflows/push-functions.yml` when web/functions changes.
 - Play Console: "Create app" is blocked until the owner verifies a phone number (doable now) and access to an Android
   device (needs the phone; Play Console app on it). Waiting for the owner's Android phone + testers.
 - **Dec 3: owner's Google Play account is approved/verified.** Dec 4: Firebase Android app added (test SHA-1/256),
