@@ -14,7 +14,11 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
-- **Dec 3: owner's Google Play account is approved/verified.** Firebase Android setup + upload key secrets not done yet (builds still warn).
+- **Dec 3: owner's Google Play account is approved/verified.** Dec 4: Firebase Android app added (test SHA-1/256),
+  `GOOGLE_SERVICES_JSON` + 4 upload-key secrets set; first **signed** .aab built (run 47235184850, v1.0.23).
+  Upload key SHA-1 `D8:44:D2:65:2B:74:52:B5:22:C1:64:94:87:AD:42:F8:71:EA:AC:99`, SHA-256
+  `B7:D9:EC:75:44:DB:01:30:2F:08:2D:BD:CB:3B:D6:14:B6:E9:33:89:D3:9E:AF:E5:39:71:88:68:47:C6:6E:92` (add both in Firebase).
+  CI now routes Maven Central through Google's mirror (Central returned 429 to GitHub runners).
 
 ## Android app (branch `native-android`, Dec 2, 2026)
 - **Built and working in GitHub Actions** (first build green): Capacitor 8 shell loading carrytheboats.app, BOATS icon
