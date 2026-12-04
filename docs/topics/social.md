@@ -15,6 +15,14 @@
   streak tap. v291: the big "Invite friends" box became a small tilted sticker next to the Explore title; the
   search bar runs full width under it. Chest "gold waiting" look options: `docs/mockups/chest-icon-options.html` (A glow is live; owner to pick).
 
+- **v306 (Dec 4):** one hype per person per workout (`hypedNow`, keyed on their workout start `status.activeSince`;
+  not working out = old 30 min gap). Invite reward: invite link `carrytheboats.app/?r=<username>`; new accounts (first
+  14 days, <=3 workouts) store `Pf.refBy` from the link or the "Invited by a friend?" box in Explore and publish
+  `ref`/`refDone` on their card; the inviter's app (`refCheck` in refreshSocial) adds 500 gold once (`Pf.refGold`) with a
+  pop-up when a friend's `refDone` is true. Promo card in Explore + row in the chest store (only where gold shows,
+  `tcAllowed()`). Client-side for now (a determined cheater could fake a friend); a Cloud Function can verify later.
+  Invite sticker tilted again.
+
 ## Code pointers (index.html)
 - `myActivity` (~3272): likes, comments, follows, hypes (kind `'hype'`).
 - `hypeCounts`, `hypeN`, `isHype`, `mutualFollow` (~3420). Action `A['gym-ask']` sends a hype.

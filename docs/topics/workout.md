@@ -47,6 +47,12 @@ Shipped through v285 (Dec 3):
 - Mockups: `docs/mockups/ui-live.html` (branch `ui-round-mockups`).
 
 ## Next
+- v306 sounds: the web sound engine is closed when the app goes to the background/pause (no late replays) and sounds are
+  skipped for 0.7 s after coming back; rest chime plays once per 4 s, a bit quieter (1.3x), with an audio-file backup
+  (`RESTAUD`) when the engine is stuck. Pump pic taken in the full-screen mid-workout camera: "Share as story" now saves
+  the full 9:16 story (photo + overlay), story download keeps a copy on the workout; both copy a BOATS link
+  (`shareLinkOf`: post if shared, else profile). iPhone can't play app sounds during a phone call or with the silent switch on.
+- Owner asked for a bigger + in "add new workout": which screen? (not found yet)
 - **Workout complete (v296, owner):** all 7 picked at random each time (`sh.v`): A Radar lock, B Sets ring, C Stamp,
   D Sonar ping, E Water fill, F Boat comes home, G Scoreboard; all with
   Time / Sets hit / Lifted boxes + End workout / Keep going. Check locks in with sound + `hap()` buzz (`finAnim`,

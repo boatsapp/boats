@@ -1378,6 +1378,16 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v306: invite reward cards, no scroll bars between Store and My loot */
+.refcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(232,184,74,.35);background:linear-gradient(135deg,rgba(232,184,74,.14),rgba(232,184,74,.04));color:var(--fg);font:inherit}
+.refcard .refg{flex:none;min-width:58px;height:40px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;font:900 16px/1 var(--display)}
+.refcard .reft{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.refcard .reft b{font-size:15px}.refcard .reft span{font-size:12.5px;color:var(--muted)}
+.refcard.done{flex-direction:column;align-items:flex-start;gap:2px}.refcard.done span{font-size:12.5px;color:var(--muted)}
+.refin{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}.refin span{flex:none;font-size:13px;font-weight:700}.refin .input{flex:1;min-width:0;height:38px}.refin .btn{width:auto;flex:none}
+.chref{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);max-width:420px;margin:10px auto 0;padding:10px 14px;border-radius:14px;border:1px solid rgba(232,184,74,.4);background:rgba(232,184,74,.1);color:#F4F3EF;text-align:left;font:inherit}
+.chref b{flex:none;color:#E8B84A;font:900 15px/1 var(--display)}.chref span{font-size:12.5px;color:rgba(244,243,239,.75)}
+.refpopg{display:block;margin:0 auto 6px;width:84px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;font:900 24px/1 var(--display)}
+.chduo,.chduo .chpage{scrollbar-width:none}.chduo::-webkit-scrollbar,.chduo .chpage::-webkit-scrollbar{display:none;width:0;height:0}.chduo{overflow-x:hidden}
 /* v305: Sign in with email (test accounts) */
 .btn.link.emailin,.link.emailin{display:block;margin:4px auto 0;padding:6px 10px;background:none;border:0;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 html body .btn.emailgo:not(.primary):not(.danger):not(.bad):not(.ghost){background:var(--fg)!important;color:var(--bg)!important;border:1px solid var(--fg)!important;font-weight:700;height:48px}
@@ -1473,7 +1483,7 @@ div.tcf.paper.fin-prism{background:linear-gradient(rgba(36,18,80,.24),rgba(36,18
 /* v297: chest icon stays white with a gold glow; invite sticker straight; finished-day dots red; smoother card deck */
 html body .fchest.ready{color:var(--fg)!important}
 html body .fchest.ready svg{filter:drop-shadow(0 0 3px rgba(232,184,74,.9)) drop-shadow(0 0 9px rgba(232,184,74,.55))}
-html body .invsticker,html body .invsticker:active{transform:none!important}
+html body .invsticker{transform:rotate(-3deg)!important}html body .invsticker:active{transform:rotate(-3deg) scale(.94)!important}
 html body .invsticker:active{opacity:.85}
 html body .wd .dot.done{background:#FF4B3A;box-shadow:0 0 6px rgba(255,75,58,.55)}
 .chdk-shade{position:absolute;inset:0;z-index:5;border-radius:16px;background:#000;pointer-events:none;opacity:0;will-change:opacity}
@@ -2615,7 +2625,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v305';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v306';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3049,7 +3059,7 @@ const Social = {
   },
   card(){
     const sh=Pf.show, last=Store.workouts[0];
-    return { cpins:Object.fromEntries(Object.entries(Pf.cmPins||{}).slice(-60)), pins:(Pf.pinnedPosts||[]).slice(0,3), blocked:(Pf.blocked||[]).slice(-500), username:(Pf.username||'Lifter').slice(0,40), bio:(Pf.bio||'').slice(0,150), link:linkOf(Pf.link), name:String(Pf.realName||'').trim().slice(0,40), photo: Pf.photo||'', photoHq: Pf.photoHq||0, town: sh.town&&placeValid(Pf.town)?Pf.town.trim():'', goal: sh.goal?Pf.goal:'', wcount: sh.status?Store.workouts.length:null, tc: sh.status?tcStats():null, following:(Pf.friends||[]).slice(0,500), splitPub:Pf.shareSplit?splitPayload():null, splitFrom:Pf.splitFrom||'', dlw:(Pf.dls||[]).filter(t=>Date.now()-t<7*864e5).length, dlt:Pf.dlTotal||0, followedAt:Object.fromEntries(Object.entries(Pf.followedAt||{}).filter(([k])=>(Pf.friends||[]).includes(k))),
+    return { cpins:Object.fromEntries(Object.entries(Pf.cmPins||{}).slice(-60)), pins:(Pf.pinnedPosts||[]).slice(0,3), blocked:(Pf.blocked||[]).slice(-500), username:(Pf.username||'Lifter').slice(0,40), bio:(Pf.bio||'').slice(0,150), link:linkOf(Pf.link), name:String(Pf.realName||'').trim().slice(0,40), photo: Pf.photo||'', photoHq: Pf.photoHq||0, town: sh.town&&placeValid(Pf.town)?Pf.town.trim():'', goal: sh.goal?Pf.goal:'', wcount: sh.status?Store.workouts.length:null, tc: sh.status?tcStats():null, following:(Pf.friends||[]).slice(0,500), splitPub:Pf.shareSplit?splitPayload():null, splitFrom:Pf.splitFrom||'', ref:Pf.refBy||'', refDone:!!(Pf.refBy&&Store.workouts.length>0), dlw:(Pf.dls||[]).filter(t=>Date.now()-t<7*864e5).length, dlt:Pf.dlTotal||0, followedAt:Object.fromEntries(Object.entries(Pf.followedAt||{}).filter(([k])=>(Pf.friends||[]).includes(k))),
       height: sh.height?heightStr():'', weight: sh.weight&&Pf.bodyweight?`${Pf.bodyweight} ${Pf.unit}`:'',
       status: sh.status?{ activeSince:Pf.active&&!Pf.active.pausedAt&&(cardioRunning()||Date.now()-(Pf.active.lastAct||Pf.active.startedAt||0)<IDLE_PAUSE)?Pf.active.startedAt:0, liveAt:Pf.active?(cardioRunning()?Date.now():(Pf.active.lastAct||Pf.active.startedAt||0)):0, lastAt:last?last.startedAt:0, lastTitle:last?last.title:'', streak:streak() }:null };
   },
@@ -3114,6 +3124,8 @@ function notifyCheck(){ if(!Social.loaded||!Pf||!Pf.onboarded||!Social.ok&&!PREV
   NOTE.ready=true; if(ev.length){ const dm=ev.filter(e=>e.kind==='dm').length; showNote(ev[ev.length-1],Math.max(ev.length,actUnreadList().length+dm)); } }
 /* achievement pop-ups during a workout: PRs only, once per exercise, at most 3 per workout, a couple of seconds after the set is logged */
 const HYPE_GAP=30*60000;
+// v306: one hype per person per workout (their workout start time); not working out = the old 30 min gap
+function hypedNow(v){ const hw=(((cardOf(v)||{}).status)||{}).activeSince||0; if(hw) return (Pf.hypeW||{})[v]===hw; return Date.now()-((Pf.hypeAt||{})[v]||0)<HYPE_GAP; }
 const HYPES=['🔥 Let’s go, get after it!','🚣 Carry those boats, baby!','🏴‍☠️ Ahoy! Lift like a pirate today','⚓ Drop anchor and move some weight','🌊 Full steam ahead, captain!','💪 Row, row, row that boat!','🧭 Stay the course, you got this','🏝️ No days off on this ship'];
 /* keep every post's photo: older posts get a smaller thumbnail so the posts doc stays under the size limit */
 async function fitPosts(items){ const tot=()=>items.reduce((t,x)=>t+(x.photo||'').length,0); for(let i=items.length-1;i>=4&&tot()>600000;i--){ const x=items[i]; if(x.photo&&x.photo.length>20000){ try{ x.photo=await shrinkData(x.photo,240,.62); }catch(e){} } } for(let i=items.length-1;i>=4&&tot()>850000;i--){ if(items[i].hq) delete items[i].photo; } }
@@ -3136,7 +3148,7 @@ document.addEventListener('touchstart',e=>{ const n=e.target.closest&&e.target.c
 document.addEventListener('touchmove',e=>{ if(!NBS) return; NBS.dy=Math.min(0,e.touches[0].clientY-NBS.y); if(NBS.dy<-4){ NBS.n.classList.add('drag'); NBS.n.style.transform=`translate(-50%,${NBS.dy}px)`; } },{passive:true});
 document.addEventListener('touchend',()=>{ if(!NBS) return; const {n,dy}=NBS; NBS=null; n.classList.remove('drag'); n.style.transform='';
   if(dy<-30){ S.noClick=Date.now(); n.classList.remove('in'); setTimeout(()=>n.remove(),300); } else { if(dy<-4) S.noClick=Date.now(); showNote.t=setTimeout(()=>{ n.classList.remove('in'); setTimeout(()=>n.remove(),300); },2500); } },{passive:true});
-function refreshSocial(){ setTimeout(notifyCheck,0);
+function refreshSocial(){ setTimeout(notifyCheck,0); setTimeout(refCheck,0);
   if(S.route==='app'&&S.tab==='friends'&&S.fview==='chat'&&document.getElementById('chat')){ const c=document.getElementById('chat'), html=chatMsgs(S.chatWith); if(!document.hidden) markSeen(S.chatWith); if(c.innerHTML!==html){ const atEnd=c.scrollHeight-c.scrollTop-c.clientHeight<80; c.innerHTML=html; if(atEnd) c.scrollTop=c.scrollHeight; } return; }
   if(S.route==='app'&&S.tab==='friends'&&S.fview==='dms'){ if(SWD||XLP||document.querySelector('[data-sw].open')){ S.dmDirty=true; return; } const h=vDms(); if(h===S._dmHtml) return; S._dmHtml=h; render(); return; }
   if(S.route==='app'&&S.tab==='friends'&&S.fview){ render(); return; }
@@ -3154,7 +3166,7 @@ document.addEventListener('touchstart',()=>{ try{ if(AC&&AC.state!=='running') A
 document.addEventListener('visibilitychange',()=>{ try{ if(!document.hidden&&AC&&AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){} });
 // 'ambient' = app sounds mix over the user's music instead of stopping it (iOS 17+ Safari/PWA)
 try{ if(navigator.audioSession) navigator.audioSession.type='ambient'; }catch(e){}
-function ac(){ try{ if(navigator.audioSession&&navigator.audioSession.type!=='ambient') navigator.audioSession.type='ambient'; }catch(e){} try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
+function ac(){ if(document.hidden||Date.now()-VISAT<700) return null; if(AC&&AC.state==='closed') AC=null; try{ if(navigator.audioSession&&navigator.audioSession.type!=='ambient') navigator.audioSession.type='ambient'; }catch(e){} try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){ AC=null; } return AC; }
 // v282: iPhone puts web audio to sleep after the app was in the background; wake it on every tap and on return
 document.addEventListener('touchend',()=>{ try{ if(typeof AC!=='undefined'&&AC&&AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){} },{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{ try{ if(document.visibilityState==='visible'&&typeof AC!=='undefined'&&AC&&AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){} });
@@ -3227,6 +3239,29 @@ function finAnim(V,hit,sets,settled){ const root=document.querySelector('.fin3.f
     setTimeout(()=>{ if(!badge||!badge.isConnected) return; badge.classList.add('on'); finLock(); done(); },200+(8+Math.max(0,fl.length-1)*4)*70+150); finCount(1900); return; }
   if(!quiet) setTimeout(()=>{ finTone(90,0,.35,'sine',.45,40); finTone(200,0,.12,'square',.08); hap('HEAVY'); try{ if(!IS_NATIVE) navigator.vibrate&&navigator.vibrate([60,30,40]); }catch(_){} },still?0:560);
   setTimeout(()=>{ if(!quiet){ finTone(392,0,.5,'triangle',.14); finTone(587,.02,.5,'triangle',.1); finTone(784,.05,.7,'sine',.1); } done(); },still?0:900); if(!quiet) finCount(1100); }
+// v306: invite reward. Your invite link carries your username; a new account remembers who invited it (link or typed
+// username) on its public card; when that friend finishes a first workout, your app adds 500 gold once.
+try{ const r0=new URLSearchParams(location.search).get('r'); if(r0) localStorage.setItem('boatsRef',String(r0).replace(/^@/,'').slice(0,40)); }catch(e){}
+function inviteLink(){ return 'https://carrytheboats.app/?r='+encodeURIComponent(String(Pf&&Pf.username||'').toLowerCase()); }
+function refYoung(){ const t=Pf&&(Pf.termsAt||Pf.createdAt)||0; return !t||Date.now()-t<14*864e5; }
+function refCheck(){ try{ if(!Pf||!Pf.onboarded||!Social.me) return; const me=Social.me(); if(!me) return; const P=Social.people||{};
+  if(!Pf.refBy&&!Pf.refNo){ let nm=Pf.refName; if(!nm){ try{ nm=localStorage.getItem('boatsRef')||''; }catch(e){} }
+    if(nm){ const id=Object.keys(P).find(u=>String((P[u]||{}).username||'').toLowerCase()===nm.toLowerCase()); if(id&&id!==me){ if(refYoung()&&Store.workouts.length<=3){ Pf.refBy=id; Store.save(); try{ Social.publish(); }catch(e){} } else { Pf.refNo=1; Store.save(); } } } }
+  if(Pf.refGold||!tcAllowed()) return;
+  const hit=Object.entries(P).find(([u,c])=>u!==me&&c&&c.ref===me&&c.refDone); if(!hit) return;
+  Pf.refGold={at:Date.now(),uid:hit[0]}; Pf.mockGold=(Pf.mockGold||0)+500; Store.save(); setTimeout(()=>refPop(hit[0]),700); }catch(e){} }
+function refPop(uid){ if(askEl.innerHTML){ setTimeout(()=>refPop(uid),4000); return; } ASKFN=null; try{ saveCue(); }catch(e){}
+  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="dialog" aria-label="Invite bonus"><span class="refpopg">+500</span><b>Invite bonus!</b><span class="muted small">@${esc(Social.nameOf(uid))} joined BOATS and finished their first workout. 500 gold is in your chest.</span><div class="askbtns"><button class="btn" data-a="ask-no">Nice</button><button class="btn primary" data-a="ref-chest">Open chest</button></div></div></div>`; }
+function refPromo(){ let h=''; if(refYoung()&&!Pf.refBy&&!Pf.refNo) h+=`<div class="refin"><span>Invited by a friend?</span><input class="input" id="ref-in" placeholder="Their username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(Pf.refName||'')}"><button class="btn sm" data-a="ref-set">Save</button></div>`;
+  if(tcAllowed()) h+=Pf.refGold?`<div class="refcard done"><b>Invite bonus earned</b><span>+500 gold went to your chest</span></div>`:`<button class="refcard" data-a="text-invite"><span class="refg">+500</span><span class="reft"><b>Invite a friend, get 500 gold</b><span>When they join and finish their first workout. One time only.</span></span>${ic('right','sm')}</button>`;
+  return h; }
+function refStoreRow(){ return Pf.refGold?'':`<button class="chref" data-a="text-invite"><b>+500</b><span>Invite a friend. When they finish their first workout, 500 gold is yours. One time only.</span></button>`; }
+// v306: share links: the post if it's on your feed, otherwise your profile
+function shareLinkOf(sh){ try{ const me=Social.me(); if(sh&&sh.kind==='export'&&sh.id&&typeof isShared==='function'&&isShared(sh.id)) return `https://carrytheboats.app/?p=${me}:${sh.id}`; return `https://carrytheboats.app/?u=${me}`; }catch(e){ return 'https://carrytheboats.app/'; } }
+function copyLinkNote(link){ try{ if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>savedNote('Link copied. Add it as a link on your story')).catch(()=>{}); }catch(e){} }
+// v306: the 3D chest is downloaded and drawn once in the background, so the store opens with the chest already there
+let CHSNAP='';
+setTimeout(()=>{ try{ if(typeof tcAllowed!=='function'||!tcAllowed()) return; const b=chVendor(); Promise.all([import(b+'three.module.min.js'),import(b+'RoundedBoxGeometry.js'),import(b+'RoomEnvironment.js')]).then(()=>{ if(CHSNAP) return; const h=document.createElement('div'); h.setAttribute('aria-hidden','true'); h.style.cssText='position:fixed;left:-9999px;top:0;width:280px;height:262px;pointer-events:none;opacity:0'; document.body.appendChild(h); const keep=CH3.st; chMount3D(h).then(()=>setTimeout(()=>{ h.remove(); if(CH3.st&&!document.getElementById('glbox')) CH3.st=keep; },1600)); }).catch(()=>{}); }catch(e){} },4000);
 function maybeCelebrate(){ const a=Pf.active; if(!allLogged(a)||a.celebrated) return; a.celebrated=true; S.rest=null; Store.save(); if(Pf.flash) flashScreen(); S.sheet={kind:'done'}; setTimeout(()=>renderSheet(),60); }
 function torchBlink(){ try{ if(!IS_NATIVE||!Pf||!Pf.torch) return; const W=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BoatsWidget; if(W&&W.torchBlink) W.torchBlink({times:3}).catch(()=>{}); }catch(e){} }
 function buzz(){ try{ navigator.vibrate&&navigator.vibrate([250,120,250]); }catch(e){} }
@@ -3255,10 +3290,27 @@ const tickCue=()=>thSfx('tick')||cue([[1500,0,.06]],'square',.05);              
 function setCue(it,s){ const prev=lastTime(it.exId,it.equip,Pf.active&&Pf.active.startedAt||Infinity), w=num(s.w), r=num(s.r);
   if(!it.cardio&&prev&&prev.set&&(w>prev.set.w||(w===prev.set.w&&r>prev.set.r))&&!(it.sets||[]).some(x=>x!==s&&x.st==='ok'&&(num(x.w)>w||(num(x.w)===w&&num(x.r)>=r)))) prCue(); else ding();
   const a=Pf.active; if(a&&!a.streakCued&&streakCheck(a,elapsed(a)).ok){ a.streakCued=true; setTimeout(streakCue,450); } }
+// v306: sound engine is shut down when you leave the app, so a chime queued in the background can never replay late
+let VISAT=0;
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ try{ AC&&AC.close&&AC.close(); }catch(e){} AC=null; try{ AU=false; }catch(e){} } else VISAT=Date.now(); });
+// v306: rest chime backup: the same chime as a little audio file, used when the sound engine is stuck (after a call, etc.)
+let RESTAUD=null;
+function restWav(){ try{ const R=44100, len=Math.round(R*2.1), OC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!OC) return; const c=new OC(1,len,R);
+  const comp=c.createDynamicsCompressor(); comp.threshold.value=-10; comp.ratio.value=4; const out=c.createGain(); out.gain.value=1.3; comp.connect(out).connect(c.destination);
+  const note=(f,at,dur,g)=>{ for(const [m,gg] of [[1,g],[2,g*.35],[3,g*.12]]){ const o=c.createOscillator(),v=c.createGain(); o.type=m===1?'triangle':'sine'; o.frequency.value=f*m; v.gain.setValueAtTime(0,at); v.gain.linearRampToValueAtTime(gg,at+0.008); v.gain.exponentialRampToValueAtTime(0.0001,at+dur); o.connect(v).connect(comp); o.start(at); o.stop(at+dur+0.05); } };
+  for(const r of [0,0.75]){ note(880,r,.35,.55); note(1108.7,r+.16,.35,.55); note(1318.5,r+.32,.6,.6); }
+  const p=c.startRendering(); const done=buf=>{ const d=buf.getChannelData(0), n=d.length, ab=new ArrayBuffer(44+n*2), v=new DataView(ab); const w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+    w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,R,true); v.setUint32(28,R*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+    for(let i=0;i<n;i++){ const s=Math.max(-1,Math.min(1,d[i])); v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true); }
+    RESTAUD=new Audio(URL.createObjectURL(new Blob([ab],{type:'audio/wav'}))); RESTAUD.preload='auto'; };
+  if(p&&p.then) p.then(done).catch(()=>{}); else c.oncomplete=e=>done(e.renderedBuffer); }catch(e){} }
+setTimeout(restWav,2500);
+document.addEventListener('pointerdown',()=>{ try{ if(RESTAUD&&!RESTAUD._ok){ RESTAUD._ok=1; RESTAUD.muted=true; const q=RESTAUD.play(); if(q&&q.then) q.then(()=>{ RESTAUD.pause(); RESTAUD.currentTime=0; RESTAUD.muted=false; }).catch(()=>{ RESTAUD._ok=0; RESTAUD.muted=false; }); } }catch(e){} },true);
 function restDone(){
-  if(!Pf.sound) return; if(thSfx('rest')) return; const c=ac(); if(!c) return;
+  if(!Pf.sound) return; if(Date.now()-(restDone.t||0)<4000) return; restDone.t=Date.now(); if(thSfx('rest')) return; const c=ac();
+  if(!c||c.state!=='running'){ if(document.hidden||Date.now()-VISAT<700) return; try{ if(RESTAUD){ RESTAUD.currentTime=0; RESTAUD.muted=false; RESTAUD.volume=1; RESTAUD.play().catch(()=>{}); } }catch(e){} try{ c&&c.resume&&c.resume().catch(()=>{}); }catch(e){} return; }
   // louder 3-note chime, played twice; a compressor keeps it loud without distorting
-  const comp=c.createDynamicsCompressor(); comp.threshold.value=-10; comp.ratio.value=4; const out=c.createGain(); out.gain.value=1.6; comp.connect(out).connect(c.destination);
+  const comp=c.createDynamicsCompressor(); comp.threshold.value=-10; comp.ratio.value=4; const out=c.createGain(); out.gain.value=1.3; comp.connect(out).connect(c.destination);
   const note=(f,at,dur,g)=>{ for(const [m,gg] of [[1,g],[2,g*.35],[3,g*.12]]){ const o=c.createOscillator(),v=c.createGain(); o.type=m===1?'triangle':'sine'; o.frequency.value=f*m; v.gain.setValueAtTime(0,at); v.gain.linearRampToValueAtTime(gg,at+0.008); v.gain.exponentialRampToValueAtTime(0.0001,at+dur); o.connect(v).connect(comp); o.start(at); o.stop(at+dur+0.05); } };
   const t=c.currentTime;
   for(const r of [0,0.75]){ note(880,t+r,.35,.55); note(1108.7,t+r+.16,.35,.55); note(1318.5,t+r+.32,.6,.6); }
@@ -3856,7 +3908,7 @@ function ch3D(){ return `<div class="c3wrap glwrap" id="chx"><i class="chx-rays"
 // realistic 3D chest (three.js, self-hosted, loaded only on the owner's Treasure Chest page)
 const CH3={};
 function chVendor(){ return (location.pathname.endsWith('preview.html')?'./web/public/':'/')+'vendor/three/'; }
-async function chMount3D(holder){ try{
+async function chMount3D(holder){ try{ if(CHSNAP&&!holder.style.backgroundImage){ holder.style.backgroundImage='url('+CHSNAP+')'; holder.style.backgroundSize='100% 100%'; holder.style.backgroundRepeat='no-repeat'; }
   const base=chVendor(), T=await import(base+'three.module.min.js'), {RoundedBoxGeometry}=await import(base+'RoundedBoxGeometry.js'), {RoomEnvironment}=await import(base+'RoomEnvironment.js');
   if(!holder.isConnected) return; holder.classList.add('gl');
   const W=holder.clientWidth||260, H=holder.clientHeight||230, r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,devicePixelRatio||1)); r.setSize(W,H); r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.outputColorSpace=T.SRGBColorSpace; holder.appendChild(r.domElement);
@@ -3918,7 +3970,7 @@ async function chMount3D(holder){ try{
     if(st.target>st.open) st.open=Math.min(st.target,st.open+dt/0.9); else if(st.target<st.open) st.open=Math.max(st.target,st.open-dt/0.5);
     let lidA=-ease(Math.min(1,st.open))*1.95; if(st.ready&&!st.target&&shk) lidA=-Math.abs(Math.sin(shk*20))*.07*shk;
     hinge.rotation.x=lidA; const o=Math.min(1,st.open*1.4); coins.visible=st.open>.05; glow.intensity=o*9; halo.material.opacity=Math.max(o*.9,st.target?0:(.2+Math.sin(t*1.5)*.08+Math.sin(t*4.7)*.025+(shk*.35))); halo.scale.set(3.2+Math.sin(t*1.5)*.15,2.2+Math.sin(t*1.5)*.1,1); key.intensity=2.4-o*.4;
-    r.render(sc,cam); raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick);
+    r.render(sc,cam); if(!holder._snap&&(holder._fr=(holder._fr||0)+1)>=3){ holder._snap=1; try{ CHSNAP=r.domElement.toDataURL('image/png'); }catch(e){} holder.style.backgroundImage='none'; } raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick);
   return st; }catch(e){ console.warn('3D chest unavailable',e); holder.classList.add('nogl'); return null; } }
 // v299: overlay art = the exact picture drawPackOv puts on your photo (same code for the store, the picker and the real post)
 function chOvArt(k,i,big){ const o=CH_OV.find(x=>x[0]===k); if(!o) return ''; return `<div class="ovart ${big?'big':''}" style="--ac:${o[4]};--bg:${o[3]}"><img class="ovimg" src="${ovPkImg(k,i,big?540:240)}" alt="" draggable="false"></div>`; }
@@ -3930,7 +3982,7 @@ function ovPkBg(x,W,H,k){ const o=CH_OV.find(z=>z[0]===k)||CH_OV[0], st=o[5]||['
   const rg=(cx,cy,rx,ry,al)=>{ x.save(); x.translate(cx,cy); x.scale(rx,ry); const r=x.createRadialGradient(0,0,0,0,0,1); r.addColorStop(0,`rgba(255,255,255,${al})`); r.addColorStop(.7,'rgba(255,255,255,0)'); r.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=r; x.fillRect(-1,-1,2,2); x.restore(); };
   rg(W*.3,H*.3,W*.6,H*.4,.22); rg(W*.75,H*.65,W*.5,H*.35,.12); const v=x.createLinearGradient(0,H*.4,0,H); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.55)'); x.fillStyle=v; x.fillRect(0,H*.4,W,H*.6); }
 function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
-  return `${chHead(false)}
+  return `${chHead(false)}${refStoreRow()}
   <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: real balance':'Showing: unlimited'}</button></div>
   <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Your next free chest opens in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`}<div class="chhow"><span class="${left?'':'on'}"><b>1</b>Knock on the chest to open it</span><span class="${left?'':'on'}"><b>2</b>Get up to 50 free gold</span><span class="${left?'on':''}"><b>3</b>A new chest every 24 hours</span></div></div></div>
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
@@ -3989,7 +4041,7 @@ function tcDrops(){ if(tcDrops.h) return tcDrops.h; let s=11; const r=()=>{ s=(s
   for(let i=0;i<38;i++){ const big=r()>.78, w=big?2.6+r()*2.6:.9+r()*1.5, run=big&&r()<.55; h+=`<i class="${run?'run':''}" style="left:${(1+r()*95).toFixed(1)}%;top:${(3+r()*93).toFixed(1)}%;width:${w.toFixed(2)}%;aspect-ratio:1/${run?1.3:1.08}${run?`;--tr:${(120+r()*260).toFixed(0)}%`:''}"></i>`; }
   return tcDrops.h=`<i class="tcdrops">${h}</i>`; }
 // v299: the card on top tilts a little by itself as it arrives; drag up/down (or around) to tilt it further; light follows the angle.
-function chDeck(keys,idx,o){ const m=chModal(`<div class="chdk ${o.cls||''}"><div class="chdk-stage"></div><span class="chdk-hint">${o.hint||'Swipe for more · drag up or down to tilt · tap to flip'}</span><div class="chdk-info"></div><span class="chpg-n"></span></div>`); m.classList.add('paged');
+function chDeck(keys,idx,o){ const m=chModal(`<div class="chdk ${o.cls||''}"><div class="chdk-stage"></div><span class="chdk-hint">${o.hint||'Swipe for more · drag up or down to tilt'}</span><div class="chdk-info"></div><span class="chpg-n"></span></div>`); m.classList.add('paged');
   const root=m.querySelector('.chdk'), st=root.querySelector('.chdk-stage'), info=root.querySelector('.chdk-info'), n=root.querySelector('.chpg-n'); let i=Math.max(0,Math.min(keys.length-1,idx)), d=null, noClick=0; const els=new Map(), seen=new Set();
   const tl={rx:0,ry:0,raf:0}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches, clamp=(v,a)=>Math.max(-a,Math.min(a,v));
   const P=[[-150,.8,-9,0,.45],[-120,.9,-7,0,.5],[0,1,0,1,1],[8,.93,0,1,.62],[15,.86,0,1,.42],[20,.8,0,0,.3]];
@@ -3997,7 +4049,7 @@ function chDeck(keys,idx,o){ const m=chModal(`<div class="chdk ${o.cls||''}"><di
   const mk=j=>{ const el=document.createElement('div'); el.className='chdk-card'; if(o.glow) el.style.setProperty('--glow',o.glow);
     el.innerHTML=`<i class="chdk-shade"></i><div class="chdk-in ${o.reveal&&!seen.has(j)?'down':''}"><div class="chdk-face f">${o.card(keys[j])}</div>${o.back?`<div class="chdk-face b">${o.back(keys[j])}</div>`:''}</div>`;
     const inn=el.querySelector('.chdk-in'); inn.addEventListener('animationend',e=>{ if(e.target===inn) inn.classList.remove('spin'); });
-    el.onclick=()=>{ if(Date.now()-noClick<350) return; if(j!==i){ go(j-i); return; } if(!o.back||inn.classList.contains('down')||inn.classList.contains('spin')) return; inn.classList.toggle('flip'); try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} }; return el; };
+    el.onclick=()=>{ if(Date.now()-noClick<350) return; if(j!==i){ go(j-i); return; } if(!o.back||inn.classList.contains('down')||inn.classList.contains('spin')) return; /* v306: no flipping in the store, swipe only */ }; return el; };
   const place=f=>{ f=f||0;
     for(let j=Math.max(0,i-1);j<=Math.min(keys.length-1,i+2);j++) if(!els.has(j)){ const el=mk(j); els.set(j,el); st.appendChild(el); el.style.transition='none'; el.dataset.fresh='1'; }
     for(const [j,el] of els){ const x=j-i+f; if(x<-1.6||x>2.6){ el.remove(); els.delete(j); continue; } const q=pose(x), cur=j===i, rx=cur?tl.rx:0, ry=cur?tl.ry:0;
@@ -5215,6 +5267,7 @@ function chestBtn(){ const ready=CHEST_GLOW_PREVIEW||Date.now()-(Pf.chestAt||0)>
 function vExplore(){ return `<div class="screen">
     <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div><button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button></div>
     <div class="search expsearch">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></div>
+    ${refPromo()}
     <div class="stack" id="findres" style="gap:8px">${findResults(true)}</div>
   </div>${tabbar()}`; }
 function vFind(){ return `<div class="screen">
@@ -6733,9 +6786,9 @@ const A = {
     S.sheet=null; renderSheet(); render(); savedNote('Open the file to add it to your calendar'); },
   'gym-info'(v){ const c=Social.people[v]; if(!c) return; const st=c.status||{}, mins=st.activeSince?Math.max(1,Math.round((Date.now()-st.activeSince)/60000)):0;
     ASKFN=()=>A.person(v);
-    askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox gymcard" data-stop role="dialog" aria-label="${esc(c.username)} is working out"><span class="gymava"><span class="ring">${avatar(c.username,c.photo,null)}</span><i class="livedot"></i></span><span class="gymlive">${ic('dumbbell','xs')}Active now</span><b class="wnt" style="text-align:center">${esc(c.username)}</b><span class="wnx" style="text-align:center">${mins?`Started ${mins<60?mins+' min':Math.floor(mins/60)+'h '+(mins%60)+'m'} ago`:'Just started'}</span>${st.streak?`<span class="tag" style="align-self:center">${ic('flame','xs')} ${st.streak} day streak</span>`:''}<div class="gymacts"><button class="btn primary" data-a="ask-yes">${ic('me','sm')}View profile</button><div class="grid2"><button class="btn" data-a="gym-dm" data-v="${esc(v)}">${ic('dmchat','sm')}Message</button>${mutualFollow(v)?`<button class="btn" data-a="gym-ask" data-v="${esc(v)}" ${Date.now()-((Pf.hypeAt||{})[v]||0)<HYPE_GAP?'disabled':''}><span aria-hidden="true">💪</span>${Date.now()-((Pf.hypeAt||{})[v]||0)<HYPE_GAP?'Hype sent':'Send a hype'}</button>`:''}</div><button class="btn ghost" data-a="ask-no">Close</button></div></div></div>`; },
+    askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox gymcard" data-stop role="dialog" aria-label="${esc(c.username)} is working out"><span class="gymava"><span class="ring">${avatar(c.username,c.photo,null)}</span><i class="livedot"></i></span><span class="gymlive">${ic('dumbbell','xs')}Active now</span><b class="wnt" style="text-align:center">${esc(c.username)}</b><span class="wnx" style="text-align:center">${mins?`Started ${mins<60?mins+' min':Math.floor(mins/60)+'h '+(mins%60)+'m'} ago`:'Just started'}</span>${st.streak?`<span class="tag" style="align-self:center">${ic('flame','xs')} ${st.streak} day streak</span>`:''}<div class="gymacts"><button class="btn primary" data-a="ask-yes">${ic('me','sm')}View profile</button><div class="grid2"><button class="btn" data-a="gym-dm" data-v="${esc(v)}">${ic('dmchat','sm')}Message</button>${mutualFollow(v)?`<button class="btn" data-a="gym-ask" data-v="${esc(v)}" ${hypedNow(v)?'disabled':''}><span aria-hidden="true">💪</span>${hypedNow(v)?'Hype sent':'Send a hype'}</button>`:''}</div><button class="btn ghost" data-a="ask-no">Close</button></div></div></div>`; },
   'gym-dm'(v){ askEl.innerHTML=''; scrollLock(!!S.sheet); A['dm-open']&&A['dm-open'](v); },
-  'gym-ask'(v){ if(!mutualFollow(v)){ toast('Hypes are for people who follow each other.'); return; } const last=(Pf.hypeAt||{})[v]||0; if(Date.now()-last<HYPE_GAP){ toast(`You already hyped ${Social.nameOf(v)}. Try again in ${Math.ceil((HYPE_GAP-(Date.now()-last))/60000)} min.`); return; } Pf.hypeAt={...(Pf.hypeAt||{}),[v]:Date.now()}; Store.save(); const pool=HYPES.filter(h=>h!==Pf.lastHype), line=pool[Math.floor(Math.random()*pool.length)]; Pf.lastHype=line; const d=Social.myDms(), prevL=d.out[v]||[], hn=hypeN(prevL)+1; d.out[v]=[...prevL.filter(m=>!isHype(m)),{at:Date.now(),text:line,hype:1,hn}].slice(-60); Social.saveDms(d); askEl.innerHTML=''; scrollLock(!!S.sheet); try{ sendCue(); }catch(_){} savedNote('Hype sent to '+Social.nameOf(v)); },
+  'gym-ask'(v){ if(!mutualFollow(v)){ toast('Hypes are for people who follow each other.'); return; } const hw=(((cardOf(v)||{}).status)||{}).activeSince||0; if(hypedNow(v)){ glassNote(hw?`You already hyped ${Social.nameOf(v)} this workout`:`You already hyped ${Social.nameOf(v)}. Try again later`); return; } Pf.hypeAt={...(Pf.hypeAt||{}),[v]:Date.now()}; if(hw) Pf.hypeW={...(Pf.hypeW||{}),[v]:hw}; Store.save(); const pool=HYPES.filter(h=>h!==Pf.lastHype), line=pool[Math.floor(Math.random()*pool.length)]; Pf.lastHype=line; const d=Social.myDms(), prevL=d.out[v]||[], hn=hypeN(prevL)+1; d.out[v]=[...prevL.filter(m=>!isHype(m)),{at:Date.now(),text:line,hype:1,hn}].slice(-60); Social.saveDms(d); askEl.innerHTML=''; scrollLock(!!S.sheet); try{ sendCue(); }catch(_){} savedNote('Hype sent to '+Social.nameOf(v)); },
   'trash-open'(){ S.sheet={kind:'trash'}; renderSheet(); },
   async 'trash-restore'(v){ const t=Store.trash.find(x=>x.doc===v); if(!t) return; const it=clone(t.item);
     if(t.type==='workout'){ await Store.addWorkout(it); await Store.fromTrash(v); renderSheet(); render(); savedNote('Workout restored'); }
@@ -6775,7 +6828,7 @@ const A = {
   'dl-choose'(){ askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="dialog" aria-label="Download"><b class="h2" style="font-size:18px">Download</b><div class="stack" style="gap:8px;margin-top:12px"><button class="btn primary" data-a="dl-photo">${ic('image','sm')}Photo with overlay</button><button class="btn" data-a="dl-solo">${ic('layers','sm')}Overlay only · see-through</button><span class="muted small" style="text-align:center">Overlay only is a see-through sticker you can add to Instagram or Snapchat stories.</span><button class="btn ghost" data-a="ask-no">Cancel</button></div></div></div>`; },
   'dl-photo'(){ askEl.innerHTML=''; return A['story-dl'](); },
   async 'dl-solo'(){ askEl.innerHTML=''; dlTrack(); try{ const sh=S.sheet, w=ovWorkout(sh), id=ovIdOf(sh); if(!w||!id||id==='none'){ toast('Pick an overlay first.'); return; } await ovFonts(); const c=document.createElement('canvas'); c.width=1080; c.height=1920; drawOvAny(c.getContext('2d'),1080,1920,id,ovData(w),'light'); const b=await new Promise(r=>c.toBlob(r,'image/png')); await shareOrSave(b,false); }catch(e){ toast('Could not save that overlay.'); } },
-  async 'story-dl'(){ dlTrack(); const sh=S.sheet; if(!sh) return; try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
+  async 'story-dl'(){ dlTrack(); const sh=S.sheet; if(!sh) return; if(sh.kind==='story'&&Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.sov=sh.sov||0; Store.save(); } try{ const d=await storyCanvasData(); const b=await (await fetch(d)).blob(); copyLinkNote(shareLinkOf(sh)); await shareOrSave(b,false); }catch(e){ toast('Could not save that image.'); } },
   'story-save'(){ const sh=S.sheet; if(!sh) return; if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); savedNote('Saved to this workout'); },
   async 'story-post'(){ const sh=S.sheet; if(!sh||S.saving) return; if(!VOY){ if(Pf.active&&sh.pump){ Pf.active.pump=sh.pump; Pf.active.sov=sh.sov||0; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); render(); toast(Pf.active?'Pump picture saved. It goes with this workout when you end it.':'Saved'); return; } S.saving=true; try{ const data=sh.link?sh.pump:await storyCanvasData(), meta=sh.link?{link:sh.link}:storyMeta(ovWorkout(sh),ovIdOf(sh)==='none'); if(Pf.active){ Pf.active.pump=sh.pump; Store.save(); } S.sheet=null; S.sheetFull=false; renderSheet(); await postStory(data,meta); render(); } finally{ S.saving=false; } },
   'fin-ov'(){ const sh=S.sheet; if(!sh) return; if(sh.kind==='finish'&&document.getElementById('ovc')) return fpStep(1); readTitle(); if(ovMode(sh)==='story'||SCROP(sh)){ const n=ovListOf(sh).length; sh.sov=((sh.sov||0)+1)%n; Pf.lastSov=sh.sov; } else { sh.pov=((sh.pov||0)+1)%postOvs().length; Pf.lastPov=sh.pov; } renderSheet(); },
@@ -6829,7 +6882,7 @@ const A = {
   'discard-ask'(){ askConfirm('Delete this workout?','Nothing from this session will be saved.','Delete',()=>A.discard(),'Keep it'); },
   'save-private'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=false; sh.storyDone=true; return A['save-workout'](); },
   'fin-post'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; if(textBlocked((document.getElementById('f-cap')||{}).value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit. Save it and post tomorrow.'); return; } readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); let b=null; try{ b=await storyFromPortraitBlob(); }catch(e){} if(!b) b=await overlayBlob(); if(!b) return; try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
+  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); let b=null; const a=Pf.active; if(a&&a.pump&&a.sov!=null){ try{ const fk={kind:'story',pump:a.pump,sov:a.sov}, ovs=ovListOf(fk), o=ovs[Math.max(0,Math.min(a.sov||0,ovs.length-1))]; const c=await storyComposite(a.pump,o?o.id:'none',{...workoutFrom(a,sh),pump:a.pump}); b=await new Promise(r=>c.toBlob(r,'image/png')); }catch(e){ b=null; } } if(!b){ try{ b=await storyFromPortraitBlob(); }catch(e){} } if(!b) b=await overlayBlob(); if(!b) return; const link=shareLinkOf(sh); copyLinkNote(link); try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],text:link}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
   async 'fin-share'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); const b=ovIdOf(sh)==='none'?null:await overlayBlob(); if(b){ try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){} } if(S.sheet!==sh) S.sheet=sh; sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'fin-dl'(){ dlTrack(); const sh=S.sheet; readTitle(); let b=null; try{ b=await storyFromPortraitBlob(); }catch(e){} if(!b) b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'save-workout'(){
@@ -6960,8 +7013,10 @@ const A = {
     const sh=S.sheet, tr=sh.newTrack||'weight'; if(tr!=='time'&&!sh.newCat){ toast('Pick a muscle group.'); return; } if(tr==='weight'&&!(sh.newEq||[]).length){ toast('Pick the equipment you use.'); return; }
     const e={id:'c_'+uid(),n:n.slice(0,60),c:tr==='time'?'cardio':sh.newCat,m:(m||'Custom').slice(0,60),p:50,own:true,track:tr}; if(tr==='weight') e.eq=[...sh.newEq]; if(tr==='reps') e.eq=['Bodyweight']; Pf.custom.push(e); rebuildEx(); Store.save();
     S.sheet.step='config'; S.sheet.draft=newDraft(e.id); renderSheet(); toast('Saved to your exercises. Only you can see it.'); },
-  async 'text-invite'(){ const txt=inviteText()+'\n'+ARTIFACT_URL; if(navigator.share){ try{ await navigator.share({text:txt}); return; }catch(e){ if(e&&e.name==='AbortError') return; } } try{ await navigator.clipboard.writeText(txt); toast('Invite copied. Paste it in a text.'); }catch(e){ toast('Copy failed. Long-press the message above to copy it.'); } if(matchMedia('(pointer:coarse)').matches) location.href='sms:?&body='+encodeURIComponent(txt); },
-  'copy-invite'(){ const txt=inviteText()+'\n'+ARTIFACT_URL, box=document.getElementById('invite-msg'); const sel=()=>{ const r=document.createRange(); r.selectNodeContents(box); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Text selected. Copy it to send.'); };
+  'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy) savedNote('Thanks! Your friend gets a bonus after your first workout'); else glassNote('No one with that username yet'); render(); },
+  'ref-chest'(){ askEl.innerHTML=''; A['chest-open'](); },
+  async 'text-invite'(){ const txt=inviteText()+'\n'+inviteLink(); if(navigator.share){ try{ await navigator.share({text:txt}); return; }catch(e){ if(e&&e.name==='AbortError') return; } } try{ await navigator.clipboard.writeText(txt); toast('Invite copied. Paste it in a text.'); }catch(e){ toast('Copy failed. Long-press the message above to copy it.'); } if(matchMedia('(pointer:coarse)').matches) location.href='sms:?&body='+encodeURIComponent(txt); },
+  'copy-invite'(){ const txt=inviteText()+'\n'+inviteLink(), box=document.getElementById('invite-msg'); const sel=()=>{ const r=document.createRange(); r.selectNodeContents(box); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Text selected. Copy it to send.'); };
     try{ navigator.clipboard.writeText(txt).then(()=>toast('Invite copied. Paste it in a text.'),sel); }catch(e){ sel(); } },
   person(v){ if(v!==Social.me()) navPush(); if(S.meView==='admin') S.viaAdmin=true; S.backComments=S.sheet&&(S.sheet.kind==='comments')?S.sheet.key:null; S.backLikers=S.sheet&&S.sheet.kind==='likers'?S.sheet.key:null; S.sheetBottom=false; S.plist=null; S.postsOf=null; S.sheet=null; S.sheetFull=false; renderSheet(); if(v===Social.me()){ S.personId=null; A.tab('me'); return; } S.personFrom=window.scrollY; S.personId=v; S.unfAsk=false; S.route='app'; window.scrollTo(0,0); render(); },
   'split-view'(v){ S.sheet={kind:'splitview',id:v}; renderSheet(); },
@@ -7525,6 +7580,7 @@ window.addEventListener('unhandledrejection',e=>reportErr('background',e.reason)
   if(P.Haptics){ buzz = function(){ const hit = () => { try{ P.Haptics.vibrate({ duration: 600 }); P.Haptics.impact({ style: 'HEAVY' }); }catch(e){} }; hit(); setTimeout(hit, 450); setTimeout(hit, 900); }; }
 
   // Widget / Live Activity tap opens the workout.
+  if(P.App){ P.App.addListener('pause',()=>{ try{ AC&&AC.close&&AC.close(); }catch(e){} AC=null; try{ AU=false; }catch(e){} }); P.App.addListener('resume',()=>{ VISAT=Date.now(); }); }
   if(P.App) P.App.addListener('appUrlOpen', ev => {
     try{ if(String(ev.url||'').startsWith('boats://session') && Pf && Pf.active) go('session'); }catch(e){}
   });
