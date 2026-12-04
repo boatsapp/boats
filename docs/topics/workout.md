@@ -23,6 +23,7 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v314 themes middle ground: glow much softer on Feed/Explore/Profile (`--th-a` .09/.06 via `body:has()`), status-bar strip (`body::after`) paints the exact same glow (no band); Train/Progress cards keep classic card colors (`body[data-tab]`); profile ring done = theme color (live stays green). Owner-only BOATS Wrapped pop-up after Nov 1 2027 (`Pf.wrapNote`).
 v311: themes skip the workout cards (`.ex-card` keeps classic colors, owner: hard to read); finish screens, DM bubbles, rest flash use the theme; live ring always green; feedback button is a small round button hidden while scrolling.
 v310 streak anti-cheat (owner, Dec 4): short workouts still save; to count for the streak cardio-only days need the
   level's minutes too, each set stores `s.at`, sets tapped <20 s after the last counted one don't add (`SET_GAP_MS`), and counted
