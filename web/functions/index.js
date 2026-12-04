@@ -68,6 +68,9 @@ async function notify(uid, cat, title, body, link, collapse) {
   const tz = (dev.android && dev.android.tz) || (dev.ios && dev.ios.tz);
   if (cat !== 'dms' && inQuietHours(prefs, tz)) return false;
 
+  // Hypes play the person's chosen hype sound (files bundled in the apps: hype_<name>.wav, Android channel boats_hype_<name>).
+  const HS = ['chaching','coins','airhorn','levelup','boathorn','sparkle','crowd','gong','arcade','bell'];
+  const hs = cat === 'hypes' ? (HS.includes(prefs.hypeSnd) ? prefs.hypeSnd : 'chaching') : '';
   let sent = false;
   for (const p of phones) {
     const msg = {
@@ -75,11 +78,11 @@ async function notify(uid, cat, title, body, link, collapse) {
       notification: { title, body: String(body || '').slice(0, 180) },
       data: { url: link || SITE, cat },
       android: {
-        priority: cat === 'dms' ? 'high' : 'normal',
+        priority: cat === 'dms' || hs ? 'high' : 'normal',
         collapseKey: collapse || undefined,
-        notification: { channelId: 'boats_social', icon: 'ic_stat_boats', color: GREEN, tag: collapse || undefined },
+        notification: { channelId: hs ? 'boats_hype_' + hs : 'boats_social', sound: hs ? 'hype_' + hs : undefined, icon: 'ic_stat_boats', color: GREEN, tag: collapse || undefined },
       },
-      apns: { payload: { aps: { sound: 'default', 'thread-id': cat } } },
+      apns: { payload: { aps: { sound: hs ? 'hype_' + hs + '.wav' : 'default', 'thread-id': cat } } },
     };
     try { await getMessaging().send(msg); sent = true; }
     catch (e) {

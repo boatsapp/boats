@@ -161,6 +161,11 @@ window.boatsSavePushToken = async (token, platform) => {
   const u = auth.currentUser; if(!u || !token) return;
   try { await setDoc(doc(fs, "devices", u.uid), { [platform || "android"]: { token: String(token).slice(0, 400), at: Date.now(), tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") } }, { merge: true }); } catch(e) {}
 };
+// Push settings (e.g. which hype sound plays on the notification). Merged into devices/{uid}.prefs.
+window.boatsSavePushPref = async prefs => {
+  const u = auth.currentUser; if(!u || !prefs) return;
+  try { await setDoc(doc(fs, "devices", u.uid), { prefs }, { merge: true }); } catch(e) {}
+};
 // ---- sign-in ----
 // Email + password: only for test accounts (Apple App Review). Returns false if the email/password don't match.
 window.boatsSignInEmail = async (email, password) => {
