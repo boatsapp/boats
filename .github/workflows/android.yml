@@ -78,7 +78,8 @@ jobs:
           BOATS_UPLOAD_KEY_PASSWORD: ${{ secrets.BOATS_UPLOAD_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug bundleRelease
+          # retry once: Maven downloads on the runners sometimes fail for a moment
+          ./gradlew --no-daemon assembleDebug bundleRelease || { echo "Retrying after a download hiccup..."; sleep 20; ./gradlew --no-daemon --refresh-dependencies assembleDebug bundleRelease; }
       - name: Check permissions in the built app
         run: |
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
@@ -93,6 +94,7 @@ jobs:
           cp perms.txt out/permissions.txt
           if [ "$HAS_UPLOAD_KEY" = "true" ]; then
             keytool -list -v -keystore "$BOATS_UPLOAD_KEYSTORE" -storepass "$BOATS_UPLOAD_STORE_PASSWORD" | grep -E "SHA1:|SHA256:" > out/upload-key-fingerprints.txt || true
+            echo "Upload key fingerprints (public, for Firebase):"; cat out/upload-key-fingerprints.txt
           fi
           ls -la out
       - uses: actions/upload-artifact@v4
