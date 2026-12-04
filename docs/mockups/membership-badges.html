@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>BOATS Membership Badges</title>
+<title>BOATS Membership</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@800;900&display=swap">
 <style>
@@ -85,32 +85,59 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cta{width:100%;height:46px;border-radius:14px;border:1px solid rgba(232,184,74,.55);background:linear-gradient(180deg,rgba(232,184,74,.3),rgba(232,184,74,.16));color:var(--gold2);font:800 15px var(--body)}
 .months{display:flex;gap:10px;margin-top:6px;font-size:11px;color:var(--mute)}.months span{display:flex;flex-direction:column;align-items:center;gap:4px}
 .note{font-size:13px;color:var(--mute);margin:0}
+.perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.perk{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.perk .pi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(232,184,74,.14);color:var(--gold2);font-size:17px}
+.perk b{font:900 16px var(--disp)}.perk span{font-size:13px;color:#cfc8b6}.perk em{font-style:normal;font-size:11.5px;color:var(--gold2)}
+.callout{border:1px solid rgba(232,184,74,.3);background:linear-gradient(160deg,rgba(232,184,74,.12),rgba(232,184,74,.03));border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.callout b{font:900 16px var(--disp)}.callout p{margin:0;font-size:13.5px;color:#cfc8b6;max-width:70ch}
+.callout.alt{border-color:var(--line);background:var(--card)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
 <div class="wrap">
   <header>
-    <h1>Membership badge options</h1>
-    <p class="lead">Pick a name and an icon below. Every mockup updates to show how members would look on the feed, in comments, on their profile and in stories. The gold anchor for the first 100 members stays, so someone can have both.</p>
+    <h1>BOATS Membership</h1>
+    <p class="lead">Everything about the membership in one place: what members get, the name, the badge next to their username, and how it looks on the feed, comments, profile and stories. The gold anchor for the first 100 members stays, so someone can have both.</p>
   </header>
 
   <section>
-    <h2>1 · Name</h2>
+    <h2>1 · What members get</h2>
+    <div class="perks">
+      <div class="perk"><span class="pi">🛟</span><b>Priority help</b><span>Their questions and problems go to the front of the line.</span></div>
+      <div class="perk"><span class="pi">💬</span><b>Direct feedback line</b><span>A members-only way to send ideas and feedback straight to you, and hear back.</span></div>
+      <div class="perk"><span class="pi">🔒</span><b>Members-only items</b><span>An exclusive app theme, card front and card back that only members can use. They stay locked while not subscribed.</span><em>Members-only overlay pack: later</em></div>
+      <div class="perk"><span class="pi">⏩</span><b>Early access in the store</b><span>New card finishes, card backs, themes and store items show up for members before anyone else.</span></div>
+      <div class="perk"><span class="pi">🧪</span><b>Early access to beta features</b><span>Try new app features first, before they roll out to everyone.</span></div>
+      <div class="perk"><span class="pi">✦</span><b>The member badge</b><span>The badge next to their username on the feed, in comments, on their profile and in stories (picked below).</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="callout alt"><b>Not about gold</b><p>The membership is about access, status and exclusives, not a pile of gold. Gold stays something you buy or earn from the daily chest. (We can still decide on a small monthly gold bonus later, but it shouldn't be the main reason to join.)</p></div>
+  </section>
+
+  <section>
+    <div class="callout"><b>Idea for later: BOATS member events in Nashville</b><p>BOATS-sponsored live events in Nashville for members, like group workouts, meetups or gym takeovers. Could be a members-only perk or members get first access to RSVP.</p></div>
+  </section>
+
+  <section>
+    <h2>2 · Name</h2>
     <div class="names" id="names"></div>
   </section>
 
   <section>
-    <h2>2 · Icon next to the username</h2>
+    <h2>3 · Icon next to the username</h2>
     <div class="icons" id="icons"></div>
   </section>
 
   <section>
-    <h2>3 · Extras (optional)</h2>
+    <h2>4 · Extras (optional)</h2>
     <div class="extras" id="extras"></div>
   </section>
 
   <section>
-    <h2>4 · How it looks</h2>
+    <h2>5 · How it looks</h2>
     <div class="mocks" id="mocks"></div>
   </section>
 </div>
@@ -184,7 +211,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
       </div>
       <div class="mk ${cls}"><h3>Tap the badge</h3>
         <div class="tap"><div class="sheet"><span class="bigb">${bd(58)}</span><b>${N.who}</b><p>swaizy is a ${N.who} since Dec 2026</p>
-          <ul><li>777 gold every month</li><li>Every card finish</li><li>Early overlay drops</li><li>The ${ICONS[st.icon].l.toLowerCase()} badge</li></ul>
+          <ul><li>Priority help + a direct feedback line</li><li>Members-only theme, card front and card back</li><li>New store items before anyone else</li><li>Early access to beta features</li><li>The ${ICONS[st.icon].l.toLowerCase()} badge</li></ul>
           <button class="cta">Become a ${N.who} · $7.77/mo</button>
           <div class="months"><span>${bd(18)}New</span><span>${bd(18)}★ 6 months</span><span>${bd(18)}★★ 1 year</span></div></div></div>
       </div>
