@@ -45,6 +45,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **v304 (Dec 4):** push notifications live end to end on the server side: apps save FCM tokens to devices/{uid}
+  (Android session's script, shipped together), `tools/push-sender.mjs` + `.github/workflows/push.yml` (every 5 min)
+  sends follower / like / comment / message pushes, skips blocks, max 3 per person per run, removes dead tokens. iPhone
+  pushes need the paid team + APNs key in Firebase. Sign in with Apple is confirmed then revoked on account deletion
+  (needs the Sign in with Apple key in Firebase after enrollment). Privacy policy updated (Health specifics, push,
+  Sign in with Apple). Reviewer notes rewritten in native/ios-extras/APP-STORE.md §4.
 - **Dec 3 (owner list):** rest-over alert now only fires while BOATS is in the background, with a loud BOATS ding
   (`boats-rest.wav`), the exercise you last logged and rotating lines ("Stop scrolling, start lifting."); no pop-ups in
   the app. Cardio stopwatch + Start/Pause in all widgets and the Live Activity; radar sweep steps every 5 s. v282: rest

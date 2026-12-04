@@ -80,22 +80,25 @@ User-generated content: Yes. Messaging and chat: Yes. Moderation / reporting / b
 (violence, sexual content, profanity, gambling, drugs, horror, medical treatment info, contests, unrestricted web
 access): None. Expected rating **13+**.
 
-## 4. App Review notes (paste, then fill in the demo login)
-> BOATS is a free lifting tracker with a friends feed. Sign in with Apple, or use the demo account below.
-> Demo account: [see section 6, decision 1]
+## 4. App Review notes (paste into App Store Connect → App Review Information → Notes)
+What these are: a short message to the Apple employee who tests BOATS before approving it. Fill in the demo login
+(App Review Information → Sign-in required → username + password) and paste this into Notes:
+
+> BOATS is a free lifting tracker with a friends feed. Sign in with Apple, or use the demo account provided in the sign-in fields.
 >
-> Native features to try:
-> • Start a workout (Today → Start workout), tap a set as done: the rest timer starts and appears on the Lock Screen / Dynamic Island with +15s and Skip buttons.
-> • Home Screen widgets: "Rest timer", "Current set" (Log set button) and "Exercises" (next/previous).
-> • Apple Health: Today tab → Daily steps → Connect (reads step count only). Also Settings → Connections.
-> • Camera / photo library: add a photo when finishing a workout or on your profile. Microphone is reserved for short workout videos and is not requested yet.
-> • Push notifications: asked after sign-in, used for likes, comments and messages.
+> Where to find the iPhone features:
+> • Workouts: Today → Start workout. Log a set (tap the check) and the rest timer starts. Lock the phone or switch apps: the rest timer shows on the Lock Screen and in the Dynamic Island (+15s, Skip), and a "Rest over" notification with sound plays when it ends.
+> • Home Screen widgets: long-press the Home Screen → Edit → Add Widget → BOATS: "Current set" (small, medium) and "Workout" (large, change reps and Log). They show the workout in progress.
+> • Cardio: add a cardio exercise; its stopwatch with Start/Pause appears in the widgets and on the Lock Screen.
+> • Apple Health: Today tab → Daily steps → Connect, or Settings → Connections → Apple Health. BOATS reads steps and body weight and saves finished workouts with active calories. Health data is never used for advertising and is not stored in iCloud.
+> • Notifications: workout reminders (Settings → Workout reminders) and rest-over alerts are scheduled on the phone; push notifications (followers, likes, comments, messages) are asked for during the first workout.
+> • Camera / photo library: add a photo when finishing a workout or on your profile. The microphone is reserved for short workout videos and is not requested in this version.
 >
-> User-generated content: posts, comments and direct messages. Users agree to the Terms (zero tolerance for abuse) at
-> sign-up. Abusive text is filtered. Any post, comment, profile or chat can be reported and any user blocked from the
-> ••• menus. Reports reach the developer, who acts on them within 24 hours.
-> Account deletion: Settings → Delete account (deletes everything, including the Sign in with Apple link).
-> Health data is used only for app features, never for advertising, and is not stored in iCloud.
+> Safety (user-generated content): posts, comments and direct messages. Users agree to the Terms (zero tolerance for abuse) at sign-up, abusive text is filtered, and any post, comment, profile or chat can be reported and any user blocked from the ••• menus. Reports reach the developer, who acts on them within 24 hours.
+> Account deletion: Profile → Settings → Walk the plank → Delete. It deletes all data and disconnects Sign in with Apple.
+
+Before submitting: create the demo account (one email/password account only for Apple, with a few workouts and a
+post), and do not use the owner's account (it shows owner-only previews).
 
 ## 5. Compliance check of the app itself (Dec 2)
 
@@ -120,12 +123,12 @@ the $7.77 Gold price are owner-only (`tcAllowed()`), invisible to everyone else.
    type. Recommended: turn on Firebase Email/Password for one reviewer account only, with a small "Sign in with email"
    link under the buttons. Alternative: rely on reviewers using Sign in with Apple (risk of a rejection round).
    **Owner decision.**
-2. **Revoke the Apple sign-in on account deletion** (5.1.1(v), required since 2022). Firebase `revokeAccessToken` with
-   the authorization code from Apple's sheet; add to the shim delete flow.
+2. **Revoke the Apple sign-in on account deletion**: built (v304). Owner step after enrollment: in Firebase →
+   Authentication → Apple, fill in the Services ID, Team ID, Key ID and the Sign in with Apple private key (.p8),
+   which Firebase needs to disconnect Apple sign-ins.
 3. **Push permission in context** (HIG, 4.5.4): ask after sign-in with a short "Get notified when friends hype your
    workouts" card, not on first launch. No promotional pushes unless the person opts in separately.
-4. **Privacy policy update** (live site, owner OK): say BOATS reads only step count from Apple Health, keeps it on the
-   phone, never uses it for ads or shares it; mention push tokens and Sign in with Apple ("Hide My Email" relay addresses).
+4. **Privacy policy update**: done (v304, live Dec 4): Apple Health specifics, push tokens, notifications, Sign in with Apple.
 5. **No tracking prompt yet.** NATIVE-APP-TODO planned the App Tracking Transparency text "for ads readiness", but Apple
    rejects apps that include the tracking text without tracking. Add it in the store update that turns ads on.
 6. **Don't ask for the microphone** until the video feature exists (only the Info.plist text ships now).
@@ -151,6 +154,8 @@ the $7.77 Gold price are owner-only (`tcAllowed()`), invisible to everyone else.
 2. Identifiers → **+ App Group** `group.app.carrytheboats`; attach it to both App IDs.
 3. Keys → **+**, name "BOATS push", tick Apple Push Notifications service → download the `.p8` once → save it in your
    password manager with the Key ID and your Team ID. Never email it or put it in chat or git.
+   Make a second key the same way named "BOATS Sign in with Apple" with **Sign in with Apple** ticked (configure →
+   app.carrytheboats). Firebase needs it (Authentication → Apple → OAuth code flow) to disconnect Apple sign-ins on account deletion.
 4. App Store Connect → Apps → **+ New App**: iOS, name "BOATS: Workout Tracker", language English (U.S.), bundle ID
    `app.carrytheboats`, SKU `boats-ios-001`, full access.
 5. Firebase console (project boats-40d0f): Authentication → Sign-in method → **Apple → Enable**. Project settings →
