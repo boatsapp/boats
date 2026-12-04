@@ -36,6 +36,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   approves: on the Mac `cd ~/Desktop/boats`, `git checkout -- native/ios/App/App.xcodeproj`, delete the two
   `.dev.entitlements`, `git pull`, `npx cap sync ios`, open `native/ios/App/App.xcodeproj`, pick the paid team on both
   targets, Run; delete the old ".dev" BOATS from the phone and re-add the widget.
+  **Update Dec 4:** owner deleted the two .dev.entitlements; the Mac project already points at the real
+  `App/App.entitlements` + `BoatsWidgets/BoatsWidgets.entitlements`, so after approval only `git pull`, `npx cap sync ios`,
+  pick the paid team, Run. Don't build on the free team now (real entitlements need the paid team); the installed test app
+  keeps working (free installs expire ~7 days after Dec 2).
 - **Final store art (Dec 3, high quality):** Google: `native-android` → `native/store/google-play/` (8 screenshots
   1440x2560 captioned + plain, banner "Lift with your crew / See who's live / Share your stats / Copy your friends'
   splits", icon, listing.md). Apple: `native-ios` → `native/store/app-store/` (10 screenshots 1290x2796 with iPhone
