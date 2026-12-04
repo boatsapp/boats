@@ -23,6 +23,14 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v319: peptide tracker = FDA-approved only (semaglutide incl. Rybelsus, tirzepatide, liraglutide, dulaglutide, exenatide,
+  tesamorelin, bremelanotide, setmelanotide, pramlintide; no "other"), and **owner-only** until `PEP_LAUNCH = true`
+  (`pepAllowed()`; hidden from the page and from search for everyone else, incl. the App Review account).
+  **Peptide tracker launch checklist (do these when the owner says launch, after the app is approved):**
+  1. Privacy policy (`web/public/privacy/index.html`): add that users can log medications they take (name, dose,
+     schedule, dates), stored with their account, private, never shown on their public card or sold; deleting the account deletes it.
+  2. App Store privacy answers: add "Health & Fitness" data (linked to the user, not used for tracking). Google Play Data safety: "Health info".
+  3. Keep the "tracking only, not medical advice" notes. Set `PEP_LAUNCH = true`, bump BUILD, ship.
 v318 Progress: arrow by each card name folds it (`Pf.pcFold`, peptide closed by default), hold the name 0.6 s to remove (`Pf.pcHide`), search icon at the top finds any chart and brings it back (`PC_META`, `pcSearch`). Peptide tracker card at the bottom (`pepCard`, `Pf.pep` = compound/dose/unit/every/last/log): GLP-1s (semaglutide, tirzepatide, liraglutide, dulaglutide, Rybelsus, retatrutide) + common peptides; next dose due, Log dose, Edit, last 4 doses, GLP-1 weight change since the first dose from weigh-ins. "Tracking only, not medical advice" note. Stays private (not in the public card).
 v314 themes middle ground: glow much softer on Feed/Explore/Profile (`--th-a` .09/.06 via `body:has()`), status-bar strip (`body::after`) paints the exact same glow (no band); Train/Progress cards keep classic card colors (`body[data-tab]`); profile ring done = theme color (live stays green). Owner-only BOATS Wrapped pop-up after Nov 1 2027 (`Pf.wrapNote`).
 v311: themes skip the workout cards (`.ex-card` keeps classic colors, owner: hard to read); finish screens, DM bubbles, rest flash use the theme; live ring always green; feedback button is a small round button hidden while scrolling.

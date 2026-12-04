@@ -27,6 +27,9 @@ If a topic isn't listed and grows past one message, add a new file in `docs/topi
   Never replace the original gym demos. Two-frame demos preferred; faces are fine.
 - Trading card, treasure chests, overlay packs and gold are **app-only, never on the website** (`tcAllowed()`, v287).
   In the apps only the owner sees them until launch; on launch day set `PERKS_LAUNCH = true` (owner, Dec 3).
+- Peptide / GLP-1 tracker (Progress) is **owner-only until `PEP_LAUNCH = true`** and must stay hidden during App Review
+  (owner, Dec 4). FDA-approved medicines only. On launch day, first update the privacy policy + App Store / Play privacy
+  answers for medication/health data (checklist in `docs/topics/workout.md`).
 - Workouts are **hidden, never deleted** (Settings → Hidden workouts). Photo-less workouts never go on the feed.
 - Never commit secrets (Openverse credentials, service accounts). Keep the owner's email out of external requests.
 - Destructive actions (deleting data, accounts, branches) need the owner's OK first.
