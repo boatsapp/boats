@@ -23,6 +23,7 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v311: themes skip the workout cards (`.ex-card` keeps classic colors, owner: hard to read); finish screens, DM bubbles, rest flash use the theme; live ring always green; feedback button is a small round button hidden while scrolling.
 v310 streak anti-cheat (owner, Dec 4): short workouts still save; to count for the streak cardio-only days need the
   level's minutes too, each set stores `s.at`, sets tapped <20 s after the last counted one don't add (`SET_GAP_MS`), and counted
   sets must span 1/3 of the minimum time. Old workouts keep their saved `w.streak`. Data study: `tools/workout-stats.mjs`
