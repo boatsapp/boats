@@ -1401,6 +1401,22 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v310: app themes change the whole experience: glow behind every screen (no more flat black), streak flame/ring/dots,
+   progress colors and links in the theme color, and a slow glowing ring that travels around the menu */
+@property --cthang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root[data-cth] body::before{content:"";position:fixed;inset:-80px 0;z-index:-1;pointer-events:none;background:radial-gradient(140% 58% at 50% -4%,rgba(var(--th-rgb),var(--th-a)),transparent 66%),radial-gradient(120% 48% at 100% 106%,rgba(var(--th2-rgb),calc(var(--th-a) * .55)),transparent 64%),radial-gradient(90% 40% at -10% 62%,rgba(var(--th-rgb),calc(var(--th-a) * .3)),transparent 62%),var(--bg)!important}
+:root[data-cth] body{background:transparent!important}
+:root[data-cth] body.feedscrolled .fhead3{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent) 0%,color-mix(in srgb,var(--bg) 50%,transparent) 70%,transparent 100%)!important}
+:root[data-cth] .flamebtn:not(.quiet):not(.risk) svg{fill:var(--streak);filter:drop-shadow(0 0 8px rgba(var(--streak-rgb),.75)) drop-shadow(0 0 18px rgba(var(--streak-rgb),.4));animation:cthflame 2.4s ease-in-out infinite}
+:root[data-cth] .flamebtn:not(.quiet) b{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+@keyframes cthflame{50%{filter:drop-shadow(0 0 12px rgba(var(--streak-rgb),.95)) drop-shadow(0 0 26px rgba(var(--streak-rgb),.55))}}
+:root[data-cth] .sring .srin .srfill,:root[data-cth] .sring .srl.srflame:not(.quiet) svg{fill:var(--streak);filter:drop-shadow(0 0 5px rgba(var(--streak-rgb),.8))}
+:root[data-cth] body .wd .dot.done{background:var(--streak);box-shadow:0 0 6px rgba(var(--streak-rgb),.6)}
+:root[data-cth] .prof .avbtn .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 26px rgba(var(--th-rgb),.32)}
+:root[data-cth] .tabbar nav{box-shadow:inset 0 1px 0 var(--gl-hi,rgba(255,255,255,.14)),0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(var(--th-rgb),.16)!important}
+:root[data-cth] .tabbar nav::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--cthang),transparent 0deg,transparent 200deg,rgba(var(--th-rgb),.15) 250deg,rgba(var(--th-rgb),.95) 320deg,rgba(var(--th2-rgb),.9) 345deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:4;animation:cthspin 10s linear infinite}
+@keyframes cthspin{to{--cthang:360deg}}
+@media (prefers-reduced-motion:reduce){:root[data-cth] .tabbar nav::after{animation:none}}
 /* v309: invite pop-up in its own layer (no longer closes the Chest), X to close, one-line buttons; chest invite row under the 1-2-3 steps with a big X */
 #refl .scrim{z-index:220}
 .refpop{position:relative}.refpop .refx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.14);border:0;color:inherit;padding:0}
@@ -2676,7 +2692,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v309';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v310';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3413,16 +3429,26 @@ const heightStr = () => Pf.unit==='lb' ? `${Pf.ft}′${Pf.inch}″` : `${Pf.cm} 
 /* streak: consecutive training days; planned rest days don't break it, today isn't missed until it's over */
 // A lifting workout counts toward the streak when it meets the time AND working-set minimums for your level.
 const STREAK_RULE={beginner:{min:15,sets:4},intermediate:{min:20,sets:6},advanced:{min:25,sets:8}};
+// v310 anti-cheat (owner, Dec 4: short workouts still save, but the streak can't be gamed). Real data (80 workouts):
+// median 36 min, 11 sets; 10 cardio-only workouts under 15 min were counting. Now:
+//  - cardio-only days need the same minutes as lifting days
+//  - each set remembers when it was tapped (s.at); a set tapped under 20 s after the last counted one doesn't add a set
+//  - the counted sets must be spread over at least a third of the minimum time (5 / 7 / 8 min)
+// Workouts saved before keep their saved result (w.streak), so nobody loses a streak over this.
+const SET_GAP_MS=20000;
 function streakCheck(w,ms){
-  const R=STREAK_RULE[Pf.level]||STREAK_RULE.beginner;
-  const per=w.items.filter(it=>!it.cardio).map(it=>it.sets.filter(x=>x.st==='ok'||x.st==='fail').length).filter(n=>n>0);
-  if(!per.length){ const cardio=w.items.some(it=>it.cardio&&it.sets.some(x=>x.st==='ok')); return {ok:cardio,cardioOnly:true,missing:cardio?[]:['log a set to count']}; }
-  const total=per.reduce((a,b)=>a+b,0), maxOne=Math.max(...per);
-  const setsOk=(per.length>=2&&total>=R.sets)||maxOne>=R.sets+1, timeOk=ms>=R.min*60000;
-  const missing=[];
-  if(!timeOk){ const m=Math.ceil((R.min*60000-ms)/60000); missing.push(`${m} more minute${m===1?'':'s'}`); }
+  const R=STREAK_RULE[Pf.level]||STREAK_RULE.beginner, timeOk=ms>=R.min*60000, mins=Math.floor(ms/60000), missing=[];
+  const needMin=()=>{ if(!timeOk){ const m=Math.ceil((R.min*60000-ms)/60000); missing.push(`${m} more minute${m===1?'':'s'}`); } };
+  const all=[]; w.items.forEach((it,i)=>{ if(!it.cardio) (it.sets||[]).forEach(x=>{ if(x.st==='ok'||x.st==='fail') all.push({i,at:x.at||0}); }); });
+  if(!all.length){ const cardio=w.items.some(it=>it.cardio&&it.sets.some(x=>x.st==='ok')); if(!cardio) missing.push('log a set to count'); needMin(); return {ok:cardio&&timeOk,cardioOnly:true,cardio,timeOk,missing,R,mins}; }
+  all.sort((a,b)=>a.at-b.at); let last=-Infinity, quick=0; const cnt={}, ats=[];
+  for(const s of all){ if(s.at){ if(s.at-last<SET_GAP_MS){ quick++; continue; } last=s.at; ats.push(s.at); } cnt[s.i]=(cnt[s.i]||0)+1; }
+  const per=Object.values(cnt), total=per.reduce((a,b)=>a+b,0), maxOne=Math.max(0,...per);
+  const setsOk=(per.length>=2&&total>=R.sets)||maxOne>=R.sets+1, paceOk=ats.length<2||ats[ats.length-1]-ats[0]>=R.min*60000/3;
+  needMin();
   if(!setsOk){ const n=per.length>=2?R.sets-total:Math.min(R.sets+1-maxOne,Math.max(1,R.sets-total)); missing.push(`${n} more working set${n===1?'':'s'}`); }
-  return {ok:timeOk&&setsOk,missing,R,timeOk,setsOk,total,mins:Math.floor(ms/60000)};
+  if(setsOk&&!paceOk) missing.push('spread your sets out');
+  return {ok:timeOk&&setsOk&&paceOk,missing,R,timeOk,setsOk,paceOk,quick,total,mins};
 }
 const countsForStreak = w => w.streak!=null ? !!w.streak : streakCheck(w,durOf(w)).ok;
 // Each qualifying workout day adds 1. Days without a workout pause the streak.
@@ -3900,7 +3926,14 @@ const CH_TH=[['allgold','All Gold',['#14110a','#201b10','#E8B84A'],800,{l:{bg:'#
   ['sunset','Sunset',['#160f10','#221718','#FF8A5C'],800,{l:{bg:'#F8F0EC',surface:'#FFFAF8','surface-2':'#F0E2DC',line:'#E8D5CE',fg:'#24171A',muted:'#80665F',accent:'#E0663A','accent-soft':'#FBE3D8'},d:{bg:'#160f10',surface:'#221718','surface-2':'#2d1f1f',line:'#3b2928',fg:'#F4EAE6',muted:'#AD9690',accent:'#FF8A5C','accent-soft':'#3d2018'}},'Dusky warm feed, ember cards and a coral accent.']];
 const CH_TH_LATER=[['ivory','Ivory'],['deep','Deep Sea']];
 const TH_BASE={l:{bg:'#F5F5F3',surface:'#FFFFFF','surface-2':'#EEEDEA',line:'#E3E2DE',fg:'#1B1B1A',muted:'#6F6D68',accent:'#2E9FD8','accent-soft':'#E1F1FA'},d:{bg:'#121211',surface:'#1C1C1B','surface-2':'#262624',line:'#2E2D2B',fg:'#EDECE8',muted:'#9C9992',accent:'#5BC0EB','accent-soft':'#12303F'}};
-function cthCss(){ const v=p=>Object.entries(p).map(([a,b])=>`--${a}:${b}`).join(';'); return CH_TH.map(([k,,,,p])=>`:root[data-cth="${k}"]{${v(p.l)}}@media (prefers-color-scheme:dark){:root[data-cth="${k}"]:not([data-theme="light"]){${v(p.d)}}}:root[data-cth="${k}"][data-theme="dark"]{${v(p.d)}}`).join('\n'); }
+const TH_X={allgold:{d:['232,184,74','255,214,120','#F2C14E','#F5D274'],l:['184,134,11','214,160,40','#C08A12','#A47A12']},
+  midnight:{d:['156,140,255','110,170,255','#A99BFF','#8FB8FF'],l:['108,92,231','70,120,220','#6C5CE7','#3F73D6']},
+  jungle:{d:['111,214,154','176,226,106','#6FD69A','#B4E36C'],l:['46,158,98','110,160,40','#2E9E62','#6E9A1F']},
+  sunset:{d:['255,138,92','255,184,92','#FF8A5C','#FFB35C'],l:['224,102,58','214,140,30','#E0663A','#C7811A']}};
+// v310: each theme also recolors the streak (flame, ring, dots), progress greens and links, and sets the glow colors
+function thX(k,m){ const x=(TH_X[k]||{})[m]; if(!x) return {}; const h=x[2].replace('#',''), rgb=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).join(',');
+  return {'th-rgb':x[0],'th2-rgb':x[1],'th-a':m==='d'?'.26':'.16',streak:x[2],'streak-rgb':rgb,'streak-soft':`color-mix(in srgb,${x[2]} 16%,${m==='d'?'#111':'#fff'})`,good:x[3],'good-soft':`color-mix(in srgb,${x[3]} 16%,${m==='d'?'#111':'#fff'})`}; }
+function cthCss(){ const v=p=>Object.entries(p).map(([a,b])=>`--${a}:${b}`).join(';'); return CH_TH.map(([k,,,,p])=>{ const L={...p.l,...thX(k,'l')}, D={...p.d,...thX(k,'d')}; return `:root[data-cth="${k}"]{${v(L)}}@media (prefers-color-scheme:dark){:root[data-cth="${k}"]:not([data-theme="light"]){${v(D)}}}:root[data-cth="${k}"][data-theme="dark"]{${v(D)}}`; }).join('\n'); }
 function cthApply(){ try{ const k=(tcAllowed()&&Pf.cosTheme&&CH_TH.some(t=>t[0]===Pf.cosTheme))?Pf.cosTheme:'', r=document.documentElement; if(!document.getElementById('cthcss')){ const s=document.createElement('style'); s.id='cthcss'; s.textContent=cthCss(); document.head.appendChild(s); } if((r.dataset.cth||'')===k) return; if(k) r.dataset.cth=k; else delete r.dataset.cth; }catch(e){} }
 function thMock(k,dark){ dark=dark!==false; const t=CH_TH.find(x=>x[0]===k), p=t?(dark?t[4].d:t[4].l):(dark?TH_BASE.d:TH_BASE.l);
   return `<div class="thm" style="--b:${p.bg};--s:${p.surface};--s2:${p['surface-2']};--l:${p.line};--f:${p.fg};--m:${p.muted};--a:${p.accent}"><div class="thm-h"><i></i><span>BOATS</span><i></i></div><div class="thm-st"><i></i><i></i><i></i><i></i><i></i></div><div class="thm-post"><i></i><span><b>24 hypes</b> · 3 comments</span></div><div class="thm-wk"><b>Push day</b><span>Bench press · 3 × 8 · 185 lb</span><div class="thm-row"><i class="on"></i><i class="on"></i><i></i></div></div><span class="thm-btn">Start workout</span><div class="thm-tab"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>`; }
@@ -5413,7 +5446,7 @@ const RING_T=[{g:0,n:'7-day'},{g:3,n:'30-day'},{g:6,n:'100-day'},{g:9,n:'250-day
 function ringTier(n){ return RING_M.filter(m=>n>=m).length; }
 function ringSvg(n,sz,id){ const t=ringTier(n), next=t>=RING_M.length?n+365:RING_M[t], prev=t?RING_M[t-1]:0, f=t>=RING_M.length?1:Math.max(.04,Math.min(1,(n-prev)/Math.max(1,next-prev))), T=RING_T[Math.min(t,RING_T.length-1)], sw=Math.max(4,sz*.075), r=sz/2-sw/2-1, C=2*Math.PI*r;
   const dots='';
-  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true" class="rt${t}" style="${T.g?`filter:drop-shadow(0 0 ${(T.g*sz/72).toFixed(1)}px rgba(255,106,46,${Math.min(.9,.35+t*.11).toFixed(2)}))`:''}"><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--surface-2)" stroke-width="${sw}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--streak)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})" class="rfg"/>${dots}</svg>`; }
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true" class="rt${t}" style="${T.g?`filter:drop-shadow(0 0 ${(T.g*sz/72).toFixed(1)}px rgba(var(--streak-rgb,255,106,46),${Math.min(.9,.35+t*.11).toFixed(2)}))`:''}"><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--surface-2)" stroke-width="${sw}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r.toFixed(1)}" fill="none" stroke="var(--streak)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})" class="rfg"/>${dots}</svg>`; }
 function streakRing(uid,n,lines){ const t=ringTier(n), next=t>=RING_M.length?n+365:RING_M[t];
   const sz=60, lab=lines>=4?2:lines>=2?1:0; // one size for every bio; text lines only when the bio is tall enough
   return `<button class="sring sl${lab}" data-a="ranks" data-v="${esc(uid)}" data-top="5" aria-label="${n} day streak, ring ${t+1}, ${n} of ${next} days, ${next-n} left"><span class="srwrap" style="width:${sz}px;height:${sz}px">${ringSvg(n,sz,esc(uid).replace(/[^a-z0-9]/gi,''))}<span class="srin"><svg class="srfill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 2.6 4.9 4.3 6.8 1.6 1.8 2.7 3.8 2.7 6.2a7 7 0 0 1-14 0c0-2.4 1-4.3 2.5-5.9.3 1.6 1.1 2.7 2.3 3.3-.4-3.9.6-7.4 2.2-10.4z"/></svg><b class="num" style="font-size:${Math.round(sz*.3)}px">${n}</b></span></span><span class="srl srword">streak</span><span class="srs">Ring ${t+1}</span></button>`; }
@@ -6791,6 +6824,7 @@ const A = {
     const [i,j,kind]=v.split('.'), it=Pf.active.items[+i], s=it.sets[+j];
     { const run=Pf.active.items.findIndex(x=>x.cardio&&x.tRun); if(run>=0&&!it.cardio&&!s.st){ const cn=exOf(Pf.active.items[run].exId).n; askConfirm('Pause cardio first',`Your ${cn} timer is still running. You can’t do ${exOf(it.exId).n} at the same time.`,'Pause',()=>{ A['c-toggle'](String(run)); A['s-mark'](v); },'Keep going'); return; } }
     s.st = s.st===kind ? null : kind; if(!s.st) Pf.active.celebrated=false;
+    if(s.st){ if(!s.at) s.at=Date.now(); } else delete s.at;
     if(s.st&&!it.cardio&&!num(s.r)) s.r=String(s.pr||it.repMax);
     if(s.st==='ok'&&!it.cardio&&num(s.r)<it.repMin) s.r=String(it.repMin);
     Store.save();
@@ -6991,8 +7025,9 @@ const A = {
   'follow-sug'(v,el){ if(!Pf.friends.includes(v)){ Pf.friends.push(v); Pf.followedAt={...(Pf.followedAt||{}),[v]:Date.now()}; } Store.save(); Social.publish(); document.querySelectorAll(`[data-a="follow-sug"][data-v="${CSS.escape(v)}"]`).forEach(b=>{ b.outerHTML=`<span class="muted small" style="flex:none">Following</span>`; }); popCue(); },
   'streak-info'(){ const a=Pf.active, sc=a?streakCheck(a,elapsed(a)):{ok:false}, R=STREAK_RULE[Pf.level]||STREAK_RULE.beginner, L=LEVELS[Pf.level]||'Beginner';
     const row=(ok,t,sub)=>`<div class="ckrow ${ok?'ok':''}"><span class="ckbox">${ok?ic('check','xs'):''}</span><span><b>${t}</b>${sub?`<br><span class="muted small">${sub}</span>`:''}</span></div>`;
-    const rows=sc.cardioOnly?row(sc.ok,'Log a cardio session','Cardio-only days count once one is logged.')
-      :row(sc.timeOk,`${R.min}+ minutes of training`,`${sc.mins||0} min so far`)+row(sc.setsOk,`${R.sets} working sets across 2 exercises`,`or ${R.sets+1} sets in one exercise · ${sc.total||0} logged`);
+    const rows=sc.cardioOnly?row(!!sc.cardio,'Log a cardio session','Finish or log one cardio exercise.')+row(sc.timeOk,`${R.min}+ minutes of training`,`${sc.mins||0} min so far`)
+      :row(sc.timeOk,`${R.min}+ minutes of training`,`${sc.mins||0} min so far`)+row(sc.setsOk,`${R.sets} working sets across 2 exercises`,`or ${R.sets+1} sets in one exercise · ${sc.total||0} counted`)
+       +((sc.quick||sc.paceOk===false)?row(sc.paceOk!==false&&!sc.quick,'Real rest between sets',`Sets tapped seconds apart count as one${sc.quick?` · ${sc.quick} didn’t count`:''}`):'');
     infoBox(sc.ok?'Counts toward your streak':'Doesn’t count yet',`<div class="stack" style="gap:10px;text-align:left"><span class="muted small">${esc(L)} minimum</span>${rows}</div>`); },
   'rank-open'(v){ S.sheet.open=S.sheet.open===v?null:v; renderSheet(); },
   activity(){ S.actSeenAt=Pf.actSeen||0; S.fview='activity'; S.actF='all'; Pf.actSeen=Date.now(); Pf.likeSeen=myActivity().filter(a=>a.kind==='like').map(likeIdOf).slice(0,3000); document.getElementById('notebar')?.remove(); Store.save(); window.scrollTo(0,0); render(); },
@@ -7354,7 +7389,7 @@ function autoMark(i,j){
   const a=Pf.active; if(!a||!a.items[i]) return; const it=a.items[i]; if(it.cardio) return; const s=it.sets[j]; if(!s) return;
   const r=parseInt(s.r); if(!(r>0)) return;
   const st=r>=it.repMin?'ok':'fail'; if(s.st===st) return;
-  const was=s.st; s.st=st; Store.save(); st==='ok'?setCue(it,s):anchorDrop();
+  const was=s.st; s.st=st; if(!s.at) s.at=Date.now(); Store.save(); st==='ok'?setCue(it,s):anchorDrop();
   if(!was) S.rest={until:Date.now()+Pf.rest*1000,total:Pf.rest};
   render(); maybeCelebrate();
 }
