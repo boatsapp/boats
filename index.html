@@ -1378,6 +1378,9 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v305: Sign in with email (test accounts) */
+.btn.link.emailin,.link.emailin{display:block;margin:4px auto 0;padding:6px 10px;background:none;border:0;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+html body .btn.emailgo:not(.primary):not(.danger):not(.bad):not(.ghost){background:var(--fg)!important;color:var(--bg)!important;border:1px solid var(--fg)!important;font-weight:700;height:48px}
 /* v303: the "streak" word under the profile ring no longer runs into Edit / Share profile */
 .prof .pinforow:has(.sring .srword){margin-bottom:22px}
 /* v301: theme switch water fill */
@@ -2611,7 +2614,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v304';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v305';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -5989,6 +5992,11 @@ function vSheet(){
          :w.pump?`<button class="btn primary" data-a="ex-post" data-v="${esc(w.id)}" ${Social.postedToday()?'disabled':''}>${ic('send','sm')}Post to feed</button>${Social.postedToday()?'<div class="muted small">You’ve shared 3 posts today. Post this one tomorrow.</div>':''}`
          :`<button class="btn primary" data-a="pump-add" data-v="${esc(w.id)}">${ic('camera','sm')}Add a photo to post it</button>`}
        <button class="btn ghost" data-a="ov-save">${ic('dl','sm')}Save story</button>`); }
+  if(sh.kind==='emailin'){ return wrap(`<div class="rowx"><span class="h2" style="flex:1">Sign in with email</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
+      `<p class="muted" style="margin:0">For test accounts. Most people sign in with Apple or Google.</p>
+       <div class="field"><label for="em-addr">Email</label><input class="input" id="em-addr" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
+       <div class="field"><label for="em-pw">Password</label><input class="input" id="em-pw" type="password" autocomplete="current-password"></div>
+       <button class="btn emailgo" data-a="email-go" ${S.signing?'disabled':''}>${S.signing?'Signing in…':'Sign in'}</button>`); }
   if(sh.kind==='remind'){ const days=DAYS.filter(([d])=>Pf.split[d]&&Pf.split[d]!=='rest');
     return wrap(`<div class="rowx"><span class="h2" style="flex:1">Workout reminders</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `<p class="muted" style="margin:0">${IS_NATIVE?'Get a notification on each training day at this time, even when BOATS is closed.':'Get a reminder on each training day. It goes into your phone’s calendar, so it pops up even when BOATS is closed.'}</p>
@@ -6589,6 +6597,10 @@ function applyWeight(exId,equip,w){
 const A = {
   soon(){ toast('Apple and Google sign-in are coming soon.'); },
   soon(v){ toast(`${v} sign-in is coming soon. Continue as guest for now.`); },
+  'email-in'(){ S.sheet={kind:'emailin'}; renderSheet(); setTimeout(()=>document.getElementById('em-addr')?.focus(),60); },
+  async 'email-go'(){ const e=((document.getElementById('em-addr')||{}).value||'').trim(), p=(document.getElementById('em-pw')||{}).value||'';
+    if(!e||!p){ toast('Enter your email and password.'); return; } if(!window.boatsSignInEmail){ toast('Sign-in isn’t ready yet. Try again in a moment.'); return; }
+    S.signing=true; const ok=await window.boatsSignInEmail(e,p); S.signing=false; if(!ok) toast('That email and password didn’t match.'); },
   'g-in'(el){ if(!window.boatsSignIn) return; S.signing=true; render(); window.boatsSignIn('google').finally(()=>{ S.signing=false; render(); }); },
   login(){ if(!S.ready){ S.waiting='login'; render(); return; } const a0=Store.accounts(), r0=a0.filter(x=>x.p.onboarded), a=r0.length?r0:a0; if(!a.length) return A['new-acct'](); if(a.length===1) return A['pick-acct'](a[0].id); S.picker=true; render(); },
   async 'new-acct'(){ if(!S.ready){ S.waiting='new'; render(); return; } { const r=Store.accounts().filter(x=>x.p.onboarded); if(r.length){ toast('You already have a BOATS account on this sign-in. Opening it.'); return A['pick-acct'](r[0].id); } } Store.create(); if(window.boatsOfficialReady&&await window.boatsOfficialReady){ await setupOfficial(); return; } Social.publish(); go('onboard',{ob:0}); },

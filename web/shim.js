@@ -1,7 +1,7 @@
 // Boats web: Firebase-backed stand-in for the Claude artifact runtime (db, user, downloads).
 // The app keeps calling claude.use(...); this file answers with Firebase Auth + Firestore.
 import { initializeApp } from "firebase/app";
-import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, signOut, setPersistence, browserLocalPersistence, deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, revokeAccessToken } from "firebase/auth";
+import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, signInWithEmailAndPassword, getRedirectResult, signOut, setPersistence, browserLocalPersistence, deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, revokeAccessToken } from "firebase/auth";
 import { initializeFirestore, connectFirestoreEmulator, persistentLocalCache, memoryLocalCache, collection, doc, getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, limit, runTransaction, documentId } from "firebase/firestore";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -162,6 +162,10 @@ window.boatsSavePushToken = async (token, platform) => {
   try { await setDoc(doc(fs, "devices", u.uid), { [platform || "android"]: { token: String(token).slice(0, 400), at: Date.now(), tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") } }, { merge: true }); } catch(e) {}
 };
 // ---- sign-in ----
+// Email + password: only for test accounts (Apple App Review). Returns false if the email/password don't match.
+window.boatsSignInEmail = async (email, password) => {
+  try { await signInWithEmailAndPassword(auth, email, password); location.reload(); return true; } catch(e) { return false; }
+};
 window.boatsSignIn = async kind => {
   if(nativeAuth()) return nativeSignIn(kind);
   const p = kind === "apple" ? new OAuthProvider("apple.com") : new GoogleAuthProvider();
