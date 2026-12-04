@@ -28,6 +28,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   To do: trader status = **Not a trader** for now (switch to Trader before Gold/purchases, ideally with LLC or PO box
   address); Android device check = sign in to the Play Console app on a borrowed Android phone, then remove the account;
   phone number unlocks after ID approval.
+- **Final store art (Dec 3, high quality):** Google: `native-android` → `native/store/google-play/` (8 screenshots
+  1440x2560 captioned + plain, banner "Lift with your crew / See who's live / Share your stats / Copy your friends'
+  splits", icon, listing.md). Apple: `native-ios` → `native/store/app-store/` (10 screenshots 1290x2796 with iPhone
+  status bar, captioned + plain, listing.md with subtitle/keywords/promo text). Card shot + chest icon only after PERKS_LAUNCH.
 - **Store listing ready (Dec 3):** on branch `native-android`, `native/store/google-play/`: listing.md (name, short + full
   description updated for Train/Explore), play-icon-512, new feature graphic (wordmark + 2 app screens), 7 screenshots
   1080x1920 in `screenshots/plain` (realistic) and `screenshots/captioned`. Owner to pick plain vs captioned.
