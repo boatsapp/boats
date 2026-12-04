@@ -118,6 +118,13 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
 
 ## Status
+- v308 (Dec 4): overlay packs = owner's 5 picks each (`CH_OV_PICKS`, indexes 0-4 original designs, 5-24 = concepts):
+  Gym Rat: Rack Hog, Gym Rat, Reps, Pump Meter, Rat Report. Gym Baddie: Glute Day, Pump Report, Baddie Monthly, Hot Girl
+  Walk, Baddie Board. Pirate: Captain's Log, Ship's Log, Loot, Crew Board, Cannon Power. Treasure: Gold Streak, Treasure
+  Hauled, Loot Count, Gold, Dig Deep. Deep Sea: Depth Board, Dive Log, Sonar, Pressure Gauge, Into The Deep.
+  Owner may change picks later: just edit `CH_OV_PICKS`. Every pack overlay now draws inside a centered 4:5 box on any
+  canvas (`drawPackOv` self-centers), and all previews are 4:5. Sheet: docs/mockups/overlay-picks-v308.png.
+  Owner asked to also see the ORIGINAL 5 designs per pack as options (not shown on the concepts page) - offer next.
 - v300-v301 (Dec 3, same branch, NOT on main yet):
   - 20 overlay concepts PER PACK (100): `OV_LAYOUTS` (ring, corner, stack, badge, ticket, receipt, stamp, sticker, split, outline, tape,
     scoreboard, arc, frame, marquee, gauge, bars, polaroid, headline, emblem) x `CH_OV_CONCEPTS[pack].w` words + `.ic` icons (`OV_ICON`).
