@@ -5,17 +5,58 @@
 - A single suite or stopwatch item is "solo" (`isSolo()`): full page, no workout timer, suite timer in green.
 - Suites are blocks (not pills), text centered. Suite groups: `SUITE_GROUPS` / `suiteGroups()` (~4021).
 - Active card: title at top, grey info circle next to the Band-Aid, swap uses the `cycle` icon, "7 of 8" at the bottom.
-- Mid-workout overview: "Resume" + "Change"; changing day asks "are you sure" (deletes the current workout).
+- Mid-workout overview: "Resume" + "Change" (same 52px height since v277, `.rcrow`); changing day asks "are you sure" (deletes the current workout).
   Swipe down on the session screen opens the overview (`SDN` handler).
 - Profile streak ring: filled glowing flame, lowercase "streak" wordmark, "Ring 1 / Ring 2" under it. Glow only, no dots.
+- Daily step goal (v281): its own sign-up step (Step 4 of 5, before the weekly split), same −/+ 1,000 control in
+  Settings (`stepGoalPicker()`, default 10,000, range 1,000-50,000), and on the Lift step card. Steps/Apple Health use
+  the footprints icon `ic('steps')` (step card + Settings health rows), not the heart.
 - Workouts are hidden, never deleted: `Pf.hiddenW`, `visW()`; Settings → Hidden workouts (Unhide / Delete for good).
 - Owner's streak was restored once (`fixOwnerStreak()`, one-time `Pf.streakKeep` add).
+
+- **Train tab (v289):** the old Lift tab, renamed, is the whole training section. Plan is no longer its own tab:
+  tapping a day in the week strip opens that day of the split, "Choose a workout" has an "Edit split" button next to
+  the X, and the Weekly split page has "‹ Train" at the top. While on the split pages the Train tab stays highlighted.
+  Actions: `week-day`, `edit-split`. The split pages themselves are unchanged.
 
 ## Code pointers (index.html)
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
-Shipped through v259.
+v297: finished-day dots on the Train week strip are red (`.wd .dot.done`).
+v289: Train tab combines Lift + Plan.
+v293: equipment/reps/setting bar spans the whole card (under all 4 icons); the attachment (`.att`) is hidden by
+  `fitEquip()` when it doesn't fit. Save fix: Firestore refuses docs over 1 MB ("invalid-argument"); a mid-workout pump
+  photo (1920 px) made every profile save fail. `cloudProfile()` / `cloudWorkout()` send photos over 380 KB as a smaller
+  copy (`cloudPic`), the phone keeps the full one, and on reload the phone's full photo wins for the same workout.
+v290: solo suite / stopwatch (`isSolo()`): top right shows only the camera, the big End at the bottom is the only End.
+  Train overview day (week strip, `week-day`) → Back says "Train" and returns to the overview (`S.dayBack`); days opened
+  from Edit split still go back to the week.
+Shipped through v285 (Dec 3):
+- v285: Settings → "Flashlight when rest ends" (apps only, `Pf.torch`, `torchBlink()`); BOATS pop-up asks first when turned on.
+  iPhone: blinks only while BOATS is open. Android: also outside the app (BoatsRestAlert).
+- Active card = **Roomy** (owner pick): "Last N" small inside the weight and reps bubbles (`.bub`), no "Last workout" line,
+  "Note – ..." label, equipment/reps/setting bar on one line from the weight column to the right edge, more spacing.
+  Icons stay in the ORIGINAL order (gray Band-Aid, gray (i), title, swap, X): owner changed their mind on the swap.
+- Menu = **liquid lens** (owner pick C): frosted glass bar, shiny glass bubble `.tblob` slides to the current tab
+  (`tabbar()` + `tabSlide()`, `--ti` = tab index), squish on move, no overshoot on Feed/Profile. White mid pill removed.
+- Rest end: chime / buzz / radar flash only when BOATS is open and on time. If rest ended while away (hidden, or >2.5 s
+  late) it ends silently (the phone alert already rang). Same for timed cardio auto-finish.
+- X on cardio with 5+ min asks "Delete this cardio?" (Keep it / Delete).
+- Widgets: stopwatch cardio sends no goal (`goalMin` only for timed cardio).
+- Mockups: `docs/mockups/ui-live.html` (branch `ui-round-mockups`).
 
 ## Next
+- **Workout complete (v296, owner):** all 7 picked at random each time (`sh.v`): A Radar lock, B Sets ring, C Stamp,
+  D Sonar ping, E Water fill, F Boat comes home, G Scoreboard; all with
+  Time / Sets hit / Lifted boxes + End workout / Keep going. Check locks in with sound + `hap()` buzz (`finAnim`,
+  `finLock`); a redraw after it finishes shows the settled state (`sh.fin`). Workout cards: keep current for now;
+  owner wants more clean "big rows" options that keep ✓/✕, last reps in the boxes and all functions.
+  Round 2 page: `docs/mockups/workout-options-2.html` (cards R1-R4; complete screens D Sonar ping, E Water fill,
+  F Boat comes home, G Scoreboard). D-G joined the random mix (v296). Owner still to pick a card (R1-R4) or keep the current one.
+- **Test workouts (waiting on owner OK, not built):** proposed rule: a workout is a "test" only if it has **zero
+  finished sets** (no set checked off, no cardio minutes logged) **and** lasted **under 5 minutes**. Anything with even
+  one finished set, or 5+ minutes, is real. Test workouts: the finish screen leads with "Delete" (Save still there), and
+  in history their menu shows "Delete" instead of "Hide". Real workouts keep hide-not-delete. Note: the finish screen
+  already has a "Delete workout" link for any unsaved workout (`discard-ask`).
 - Optional: reps stepper widget mockup (for the future native widget).

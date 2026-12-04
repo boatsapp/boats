@@ -33,10 +33,10 @@ nav.toc a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
 <main>
 <a class="brand" href="/">BOATS</a>
 <h1>Privacy Policy</h1>
-<p class="muted">Effective date: November 27, 2026 · Last updated: December 1, 2026</p>
+<p class="muted">Effective date: November 27, 2026 · Last updated: December 4, 2026</p>
 <p>This Privacy Policy explains how <b>Josue Concepcion</b>, doing business as <b>BOATS</b> ("BOATS", "we", "us" or "our"), collects, uses, shares, stores and protects your information when you use the BOATS app on the web at <a href="https://carrytheboats.app">carrytheboats.app</a> and in the Apple App Store and Google Play versions (together, the "Service"). By using BOATS you agree to this policy.</p>
 <div class="box"><b>The short version.</b> We collect what we need to run a workout tracker with friends. We never sell your personal information. Health and fitness data is never used for advertising. Marketing emails are opt-in only. You can delete your account and data inside the app at any time.</div>
-<nav class="toc"><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#health">Health and fitness data</a><a href="#google">Google user data</a><a href="#use">How we use it</a><a href="#emails">Emails and marketing</a><a href="#share">Sharing</a><a href="#visible">What others can see</a><a href="#moderation">Safety and moderation</a><a href="#store">Storage and security</a><a href="#retain">Retention and deletion</a><a href="#rights">Your rights</a><a href="#kids">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></nav>
+<nav class="toc"><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#health">Health and fitness data</a><a href="#google">Google and Apple sign-in</a><a href="#notify">Notifications</a><a href="#use">How we use it</a><a href="#emails">Emails and marketing</a><a href="#share">Sharing</a><a href="#visible">What others can see</a><a href="#moderation">Safety and moderation</a><a href="#store">Storage and security</a><a href="#retain">Retention and deletion</a><a href="#rights">Your rights</a><a href="#kids">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></nav>
 
 <h2 id="who">1. Who we are</h2>
 <p>BOATS is a workout tracker and fitness social app operated by <b>Josue Concepcion</b>, an individual based in Tennessee, United States. For any privacy question or request, email <a href="mailto:boatsapplication@gmail.com">boatsapplication@gmail.com</a>.</p>
@@ -44,7 +44,7 @@ nav.toc a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
 <h2 id="collect">2. Information we collect</h2>
 <h3>Information you give us</h3>
 <ul>
-<li><b>Account:</b> your email address and name from your sign-in provider (Google today, Apple in the App Store version), your username, an optional display name, profile photo, bio, link and town.</li>
+<li><b>Account:</b> your email address and name from your sign-in provider (Google, or Sign in with Apple in the iPhone app), your username, an optional display name, profile photo, bio, link and town. With Sign in with Apple you can hide your email: Apple then gives us a private relay address that forwards to you.</li>
 <li><b>Body and training details:</b> height, body weight and weigh-ins, goal weight, sex (optional, used only to estimate calories), goal, experience level, units, weekly split, plans, workouts, sets, reps, weights, rest times, cardio minutes and settings, injury flags and checklist items.</li>
 <li><b>Content:</b> photos and captions you post, workout pictures, comments, likes, pinned items, direct messages (text, photos and voice notes) and feedback you send us.</li>
 <li><b>Social graph:</b> who you follow, who follows you, people you block or hide, and reports you submit.</li>
@@ -54,6 +54,7 @@ nav.toc a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
 <ul>
 <li><b>Activity in the app:</b> when you were last active, whether a workout is in progress (to show your "at the gym" status to followers if you allow it), streaks and rankings.</li>
 <li><b>Device and technical data:</b> basic information needed to run the Service, such as app version, device type, and error details. We do not use third-party advertising or tracking SDKs, and we do not track you across other companies' apps or websites.</li>
+<li><b>Push notification token:</b> if you allow notifications in the phone app, a device token from Apple or Google (through Firebase Cloud Messaging) so we can send you notifications. It identifies your phone's copy of BOATS, not you across apps, and is deleted when you delete your account.</li>
 </ul>
 <p>We do not collect precise GPS location. Your town is something you type in, and you choose whether it is shown.</p>
 
@@ -62,14 +63,19 @@ nav.toc a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
 <ul>
 <li>We use them only to provide fitness features to you: logging, progress charts, weight suggestions, calorie estimates, streaks and the parts of your profile you choose to share.</li>
 <li>We <b>never</b> use health and fitness data for advertising, marketing or data mining, and we never sell it or share it with advertisers or data brokers.</li>
-<li><b>Apple Health and Health Connect:</b> if and when you connect Apple Health (HealthKit) or Android Health Connect, BOATS will read or write only the data types you approve (for example workouts, body weight, steps and active energy), only to provide fitness features inside BOATS. Data obtained from HealthKit or Health Connect is not used for advertising or marketing, is not sold, is not shared with third parties except as needed to provide the feature you asked for, and is not stored in iCloud by BOATS. You can change these permissions at any time in your phone's settings.</li>
+<li><b>Apple Health and Health Connect:</b> connecting is optional and you choose each data type in Apple's or Google's permission screen. In the iPhone app, BOATS can <b>read</b> your step count (shown on your daily step goal; it stays on your phone and is not uploaded) and your body weight (added to your weigh-ins), and <b>write</b> your finished workouts and the active calories they burn, so they appear in Apple Health. In the Android app, BOATS reads your step count from Health Connect. BOATS reads or writes only the data types you approve, only to provide fitness features inside BOATS. You can turn this off in BOATS (Settings → Connections) or in your phone's Health settings at any time. Data obtained from HealthKit or Health Connect is not used for advertising or marketing, is not sold, is not shared with third parties except as needed to provide the feature you asked for, and is not stored in iCloud by BOATS. You can change these permissions at any time in your phone's settings.</li>
 <li>BOATS is not a medical service and does not provide medical advice. See our <a href="/terms#health">Terms</a>.</li>
 </ul>
 
-<h2 id="google">4. Google user data</h2>
+<h2 id="google">4. Google and Apple sign-in</h2>
 <p>If you choose "Continue with Google", Google shares your name, email address, profile picture URL and a unique account ID with BOATS, with your permission. We request only the basic sign-in scopes (<code>openid</code>, <code>email</code>, <code>profile</code>). We do not access your Gmail, Contacts, Drive, Calendar, Google Fit or any other Google service, and we never receive your Google password.</p>
 <p>We use Google user data to create, sign in to and secure your BOATS account and to contact you about your account. We send marketing emails to that address <b>only if you turn on "Emails from BOATS"</b> in Settings (see <a href="#emails">Emails and marketing</a>). We do not sell Google user data, use it to build advertising profiles, share it with advertisers, or use it to train artificial intelligence or machine learning models. We transfer it only to our service provider Google Firebase, which stores it for us, or when required by law.</p>
 <p>BOATS's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. You can revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>If you choose "Continue with Apple" in the iPhone app, Apple shares your name (the first time only) and either your email address or a private relay address that forwards to it, plus a unique account ID. We use them only to create, sign in to and secure your BOATS account. When you delete your BOATS account, we also disconnect Sign in with Apple. You can manage it any time in your iPhone's Settings → your name → Sign in with Apple.</p>
+<h3 id="notify">Notifications</h3>
+<ul><li><b>Push notifications</b> (new followers, likes, comments and messages) are sent only if you allow notifications in the phone app. They contain the sender's username and a short preview, and are delivered by Firebase Cloud Messaging and Apple Push Notification service.</li>
+<li><b>Workout reminders and rest timer alerts</b> are scheduled on your phone by the app itself; they do not go through our servers.</li>
+<li>You can turn notifications off at any time in your phone's Settings → Notifications → BOATS, or turn off workout reminders inside BOATS.</li></ul>
 
 <h2 id="use">5. How we use information</h2>
 <ul>
@@ -100,6 +106,7 @@ nav.toc a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
 <tr><td>GitHub</td><td>Runs our scheduled maintenance and moderation jobs.</td></tr>
 <tr><td>ntfy.sh</td><td>Delivers moderation alerts to the BOATS team when a new public post is made. Alerts contain only the poster's username, the first words of the caption and a link.</td></tr>
 <tr><td>Email service provider (when marketing emails launch)</td><td>Sends emails to people who opted in.</td></tr>
+<tr><td>Google Firebase Cloud Messaging and Apple Push Notification service</td><td>Deliver push notifications to your phone if you allow them. They receive your device token and the notification text.</td></tr>
 <tr><td>Apple and Google</td><td>App distribution and, in the store apps, Sign in with Apple and optional Apple Health or Health Connect features.</td></tr></table></li>
 <li><b>For legal reasons:</b> to comply with law or a valid legal request, to enforce our Terms, or to protect anyone's safety.</li>
 <li><b>In a business transfer:</b> if BOATS is merged, acquired or sells assets, your information may transfer under this policy, and we will tell you before it becomes subject to a different policy.</li>
@@ -122,7 +129,7 @@ nav.toc a{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
 <h2 id="retain">11. Retention and deletion</h2>
 <ul>
 <li>We keep your information while your account is active.</li>
-<li><b>Delete your account in the app:</b> Profile → Settings → <b>Walk the plank</b> → Delete. This permanently deletes your account, profile, workouts, posts, comments, likes, messages you sent, photos and username, and closes your sign-in. You can download your data first.</li>
+<li><b>Delete your account in the app:</b> Profile → Settings → <b>Walk the plank</b> → Delete. This permanently deletes your account, profile, workouts, posts, comments, likes, messages you sent, photos and username, and closes your sign-in. It also deletes your push notification tokens and, if you used Sign in with Apple, disconnects it. You can download your data first.</li>
 <li><b>Without the app:</b> see <a href="/delete-account">carrytheboats.app/delete-account</a> or email us from the address on your account.</li>
 <li>Deleted data is removed from our live systems right away and from backups within 30 days. We may keep limited records when required by law, to resolve disputes, or for safety (for example, records that an account was removed for abuse).</li>
 </ul>

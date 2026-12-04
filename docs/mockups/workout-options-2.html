@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workout options round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A09;--fg:#F4F3EF;--muted:#9a978f;--faint:#5d5b55;--line:#26251f;--s1:#151513;--s2:#1d1d1a;--s3:#262622;--good:#3FD39A;--bad:#ff4d5e;--gold:#E8B84A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Inter,system-ui,sans-serif;padding:28px 16px 60px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:900 30px/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:0 0 6px}
+h2{font:900 22px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:44px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:680px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.opt{display:flex;flex-direction:column;gap:10px}
+.opt h3{margin:0;font-size:16px}.opt h3 b{color:var(--good);margin-right:6px}.opt p{margin:0;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#222;color:var(--muted);margin-left:6px;vertical-align:2px}
+/* ---------- cards ---------- */
+.card{width:100%;max-width:350px;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:14px;-webkit-user-select:none;user-select:none}
+.ch{display:flex;align-items:center;gap:6px}.ch b{flex:1;font:800 16px Inter;text-align:center}
+.ib{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:none}
+.ib svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;justify-content:space-around;background:var(--s2);border-radius:11px;padding:7px;margin:10px 0 4px;font-size:12px;color:var(--muted)}.bar span{font-weight:600}
+.foot{display:flex;justify-content:center;gap:10px;margin-top:10px}.foot span{width:34px;height:34px;border-radius:50%;background:var(--s2);display:grid;place-items:center;color:var(--muted);font-weight:800}
+.hint{text-align:center;color:var(--faint);font-size:11.5px;margin-top:8px}
+.n{color:var(--muted);font-weight:800;font-size:12px;text-align:center}
+.box{background:var(--s2);border-radius:13px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;min-width:0;cursor:text}
+.box b{font:800 22px/1.05 Inter;font-variant-numeric:tabular-nums}.box small{font:600 10px/1.2 Inter;color:var(--faint)}
+.box .u{font:700 11px Inter;color:var(--muted);margin-left:3px}
+.ckb{display:grid;place-items:center;border-radius:50%;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;flex:none}
+.ckb:active{transform:scale(.9)}
+.ckb svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* R1 big rows + check & x */
+.r1{display:grid;grid-template-columns:18px 1fr 1fr 44px 34px;gap:7px;align-items:center;margin-top:8px;padding:6px;border-radius:17px;transition:background .2s}
+.r1 .ok{width:44px;height:44px;border:2px solid #3a3934;color:transparent}.r1 .ok svg{width:20px;height:20px;stroke-width:3}
+.r1 .no{width:34px;height:34px;border:2px solid #302f2b;color:#5d5b55}.r1 .no svg{width:14px;height:14px;stroke-width:2.6}
+.r1.hit{background:rgba(63,211,154,.09)}.r1.hit .ok{background:var(--good);border-color:var(--good);color:#04130c}
+.r1.miss{background:rgba(255,77,94,.09)}.r1.miss .no{background:var(--bad);border-color:var(--bad);color:#fff}
+.r1.cur{box-shadow:inset 0 0 0 2px rgba(244,243,239,.75)}
+/* R2 pill with segmented hit/miss */
+.r2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.r2 .pill{flex:1;display:flex;align-items:center;background:var(--s2);border-radius:16px;overflow:hidden;min-width:0;transition:background .2s}
+.r2 .pill .box{background:none;flex:1;padding:8px 12px}.r2 .pill i{font-style:normal;color:var(--faint);font-weight:800}
+.r2 .seg{display:flex;background:var(--s2);border-radius:14px;padding:3px;gap:3px}
+.r2 .seg span{width:40px;height:44px;border-radius:11px;display:grid;place-items:center;color:var(--faint);cursor:pointer;transition:background .15s,color .15s}
+.r2 .seg svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.r2.hit .seg .s-ok{background:var(--good);color:#04130c}.r2.miss .seg .s-no{background:var(--bad);color:#fff}
+.r2.hit .pill{background:rgba(63,211,154,.12)}.r2.miss .pill{background:rgba(255,77,94,.12)}
+.r2 .num{width:20px}
+/* R3 status edge rows, check big, x small under it */
+.r3{display:grid;grid-template-columns:1fr 1fr 52px;gap:7px;align-items:stretch;margin-top:8px;position:relative;padding-left:12px}
+.r3::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:4px;background:#2c2b27;transition:background .2s}
+.r3.hit::before{background:var(--good)}.r3.miss::before{background:var(--bad)}
+.r3 .box{padding:9px 11px}
+.r3 .st{display:flex;flex-direction:column;gap:4px}
+.r3 .st span{flex:1;border-radius:11px;background:var(--s2);display:grid;place-items:center;color:var(--faint);cursor:pointer;transition:background .15s,color .15s}
+.r3 .st span svg{width:16px;height:16px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.r3 .st .s-ok{flex:1.6}
+.r3.hit .s-ok{background:var(--good);color:#04130c}.r3.miss .s-no{background:var(--bad);color:#fff}
+.r3 .lbl{position:absolute;left:-2px;top:-7px;font:800 9px Inter;color:var(--faint)}
+/* R4 big rows, swipe / hold */
+.r4{position:relative;margin-top:8px;border-radius:17px;overflow:hidden;background:var(--bad)}
+.r4 .under{position:absolute;right:0;top:0;bottom:0;width:80px;display:grid;place-items:center;color:#fff;font:800 12px Inter}
+.r4 .top{position:relative;display:grid;grid-template-columns:18px 1fr 1fr 48px;gap:7px;align-items:center;background:var(--s1);padding:6px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s;touch-action:pan-y}
+.r4 .ok{width:48px;height:48px;border:2px solid #3a3934;color:transparent}.r4 .ok svg{width:22px;height:22px;stroke-width:3}
+.r4.hit .top{background:#13221b}.r4.hit .ok{background:var(--good);border-color:var(--good);color:#04130c}
+.r4.miss .top{background:#26151a}.r4.miss .ok{background:var(--bad);border-color:var(--bad);color:#fff}
+.r4.peek .top{transform:translateX(-80px)}
+/* ---------- finish ---------- */
+.phone{position:relative;width:100%;max-width:300px;aspect-ratio:9/18.5;border-radius:38px;background:#000;border:1px solid #2b2a26;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;background:radial-gradient(120% 80% at 50% 36%,#0f2219,#050505 72%)}
+.replay{align-self:flex-start;border:1px solid var(--line);background:var(--s1);color:var(--fg);font:700 13px Inter;padding:8px 14px;border-radius:999px;cursor:pointer}
+.eb{font:800 10px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--good);margin-top:16px}
+.ttl{font:900 30px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
+.mut{color:var(--muted);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-top:16px}
+.stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 4px}.stats i{display:block;font-style:normal;font-size:10px;color:var(--muted)}.stats b{font:800 17px/1.2 Inter;font-variant-numeric:tabular-nums}
+.btns{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.btn{height:44px;border-radius:13px;display:grid;place-items:center;font:700 14px Inter;background:rgba(255,255,255,.08);color:var(--fg)}
+.btn.pri{background:var(--fg);color:#0A0A09}
+.rise{opacity:0;transform:translateY(14px)}.go .rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.stage{position:relative;width:170px;height:170px}
+.stage canvas{width:170px;height:170px;display:block}
+.chk{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.chk svg{width:64px;height:64px;stroke:#04130c;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.2)}
+.chk.light svg{stroke:var(--good)}
+.chk.on svg{animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+/* H split flap */
+.flaps{display:flex;gap:5px;justify-content:center}
+.flap{width:46px;height:64px;border-radius:9px;background:#1b1b18;border:1px solid #2c2b27;display:grid;place-items:center;font:900 40px 'Inter Tight',Inter;position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
+.flap::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.flap.flip{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.1)}}
+.flapword{font:900 13px Inter;letter-spacing:.32em;color:var(--good);margin-top:10px}
+.badge{width:64px;height:64px;border-radius:50%;background:var(--good);display:grid;place-items:center;margin:14px auto 0;opacity:0;transform:scale(.2)}
+.badge.on{animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards}.badge svg{width:34px;height:34px;stroke:#04130c;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body><div class="wrap">
+
+<h1>Workout card: round 2</h1>
+<p class="sub">Clean "big rows" that keep everything you have today: ✓ and ✕ for every set, last time shown inside the boxes, tap a number to change it, plus the equipment / rep range / Setting bar and the Band-Aid, info, swap and close buttons. Tap ✓ and ✕ to try them.</p>
+<div class="row" id="cards"></div>
+
+<h2>Workout complete: more options</h2>
+<p class="sub">Same family as A, B and C (same boxes and buttons at the bottom). Tap Replay for sound. Any you like get added to the random mix.</p>
+<div class="row" id="fin"></div>
+
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', XX='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+let ARMED=false; document.addEventListener('pointerdown',()=>{ ARMED=true; },true);
+let AC=null; function ac(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=='running') AC.resume(); }catch(e){} return AC; }
+function tone(f,t0,d,type='sine',g=.18,f2){ if(!ARMED) return; const c=ac(); if(!c) return; const t=c.currentTime+t0, o=c.createOscillator(), v=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d); v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+.01); v.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(v).connect(c.destination); o.start(t); o.stop(t+d+.05); }
+function buzz(p){ if(!ARMED) return; try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
+function lock(){ tone(392,0,.5,'triangle',.16); tone(587,.02,.5,'triangle',.12); tone(784,.05,.7,'sine',.12); tone(120,0,.18,'sine',.3,60); buzz([30,40,70]); }
+
+// ---------- cards ----------
+const IC={band:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M10 10.5h.01M14 13.5h.01"/></svg>',info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',swap:'<svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const head=`<div class="ch"><span class="ib">${IC.band}</span><span class="ib">${IC.info}</span><b>Incline Chest Press</b><span class="ib">${IC.swap}</span><span class="ib">${IC.x}</span></div><div class="bar"><span>Dumbbell ▾</span><span>8–10 reps ▾</span><span>+ Setting</span></div>`;
+const foot=`<div class="foot"><span>↺</span><span>+</span></div>`;
+const SETS=[['60','9','60','8','hit'],['60','6','60','7','miss'],['60','8','60','8','']];
+const box=(v,last,u)=>`<div class="box"><b>${v}<span class="u">${u}</span></b><small>Last ${last}</small></div>`;
+const CARDS=[
+ {k:'R1',t:'Big rows, ✓ and ✕',d:'Today\'s card made roomier. Big weight and reps boxes with last time inside, a big round ✓ and a smaller ✕ next to it. The set you\'re on gets a white outline.',
+  html:()=>`<div class="card" data-kind="r1">${head}${SETS.map(([w,r,lw,lr,st],i)=>`<div class="r1 ${st} ${i===2?'cur':''}"><span class="n">${i+1}</span>${box(w,lw,'lb')}${box(r,lr,'reps')}<span class="ckb ok" data-st="hit">${CK}</span><span class="ckb no" data-st="miss">${XX}</span></div>`).join('')}${foot}</div>`},
+ {k:'R2',t:'One pill per set',d:'Weight × reps in one clean pill with last time under each number, and a two-button switch for ✓ / ✕ on the right. The pill turns green or red.',
+  html:()=>`<div class="card" data-kind="r2">${head}${SETS.map(([w,r,lw,lr,st],i)=>`<div class="r2 ${st}"><span class="n num">${i+1}</span><div class="pill">${box(w,lw,'lb')}<i>×</i>${box(r,lr,'reps')}</div><div class="seg"><span class="s-ok" data-st="hit">${CK}</span><span class="s-no" data-st="miss">${XX}</span></div></div>`).join('')}${foot}</div>`},
+ {k:'R3',t:'Color edge',d:'Big boxes with a colored strip on the left that shows how the set went. ✓ (big) sits on top of ✕ (small) on the right, so rows stay wide.',
+  html:()=>`<div class="card" data-kind="r3">${head}${SETS.map(([w,r,lw,lr,st],i)=>`<div class="r3 ${st}"><span class="lbl">SET ${i+1}</span>${box(w,lw,'lb')}${box(r,lr,'reps')}<div class="st"><span class="s-ok" data-st="hit">${CK}</span><span class="s-no" data-st="miss">${XX}</span></div></div>`).join('')}${foot}</div>`},
+ {k:'R4',t:'Big rows, one button',d:'Cleanest: one big ✓ per row. Tap = hit. Hold it, or swipe the row left, = miss (turns red). Last time stays in the boxes. Needs a quick tip the first time.',
+  html:()=>`<div class="card" data-kind="r4">${head}${SETS.map(([w,r,lw,lr,st],i)=>`<div class="r4 ${st}"><div class="under">✕ Miss</div><div class="top"><span class="n">${i+1}</span>${box(w,lw,'lb')}${box(r,lr,'reps')}<span class="ckb ok" data-one>${st==='miss'?XX:CK}</span></div></div>`).join('')}<div class="hint">Tap ✓ = hit · hold ✓ or swipe left = miss</div>${foot}</div>`},
+ {k:'Now',tag:'current',t:'Today\'s card',d:'For comparison.',html:()=>`<div class="card">${head}<div style="display:grid;grid-template-columns:18px 1fr 1fr 30px 30px;gap:5px;font-size:10px;color:var(--muted);font-weight:700;text-align:center;margin-top:8px"><span>#</span><span>LB</span><span>REPS</span><span>HIT</span><span>MISS</span></div>${SETS.map(([w,r,lw,lr,st],i)=>`<div style="display:grid;grid-template-columns:18px 1fr 1fr 30px 30px;gap:5px;align-items:center;margin-top:5px;text-align:center"><span class="n">${i+1}</span><div class="box" style="align-items:center;background:${st==='hit'?'rgba(63,211,154,.16)':st==='miss'?'rgba(255,77,94,.16)':'var(--s2)'}"><b style="font-size:16px">${w}</b><small>Last ${lw}</small></div><div class="box" style="align-items:center;background:${st==='hit'?'rgba(63,211,154,.16)':st==='miss'?'rgba(255,77,94,.16)':'var(--s2)'}"><b style="font-size:16px">${r}</b><small>Last ${lr}</small></div><div style="height:32px;border-radius:8px;display:grid;place-items:center;background:${st==='hit'?'var(--good)':'var(--s2)'};color:${st==='hit'?'#04130c':'var(--faint)'};font-weight:800">✓</div><div style="height:32px;border-radius:8px;display:grid;place-items:center;background:${st==='miss'?'var(--bad)':'var(--s2)'};color:${st==='miss'?'#fff':'var(--faint)'};font-weight:800">✕</div></div>`).join('')}${foot}</div>`},
+];
+$('#cards').innerHTML=CARDS.map(o=>`<div class="opt"><h3><b>${o.k==='Now'?'':o.k}</b>${o.t}${o.tag?`<span class="tag">${o.tag}</span>`:''}</h3><p>${o.d}</p>${o.html()}</div>`).join('');
+const rowOf=el=>el.closest('.r1,.r2,.r3,.r4');
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b){ const r=rowOf(b), st=b.dataset.st, on=!r.classList.contains(st); r.classList.remove('hit','miss','cur'); if(on) r.classList.add(st); tone(on?(st==='hit'?880:300):440,0,.08,'sine',.08); buzz(10); } });
+// R4: tap = hit, hold or swipe = miss
+let H=null;
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('[data-one]'), top=e.target.closest('.r4 .top'); if(!top) return; H={r:top.parentElement,b,x:e.clientX,held:false,t:b?setTimeout(()=>{ H.held=true; setR4(H.r,'miss'); },450):0}; });
+document.addEventListener('pointermove',e=>{ if(!H) return; const dx=e.clientX-H.x; if(dx<-40&&!H.sw){ H.sw=true; clearTimeout(H.t); H.r.classList.add('peek'); setTimeout(()=>{ H&&H.r; },0); } });
+document.addEventListener('pointerup',()=>{ if(!H) return; clearTimeout(H.t); const h=H; H=null; if(h.sw){ setTimeout(()=>{ h.r.classList.remove('peek'); setR4(h.r,'miss'); },260); return; } if(h.held||!h.b) return; setR4(h.r,h.r.classList.contains('hit')?'':'hit'); });
+function setR4(r,st){ r.classList.remove('hit','miss'); if(st) r.classList.add(st); r.querySelector('[data-one]').innerHTML=st==='miss'?XX:CK; tone(st==='hit'?880:st==='miss'?300:440,0,.08,'sine',.08); buzz(st==='miss'?[20,30,20]:10); }
+
+// ---------- finish ----------
+const stats=d=>`<div class="stats rise" style="animation-delay:${d}s"><div><i>Time</i><b>23m</b></div><div><i>Sets hit</i><b>12/12</b></div><div><i>Lifted</i><b>6,265</b></div></div><div class="btns rise" style="animation-delay:${d+.15}s"><div class="btn pri">End workout</div><div class="btn">Keep going</div></div>`;
+const words=(d,t,s)=>`<span class="eb rise" style="animation-delay:${d}s">Workout complete</span><div class="ttl rise" style="animation-delay:${d+.05}s">${t}</div><div class="mut rise" style="animation-delay:${d+.1}s">${s}</div>`;
+const BOATP='M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z';
+const FIN=[
+ {k:'D',t:'Sonar ping',d:'The BOATS boat sits in the middle and sends out three sonar pings. On the last one it turns into a check with a buzz.',
+  html:()=>`<div class="stage"><canvas width="340" height="340"></canvas><div class="chk"></div></div>${words(1.9,'Boats carried.','Another load hauled ashore.')}${stats(2.1)}`,
+  run(s){ const cv=$('canvas',s), x=cv.getContext('2d'), C=170, t0=performance.now(); let n=0, locked=false;
+   const f=t=>{ if(!cv.isConnected) return; const e=(t-t0)/1000; x.clearRect(0,0,340,340);
+     for(let k=0;k<3;k++){ const st=k*.5; if(e>st){ const a=Math.min(1,(e-st)/1.1); x.strokeStyle=`rgba(63,211,154,${(1-a)*.9})`; x.lineWidth=4; x.beginPath(); x.arc(C,C,30+a*130,0,7); x.stroke(); if(n<=k){ n=k+1; tone(1200,0,.35,'sine',.09); tone(1800,.02,.25,'sine',.04); buzz(8); } } }
+     const lockAt=1.5, p=Math.min(1,Math.max(0,(e-lockAt)*4));
+     x.fillStyle=`rgba(63,211,154,${.15+p*.85})`; x.beginPath(); x.arc(C,C,58+6*Math.sin(Math.min(1,p)*Math.PI),0,7); x.fill();
+     if(p<1){ x.save(); x.translate(C-38,C-40); x.scale(3.2,3.2); x.strokeStyle='#F4F3EF'; x.lineWidth=1.9/3.2*1.6; x.lineJoin='miter'; x.globalAlpha=1-p; x.stroke(new Path2D(BOATP)); x.restore(); }
+     if(e>=lockAt&&!locked){ locked=true; const c=$('.chk',s); c.innerHTML=CK; void c.offsetWidth; c.classList.add('on'); lock(); }
+     if(e<2.2) requestAnimationFrame(f); }; requestAnimationFrame(f); }},
+ {k:'E',t:'Water fill',d:'The circle fills up with water, waves rolling, until it\'s full. Then it turns solid green and the check pops in.',
+  html:()=>`<div class="stage"><canvas width="340" height="340"></canvas><div class="chk"></div></div>${words(2.1,'Full tank.','Every set in the boat.')}${stats(2.3)}`,
+  run(s){ const cv=$('canvas',s), x=cv.getContext('2d'), C=170, R=150, t0=performance.now(); let locked=false, lastTick=-1;
+   const f=t=>{ if(!cv.isConnected) return; const e=(t-t0)/1000, k=Math.min(1,e/1.7); x.clearRect(0,0,340,340);
+     x.save(); x.beginPath(); x.arc(C,C,R,0,7); x.clip(); x.fillStyle='#0b1a14'; x.fillRect(0,0,340,340);
+     const lvl=C+R-(2*R+10)*(1-Math.pow(1-k,2));
+     for(const [amp,ph,al] of [[9,0,.45],[7,1.7,.85]]){ x.fillStyle=`rgba(63,211,154,${al})`; x.beginPath(); x.moveTo(0,340); for(let px=0;px<=340;px+=6) x.lineTo(px,lvl+Math.sin(px/38+e*5+ph)*amp*(1-k*.6)); x.lineTo(340,340); x.fill(); }
+     x.restore(); x.strokeStyle='rgba(63,211,154,.5)'; x.lineWidth=3; x.beginPath(); x.arc(C,C,R,0,7); x.stroke();
+     const tick=Math.floor(k*8); if(tick>lastTick&&k<1){ lastTick=tick; tone(500+tick*60,0,.07,'sine',.05); }
+     if(k>=1&&!locked){ locked=true; x.fillStyle='#3FD39A'; const c=$('.chk',s); c.innerHTML=CK; void c.offsetWidth; c.classList.add('on'); lock(); }
+     if(locked){ x.fillStyle='#3FD39A'; x.beginPath(); x.arc(C,C,R,0,7); x.fill(); }
+     if(e<2.4) requestAnimationFrame(f); }; requestAnimationFrame(f); }},
+ {k:'F',t:'Boat comes home',d:'The boat sails across the waves to a buoy. When it arrives the buoy turns into the check, with a horn and a buzz.',
+  html:()=>`<div class="stage" style="width:240px;height:150px"><canvas width="480" height="300" style="width:240px;height:150px"></canvas></div>${words(2.2,'Docked.','Boats carried. See you next session.')}${stats(2.4)}`,
+  run(s){ const cv=$('canvas',s), x=cv.getContext('2d'), t0=performance.now(); let locked=false;
+   const f=t=>{ if(!cv.isConnected) return; const e=(t-t0)/1000, k=Math.min(1,e/1.8), ease=1-Math.pow(1-k,3); x.clearRect(0,0,480,300);
+     const wy=200; x.strokeStyle='rgba(63,211,154,.6)'; x.lineWidth=5; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+Math.sin(px/28+e*4)*7); x.stroke();
+     x.strokeStyle='rgba(63,211,154,.25)'; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+24+Math.sin(px/34-e*3)*6); x.stroke();
+     const bx=30+ease*300, by=wy-22+Math.sin(bx/28+e*4)*7;
+     x.save(); x.translate(bx-34,by-40); x.scale(3,3); x.strokeStyle='#F4F3EF'; x.lineWidth=1.3; x.lineJoin='miter'; x.stroke(new Path2D(BOATP)); x.restore();
+     const fx=420, fy=wy-30; if(!locked){ x.fillStyle='#E8B84A'; x.beginPath(); x.arc(fx,fy,16,0,7); x.fill(); x.fillRect(fx-2,fy-46,4,36); }
+     if(k>=1&&!locked){ locked=true; tone(147,0,.7,'sawtooth',.08); tone(220,0,.7,'sawtooth',.06); setTimeout(lock,250); }
+     if(locked){ const p=Math.min(1,(e-1.8)*4); x.fillStyle='#3FD39A'; x.beginPath(); x.arc(fx,fy,16+p*24,0,7); x.fill(); x.save(); x.translate(fx-22*p,fy-22*p); x.scale(1.85*p,1.85*p); x.strokeStyle='#04130c'; x.lineWidth=3.4; x.lineCap='round'; x.lineJoin='round'; x.stroke(new Path2D('M5 12.5l4.5 4.5L19 7.5')); x.restore(); }
+     if(e<2.6) requestAnimationFrame(f); }; requestAnimationFrame(f); }},
+ {k:'G',t:'Scoreboard',d:'A flip-board clicks through numbers and lands on your total weight lifted, then a green check badge stamps under it.',
+  html:()=>`<div class="flaps">${'0000'.split('').map(()=>'<div class="flap">0</div>').join('')}</div><div class="flapword">LB LIFTED</div><div class="badge">${CK}</div>${words(1.9,'New tally.','6,265 lb carried today.')}${stats(2.1)}`,
+  run(s){ const target='6265', fl=[...s.querySelectorAll('.flap')]; fl.forEach((el,i)=>{ let n=0, stop=8+i*4; const tk=()=>{ if(!el.isConnected) return; n++; el.textContent=n>=stop?target[i]:Math.floor(Math.random()*10); el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); tone(2600,0,.02,'square',.03); if(n<stop) setTimeout(tk,70); else buzz(6); }; setTimeout(tk,200); });
+   setTimeout(()=>{ $('.badge',s).classList.add('on'); lock(); },200+(8+3*4)*70+150); }},
+];
+$('#fin').innerHTML=FIN.map((o,i)=>`<div class="opt"><h3><b>${o.k}</b>${o.t}</h3><p>${o.d}</p><div class="phone"><div class="scr" data-i="${i}"></div></div><button class="replay" data-i="${i}">Replay ${o.k} (sound + buzz)</button></div>`).join('');
+function play(i){ const s=document.querySelector(`.scr[data-i="${i}"]`), o=FIN[i]; s.classList.remove('go'); s.innerHTML=o.html(); void s.offsetWidth; s.classList.add('go'); o.run(s); }
+document.querySelectorAll('.replay').forEach(b=>b.onclick=()=>{ ac(); play(+b.dataset.i); });
+FIN.forEach((_,i)=>setTimeout(()=>play(i),300+i*150));
+</script>
+</body></html>

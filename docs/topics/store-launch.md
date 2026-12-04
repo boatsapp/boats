@@ -12,6 +12,29 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Google Play Console: owner signed up; **identity verification failed** ("can't verify it's you"), retrying Dec 3.
   Likely fixes: payments profile name/address must match the ID exactly (middle name, accents); clear photo; proof of
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
+- **Dec 3, Gmail question (owner):** the BOATS Gmail still fails Google's "make sure it's you" check. Since no Play developer
+  account exists yet (nothing paid), using another Gmail is fine: pick an **established** Gmail with a phone number and
+  2-Step Verification (a brand-new Gmail tends to hit the same check), make the Play developer account there once, then
+  add the BOATS Gmail as an Admin user. Developer name / contact email on the listing are separate and changeable. Apple:
+  "can't upload files" = documents already submitted; wait for Apple's email, don't re-enroll.
+- **Dec 3 (later):** owner found an earlier Google developer email on their **personal** Gmail (no info submitted on either).
+  Plan: use the personal Gmail for Google Play (finish that account if it exists, else create it there as Personal), stop
+  trying the BOATS Gmail, add BOATS Gmail as Admin later. If it was only a g.dev / Google Developer Program profile, it's unrelated.
+  Owner had only gotten the welcome email; now at Individual vs Organization. Advice: keep the old personal Gmail
+  (trusted, private, apps can be transferred later), choose **Individual/Personal**, developer name BOATS.
+- **Google Play setup (Dec 3, owner):** Personal account on the personal Gmail, developer name BOATS, public contact
+  email = BOATS Gmail, website carrytheboats.app, money: in-app purchases + subscriptions (no ads, not paid), app types:
+  none. Other Play login disclosed (the blocked BOATS Gmail attempt). **ID documents uploaded, waiting on Google.**
+  To do: trader status = **Not a trader** for now (switch to Trader before Gold/purchases, ideally with LLC or PO box
+  address); Android device check = sign in to the Play Console app on a borrowed Android phone, then remove the account;
+  phone number unlocks after ID approval.
+- **Final store art (Dec 3, high quality):** Google: `native-android` → `native/store/google-play/` (8 screenshots
+  1440x2560 captioned + plain, banner "Lift with your crew / See who's live / Share your stats / Copy your friends'
+  splits", icon, listing.md). Apple: `native-ios` → `native/store/app-store/` (10 screenshots 1290x2796 with iPhone
+  status bar, captioned + plain, listing.md with subtitle/keywords/promo text). Card shot + chest icon only after PERKS_LAUNCH.
+- **Store listing ready (Dec 3):** on branch `native-android`, `native/store/google-play/`: listing.md (name, short + full
+  description updated for Train/Explore), play-icon-512, new feature graphic (wordmark + 2 app screens), 7 screenshots
+  1080x1920 in `screenshots/plain` (realistic) and `screenshots/captioned`. Owner to pick plain vs captioned.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 - **Dec 3: owner's Google Play account is approved/verified.** Dec 4: Firebase Android app added (test SHA-1/256),
@@ -84,6 +107,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   or permissions (widgets, Health, etc.).
 - Listing: Google editable anytime; Apple screenshots/description change with the next version (promo text anytime).
 - Keep in sync: privacy label / data safety if new data is collected; anything sold for money must use in-app purchase.
+
+## Decided Dec 2, 2026
+- Push notifications: **Firebase Cloud Messaging on both platforms** (owner). Owner uploads the APNs .p8 key to Firebase later.
+- Website patch for the native apps (native/ios-extras/web/apply-native-web-changes.py on native-ios): waiting on owner OK.
 
 ## Plan agreed
 Native shell loads the live site (web features keep shipping without review). Build order: Android shell into closed

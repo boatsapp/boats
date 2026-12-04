@@ -1,7 +1,7 @@
 // Boats web: Firebase-backed stand-in for the Claude artifact runtime (db, user, downloads).
 // The app keeps calling claude.use(...); this file answers with Firebase Auth + Firestore.
 import { initializeApp } from "firebase/app";
-import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, signOut, setPersistence, browserLocalPersistence, deleteUser, reauthenticateWithPopup } from "firebase/auth";
+import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, signOut, setPersistence, browserLocalPersistence, deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, revokeAccessToken } from "firebase/auth";
 import { initializeFirestore, connectFirestoreEmulator, persistentLocalCache, memoryLocalCache, collection, doc, getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, limit, runTransaction, documentId } from "firebase/firestore";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -95,17 +95,27 @@ window.boatsDeleteMe = async (onStep) => {
   const uid = u.uid, step = t => { try { onStep && onStep(t); } catch(e) {} }, del = async r => { try { await deleteDoc(r); } catch(e) {} };
   // Make sure the sign-in is fresh first, so the last step can't fail after the data is gone.
   try { await u.getIdToken(true); } catch(e) {}
+  // Sign in with Apple users (iPhone app): confirm with Apple first. Apple requires the app to disconnect Sign in with
+  // Apple when the account is deleted; the code from this sheet is used for that at the end (revokeAccessToken).
+  let appleCode = null;
+  if((u.providerData || []).some(p => p.providerId === "apple.com") && nativeAuth()){
+    step("Confirm with Apple…");
+    try { const r = await nativeAuth().signInWithApple({ skipNativeAuth: true }); appleCode = r.credential.authorizationCode || null;
+      try { await reauthenticateWithCredential(u, new OAuthProvider("apple.com").credential({ idToken: r.credential.idToken, rawNonce: r.credential.nonce })); } catch(e) {}
+    } catch(e) { const m = String((e && (e.code || e.message)) || ""); if(/cancel|1001/i.test(m)) throw new Error("cancelled"); }
+  }
   step("Removing workouts and profile…");
   try { const s = await getDocs(collection(fs, `users/${uid}/data`)); for(const d of s.docs) await del(d.ref); } catch(e) {}
   step("Removing posts, likes and comments…");
-  for(const c of ["people", "posts", "reactions", "feedback", "accounts", "founders"]) await del(doc(fs, c, uid));
+  for(const c of ["people", "posts", "reactions", "feedback", "accounts", "founders", "devices"]) await del(doc(fs, c, uid));
   try { const s = await getDocs(query(collection(fs, "photos"), where(documentId(), ">=", uid + "_"), where(documentId(), "<", uid + "_\uf8ff"))); for(const d of s.docs) await del(d.ref); } catch(e) {}
   step("Removing messages…");
   for(const c of ["threads", "dmphotos"]){ try { const s = await getDocs(query(collection(fs, c), where("from", "==", uid))); for(const d of s.docs) await del(d.ref); } catch(e) {} }
   try { const s = await getDocs(query(collection(fs, "usernames"), where("uid", "==", uid))); for(const d of s.docs) await del(d.ref); } catch(e) {}
   step("Closing your account…");
+  if(appleCode){ try { await revokeAccessToken(auth, appleCode); } catch(e) {} }   // disconnects Sign in with Apple
   try { await deleteUser(u); }
-  catch(e) { if(e && e.code === "auth/requires-recent-login"){ const p = (u.providerData[0] || {}).providerId === "apple.com" ? new OAuthProvider("apple.com") : new GoogleAuthProvider(); await reauthenticateWithPopup(u, p); await deleteUser(auth.currentUser); } else throw e; }
+  catch(e) { if(e && e.code === "auth/requires-recent-login"){ const p = (u.providerData[0] || {}).providerId === "apple.com" ? new OAuthProvider("apple.com") : new GoogleAuthProvider(); if(nativeAuth()) await reauthenticateWithCredential(u, await nativeCredential((u.providerData[0] || {}).providerId === "apple.com" ? "apple" : "google")); else await reauthenticateWithPopup(u, p); await deleteUser(auth.currentUser); } else throw e; }
   try { localStorage.clear(); } catch(e) {}
   return true;
 };
@@ -119,8 +129,41 @@ window.boatsDmPhoto = {
   save: async (to, at, dataUrl) => { const me = auth.currentUser.uid, id = `${me}_${to}_${at}`; await setDoc(doc(fs, "dmphotos", id), { from: me, to, d: dataUrl, at }); return id; },
   get: async id => { const g = await getDoc(doc(fs, "dmphotos", id)); return g.exists() ? g.data().d : null; },
 };
+const nativeAuth = () => {
+  const C = window.Capacitor;
+  return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.FirebaseAuthentication || null;
+};
+const nativeCredential = async kind => {
+  const N = nativeAuth();
+  if(kind === "apple"){
+    // The plugin creates the nonce for us and returns the raw value Firebase needs to check it.
+    const r = await N.signInWithApple({ skipNativeAuth: true });
+    return new OAuthProvider("apple.com").credential({ idToken: r.credential.idToken, rawNonce: r.credential.nonce });
+  }
+  const r = await N.signInWithGoogle({ skipNativeAuth: true });
+  return GoogleAuthProvider.credential(r.credential.idToken);
+};
+const nativeSignIn = async kind => {
+  try { await signInWithCredential(auth, await nativeCredential(kind)); location.reload(); }
+  catch(e){
+    const m = String((e && (e.code || e.message)) || "");
+    if(/cancel|1001|12501/i.test(m)) return;          // person closed the sheet (Apple 1001, Google 12501)
+    if(e && e.code === "auth/account-exists-with-different-credential")
+      return window.toast && window.toast("This email already uses another sign-in. Try the other button.");
+    window.toast && window.toast("Sign-in failed. Try again.");
+  }
+};
+// ===== Push token storage for web/shim.js (Android app) =====
+// The phone-app bridge calls window.boatsSavePushToken(token, 'android' | 'ios') with an FCM token on both phones, after the person allows notifications.
+// Stored at devices/{uid} (only that person and the owner can read it). Sending pushes is done later by a
+// server job (Cloud Function or GitHub Action) that reads these tokens.
+window.boatsSavePushToken = async (token, platform) => {
+  const u = auth.currentUser; if(!u || !token) return;
+  try { await setDoc(doc(fs, "devices", u.uid), { [platform || "android"]: { token: String(token).slice(0, 400), at: Date.now(), tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || "") } }, { merge: true }); } catch(e) {}
+};
 // ---- sign-in ----
 window.boatsSignIn = async kind => {
+  if(nativeAuth()) return nativeSignIn(kind);
   const p = kind === "apple" ? new OAuthProvider("apple.com") : new GoogleAuthProvider();
   if(kind === "google") p.setCustomParameters({ prompt: "select_account" });
   try { await signInWithPopup(auth, p); location.reload(); }

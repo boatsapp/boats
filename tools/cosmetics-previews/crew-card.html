@@ -1,0 +1,127 @@
+<title>Crew Card Cosmetics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800;900&display=swap">
+<style>/*@APP_CSS@*/</style>
+<style>
+/* Layout: one column like the app. The live card deck is the hero; the price tiers are listed under it.
+   This page commits to the app's dark store look on purpose, so the tokens are fixed dark. */
+:root,:root[data-theme],:root[data-theme="light"],:root[data-theme="dark"]{
+  --bg:#0d0d0c; --surface:#1C1C1B; --surface-2:#262624; --line:#2E2D2B; --fg:#EDECE8; --muted:#9C9992; --faint:#66635E;
+  --accent:#5BC0EB; --gold:#E8B84A; --gold-soft:rgba(232,184,74,.14); --ok:#4FC283; color-scheme:dark }
+html,body{height:auto;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;overflow-x:hidden}
+.x-pg{max-width:600px;margin:0 auto;padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.x-hd{display:flex;flex-direction:column;gap:6px}
+.x-eb{font:800 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:900 34px/1.02 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.x-sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0;max-width:60ch}
+.x-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);align-self:flex-start}
+.x-seg button{padding:8px 16px;border-radius:999px;font:700 13px var(--body);color:var(--muted)}
+.x-seg button[aria-pressed="true"]{background:var(--gold);color:#241a04}
+.x-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.x-chips::-webkit-scrollbar{display:none}
+.x-chips button{flex:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:700 12px var(--body);color:var(--fg)}
+.x-chips button.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.x-chips button small{color:var(--muted);font-weight:600;margin-left:4px}
+#deck{position:relative;height:640px;border-radius:22px;background:radial-gradient(80% 50% at 50% 30%,rgba(232,184,74,.07),transparent 70%),#050505;border:1px solid var(--line);overflow:hidden;touch-action:pan-y}
+#deck .chmodal{position:absolute!important;inset:0!important;z-index:1!important;background:transparent!important}
+#deck .chmodal .chmx{display:none}
+#deck .chdk{padding:34px 0 40px}
+.x-price{display:flex;align-items:center;gap:6px;font:800 14px var(--body);color:var(--gold)}
+.x-price.open{color:var(--muted);font-weight:700}
+.x-coin{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#E8B84A 45%,#9a6a10);box-shadow:inset 0 0 0 1px rgba(80,50,0,.35)}
+.x-eqbtn{padding:11px 22px;border-radius:999px;background:#0A84FF;color:#fff;font:700 15px var(--body)}
+.x-eqbtn[disabled]{background:var(--surface-2);color:var(--muted)}
+.x-sec{display:flex;flex-direction:column;gap:10px}
+.x-sec h2{font:900 21px/1.1 var(--display);letter-spacing:-.025em;margin:0}
+.x-sec p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;max-width:62ch}
+.x-eq{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.x-eqc{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.x-eqc .x-slot{width:168px;height:235px;max-width:100%;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.x-slot>.tcard{position:absolute;left:0;top:0;width:240px!important;height:336px!important;transform:scale(.7);transform-origin:0 0}
+.x-eqc span{font:700 12px var(--body);color:var(--muted)}
+.x-check{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:600 12.5px var(--body);color:var(--ok)}
+.x-check.x-bad{color:#FF6B55}
+.x-tiers{display:flex;flex-direction:column;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.x-tier{display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border-top:1px solid var(--line)}
+.x-tier:first-child{border-top:0}
+.x-tier b{font:800 13px var(--body)}.x-tier .x-it{font-size:13px;line-height:1.5;color:var(--fg);min-width:0}.x-tier .x-g{font:800 13px var(--body);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-tier .x-g.open{color:var(--muted)}
+.x-note{padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
+.x-note b{color:var(--fg)}
+.x-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;background:#fff;color:#111;font:700 13px var(--body);padding:10px 16px;border-radius:999px;transition:.25s;pointer-events:none;z-index:50}
+.x-toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:420px){ .x-tier{grid-template-columns:1fr auto}.x-tier b{grid-column:1/-1} #deck{height:600px} }
+@media (prefers-reduced-motion:reduce){ .x-toast{transition:none} }
+</style>
+
+<div class="x-pg">
+  <header class="x-hd">
+    <span class="x-eb">BOATS · Treasure Chest · @BUILD@</span>
+    <h1>Crew card cosmetics</h1>
+    <p class="x-sub">Swipe through the backs and finishes. The card on top tilts a little as it arrives; drag up or down on it to tilt further and watch how each material catches the light. Tap to flip. Every card here is drawn by the app's own card code.</p>
+  </header>
+
+  <div class="x-seg" role="group" aria-label="Show">
+    <button id="tb-bk" aria-pressed="true">Card backs</button>
+    <button id="tb-fin" aria-pressed="false">Finishes</button>
+  </div>
+  <div class="x-chips" id="chips" aria-label="Price tiers"></div>
+  <div id="deck" aria-label="Card deck"></div>
+
+  <section class="x-sec" aria-labelledby="eqh">
+    <h2 id="eqh">Equipped on your card</h2>
+    <p>Tap Equip under any card. This is what other lifters see when they open your crew card; the check confirms it is the same card the deck showed.</p>
+    <div class="x-eq" id="eq"></div>
+  </section>
+
+  <section class="x-sec" aria-labelledby="prh">
+    <h2 id="prh">Price tiers</h2>
+    <p id="prnote">Gold amounts are placeholders that keep your tiers in order. Change any number and the order stays the same.</p>
+    <div class="x-tiers" id="tiers"></div>
+  </section>
+
+  <div class="x-note" id="removed"></div>
+</div>
+<div class="x-toast" id="toast" role="status"></div>
+
+<script>
+/*@APP_JS@*/
+// ---- preview-only stand-ins for the rest of the app ----
+const PHOTO='@PHOTO@';
+const Pf={unit:'lb',tcFinish:'paper',tcBack:'radar',sound:false};
+const Social={me:()=>'me'}; const tcAllowed=()=>true; const SFX={tick(){}}; const ic=()=>'';
+function tcData(){ return {c:{town:'Nashville, TN'},s:{},u:'lb',tier:{t:'Founding Crew',n:'001'},ph:PHOTO,name:'swaizy',exp:'184K',lift:{n:'Bench Press',w:275},rows:[['Longest streak','41 days'],['Days aboard','212'],['Crew','38']],rank:null}; }
+function chModal(inner){ const host=document.getElementById('deck'); host.querySelectorAll('.chmodal').forEach(m=>m.remove()); const m=document.createElement('div'); m.className='chmodal'; m.innerHTML=inner; host.appendChild(m); return m; }
+
+const TIER_ORDER=['free','low','med','mh','high','vh','open'];
+const G={ bk:{list:()=>CH_BK.map(b=>({k:b[0],n:b[1],g:b[2],t:b[3]})), card:k=>chDkCard(tcBack(k)), back:()=>chDkCard(tcFront('me')), cur:()=>Pf.tcBack, set:k=>{ Pf.tcBack=k; }, what:'back',
+          blurb:k=>({radar:'The standard BOATS radar. Free for everyone.',sonar:'A live radar: the sweep turns and blips light up as it passes.',compass:'The needle swings against the way you tilt the card.',map:'A dotted path draws itself to the X.',stars:'A glowing constellation.',waves:'The boat bobs on moving waves.',monogram:'The BOATS boat monogram.',goldback:'Solid gold back with the boat.','f:gold':'Gold with the steering wheel. Turns as you tilt.','f:prism':'Rainbow prism with white lettering and a framed logo so BOATS stays readable.','f:holo':'Holographic foil. Price open until you see it on a phone.'})[k]||'Matches the finish of the same name.' },
+         fin:{list:()=>TC_FIN.map(f=>({k:f[0],n:f[1],g:f[2],t:f[5],d:f[4]})), card:k=>chDkCard(tcFront('me',k)), back:()=>chDkCard(tcBack()), cur:()=>Pf.tcFinish, set:k=>{ Pf.tcFinish=k; }, what:'finish',
+          blurb:k=>(TC_FINK[k]||[])[4]||'' } };
+let mode='bk', deck=null;
+const $=s=>document.querySelector(s);
+const priceHtml=g=>g==null?'<span class="x-price open">Price open</span>':g===0?'<span class="x-price">Free</span>':`<span class="x-price"><i class="x-coin"></i>${fmtN(g)}</span>`;
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1600); }
+const norm=h=>String(h).replace(/tcmp\d+/g,'tcmp');
+function open(m,startKey){ mode=m; const g=G[m], items=g.list(), keys=items.map(x=>x.k), by=Object.fromEntries(items.map(x=>[x.k,x]));
+  $('#tb-bk').setAttribute('aria-pressed',m==='bk'); $('#tb-fin').setAttribute('aria-pressed',m==='fin');
+  const tiers=TIER_ORDER.filter(t=>items.some(x=>x.t===t));
+  $('#chips').innerHTML=tiers.map(t=>`<button data-t="${t}">${TC_TIER[t]}<small>${items.filter(x=>x.t===t).length}</small></button>`).join('');
+  deck=chDeck(keys,Math.max(0,keys.indexOf(startKey||g.cur())),{card:g.card,back:g.back,
+    info:k=>{ const x=by[k], on=g.cur()===k; markChip(x.t); return `<div class="chm-txt"><span class="chtier">${TC_TIER[x.t]}</span><b>${esc(x.n)}${m==='bk'?' back':''}</b><span>${esc(g.blurb(k))}</span></div><div class="chm-btns" style="align-items:center;gap:14px">${priceHtml(x.g)}<button class="x-eqbtn" data-eq ${on?'disabled':''}>${on?'Equipped':'Equip'}</button></div>`; },
+    wire:(k,el)=>{ const b=el.querySelector('[data-eq]'); if(b) b.onclick=()=>{ g.set(k); b.disabled=true; b.textContent='Equipped'; renderEq(g.card(k)); toast(by[k].n+(m==='bk'?' back':'')+' equipped'); }; }});
+  $('#chips').querySelectorAll('[data-t]').forEach(c=>c.onclick=()=>{ const i=items.findIndex(x=>x.t===c.dataset.t), cur=keys.indexOf(deck._i()); deck._go(i-cur); });
+  renderTiers(items); }
+function markChip(t){ document.querySelectorAll('#chips [data-t]').forEach(c=>c.classList.toggle('on',c.dataset.t===t)); }
+function renderEq(deckCard){ const front=chDkCard(tcFront('me')), back=chDkCard(tcBack());
+  const shown=deckCard?norm(deckCard):null, ok=!shown||shown===norm(mode==='bk'?back:front);
+  $('#eq').innerHTML=`<div class="x-eqc"><div class="x-slot">${front}</div><span>Front · ${esc(TC_FINK[Pf.tcFinish][1])}</span></div><div class="x-eqc"><div class="x-slot">${back}</div><span>Back · ${esc(chBkItem(Pf.tcBack)[1])}</span></div>${deckCard?`<div class="x-check ${ok?'':'x-bad'}">${ok?'✓ Same card as the one in the deck':'✕ Does not match the deck card'}</div>`:''}`; }
+function renderTiers(items){ const tiers=TIER_ORDER.filter(t=>items.some(x=>x.t===t));
+  $('#tiers').innerHTML=tiers.map(t=>{ const its=items.filter(x=>x.t===t), gs=[...new Set(its.map(x=>x.g))]; return `<div class="x-tier"><b>${TC_TIER[t]}</b><span class="x-it">${its.map(x=>esc(x.n)+(gs.length>1&&x.g!=null?` <span style="color:var(--muted)">(${fmtN(x.g)})</span>`:'')).join(', ')}</span><span class="x-g ${t==='open'?'open':''}">${t==='open'?'After you see it':t==='free'?'Free':gs.length>1?`${fmtN(Math.min(...gs))}–${fmtN(Math.max(...gs))}`:fmtN(gs[0])}</span></div>`; }).join('');
+  $('#removed').innerHTML=mode==='bk'?'<b>Removed backs:</b> Paper, the duplicate upright Monogram, Black Marble, Lava and Galaxy. Gold V2 (steering wheel) is priced above the original Gold. Holo stays unpriced until you see the effect.'
+    :'<b>Removed finishes:</b> upright Monogram (Monogram Tilt is the one Monogram), Black Marble, Lava and Galaxy (Starlight takes its place). Holo and Ice stay unpriced until you see them.'; }
+$('#tb-bk').onclick=()=>{ if(mode!=='bk'){ open('bk'); } };
+$('#tb-fin').onclick=()=>{ if(mode!=='fin'){ open('fin'); } };
+open('bk'); renderEq();
+</script>

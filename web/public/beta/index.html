@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BOATS Beta</title>
-<meta name="description" content="A workout tracker you can use with your friends. Help me carry the boat.">
+<title>BOATS</title>
+<meta name="description" content="Early access to BOATS, the workout tracker you use with your friends. Help me carry the boat.">
 <meta name="theme-color" content="#0E0E0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BOATS Beta">
+<meta name="apple-mobile-web-app-title" content="BOATS">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BOATS Beta">
-<meta property="og:description" content="A workout tracker you can use with your friends. Will you help me carry the boat?">
+<meta property="og:title" content="BOATS">
+<meta property="og:description" content="Early access to BOATS, the workout tracker you use with your friends. Will you help me carry the boat?">
 <meta property="og:image" content="https://carrytheboats.app/icon-512.png">
 <meta property="og:url" content="https://carrytheboats.app/beta/">
 <meta name="twitter:card" content="summary">
@@ -29,24 +29,29 @@
 :root{--bg:#0E0E0D;--surface:#1A1A18;--surface2:#232320;--line:#2C2C29;--fg:#F4F3EF;--muted:#A3A29C;--faint:#6F6E69;--accent:#5BC0EB;--good:#3FB37F;--display:"Inter Tight",Inter,system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:26px}
-.mark{font:900 clamp(64px,22vw,104px)/.88 var(--display);letter-spacing:-.05em;margin:0;display:flex;align-items:flex-start;gap:6px}
+body{background:radial-gradient(120% 70% at 50% 0%,#1A2230 0%,#0A0A09 60%) fixed;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:calc(9vh + env(safe-area-inset-top,0px)) 20px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:12px}
+.splboat{display:block;width:46px;height:46px;color:var(--fg);transform-origin:50% 80%;animation:rock 2.6s ease-in-out infinite}.splboat svg{width:46px;height:46px}
+@keyframes rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(2px)}}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:600;color:var(--muted)}.pill i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 8px rgba(79,194,131,.7)}
+.glass{padding:20px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:18px}
+.mark{font:900 clamp(72px,24vw,112px)/.86 var(--display);letter-spacing:-.05em;margin:0}
 .beta{font:800 13px/1 var(--display);letter-spacing:.08em;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px;margin-top:6px}
 .acro{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:500}
-.sub{margin:10px 0 0;font:700 20px/1.25 var(--display);letter-spacing:-.01em}
+.sub{margin:4px 0 0;font:700 21px/1.25 var(--display);letter-spacing:-.01em;color:var(--muted)}
 .video{border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
 .video video{display:block;width:100%;max-height:70vh;background:#000}
 [hidden]{display:none!important}
-section h2{font:800 22px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+section h2{font:800 21px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 section p{margin:0;color:#D9D8D2}
 button{font:inherit;cursor:pointer}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:999px;font-weight:700;font-size:16px;color:var(--fg);text-decoration:none;background:var(--surface);border:1px solid var(--line)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:16px;font-weight:600;font-size:16px;color:var(--fg);text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
 .btn:disabled{opacity:.4}
-.btn.primary{height:58px;font-size:17px;color:#0E0E0D;background:linear-gradient(180deg,#ffffff 0%,#F1F0EC 55%,#DFDDD6 100%);border:1px solid rgba(255,255,255,.6);
-  box-shadow:0 18px 38px -10px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.25),0 0 28px rgba(91,192,235,.22),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -6px 12px rgba(0,0,0,.08)}
+.btn.primary{height:54px;font-size:17px;color:#0E0E0D;background:#F4F3EF;border:1px solid #F4F3EF;box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}
 .btn:active{transform:translateY(1px)}
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.webonly{display:block;text-align:center;color:var(--faint);font-size:14px;text-decoration:none;margin-top:-12px}
+.webonly{display:block;text-align:center;color:var(--muted);font-size:14px;text-decoration:none;margin-top:-4px}
 .webonly:active{color:var(--muted)}
 /* floating boat on the water, same as the app */
 .floatboat{display:flex;flex-direction:column;align-items:center;color:var(--muted)}
@@ -62,19 +67,19 @@ button{font:inherit;cursor:pointer}
 /* walkthrough */
 .walk{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
 .walk h2{font:800 22px/1.2 var(--display);letter-spacing:-.02em;margin:0}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 .seg button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border:0;border-radius:10px;background:none;color:var(--muted);font-weight:600}
-.seg button.on{background:var(--surface2);color:var(--fg)}
+.seg button.on{background:rgba(255,255,255,.14);color:var(--fg)}
 .seg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 50px rgba(0,0,0,.4);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .step b.t{font:800 20px/1.25 var(--display)}
 .step .b{color:#D9D8D2}
 .link{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
-.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(91,192,235,.14);color:var(--accent);font-size:13px;font-weight:600}
+.tag{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(63,179,127,.16);color:var(--good);font-size:13px;font-weight:600}
 .dots{display:flex;gap:6px;justify-content:center}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--accent);width:18px;border-radius:999px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots i.on{background:var(--fg);width:18px;border-radius:999px}
 .row{display:flex;gap:8px}
 .row .btn{height:50px}
 .hint{color:var(--faint);font-size:13px;text-align:center;margin:0}
@@ -87,14 +92,16 @@ button{font:inherit;cursor:pointer}
 <body>
 <main>
   <header>
-    <p class="acro">The Best Overload Application for Training Stimulus</p>
-    <h1 class="mark">BOATS<span class="beta">BETA</span></h1>
+    <span class="splboat" aria-hidden="true">BOATSVG</span>
+    <h1 class="mark">BOATS</h1>
     <p class="sub">because who else is going to carry them</p>
+    <span class="pill"><i></i>Early access · invite only</span>
   </header>
 
   <!-- Welcome video: drop welcome.mp4 (and optionally welcome-poster.jpg) into this folder. Hidden until it loads. -->
   <div class="video" id="video" hidden></div>
 
+  <div class="glass">
   <section>
     <h2>What is BOATS?</h2>
     <p>Think Strava for weightlifters. Track workouts, share them to your story, add friends, track your progress, and copy splits, all from one app.</p>
@@ -102,16 +109,15 @@ button{font:inherit;cursor:pointer}
 
   <section>
     <h2>Will you help me carry the boat?</h2>
-    <p>I’m inviting a few friends to try the beta. Log a real workout and tell me what felt easy, what confused you, or what broke. Your feedback will help shape what I build next.</p>
+    <p>I’m inviting a few friends to try BOATS before it hits the App Store and Google Play. Log a real workout and tell me what felt easy, what confused you, or what broke. Your feedback will help shape what I build next.</p>
     <p style="margin-top:10px">The first 100 members get to give live feedback and a custom Founding Crew badge on their profile forever.</p>
   </section>
-
-  <div class="floatboat" id="topboat" aria-hidden="true"><span class="pboat">BOATSVG</span><span class="pwave">WAVESVG</span></div>
-
   <div id="start">
-    <button class="btn primary" id="dl">DLSVG Download BOATS</button>
+    <button class="btn primary" id="dl">DLSVG Get early access</button>
   </div>
   <a class="webonly" id="web" href="/">or continue on the web</a>
+  </div>
+  <div class="floatboat" id="topboat" hidden aria-hidden="true"><span class="pboat">WAVEBOAT</span><span class="pwave">WAVESVG</span></div>
 
   <div class="walk" id="walk" hidden></div>
   <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:28px"><a href="/privacy" style="color:inherit">Privacy Policy</a> · <a href="/terms" style="color:inherit">Terms of Service</a></p>
@@ -132,7 +138,7 @@ const I = {
   link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   check: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
-document.body.innerHTML = document.body.innerHTML.replace("BOATSVG", I.boat).replace("WAVESVG", I.wave).replace("DLSVG", I.dl);
+document.body.innerHTML = document.body.innerHTML.replace("BOATSVG", I.boat).replace("WAVEBOAT", I.boat).replace("WAVESVG", I.wave).replace("DLSVG", I.dl);
 document.getElementById("web").href = CONFIG.appUrl;
 
 // welcome video, hidden until it actually loads
@@ -162,21 +168,21 @@ const STEPS = {
     { t: "Open the menu, then Share", b: "Look for the <b>3 bars</b> (☰) or the <b>•••</b> button at the bottom of Safari and tap it, then tap <b>Share</b>.", note: "Safari just updated, so this can look a little different from phone to phone." },
     { t: "Add to Home Screen", b: "Scroll down and tap <b>Add to Home Screen</b>.", note: "You may have to tap <b>View More</b> to see it. If it’s still missing, look under <b>Edit Actions</b>." },
     { t: "Turn on Open as Web App", b: "Make sure <b>Open as Web App</b> is switched on, then tap <b>Add</b>." },
-    { t: "Launch BOATS", b: "Find <b>BOATS Beta</b> on your Home Screen and tap it to launch.", last: true }],
+    { t: "Launch BOATS", b: "Find <b>BOATS</b> on your Home Screen and tap it to launch.", last: true }],
   android: [
     { t: "Copy the BOATS link", b: "Open <b>Chrome</b> and paste it into the address bar.", copy: true, skip: () => inAndroidChrome() && onAppSite(), skipMsg: "You’re already in Chrome on BOATS, so you can skip this step." },
     { t: "Open the menu", b: "Tap the <b>three-dot menu</b> next to the address bar." },
     { t: "Install", b: "Choose <b>Install and create shortcut</b>, then <b>Install</b>. If your Chrome shows <b>Install app</b> or <b>Add to Home screen</b> instead, choose that and confirm." },
-    { t: "Open BOATS", b: "Find <b>BOATS Beta</b> on your Home Screen or in your app drawer and open it.", last: true }]
+    { t: "Open BOATS", b: "Find <b>BOATS</b> on your Home Screen or in your app drawer and open it.", last: true }]
 };
 const st = { open: false, tab: "ios", i: 0, done: null, copied: "" };
 const walk = document.getElementById("walk");
 const firstStep = tab => STEPS[tab][0].skip() ? 1 : 0;
 
 function draw(){
-  document.getElementById("topboat").hidden = !!st.done;
+  
   if(st.done){
-    walk.innerHTML = `<div class="card done">${st.done === "installed" ? `<span class="tag">${I.check}BOATS Beta is installed</span>` : ""}
+    walk.innerHTML = `<div class="card done">${st.done === "installed" ? `<span class="tag">${I.check}BOATS is installed</span>` : ""}
       <div class="floatboat big" aria-hidden="true"><span class="pboat">${I.boat}</span><span class="pwave">${I.wave}</span></div>
       <span class="h">Ahoy, you’re aboard!</span><span>Thanks for being part of BOATS from the beginning.</span><span style="color:var(--muted)">Open BOATS from your Home Screen to get started.</span>
       ${st.done === "installed" ? "" : `<button class="btn" data-k="again" style="height:44px;width:auto;padding:0 18px;margin-top:4px">Show the steps again</button>`}</div>`;

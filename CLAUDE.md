@@ -25,7 +25,8 @@ If a topic isn't listed and grows past one message, add a new file in `docs/topi
   Build on branches `native-android` / `native-ios` only, never push native work to main.
 - Exercise photos: **exact, accurate photos of the move only**, matching the equipment. No generic gym/sport photos.
   Never replace the original gym demos. Two-frame demos preferred; faces are fine.
-- Trading card stays **private to the owner** (`tcAllowed()`) until they say otherwise.
+- Trading card, treasure chests, overlay packs and gold are **app-only, never on the website** (`tcAllowed()`, v287).
+  In the apps only the owner sees them until launch; on launch day set `PERKS_LAUNCH = true` (owner, Dec 3).
 - Workouts are **hidden, never deleted** (Settings → Hidden workouts). Photo-less workouts never go on the feed.
 - Never commit secrets (Openverse credentials, service accounts). Keep the owner's email out of external requests.
 - Destructive actions (deleting data, accounts, branches) need the owner's OK first.

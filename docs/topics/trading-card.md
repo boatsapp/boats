@@ -26,7 +26,10 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Owner liked the tear and split best; wants it to feel like a realistic pack opening.
 - Pack-opening options + Treasure Chest store mockup: `docs/mockups/packs-and-store.html` (A tear, B split, C peel, D tear + burst).
 
+- v302: buying a theme when short on gold: after the gold purchase the app re-checks; still short reopens the Not enough gold sheet, enough unlocks the theme and plays the water fill.
+
 ## Next
+- App launch day: set `PERKS_LAUNCH = true` (index.html + preview.html), ship.
 - Owner picks a pack-opening option (A-D) to build into the app.
 - Treasure Chest store: gold chest button top right of the Feed; gold packs, card finishes, overlay packs, card backs,
   ring colors, streak shield, themes, badges, daily chest, BOATS Gold subscription. Real-money gold must use in-app purchase.
@@ -57,3 +60,108 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Chest icon next to overlay controls (story composer + end-workout photo) only once overlay packs are owned; opens My loot.
 - Recommendation given: finish previews use the viewer's own card/photo (fallback sample card if no photo).
 - Next: real overlay pack designs + wiring into the overlay picker; themes actually recolor the app; owner notes.
+
+## v267 (Dec 2, 2026)
+- Chest faces forward with a glow; knock 3 times to open (owner can replay). Lid geometry fixed.
+- Original Legendary finish restored (dark + holo shimmer + faint monogram); the gold sunburst one is "Gold Legendary".
+- Old coin look + balance pill (no plus). App-wide buttons are iOS style (blue primary, gray secondary).
+- Hype tally back as a bubble at the top of the chat; post drag reverted to the v255 behavior.
+
+## v268
+- Random 1-5 knocks; open lid framed; aged brass + weathered wood + etched logo. Preview toggle: unlimited vs real balance (purchases count up over ~2.5s with coins flying to the pill).
+- Still open: native website patch for the apps (iPhone session) + push decision (recommend Firebase Messaging) waiting on owner OK.
+- v269: synthesized SFX (SFX.knock/creak/coins/tick/rip/aah); respects Pf.sound and the iPhone silent switch.
+- v272: random-jag 3D tear, physical coin sounds, glass buttons, 20 finishes, 7 card backs (Pf.tcBack), loot icon in header, owned sorted last.
+
+## v274 (Dec 2, 2026, owner only)
+- Card text always sits inside the gray frame on every finish and size (photo shrinks to make room, text scales with the card). Checked all 20 finishes + matching backs at 220-300px wide.
+- Flip bug fixed: the card now hides the face that should be away from you (iPhone Safari ignored backface hiding on animated layers).
+- Tear: same dense perforations; "Swipe to tear" sits lower. After the tear the strip flies off and is gone, the pack is open at the top,
+  the card's top peeks up, then slides out slowly (crew card) while the pack drops away. Shared code: `tcSleeveHtml()` + `tcTear()`.
+- Buying a finish or a back: sealed pack, you tear it yourself, card comes out, flips to show the new front/back, glows, then Equip / Done (`chPackFx(kind,k)`).
+- Previews (finishes, backs, overlay packs, single overlays, themes) swipe left/right with the next one sliding in (`chPager`). Arrows + keys on desktop.
+- My loot: Cards / Backs / Overlays / Themes, each a horizontal slider; loot icon always in the store header.
+- Mockup of the store inside the app: `docs/mockups/store-in-app.html` (published privately: https://claude.ai/artifact/XRCtjhKKCzk8wiUkW2QRhy).
+  Daily chest = chest icon with gold dot in the Feed top bar -> small sheet. Overlay picker = small white circle chest icon next to the overlay name on the photo/story screens (no floating chest).
+
+## v276 (Dec 2, 2026, owner only)
+- Chest: stationary (no float), rougher grain, red boat logo moved from the front onto the lid.
+- One "Card backs" section (28, all purchasable; Matching backs merged in). New **Live Radar** back (green sweep + blips that light as the sweep passes).
+- Animated: Compass (needle swings opposite to how you tilt the card, sways when idle), Treasure Map (dotted path draws itself to the X),
+  Waves (boat bobs on moving waves), Chrome / Gold / Rose Gold wheel turns with tilt. Constellation glows more. Paper and Flame kept as is.
+- No stars outside the Constellation back: Holo, Legendary, Orig Legendary, Prism, Galaxy, Starlight matching backs now use the boat logo.
+- Tilt drives `--tilt` on `.tcard` (set in `tcWire` paint); store tiles stay still, previews and the real card animate.
+
+## v280 (Dec 3, 2026, owner only)
+- Chest lid logo: gold inlaid BOATS boat (carved groove, gold gradient, sparkle flecks) replaces the red ink boat.
+- Daily chest explained under the chest: "Free every day. No purchase needed." plus 3 steps (Knock to open / Get 10-50 free gold / A new chest every 24 hours). While waiting: "Your next free chest opens in" + countdown, step 3 highlighted.
+
+## v286 (Dec 3, 2026, owner only)
+- Feed top bar (owner): chest icon next to the plus (gold dot when the daily chest is ready) -> Treasure Chest. Search moved to the right group for now; owner deciding where search goes.
+- Treasure Chest: title centered, "My loot | Store" tabs under it. My loot is a page to the LEFT: swipe right (or tap the tab) to see it; pages slide with a motion blur. Previews (`chPager`) blur while swiping too.
+- Faint gold sparkles fall down the Treasure Chest (`chSparkle`, canvas). More grain on the chest wood and its glow (+ noise over the hero). 1-2-3 explainer moved up.
+- Store order: Gold, Card finishes, Card backs, Overlay packs, App themes, Membership.
+- Pump pic: simple white chest above the overlay name (floating gold chest removed). End-workout photo: chest left, dots middle, change photo right.
+  Tapping it opens only overlay packs (`ovPacksOpen`); tapping an overlay puts it on the photo. Pack overlays are real overlays now (`packOvs()` appended to the swipe lists, `drawPackOv()` draws them with this workout's numbers inside the 4:5 feed area).
+- Cardio bug fixed: the X on a cardio card skipped the "are you sure" (the click passed the button as the 2nd argument). Now 5+ min asks "End this cardio? ... this cardio log will be lost".
+
+## v288 (Dec 3, 2026, owner only)
+- Falling gold sparkles removed (owner prefers the plain gold tint at the top). Boxy grain overlay and glow grain removed; chest shadow is a soft round fade.
+- Store is on the LEFT, My loot on the RIGHT (swipe left for loot). Tabs "Store | My loot". Plain smooth slide, no blur.
+- Previews swipe without blur; panes are reused so the floating card never restarts mid-swipe (that was the choppiness).
+- Card corners: `.tcf,.tcb{clip-path:inset(0 round 16px)}` so animated shine layers can't show square corners on iPhone.
+- Daily chest gold: opens on knock 1-5 (20% each). Gold range by knock it opened on: 1st 0-50, 2nd 20-50, 3rd 25-50, 4th 30-50, 5th 35-50. Explainer says "Get up to 50 free gold".
+
+## v292 (Dec 3, 2026, owner only, apps)
+- Swipe between Store and My loot works anywhere: on gold, the chest, empty space and short rows. Only rows that actually scroll sideways keep the swipe for themselves. Page text can't be selected (it was turning swipes into drags).
+- My loot ends with the BOATS Gold membership card (no "Go to the store" button).
+- Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
+
+## Status
+- v300-v301 (Dec 3, same branch, NOT on main yet):
+  - 20 overlay concepts PER PACK (100): `OV_LAYOUTS` (ring, corner, stack, badge, ticket, receipt, stamp, sticker, split, outline, tape,
+    scoreboard, arc, frame, marquee, gauge, bars, polaroid, headline, emblem) x `CH_OV_CONCEPTS[pack].w` words + `.ic` icons (`OV_ICON`).
+    Ids k-<pack>-5..24, drawn by `drawOvConcept`. Owner picks 5 per pack in the overlays preview (Copy picks), then they go into the packs.
+  - Theme sounds (`TH_SFX`): All Gold coins, Midnight soft synths, Jungle wood knock + marimba, Sunset warm bells. `thSfx(kind)` hooks
+    ding (set), restDone (rest), prCue, startCue, saveCue, tickCue; normal sounds when no theme. Hear-it buttons in the theme preview.
+  - `thSwitch(k)`: water fills the screen bottom to top in the new theme's colors ("Changing to Jungle"), theme applies while covered,
+    "Jungle is on", drains. My loot themes row: Classic BOATS + owned themes, tap = switch the whole app. Buying a theme also uses it.
+- v299 (Dec 3, branch `claude/jolly-curie-urpgmx`, NOT on main yet): cosmetics round.
+  - Three previews built from the app's own code: `docs/mockups/crew-card-cosmetics.html`, `overlay-packs.html`, `app-themes.html`.
+    Published privately: crew card https://claude.ai/artifact/4XpPGrMemBVkzZq7VZyNAp · overlays https://claude.ai/artifact/C12MvazytW6tgHeg7GritL · themes https://claude.ai/artifact/DpLBYtjv2GRkrLsqGovF3H
+    Rebuild after any cosmetics change: `python3 tools/build-cosmetics-previews.py` (templates in `tools/cosmetics-previews/`).
+  - Finishes (`TC_FIN`, tier in field 6): Paper free; Medium 1,000 (Chrome, Carbon, Rose Gold, Deep Sea Blue, Black, Starlight);
+    Medium-high 1,500 (Emerald, Fire, Gold, Monogram Tilt, Legendary Prism); Very high 2,500 (Legendary, Gold Legendary); Holo + Ice price open (null).
+    Removed: upright Monogram, Black Marble, Lava, Galaxy.
+  - Backs (`CH_BK` is now the one list; `chMatchBacks()` returns []): Radar free; Low 400; Medium 700; Medium-high 1,000; High 1,500-2,000
+    (Gold V2 = `f:gold` steering wheel 1,800 > Gold 1,500; Legendary Monochrome = `f:origleg`). Holo back price open. Removed Paper back, `f:monogram`, Marble, Lava, Galaxy.
+    Removed/unknown equipped keys fall back to Radar / Paper.
+  - Tilt: `tcTiltVars(el,rx,ry)` sets --rx/--ry/--mx/--my/--ang; `.tcard.tilty` materials follow the angle (deck + real card).
+    Deck (`chDeck`) auto-tilts the top card on arrival; vertical drag = tilt, horizontal = swipe. Holo = obvious rainbow foil; Ice = frost + drops (`tcDrops()`);
+    Prism = white lettering, logo in a dark pill / disc.
+  - Overlay packs: order Gym Rat, Gym Baddie, Pirate, Treasure, Deep Sea. Pack detail = original 3 + 2 grid again (`chOvPreview` on `chPager`), deck
+    pack cover and the 4-up back removed (`chOvOpen`/`chPackCover` deleted). `drawPackOv` = ONE renderer for store art (`chOvArt` -> `ovPkImg` image)
+    and the real photo; layouts 0-4 copy the original preview CSS; 5-8 = 20 new concepts (`CH_OV_CONCEPTS`), not in packs until the owner picks five.
+  - Themes (`CH_TH`): All Gold, Midnight, Jungle, Sunset, 800 each, light + dark palettes; `cthApply()` (called in render) sets `data-cth` on the root
+    (owner only via `tcAllowed`). Later list `CH_TH_LATER`: Ivory, Deep Sea. Idea for later: theme packs that also change app sounds.
+  - Verified: all 16 finishes, 23 backs and 25 pack overlays show the same thing in the preview and when equipped.
+- v298: feed header chest icon = option B (banded chest), white with gold glow.
+- v297: deck opens on the tapped card (no card peeking on the left); lag fix = no CSS filter while moving (dark
+  `.chdk-shade` layer instead), hologram animations paused on cards that aren't on top, only 4 cards built. Feed header chest
+  icon white with a gold glow; 6 chest icon options at docs/mockups/chest-icon-options-2.html (owner picked B, v298).
+- v294: chest previews are a card deck (`chDeck`, inspired by owner's Wrapped-style videos): drag the top card, it
+  tilts and glides off, next ones stacked behind on the right, previous peeks left, tap flips. Used by card finishes,
+  card backs and overlay packs (`chPackCover`). Opening a pack (`chOvOpen`) deals its overlays face down; each one spins in
+  and fades up with a glow when it becomes the top card. Old `chPager` still used for themes / big overlay view.
+- v293: chest Card finishes / Card backs show the whole card (no rounded box trimming the corners). Chest glow forced on
+  for the owner to preview: `CHEST_GLOW_PREVIEW = true` in `chestBtn()`; set false to glow only when free gold waits.
+- v287 (Dec 3): card, chests, overlay packs and gold are app-only. `tcAllowed()` = false on the website for everyone
+  (owner too); in the iPhone/Android apps owner-only until `PERKS_LAUNCH = true` (flip on app launch day).
+- v292 live for the owner only (app-only since v287). Store-in-app mockup waiting on the owner's OK.
+
+## Next
+- Owner reviews the three v299 previews: picks 5 of the 20 overlay concepts, sees Holo + Ice and sets their prices, OKs the gold numbers per tier,
+  confirms "Legendary Monochrome" = the original Legendary back. Then merge the branch to main (owner-only in the apps).
+- Owner reviews the mockup. If OK: move the overlay chest icon next to the overlay name (story composer `scname` + end-workout `fgovrow`), remove the floating `.ovchest.sc`,
+  pack overlays become real overlays in the swipe list, and the Feed top-bar daily chest icon + sheet.
+- Gold Legendary / Chrome / Rose Gold rows are low contrast (not changed this round).
