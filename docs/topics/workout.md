@@ -23,6 +23,7 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v322: themes only change accents now (page/card colors are the classic dark gray / light; `cthCss` keeps accent + thX). Backup rest chime (`RESTAUD`) can only play right after the app asks (`_want`), paused when the app hides: fixes the rest sound on reopening with no workout. Peptide tracker: phone reminder when the next dose is due (local id 7400, tap opens Progress), date field fixed.
 v321: themes = flat page backgrounds (theme base color, no glow behind pages); week strip classic gray; menu ring/flame/ring/links/accents stay themed. Sounds muted for 1.5 s after coming back and while lock-screen/widget set taps are applied (`QUIETT`).
 v320: owner changed their mind: unapproved peptides are back in the tracker (retatrutide, BPC-157, TB-500, CJC-1295, ipamorelin,
   sermorelin, GHK-Cu, AOD-9604, MOTS-c, NAD+, "Something else" with a name) under "Not FDA-approved". Retatrutide shows weight change like GLP-1s.
