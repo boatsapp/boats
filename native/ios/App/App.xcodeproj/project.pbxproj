@@ -21,6 +21,16 @@
 		504EC30D1FED79650016851F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30B1FED79650016851F /* Main.storyboard */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
+		FA14543374D1BA7AF5C0216C /* hype_chaching.wav in Resources */ = {isa = PBXBuildFile; fileRef = C8428AA974EC0B755484A964 /* hype_chaching.wav */; };
+		5BAFCB76CC943A5BACA17294 /* hype_coins.wav in Resources */ = {isa = PBXBuildFile; fileRef = A352848FBE765E64C8FCE968 /* hype_coins.wav */; };
+		A75B33CF0D92AF597896239E /* hype_airhorn.wav in Resources */ = {isa = PBXBuildFile; fileRef = F8AE175B63AD7913FC13F128 /* hype_airhorn.wav */; };
+		D990C4C6224F952E2C3149F7 /* hype_levelup.wav in Resources */ = {isa = PBXBuildFile; fileRef = FD444892EB362CB2EAA08C67 /* hype_levelup.wav */; };
+		F733F9745E26F4F05D22B726 /* hype_boathorn.wav in Resources */ = {isa = PBXBuildFile; fileRef = C7B54FD9F0FD3A5AB2C6B862 /* hype_boathorn.wav */; };
+		0426934D998E46E43B056102 /* hype_sparkle.wav in Resources */ = {isa = PBXBuildFile; fileRef = 5FEEB122D5ED63CE2E8F8ED3 /* hype_sparkle.wav */; };
+		8732FB0A4C7CD766EEADAA8A /* hype_crowd.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3C0D1279FAE9E614446F4BC6 /* hype_crowd.wav */; };
+		600D6D38BA859E9A1E8F4E7D /* hype_gong.wav in Resources */ = {isa = PBXBuildFile; fileRef = 45561D327AC3C9C983EADFF2 /* hype_gong.wav */; };
+		1FEE5994700B903A2521213D /* hype_arcade.wav in Resources */ = {isa = PBXBuildFile; fileRef = CD95A7A0351BE1EA6455FB06 /* hype_arcade.wav */; };
+		B7FBB45167BBB3B5388FED9B /* hype_bell.wav in Resources */ = {isa = PBXBuildFile; fileRef = F6E3D5EBC1E5333517ED6DA1 /* hype_bell.wav */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		5B6D77B47FACD1653DB936F8 /* BoatsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40CA40CE00C3CB119C80678 /* BoatsLiveActivity.swift */; };
 		8693C59C4CE71930DD4094FC /* BoatsShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259E724E227DF0C18A608C45 /* BoatsShared.swift */; };
@@ -71,6 +81,16 @@
 		504EC30E1FED79650016851F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C8428AA974EC0B755484A964 /* hype_chaching.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_chaching.wav; sourceTree = "<group>"; };
+		A352848FBE765E64C8FCE968 /* hype_coins.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_coins.wav; sourceTree = "<group>"; };
+		F8AE175B63AD7913FC13F128 /* hype_airhorn.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_airhorn.wav; sourceTree = "<group>"; };
+		FD444892EB362CB2EAA08C67 /* hype_levelup.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_levelup.wav; sourceTree = "<group>"; };
+		C7B54FD9F0FD3A5AB2C6B862 /* hype_boathorn.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_boathorn.wav; sourceTree = "<group>"; };
+		5FEEB122D5ED63CE2E8F8ED3 /* hype_sparkle.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_sparkle.wav; sourceTree = "<group>"; };
+		3C0D1279FAE9E614446F4BC6 /* hype_crowd.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_crowd.wav; sourceTree = "<group>"; };
+		45561D327AC3C9C983EADFF2 /* hype_gong.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_gong.wav; sourceTree = "<group>"; };
+		CD95A7A0351BE1EA6455FB06 /* hype_arcade.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_arcade.wav; sourceTree = "<group>"; };
+		F6E3D5EBC1E5333517ED6DA1 /* hype_bell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_bell.wav; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		55F417AD6BF0DF36ACE0374C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		91D779D0DEFB8AE0DD7AFA60 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -153,6 +173,16 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				C8428AA974EC0B755484A964 /* hype_chaching.wav */,
+				A352848FBE765E64C8FCE968 /* hype_coins.wav */,
+				F8AE175B63AD7913FC13F128 /* hype_airhorn.wav */,
+				FD444892EB362CB2EAA08C67 /* hype_levelup.wav */,
+				C7B54FD9F0FD3A5AB2C6B862 /* hype_boathorn.wav */,
+				5FEEB122D5ED63CE2E8F8ED3 /* hype_sparkle.wav */,
+				3C0D1279FAE9E614446F4BC6 /* hype_crowd.wav */,
+				45561D327AC3C9C983EADFF2 /* hype_gong.wav */,
+				CD95A7A0351BE1EA6455FB06 /* hype_arcade.wav */,
+				F6E3D5EBC1E5333517ED6DA1 /* hype_bell.wav */,
 				F6DA6458A1AD291E752E92AE /* BoatsViewController.swift */,
 				152BCE132D00E0CF633A2CD9 /* BoatsWidgetPlugin.swift */,
 				9826C0FB9F9E4F3F29AF81FB /* PrivacyInfo.xcprivacy */,
@@ -293,6 +323,16 @@
 			files = (
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
+				FA14543374D1BA7AF5C0216C /* hype_chaching.wav in Resources */,
+				5BAFCB76CC943A5BACA17294 /* hype_coins.wav in Resources */,
+				A75B33CF0D92AF597896239E /* hype_airhorn.wav in Resources */,
+				D990C4C6224F952E2C3149F7 /* hype_levelup.wav in Resources */,
+				F733F9745E26F4F05D22B726 /* hype_boathorn.wav in Resources */,
+				0426934D998E46E43B056102 /* hype_sparkle.wav in Resources */,
+				8732FB0A4C7CD766EEADAA8A /* hype_crowd.wav in Resources */,
+				600D6D38BA859E9A1E8F4E7D /* hype_gong.wav in Resources */,
+				1FEE5994700B903A2521213D /* hype_arcade.wav in Resources */,
+				B7FBB45167BBB3B5388FED9B /* hype_bell.wav in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
