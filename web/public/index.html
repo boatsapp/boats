@@ -1401,6 +1401,16 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v328: Settings menu: square glass tiles with an icon and a name (like the bottom menu), sign out at the top right */
+.setmenu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 4px}
+.setmenu button{aspect-ratio:1;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px;font:700 10.5px/1.1 var(--body);letter-spacing:-.01em;min-width:0;transition:background .2s,color .2s,transform .15s}
+.setmenu button svg{width:23px;height:23px}.setmenu button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.setmenu button.on{color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.3)}
+.setmenu button.on svg{color:var(--accent)}.setmenu button:active{transform:scale(.96)}
+:root[data-theme="light"] .setmenu button{border-color:rgba(0,0,0,.07);background:linear-gradient(180deg,#fff,rgba(255,255,255,.7));box-shadow:0 1px 3px rgba(0,0,0,.06)}
+:root[data-theme="light"] .setmenu button.on{background:#fff;border-color:rgba(0,0,0,.14);box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.setmenu .si{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.outbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* v326: heart rate + calories from your watch, shown on the finish screen */
 .hknote{display:flex;gap:8px;align-items:flex-start;margin:6px 16px 0;padding:9px 12px;border-radius:12px;background:rgba(255,92,120,.08);border:1px solid rgba(255,92,120,.2);font-size:12.5px;line-height:1.35;color:var(--muted)}.hknote svg{color:#ff5c78;flex:none;margin-top:1px}.hknote b{color:var(--fg)}
 /* v323: Settings tabs */
@@ -2848,7 +2858,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v327';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v328';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -5995,11 +6005,11 @@ function vEditProfile(){
         ${lockRow('weight','Body weight',Pf.bodyweight?Pf.bodyweight+' '+Pf.unit:'')}
       </div></div>
   </div>${tabbar()}`; }
-function vSettings(){ const t=S.setTab||'fit', TABS=[['fit','Fitness'],['share','Sharing'],['alerts','Alerts'],['app','App'],['help','Help']];
+function vSettings(){ const t=S.setTab||'fit', TABS=[['fit','Fitness',ic('dumbbell')],['share','Sharing',ic('eye')],['alerts','Alerts',`<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>`],['app','Visuals',ic('boat')],['help','Help',`<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2v.1"/></svg>`]];
   return `<div class="screen">
     <div><button class="link rowx" style="gap:4px" data-a="profile">${ic('back','sm')}Profile</button></div>
-    <div class="rowx"><div class="stack" style="gap:4px"><span class="eyebrow">Profile</span><h1 class="h1">Settings</h1></div><span class="spacer"></span>${window.boatsAdmin?`<button class="iconbtn admbtn" data-a="admin" aria-label="Data center">${ic('chart')}</button>`:''}</div>
-    <div class="settabs" role="tablist">${TABS.map(([k,l])=>`<button class="chip ${t===k?'on':''}" role="tab" aria-selected="${t===k}" data-a="set-tab" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="rowx"><div class="stack" style="gap:4px"><span class="eyebrow">Profile</span><h1 class="h1">Settings</h1></div><span class="spacer"></span>${window.boatsAdmin?`<button class="iconbtn admbtn" data-a="admin" aria-label="Data center">${ic('chart')}</button>`:''}<button class="iconbtn outbtn" data-a="sign-out" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button></div>
+    <div class="setmenu" role="tablist">${TABS.map(([k,l,icn])=>`<button class="${t===k?'on':''}" role="tab" aria-selected="${t===k}" data-a="set-tab" data-v="${k}">${icn}<span>${l}</span></button>`).join('')}</div>
     ${t==='fit'?`
     <div class="stack fitset" style="gap:10px"><span class="flabel">Fitness settings</span>
       ${seg('goal',Pf.goal,{bulk:'Bulk',maintain:'Maintain',cut:'Cut'})}
@@ -6045,11 +6055,11 @@ function vSettings(){ const t=S.setTab||'fit', TABS=[['fit','Fitness'],['share',
       <a class="li" href="/privacy" target="_blank" rel="noopener"><span class="ico">${ic('lock')}</span><span class="grow"><span class="t">Privacy policy</span></span>${ic('right','sm')}</a>
       <a class="li" href="/terms" target="_blank" rel="noopener"><span class="ico">${ic('clip')}</span><span class="grow"><span class="t">Terms of service</span></span>${ic('right','sm')}</a></div></div>
     <div class="stack" style="gap:8px">
-      <button class="btn" data-a="sign-out">Sign out</button>
       ${S.confirmErase===2?`<div class="card stack"><b>We’re sorry you’re walking the plank.</b><span class="muted small">Download your workouts first?</span><button class="btn primary" data-a="data-dl">Download my data</button><div class="rowx"><button class="btn sm danger" data-a="erase-yes">Delete</button><button class="btn sm" data-a="erase-no">Keep</button></div></div>`
       :S.confirmErase?`<div class="card stack"><b>Delete ${esc(Pf.username||'this account')}?</b><span class="small" style="color:var(--bad);font-weight:600">Your streaks, workouts, friends, and follower info will be lost forever.</span><span class="muted small">This permanently deletes your account, profile, workouts, posts, comments, likes, messages and photos. It can’t be undone.</span><div class="rowx"><button class="btn sm danger" data-a="erase-next">Delete account</button><button class="btn sm" data-a="erase-no">Keep it</button></div></div>`
       :`<button class="btn ghost danger" data-a="erase">Walk the plank</button>`}
     </div>`:''}
+    <button class="btn" data-a="sign-out" style="margin-top:6px">Sign out</button>
   <p class="fine muted" style="text-align:center;margin:8px 0 0">BOATS ${BUILD}</p>
   </div>${tabbar()}`;
 }
