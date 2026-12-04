@@ -23,6 +23,12 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v310 streak anti-cheat (owner, Dec 4): short workouts still save; to count for the streak cardio-only days need the
+  level's minutes too, each set stores `s.at`, sets tapped <20 s after the last counted one don't add (`SET_GAP_MS`), and counted
+  sets must span 1/3 of the minimum time. Old workouts keep their saved `w.streak`. Data study: `tools/workout-stats.mjs`
+  (Actions "Workout stats", read-only): 25 people, 80 workouts, median 36 min / 11 sets, 10 cardio-only <15 min were counting.
+v310 themes: each Chest theme (`TH_X`, `thX()`) also sets glow colors + streak/progress colors; glow behind every screen,
+  themed flame/ring/dots/links/progress, slow glowing ring around the menu (`.tabbar nav::after`). Classic BOATS unchanged.
 v297: finished-day dots on the Train week strip are red (`.wd .dot.done`).
 v289: Train tab combines Lift + Plan.
 v293: equipment/reps/setting bar spans the whole card (under all 4 icons); the attachment (`.att`) is hidden by
