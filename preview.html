@@ -1378,6 +1378,19 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v318: Progress cards fold open/closed (arrow by the name), hold the name to remove one, search to bring it back */
+.pcfold{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pcchev{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .2s}
+.pcard.closed .pcchev{transform:rotate(-90deg)}.pcard.closed>:not(:first-child){display:none!important}.pcard.closed{gap:0!important}
+.pcfold.holding{opacity:.55;transition:opacity .5s}
+.pcx{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--muted);display:grid;place-items:center;padding:0}.pcx svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.pcsbox{text-align:left!important;gap:10px!important}.pcsbox .input{height:44px}.pcslist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.pcsrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;text-align:left}.pcsrow b{flex:1;font-size:15px}.pcsrow span{font-size:12px;color:var(--muted)}.pcsrow.off span{color:var(--accent)}
+.pepnext{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pepnext b{font:900 26px/1 var(--display);letter-spacing:-.03em}.pepnext span{color:var(--muted);font-size:13px}
+.pepnext b.due{color:var(--streak)}
+.pepbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pepbtns .btn{height:46px;margin:0}
+.pepform{display:flex;flex-direction:column;gap:10px;text-align:left}.pepform label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:-4px}.pepform .row2{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.pepnote{font-size:11.5px;color:var(--muted);line-height:1.35}
 /* v317: Chest: the space under the chest never changes size; the timer fades back in after the lid slams shut and hides while you knock */
 .chhero .chcta{min-height:202px;justify-content:flex-start}
 .chcta .chtf{transition:opacity .35s ease,transform .35s ease}.chcta .chtf.in{animation:chtfin .6s ease both}
@@ -2749,7 +2762,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v317';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v318';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -4895,7 +4908,7 @@ function onTrack(pts,exp,up){ if(pts.length<2||!exp.length) return ''; const las
   const ahead=up==='weight'?(Math.sign(exp[exp.length-1].v-exp[0].v)||1)*d:d;
   return ahead>tol?'<span class="tag good">Ahead of expected</span>':ahead<-tol?'<span class="tag bad">Behind expected</span>':'<span class="tag">On track</span>'; }
 const RANGES={'1m':{w:4,l:'1M'},'3m':{w:13,l:'3M'},'6m':{w:26,l:'6M'},'1y':{w:52,l:'1Y'}};
-function chartOrder(){ const all=['str','reps','bw','cal'], saved=Pf.chartOrder||[]; if(!saved.includes('reps')||!saved.includes('cal')) return all; const o=saved.filter(k=>all.includes(k)); return [...o,...all.filter(k=>!o.includes(k))]; }
+function chartOrder(){ const all=['str','reps','bw','cal','pep'], saved=Pf.chartOrder||[]; if(!saved.length) return all; const o=saved.filter(k=>all.includes(k)); return [...o,...all.filter(k=>!o.includes(k))]; }
 function exHistory(){
   const m=new Map();
   for(const w of [...Store.workouts].reverse()) for(const it of w.items){ if(it.cardio||!it.sets.length) continue; const k=keyOf(it.exId,it.equip), b=bestSet(it); if(!b||!b.w) continue; if(!m.has(k)) m.set(k,[]); m.get(k).push({t:w.startedAt,v:b.w,label:`${shortDate(w.startedAt)} · ${b.w} × ${b.r}`}); }
@@ -4960,6 +4973,46 @@ function streakRank(uid){ const c=cardOf(uid), sN=streakOf(c); if(!sN) return {s
   const st=c.town&&placeValid(c.town)?stateOf(c.town):'', ok=st&&stateCount(st)>=2, ct=ok?1+all.filter(([,x])=>x.town&&stateOf(x.town)===st&&streakOf(x)>sN).length:0;
   return {s:sN,g,c:ct,city:ok?regionName(st):''}; }
 function avgTime(){ const ws=Store.workouts.slice(0,20).map(durOf).filter(d=>d>5*60000&&d<5*3600000); return ws.length?fmtDur(ws.reduce((a,b)=>a+b,0)/ws.length):'–'; }
+// v318: Progress page tools (owner, Dec 4). Cards fold open/closed with the arrow by their name (all open by default,
+// the peptide tracker closed), hold the name to remove a card, the search icon finds any chart and brings it back.
+const PC_META={str:['Strength','strength lift lifts score 1rm max bench squat deadlift chart'],reps:['Rep PRs','pr prs personal record records reps best'],bw:['Weigh-ins','weight weigh weigh-in weigh-ins bodyweight scale lb kg'],cal:['Training Calendar','calendar days history streak heatmap month'],pep:['Peptide tracker','peptide peptides glp glp-1 glp1 semaglutide ozempic wegovy tirzepatide mounjaro zepbound liraglutide saxenda trulicity retatrutide bpc tb-500 injection shot dose']};
+const pcHidden=k=>(Pf.pcHide||[]).includes(k);
+const pcClosed=k=>{ const f=Pf.pcFold||{}; return k in f?!!f[k]:k==='pep'; };
+function pcWrap(k,h){ if(!h) return ''; const closed=pcClosed(k); h=h.replace('class="card stack pcard"',`class="card stack pcard ${closed?'closed':''}"`);
+  return h.replace(/<span class="h2">([^<]*)<\/span>/,(m,t)=>`<button class="pcfold" data-a="pc-fold" data-v="${k}" aria-expanded="${!closed}"><span class="h2">${t}</span><svg class="pcchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`); }
+function pcAskHide(k){ const nm=(PC_META[k]||[k])[0]; askConfirm(`Remove ${nm}?`,'It comes off your Progress page. Tap the search icon at the top to bring it back anytime.','Remove',()=>{ Pf.pcHide=[...new Set([...(Pf.pcHide||[]),k])]; Store.save(); render(); savedNote(`${nm} removed`); },'Keep'); }
+function pcSearch(){ ASKFN=null; const rows=()=>Object.entries(PC_META).map(([k,[n,kw]])=>{ const off=pcHidden(k); return `<button class="pcsrow ${off?'off':''}" data-a="pc-show" data-v="${k}" data-kw="${esc((n+' '+kw).toLowerCase())}"><b>${esc(n)}</b><span>${off?'Removed · tap to add back':'On your page'}</span></button>`; }).join('');
+  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox refpop pcsbox" data-stop role="dialog" aria-label="Find a chart"><button class="refx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Find a chart</b><input class="input" id="pcq" placeholder="Strength, PRs, calendar, weight, peptide…" autocomplete="off" autocapitalize="off"><div class="pcslist" id="pcsl">${rows()}</div></div></div>`;
+  const q=document.getElementById('pcq'); if(q) q.oninput=()=>{ const v=q.value.trim().toLowerCase(); document.querySelectorAll('#pcsl .pcsrow').forEach(r=>{ r.style.display=!v||r.dataset.kw.includes(v)?'':'none'; }); }; }
+let PCLP=null;
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest&&e.target.closest('.pcfold'); if(!b) return; const k=b.dataset.v; b.classList.add('holding'); PCLP={b,x:e.clientX,y:e.clientY,t:setTimeout(()=>{ b.classList.remove('holding'); PCLP=null; S.noClick=Date.now(); try{ navigator.vibrate&&navigator.vibrate(14); }catch(_){} pcAskHide(k); },600)}; },{passive:true});
+const pcLpEnd=()=>{ if(!PCLP) return; clearTimeout(PCLP.t); PCLP.b.classList.remove('holding'); PCLP=null; };
+document.addEventListener('pointerup',pcLpEnd,{passive:true}); document.addEventListener('pointercancel',pcLpEnd,{passive:true});
+document.addEventListener('pointermove',e=>{ if(PCLP&&Math.hypot(e.clientX-PCLP.x,e.clientY-PCLP.y)>10) pcLpEnd(); },{passive:true});
+// v318: Peptide / GLP-1 tracker. Pick what you take, your dose and how often; log each dose; see when the next one is due.
+// GLP-1s (weight-loss medicines) also show how your weigh-ins changed since you started. Tracking only, not medical advice.
+const PEP_LIST=[['sema','Semaglutide (Ozempic, Wegovy)','glp','mg',7],['tirz','Tirzepatide (Mounjaro, Zepbound)','glp','mg',7],['lira','Liraglutide (Saxenda, Victoza)','glp','mg',1],['dula','Dulaglutide (Trulicity)','glp','mg',7],['semao','Semaglutide pill (Rybelsus)','glp','mg',1],['reta','Retatrutide','glp','mg',7],
+  ['bpc','BPC-157','pep','mcg',1],['tb','TB-500','pep','mg',3.5],['cjc','CJC-1295','pep','mcg',3.5],['ipa','Ipamorelin','pep','mcg',1],['tesa','Tesamorelin','pep','mg',1],['serm','Sermorelin','pep','mcg',1],['ghk','GHK-Cu','pep','mg',1],['pt141','PT-141','pep','mg',7],['aod','AOD-9604','pep','mcg',1],['motsc','MOTS-c','pep','mg',3.5],['nad','NAD+','pep','mg',3.5],['other','Something else','pep','mg',7]];
+const PEP_K=Object.fromEntries(PEP_LIST.map(p=>[p[0],p])), PEP_EV=[[1,'Every day'],[2,'Every other day'],[3.5,'Twice a week'],[7,'Once a week'],[14,'Every 2 weeks']];
+function pepCard(){ const P=Pf.pep, X=`<button class="pcx" data-a="pc-hide" data-v="pep" aria-label="Remove the peptide tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  const head=`<div class="rowx"><span class="h2">Peptide tracker</span><span class="spacer"></span>${X}<span class="handle chandle" data-drag="1" aria-label="Hold and drag to move this chart">${ic('grip','sm')}</span></div>`;
+  if(!P||!P.c) return `<section class="card stack pcard" data-key="pep" style="gap:12px">${head}<span class="muted small">Track a GLP-1 or a peptide: what you take, your dose, how often, and when the next one is due. GLP-1s also show your weight change since you started.</span><button class="btn primary" data-a="pep-setup">Set it up</button><span class="pepnote">For tracking only. Not medical advice. Follow your prescriber.</span></section>`;
+  const C=PEP_K[P.c]||PEP_K.other, nm=P.c==='other'&&P.name?P.name:C[1].replace(/ \(.*\)$/,''), day=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }, next=(P.last||Date.now())+P.ev*864e5, dd=Math.round((day(next)-day(Date.now()))/864e5);
+  const st=dd>0?`<b>${dd===1?'Tomorrow':`In ${dd} days`}</b><span>${new Date(next).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span>`:`<b class="due">${dd===0?'Due today':`${-dd} day${dd===-1?'':'s'} late`}</b><span>next dose</span>`;
+  let wt=''; if(C[2]==='glp'&&(P.log||[]).length&&(Pf.bwLog||[]).length){ const t0=P.log[0].t, b0=[...Pf.bwLog].filter(x=>x.t<=t0+3*864e5).pop()||Pf.bwLog.find(x=>x.t>=t0), b1=Pf.bwLog[Pf.bwLog.length-1]; if(b0&&b1&&b1.t>b0.t){ const ch=Math.round((b1.w-b0.w)*10)/10; wt=`<div class="rowx" style="gap:8px"><span class="tag ${ch<0?'good':''}">${ch>0?'+':''}${fmtN(ch)} ${Pf.unit}</span><span class="muted small">weight since you started</span></div>`; } }
+  const hist=(P.log||[]).slice(-4).reverse().map(l=>`<div class="li" style="padding:9px 14px"><span class="grow small">${new Date(l.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><b class="num">${esc(String(l.dose))} ${esc(P.u)}</b></div>`).join('');
+  return `<section class="card stack pcard" data-key="pep" style="gap:12px">${head}<div class="pepnext">${st}</div><span class="small"><b>${esc(nm)}</b> · ${esc(String(P.dose))} ${esc(P.u)} · ${esc((PEP_EV.find(e=>e[0]===P.ev)||[0,`Every ${P.ev} days`])[1].toLowerCase())}</span>${wt}<div class="pepbtns"><button class="btn primary" data-a="pep-log">Log dose</button><button class="btn" data-a="pep-setup">Edit</button></div>${hist?`<div class="list">${hist}</div>`:''}<span class="pepnote">For tracking only. Not medical advice. Follow your prescriber.</span></section>`; }
+function pepSetup(){ ASKFN=null; const P=Pf.pep||{}, c=P.c||'sema', C=PEP_K[c], today=new Date(P.last||Date.now()), iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const opt=g=>PEP_LIST.filter(p=>p[2]===g).map(p=>`<option value="${p[0]}" ${p[0]===c?'selected':''}>${esc(p[1])}</option>`).join('');
+  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox refpop" data-stop role="dialog" aria-label="Peptide tracker"><button class="refx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Peptide tracker</b><div class="pepform">
+    <label for="pep-c">What you take</label><select class="select" id="pep-c"><optgroup label="GLP-1 (weight)">${opt('glp')}</optgroup><optgroup label="Peptides">${opt('pep')}</optgroup></select>
+    <input class="input" id="pep-nm" placeholder="Name" value="${esc(P.name||'')}" ${c==='other'?'':'hidden'}>
+    <label for="pep-dose">Dose</label><div class="row2"><input class="input num" id="pep-dose" inputmode="decimal" placeholder="e.g. 2.5" value="${esc(P.dose!=null?String(P.dose):'')}"><select class="select" id="pep-u">${['mg','mcg','IU','units','ml'].map(u=>`<option ${u===(P.u||C[3])?'selected':''}>${u}</option>`).join('')}</select></div>
+    <label for="pep-ev">How often</label><select class="select" id="pep-ev">${PEP_EV.map(([d,l])=>`<option value="${d}" ${d===(P.ev||C[4])?'selected':''}>${l}</option>`).join('')}</select>
+    <label for="pep-last">Last dose</label><input class="input" type="date" id="pep-last" value="${iso}">
+    <span class="pepnote">For tracking only. BOATS doesn’t recommend doses. Follow your prescriber.</span>
+    <button class="btn primary" data-a="pep-save">Save</button>${P.c?`<button class="btn ghost" data-a="pep-clear">Clear tracker</button>`:''}</div></div></div>`;
+  const sel=document.getElementById('pep-c'); if(sel) sel.onchange=()=>{ const k=sel.value, Q=PEP_K[k]; document.getElementById('pep-nm').hidden=k!=='other'; if(!Pf.pep||Pf.pep.c!==k){ document.getElementById('pep-u').value=Q[3]; document.getElementById('pep-ev').value=String(Q[4]); } }; }
 function vProgress(){
 
   const hist=exHistory(), keys=[...hist.keys()].sort((a,b)=>hist.get(b).length-hist.get(a).length);
@@ -4975,7 +5028,7 @@ function vProgress(){
   const bwCh=bw.length>1?Math.round((bw[bw.length-1].v-bw[0].v)*10)/10:null; const bwLast=bwRaw.length?bwRaw[bwRaw.length-1].v:0;
   const total=Store.workouts.length;
   return `<div class="screen">
-    <div class="rowx" style="align-items:flex-start"><div class="stack" style="gap:4px;flex:1;min-width:0"><span class="eyebrow">Progress</span><h1 class="h1">Your progress</h1></div><button class="meav" data-a="tab" data-v="me" aria-label="Your profile">${avatar(Pf.username,Pf.photo,myStatusCls())}</button></div>
+    <div class="rowx" style="align-items:flex-start"><div class="stack" style="gap:4px;flex:1;min-width:0"><span class="eyebrow">Progress</span><h1 class="h1">Your progress</h1></div><button class="iconbtn" data-a="pc-search" aria-label="Find a chart" style="margin-right:6px">${ic('search')}</button><button class="meav" data-a="tab" data-v="me" aria-label="Your profile">${avatar(Pf.username,Pf.photo,myStatusCls())}</button></div>
     <div class="card"><div class="stats">
       ${(()=>{ const t0=rangeStart(), rt=PRANGE[rangeKey()].t, wk=Store.workouts.filter(w=>w.startedAt>=t0), ds=wk.map(durOf).filter(d=>d>60000), lift=wk.reduce((t,w)=>t+volume(w).v,0); return `<div class="stat"><div class="k">Workouts ${rt}</div><div class="v num">${wk.length}</div></div>
       <div class="stat"><div class="k">Avg time</div><div class="v num">${ds.length?fmtDur(ds.reduce((a,b)=>a+b,0)/ds.length):'–'}</div></div>
@@ -4997,7 +5050,7 @@ function vProgress(){
       ${(()=>{ const last=Pf.bwLog[Pf.bwLog.length-1]; return last&&sameDay(last.t,Date.now())&&!S.bwEdit2?`<div class="rowx" style="gap:8px"><span class="ico" style="color:var(--good)">${ic('check','sm')}</span><div style="flex:1;min-width:0"><b>${fmtN(last.w)} ${Pf.unit}</b> <span class="muted small">logged today</span></div><button class="link small" data-a="bw-edit2">Update</button></div>`
         :`<div class="rowx" style="gap:8px"><div class="inwrap"><input class="input num" id="bw-in" inputmode="decimal" placeholder="Today's weight" value="${last&&sameDay(last.t,Date.now())?fmtN(last.w):''}"><span class="suf">${Pf.unit}</span></div><button class="btn sm primary" style="height:50px" data-a="bw-log">Log</button></div>`; })()}
       ${bw.length>1?`<div class="list">${[...Pf.bwLog].reverse().slice(0,5).map(x=>`<div class="li" style="padding:10px 14px"><span class="grow small">${new Date(x.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><b class="num">${fmtN(x.w)} ${Pf.unit}</b></div>`).join('')}</div>`:''}
-    </section>`, reps:repPrCard(), cal:calendarCard()}; return chartOrder().map(k=>cards[k]).join(''); })()}</div>
+    </section>`, reps:repPrCard(), cal:calendarCard(), pep:pepCard()}; return chartOrder().filter(k=>!pcHidden(k)).map(k=>pcWrap(k,cards[k])).join(''); })()}</div>
   </div>${tabbar()}`;
 }
 
@@ -7238,6 +7291,15 @@ const A = {
     S.sheet.step='config'; S.sheet.draft=newDraft(e.id); renderSheet(); toast('Saved to your exercises. Only you can see it.'); },
   'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy){ reflEl().innerHTML=''; savedNote('Thanks! Your friend gets a bonus after your first workout'); } else glassNote('No one with that username yet'); render(); },
   'ref-open'(){ refOpen(); },
+  'pc-fold'(v,el){ const card=el&&el.closest('.pcard'); if(!card) return; const closed=!card.classList.contains('closed'); card.classList.toggle('closed',closed); el.setAttribute('aria-expanded',String(!closed)); Pf.pcFold={...(Pf.pcFold||{}),[v]:closed}; Store.save(); },
+  'pc-hide'(v){ pcAskHide(v); },
+  'pc-search'(){ pcSearch(); },
+  'pc-show'(v){ Pf.pcHide=(Pf.pcHide||[]).filter(k=>k!==v); Pf.pcFold={...(Pf.pcFold||{}),[v]:false}; Store.save(); askEl.innerHTML=''; render(); setTimeout(()=>{ const c=document.querySelector(`.pcard[data-key="${v}"]`); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },60); },
+  'pep-setup'(){ pepSetup(); },
+  'pep-save'(){ const g=id=>document.getElementById(id), c=g('pep-c').value, dose=parseFloat(String(g('pep-dose').value).replace(',','.')); if(!(dose>0)){ glassNote('Enter your dose'); return; } const lv=g('pep-last').value, last=lv?new Date(lv+'T09:00').getTime():Date.now(), old=Pf.pep||{}, log=(old.c===c?old.log:null)||[];
+    if(!log.some(l=>Math.abs(l.t-last)<864e5)) log.push({t:last,dose}); log.sort((a,b)=>a.t-b.t); Pf.pep={c,name:c==='other'?String(g('pep-nm').value||'').trim().slice(0,30):'',dose,u:g('pep-u').value,ev:parseFloat(g('pep-ev').value)||7,last:Math.max(last,...log.map(l=>l.t)),log:log.slice(-60)}; Pf.pcFold={...(Pf.pcFold||{}),pep:false}; Store.save(); askEl.innerHTML=''; render(); savedNote('Tracker saved'); },
+  'pep-log'(){ const P=Pf.pep; if(!P) return; const now=Date.now(); P.log=[...(P.log||[]),{t:now,dose:P.dose}].slice(-60); P.last=now; Store.save(); render(); savedNote('Dose logged'); },
+  'pep-clear'(){ askConfirm('Clear the tracker?','Your dose history is removed from this phone.','Clear',()=>{ delete Pf.pep; Store.save(); render(); },'Keep'); },
   'stk-open'(){ stkOpen(); },
   'stk-save'(){ stkSaveIt(); },
   'stk-full'(){ askEl.innerHTML=''; if(S.sheet&&S.sheet.kind==='finish') A['fin-story'](); else A['ov-save'](); },

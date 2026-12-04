@@ -121,7 +121,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Someone else's card: no pack. It pops up with one spin (`.tcard.popin`, faces swapped at 53/217ms), then floats and can be tilted/flipped. The pack tear stays only for your own card and store purchases.
 - Card numbers (`fmtKK`): under 1,000 as is; 1K-999K (whole K); then 1M, 1.1M ... 99.9M; 100M-999M. Never more than 3 digits.
 - Longest streak shows just the number (no "days").
-- Membership naming/badge ideas given to the owner (waiting on a pick): name BOATS Premium vs Captain; badge next to username on feed, comments, profile.
+- Membership badge mockup: `docs/mockups/membership-badges.html` (https://claude.ai/artifact/A2JFcKfxs6wLZVpdk6Gvf1). 10 names (pick: BOATS Captain), 7 icons (pick: gold wheel), extras (glow, gold photo ring, hype shimmer, story hat). Waiting on the owner's pick before building.
 
 ## Status
 - v317 Chest: space under the chest fixed (`.chcta` min-height, 1-2-3 + invite row kept while open), lid slams shut + shake then the timer fades in (`chSlamShut`, `st.slam`), knocking before it's ready just shakes (timer hides while knocking). Phone notification when the free chest resets (`chestNotify`, local id 7300, pirate lines, tap opens the Chest). Store/My loot swipe: rAF, sliding pill (`--chp`), soft fade. Ice card: drops slide down and run off (`b.drip`), haze; Fire card: flicker + embers/ash rising (`tcEmbers`).
