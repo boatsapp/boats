@@ -1,0 +1,201 @@
+<meta charset="utf-8">
+<title>BOATS Membership Badges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@800;900&display=swap">
+<style>
+/* Layout: controls on top (name + icon + extras), then a row of live phone-sized mockups that all follow the picks */
+:root{
+  --bg:#0b0c0e; --card:#131417; --card2:#1b1c20; --line:rgba(255,255,255,.09); --ink:#ECE9E2; --mute:#8d897f;
+  --gold:#E8B84A; --gold2:#FFE08A; --goldd:#a8781e; --blue:#0A84FF; --red:#ff5a4f;
+  --body:Inter,system-ui,-apple-system,sans-serif; --disp:'Inter Tight',Inter,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+h1{font:900 30px/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.lead{margin:0;color:var(--mute);max-width:64ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* name options */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.nm{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.nm b{font:900 18px var(--disp);letter-spacing:-.01em}.nm i{font-style:normal;font-size:12.5px;color:var(--mute)}.nm em{font-style:normal;font-size:11.5px;color:var(--gold2)}
+.nm.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(232,184,74,.14),rgba(232,184,74,.04))}
+.nm .pick{align-self:flex-start;font:800 10px var(--body);letter-spacing:.1em;padding:3px 7px;border-radius:999px;background:rgba(232,184,74,.18);color:var(--gold2)}
+
+/* icon options */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ico{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ico.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(232,184,74,.14),rgba(232,184,74,.04))}
+.ico .big{width:46px;height:46px}.ico .row{display:flex;align-items:center;gap:5px;font:700 13px var(--body)}.ico span.l{font-size:12px;color:var(--mute)}
+.bdg{display:inline-block;flex:none;vertical-align:-3px}
+
+/* extras */
+.extras{display:flex;flex-wrap:wrap;gap:8px}
+.tg{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font:600 13px var(--body);display:flex;align-items:center;gap:8px}
+.tg i{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--mute);display:grid;place-items:center;font-style:normal;font-size:11px}
+.tg.on{border-color:var(--gold)}.tg.on i{background:var(--gold);border-color:var(--gold);color:#1a1205}
+
+/* mockups */
+.mocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+@media (max-width:1000px){.mocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.mocks{grid-template-columns:minmax(0,1fr)}}
+.mk{background:#000;border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.mk h3{margin:0;padding:12px 16px;font:800 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.uname{font-weight:800;display:inline-flex;align-items:center;gap:5px;min-width:0}
+.glow .uname.mem{color:#fff3cf;text-shadow:0 0 10px rgba(232,184,74,.55)}
+.av{flex:none;border-radius:50%;background:linear-gradient(160deg,#5a6476,#2a2f38);display:grid;place-items:center;font:800 14px var(--body);color:#fff;position:relative}
+.ring .av.mem{box-shadow:0 0 0 2px #000,0 0 0 4px var(--gold)}
+/* post */
+.post-h{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.post-img{aspect-ratio:4/5;background:linear-gradient(170deg,#4d5666,#1c2027);position:relative}
+.post-img:after{content:"";position:absolute;left:28%;right:28%;top:24%;height:42%;border-radius:50% 50% 40% 40%;background:rgba(0,0,0,.25)}
+.post-a{display:flex;gap:16px;padding:10px 14px 4px;font:700 14px var(--body)}.post-a span{display:flex;align-items:center;gap:5px}
+.hype.shim{color:var(--gold2);text-shadow:0 0 8px rgba(232,184,74,.6)}
+.post-c{padding:2px 14px 14px;font-size:13.5px}
+.sub{font-size:11.5px;color:var(--mute);font-weight:500}
+/* comments */
+.cm{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cm p{margin:2px 0 0;font-size:13.5px}
+.anc{width:13px;height:13px;flex:none}
+/* profile */
+.pf{padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.pf-top{display:flex;align-items:center;gap:14px}
+.pf .uname{font-size:20px;font-family:var(--disp)}
+.pf .title{font:700 11.5px var(--body);color:var(--gold2);letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.stats{display:flex;gap:18px;font-size:12px;color:var(--mute)}.stats b{display:block;color:var(--ink);font-size:16px}
+.pf-btns{display:flex;gap:8px}.pf-btns span{flex:1;text-align:center;padding:9px;border-radius:12px;background:var(--card2);font:600 13px var(--body)}
+/* stories */
+.st{display:flex;gap:14px;padding:16px 14px;overflow:hidden}
+.st div{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:62px}
+.st .av{width:58px;height:58px;box-shadow:0 0 0 2px #000,0 0 0 4.5px #e3e3e3}
+.st .av.mem{box-shadow:0 0 0 2px #000,0 0 0 4.5px var(--gold)}
+.st .hat{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-8deg);width:30px}
+.st small{font-size:11px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:3px}
+/* tap card */
+.tap{padding:18px;display:flex;flex-direction:column;align-items:center}
+.sheet{width:100%;border-radius:22px;background:linear-gradient(170deg,#211a0c,#121110 60%);border:1px solid rgba(232,184,74,.3);padding:20px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.sheet .bigb{width:58px;height:58px}
+.sheet b{font:900 20px var(--disp)}.sheet p{margin:0;font-size:13px;color:#cfc8b6}
+.sheet ul{list-style:none;padding:0;margin:6px 0 4px;display:flex;flex-direction:column;gap:6px;font-size:13px;text-align:left;align-self:stretch}
+.sheet li{display:flex;gap:8px}.sheet li:before{content:"✓";color:var(--gold)}
+.cta{width:100%;height:46px;border-radius:14px;border:1px solid rgba(232,184,74,.55);background:linear-gradient(180deg,rgba(232,184,74,.3),rgba(232,184,74,.16));color:var(--gold2);font:800 15px var(--body)}
+.months{display:flex;gap:10px;margin-top:6px;font-size:11px;color:var(--mute)}.months span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Membership badge options</h1>
+    <p class="lead">Pick a name and an icon below. Every mockup updates to show how members would look on the feed, in comments, on their profile and in stories. The gold anchor for the first 100 members stays, so someone can have both.</p>
+  </header>
+
+  <section>
+    <h2>1 · Name</h2>
+    <div class="names" id="names"></div>
+  </section>
+
+  <section>
+    <h2>2 · Icon next to the username</h2>
+    <div class="icons" id="icons"></div>
+  </section>
+
+  <section>
+    <h2>3 · Extras (optional)</h2>
+    <div class="extras" id="extras"></div>
+  </section>
+
+  <section>
+    <h2>4 · How it looks</h2>
+    <div class="mocks" id="mocks"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const NAMES = [
+    { k:'Captain', plan:'BOATS Captain', who:'Captain', why:'You run the boat. Reads great next to a name.', pick:true },
+    { k:'Skipper', plan:'BOATS Skipper', who:'Skipper', why:'Friendly, short, still means "in charge".' },
+    { k:'Admiral', plan:'BOATS Admiral', who:'Admiral', why:'Highest rank. Feels exclusive and premium.' },
+    { k:'Commodore', plan:'BOATS Commodore', who:'Commodore', why:'Rare word, sounds elite. A bit long.' },
+    { k:'Helm', plan:'BOATS Helm', who:'At the Helm', why:'Short and modern, like "Pro" but on brand.' },
+    { k:'Flagship', plan:'BOATS Flagship', who:'Flagship', why:'The lead ship of the fleet. Premium tier feel.' },
+    { k:'Quartermaster', plan:'BOATS Quartermaster', who:'Quartermaster', why:'Pirate flavor, handles the treasure (gold).' },
+    { k:'Gold Crew', plan:'BOATS Gold', who:'Gold Crew', why:'Plain and clear. Ties to the gold in the store.' },
+    { k:'Navigator', plan:'BOATS Navigator', who:'Navigator', why:'Plans the route, fits workout planning.' },
+    { k:'Premium', plan:'BOATS Premium', who:'Premium', why:'Clearest for new users, least personality.' }
+  ];
+  const B = 'M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z';
+  const ICONS = {
+    wheel:{ l:'Gold wheel', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#E8B84A"/><stop offset="1" stop-color="#a8781e"/></linearGradient></defs><g fill="none" stroke="url(#gw)" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="6.6"/><path d="M12 1.8v6.4M12 15.8v6.4M1.8 12h6.4M15.8 12h6.4M4.8 4.8l4.5 4.5M14.7 14.7l4.5 4.5M19.2 4.8l-4.5 4.5M9.3 14.7l-4.5 4.5"/></g><circle cx="12" cy="12" r="2.4" fill="url(#gw)"/></svg>`, pick:true },
+    seal:{ l:'Wheel seal (check-mark style)', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs><path d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.2z" fill="url(#gs)"/><g fill="none" stroke="#2a1d05" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 6.4v2M12 15.6v2M6.4 12h2M15.6 12h2M8 8l1.4 1.4M14.6 14.6L16 16M16 8l-1.4 1.4M9.4 14.6L8 16"/></g></svg>` },
+    check:{ l:'Gold boat check', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E8B84A"/><g transform="translate(5 5.2) scale(.58)"><path d="${B}" fill="#1a1205"/></g></svg>` },
+    hat:{ l:'Captain hat', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M3 13c0-4 4-7 9-7s9 3 9 7z" fill="#f5f2ea"/><path d="M2.5 13h19l-1.5 3.2H4z" fill="#1b1c20" stroke="#E8B84A" stroke-width=".8"/><path d="M4 16.2h16" stroke="#E8B84A" stroke-width="1.4"/><g transform="translate(8.6 6.8) scale(.28)"><path d="${B}" fill="#E8B84A"/></g></svg>` },
+    anchorstar:{ l:'Anchor + star', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><g fill="none" stroke="#E8B84A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10.5h8M4.5 14.5c.6 3.6 3.6 6.5 7.5 6.5s6.9-2.9 7.5-6.5"/></g><path d="M19 1.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#FFE08A"/></svg>` },
+    compass:{ l:'Compass star', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#E8B84A" stroke-width="1.4"/><path d="M12 2.8l2 9.2-2 9.2-2-9.2z" fill="#E8B84A"/><path d="M2.8 12l9.2-2 9.2 2-9.2 2z" fill="#a8781e"/></svg>` },
+    boatcrown:{ l:'Crowned boat', svg:(s)=>`<svg class="bdg" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M6 6.5l2.5 2 3.5-4 3.5 4 2.5-2-1 4H7z" fill="#FFE08A"/><g transform="translate(1.5 7.5) scale(.88)"><path d="${B}" fill="none" stroke="#E8B84A" stroke-width="2" stroke-linejoin="round"/></g></svg>` }
+  };
+  const EXTRAS = [ ['glow','Soft gold glow on the name'], ['ring','Gold ring around their photo'], ['hype','Gold shimmer on the Hype button'], ['hat','Captain hat on their story bubble'] ];
+  let st = { name:'Captain', icon:'wheel', glow:false, ring:true, hype:false, hat:false };
+
+  const $ = s => document.querySelector(s);
+  const anchor = `<svg class="anc" viewBox="0 0 24 24" aria-label="First 100 member"><g fill="none" stroke="#E8B84A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10.5h8M4.5 14.5c.6 3.6 3.6 6.5 7.5 6.5s6.9-2.9 7.5-6.5"/></g></svg>`;
+  const nm = () => NAMES.find(n=>n.k===st.name);
+  const bd = s => ICONS[st.icon].svg(s);
+  const user = (n, mem, s=15, extra='') => `<span class="uname ${mem?'mem':''}">${n}${mem?bd(s):''}${extra}</span>`;
+  const av = (l, mem, s=36) => `<span class="av ${mem?'mem':''}" style="width:${s}px;height:${s}px">${l}</span>`;
+
+  function draw(){
+    $('#names').innerHTML = NAMES.map(n=>`<button class="nm ${n.k===st.name?'on':''}" data-n="${n.k}">${n.pick?'<span class="pick">MY PICK</span>':''}<b>${n.plan}</b><em>Members show as “${n.who}”</em><i>${n.why}</i></button>`).join('');
+    $('#icons').innerHTML = Object.entries(ICONS).map(([k,v])=>`<button class="ico ${k===st.icon?'on':''}" data-i="${k}"><span class="big">${v.svg(46)}</span><span class="row">swaizy ${v.svg(15)}</span><span class="l">${v.l}${v.pick?' · my pick':''}</span></button>`).join('');
+    $('#extras').innerHTML = EXTRAS.map(([k,l])=>`<button class="tg ${st[k]?'on':''}" data-x="${k}" aria-pressed="${st[k]}"><i>${st[k]?'✓':''}</i>${l}</button>`).join('');
+    const N = nm(), cls = `${st.glow?'glow':''} ${st.ring?'ring':''}`;
+    $('#mocks').innerHTML = `
+      <div class="mk ${cls}"><h3>Feed post</h3>
+        <div class="post-h">${av('S',true)}<div style="min-width:0">${user('swaizy',true,15,anchor)}<div class="sub">Nashville, TN · Push day</div></div></div>
+        <div class="post-img"></div>
+        <div class="post-a"><span class="${st.hype?'hype shim':''}">⚓ 128</span><span>💬 14</span></div>
+        <div class="post-c">${user('swaizy',true,13)} New PR on bench, 3 plates.</div>
+      </div>
+      <div class="mk ${cls}"><h3>Comments</h3>
+        <div class="cm">${av('S',true,30)}<div>${user('swaizy',true,13,anchor)} <span class="sub">2m</span><p>Let’s go, crew 🔥</p></div></div>
+        <div class="cm">${av('J',false,30)}<div>${user('jordan.lifts',false)} <span class="sub">5m</span><p>Monster session</p></div></div>
+        <div class="cm">${av('M',true,30)}<div>${user('mia_strong',true,13)} <span class="sub">8m</span><p>Saving this split</p></div></div>
+        <div class="cm" style="border:0">${av('C',false,30)}<div>${user('coach.dee',false,13,anchor)} <span class="sub">12m</span><p>Form looks clean</p></div></div>
+      </div>
+      <div class="mk ${cls}"><h3>Profile</h3>
+        <div class="pf"><div class="pf-top">${av('S',true,72)}<div class="stats"><span><b>27</b>workouts</span><span><b>212</b>followers</span><span><b>180</b>following</span></div></div>
+          <div>${user('swaizy',true,18,anchor)}<div class="title">${bd(13)} ${N.who} since Dec 2026</div></div>
+          <div class="sub" style="font-size:13px;color:#cfc8b6">Bulking to 180. Push / Pull / Legs.</div>
+          <div class="pf-btns"><span>Edit profile</span><span>Share profile</span></div></div>
+      </div>
+      <div class="mk ${cls}"><h3>Stories row</h3>
+        <div class="st">
+          <div>${'<span class="av mem" style="width:58px;height:58px">S'+(st.hat?ICONS.hat.svg(30).replace('class="bdg"','class="bdg hat"'):'')+'</span>'}<small>swaizy ${bd(11)}</small></div>
+          <div><span class="av" style="width:58px;height:58px">J</span><small>jordan.lifts</small></div>
+          <div><span class="av mem" style="width:58px;height:58px">M${st.hat?ICONS.hat.svg(30).replace('class="bdg"','class="bdg hat"'):''}</span><small>mia ${bd(11)}</small></div>
+          <div><span class="av" style="width:58px;height:58px">C</span><small>coach.dee</small></div>
+        </div>
+        <p class="note" style="padding:0 14px 16px">Members get a gold story ring instead of white${st.hat?', plus the hat':''}.</p>
+      </div>
+      <div class="mk ${cls}"><h3>Tap the badge</h3>
+        <div class="tap"><div class="sheet"><span class="bigb">${bd(58)}</span><b>${N.who}</b><p>swaizy is a ${N.who} since Dec 2026</p>
+          <ul><li>777 gold every month</li><li>Every card finish</li><li>Early overlay drops</li><li>The ${ICONS[st.icon].l.toLowerCase()} badge</li></ul>
+          <button class="cta">Become a ${N.who} · $7.77/mo</button>
+          <div class="months"><span>${bd(18)}New</span><span>${bd(18)}★ 6 months</span><span>${bd(18)}★★ 1 year</span></div></div></div>
+      </div>
+      <div class="mk ${cls}"><h3>Settings · membership row</h3>
+        <div class="pf"><div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(160deg,rgba(232,184,74,.16),rgba(232,184,74,.04));border:1px solid rgba(232,184,74,.3)">${bd(30)}<div style="flex:1;min-width:0"><b style="font:900 16px var(--disp)">${N.plan}</b><div class="sub" style="font-size:12.5px">You're a ${N.who} · renews Jan 4</div></div><span style="color:var(--gold2);font-weight:800">$7.77</span></div>
+        <p class="note">Where members manage it. Non-members see “Become a ${N.who}” here instead.</p></div>
+      </div>`;
+    document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ st.name=b.dataset.n; draw(); });
+    document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ st.icon=b.dataset.i; draw(); });
+    document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ st[b.dataset.x]=!st[b.dataset.x]; draw(); });
+  }
+  draw();
+})();
+</script>
