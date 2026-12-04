@@ -69,7 +69,7 @@ async function notify(uid, cat, title, body, link, collapse) {
   if (cat !== 'dms' && inQuietHours(prefs, tz)) return false;
 
   // Hypes play the person's chosen hype sound (files bundled in the apps: hype_<name>.wav, Android channel boats_hype_<name>).
-  const HS = ['chaching','coins','airhorn','levelup','boathorn','sparkle','crowd','gong','arcade','bell'];
+  const HS = ['chaching','coins','airhorn','levelup','boathorn','sparkle','crowd','gong','arcade','bell','powerup','coin8','jackpot','combo','bonus','victory','payday','unlock','xp','gem'];
   const hs = cat === 'hypes' ? (HS.includes(prefs.hypeSnd) ? prefs.hypeSnd : 'chaching') : '';
   let sent = false;
   for (const p of phones) {

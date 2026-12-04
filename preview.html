@@ -2818,7 +2818,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v326';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v327';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3312,7 +3312,8 @@ function morphFeed(f,html){ const t=document.createElement('div'); t.innerHTML=h
 const NOTE={ready:false,seen:new Set(),since:Date.now()};
 // v323: hype sounds (owner, Dec 4): one loud, special sound for a hype, the same in every theme. Pick from 10 in
 // Settings > Alerts. Plays the moment a hype arrives in the app; the phone apps use the same sound for the push.
-const HYPE_SND=[['chaching','Cha-ching'],['coins','Coin drop'],['airhorn','Air horn'],['levelup','Level up'],['boathorn','Boat horn'],['sparkle','Sparkle'],['crowd','Crowd pop'],['gong','Gong'],['arcade','Arcade win'],['bell','Ship bell']];
+const HYPE_SND=[['chaching','Cha-ching'],['coins','Coin drop'],['airhorn','Air horn'],['levelup','Level up'],['boathorn','Boat horn'],['sparkle','Sparkle'],['crowd','Crowd pop'],['gong','Gong'],['arcade','Arcade win'],['bell','Ship bell'],
+  ['powerup','Power up'],['coin8','8-bit coin'],['jackpot','Jackpot'],['combo','Combo'],['bonus','Bonus round'],['victory','Victory'],['payday','Payday'],['unlock','Unlocked'],['xp','XP gain'],['gem','Gem']];   // v327: 10 more game/cash sounds (owner liked Arcade, Level up, Cha-ching)
 function hypeSound(k,force){ try{ if(!force&&!Pf.sound) return; const c=ac(); if(!c) return; k=k||Pf.hypeSnd||'chaching'; const t=c.currentTime+.02, comp=c.createDynamicsCompressor(); comp.threshold.value=-12; comp.ratio.value=4; const out=c.createGain(); out.gain.value=1.25; comp.connect(out).connect(c.destination);
   const T=(f,at,dur,g,type,f2,att)=>thTone(c,t+at,f,dur,g,type||'sine',f2,comp,att), N=(at,dur,g,fq,q,type)=>thNoise(c,t+at,dur,g,fq,q,type,comp);
   if(k==='chaching'){ N(0,.06,.5,3200,2,'bandpass'); N(.07,.05,.35,2600,2,'bandpass'); T(2093,.12,.55,.32,'triangle'); T(2637,.2,.7,.34,'triangle'); T(4186,.22,.5,.12,'sine'); T(3136,.3,.6,.1,'sine'); }
@@ -3324,11 +3325,21 @@ function hypeSound(k,force){ try{ if(!force&&!Pf.sound) return; const c=ac(); if
   else if(k==='crowd'){ N(0,.9,.4,1200,.7,'bandpass'); N(.05,.8,.25,2400,.8,'bandpass'); T(600,.08,.5,.12,'sine',1150); }
   else if(k==='gong'){ T(110,0,1.8,.32,'sine'); T(165,0,1.6,.18,'sine'); T(293,0,1.2,.12,'sine'); T(441,0,.9,.06,'sine'); N(0,.08,.2,800,1,'bandpass'); }
   else if(k==='arcade'){ T(880,0,.12,.18,'square',1760); T(880,.13,.12,.18,'square',1760); T(1319,.27,.35,.2,'square'); T(1760,.27,.35,.1,'square'); }
-  else { [0,.42].forEach(a=>{ T(1046,a,1.2,.3,'sine'); T(2512,a,.8,.12,'sine'); T(3346,a,.5,.06,'sine'); N(a,.03,.25,4000,2,'bandpass'); }); }
+  else if(k==='powerup'){ T(392,0,.32,.16,'square',1568); [784,988,1175,1568].forEach((f,i)=>T(f,.3+i*.06,.1,.16,'square')); T(2093,.56,.3,.12,'square'); }
+  else if(k==='coin8'){ T(1047,0,.07,.2,'square'); T(1568,.07,.38,.2,'square'); T(3136,.07,.3,.05,'square'); }
+  else if(k==='jackpot'){ [0,.05,.1,.15,.2,.25,.3,.35].forEach((a,i)=>T(1800+((i*389)%900),a,.12,.16,'triangle')); [1047,1319,1568,2093].forEach(f=>T(f,.42,.7,.13,'triangle')); N(.42,.05,.25,3500,2,'bandpass'); }
+  else if(k==='combo'){ [[0,659],[.09,784],[.18,988],[.3,784],[.36,988],[.42,1319],[.5,1568]].forEach(([a,f])=>T(f,a,.08,.18,'square')); T(1976,.58,.25,.14,'square'); }
+  else if(k==='bonus'){ [523,659,784,988,1175].forEach((f,i)=>T(f,i*.06,.3,.18,'triangle')); [2637,3136,3951].forEach((f,i)=>T(f,.34+i*.05,.25,.08,'sine')); }
+  else if(k==='victory'){ [[0,523,.1],[.12,659,.1],[.24,784,.1],[.36,1047,.45]].forEach(([a,f,d])=>{ T(f,a,d,.18,'square'); T(f/2,a,d,.08,'triangle'); }); }
+  else if(k==='payday'){ N(0,.12,.45,1800,1.2,'bandpass'); N(.12,.04,.35,4200,3,'bandpass'); T(1760,.18,.5,.3,'triangle'); T(2217,.3,.6,.3,'triangle'); T(2637,.42,.7,.22,'triangle'); }
+  else if(k==='unlock'){ N(0,.03,.4,2500,4,'bandpass'); N(.06,.03,.35,1800,4,'bandpass'); T(880,.12,.18,.22,'sine',1320); T(1760,.28,.45,.2,'sine'); T(2640,.28,.35,.07,'sine'); }
+  else if(k==='xp'){ T(660,0,.28,.18,'triangle',1980); [2640,3300,3960].forEach((f,i)=>T(f,.22+i*.05,.2,.08,'sine')); T(1980,.3,.35,.14,'triangle'); }
+  else if(k==='gem'){ [0,.08,.16].forEach((a,i)=>{ T([2637,3136,3520][i],a,.6,.18,'sine'); T([5274,6272,7040][i],a,.3,.04,'sine'); }); T(4186,.3,.6,.1,'sine'); }
+  else if(k==='bell'||1){ [0,.42].forEach(a=>{ T(1046,a,1.2,.3,'sine'); T(2512,a,.8,.12,'sine'); T(3346,a,.5,.06,'sine'); N(a,.03,.25,4000,2,'bandpass'); }); }
   try{ hap('MEDIUM'); }catch(_){} }catch(e){} }
 function hypeSoundPicker(){ const cur=Pf.hypeSnd||'chaching'; return `<div class="stack" style="gap:8px"><span class="flabel">Hype sound</span><span class="muted small" style="margin-top:-4px">Plays when someone hypes you, in the app and on your phone’s notification. Tap to hear it.</span><div class="list hslist">${HYPE_SND.map(([k,n])=>`<button class="li ${k===cur?'on':''}" data-a="hype-snd" data-v="${k}"><span class="hsdot"></span><span class="grow"><span class="t">${n}</span></span>${ic('sound','sm')}</button>`).join('')}</div></div>`; }
 // v324: Android plays a notification sound per channel, so each hype sound gets its own channel (made once)
-function hypeChannels(){ try{ if(!IS_ANDROID_APP) return; const L=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications; if(!L||!L.createChannel) return; let done=''; try{ done=localStorage.getItem('boatsHypeCh')||''; }catch(e){} if(done==='2') return; HYPE_SND.forEach(([k,n])=>{ L.createChannel({id:'boats_hype_'+k,name:'Hype · '+n,description:'When someone hypes you',importance:5,visibility:1,vibration:true,sound:'hype_'+k+'.wav'}).catch(()=>{}); }); try{ localStorage.setItem('boatsHypeCh','2'); }catch(e){} }catch(e){} }
+function hypeChannels(){ try{ if(!IS_ANDROID_APP) return; const L=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications; if(!L||!L.createChannel) return; let done=''; try{ done=localStorage.getItem('boatsHypeCh')||''; }catch(e){} if(done==='3') return; HYPE_SND.forEach(([k,n])=>{ L.createChannel({id:'boats_hype_'+k,name:'Hype · '+n,description:'When someone hypes you',importance:5,visibility:1,vibration:true,sound:'hype_'+k+'.wav'}).catch(()=>{}); }); try{ localStorage.setItem('boatsHypeCh','3'); }catch(e){} }catch(e){} }
 function pushPrefSync(){ try{ hypeChannels(); if(window.boatsSavePushPref) window.boatsSavePushPref({hypeSnd:Pf.hypeSnd||'chaching'}); }catch(e){} }
 setTimeout(pushPrefSync,9000);
 function streakDying(){ try{ const left=streakDaysLeft(); if(left==null||left<=0||!streak()) return false; const d=new Date(); d.setHours(0,0,0,0); const end=d.getTime()+left*864e5; return end-Date.now()<=32*3600e3; }catch(e){ return false; } }
