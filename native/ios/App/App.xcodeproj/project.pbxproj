@@ -31,6 +31,16 @@
 		600D6D38BA859E9A1E8F4E7D /* hype_gong.wav in Resources */ = {isa = PBXBuildFile; fileRef = 45561D327AC3C9C983EADFF2 /* hype_gong.wav */; };
 		1FEE5994700B903A2521213D /* hype_arcade.wav in Resources */ = {isa = PBXBuildFile; fileRef = CD95A7A0351BE1EA6455FB06 /* hype_arcade.wav */; };
 		B7FBB45167BBB3B5388FED9B /* hype_bell.wav in Resources */ = {isa = PBXBuildFile; fileRef = F6E3D5EBC1E5333517ED6DA1 /* hype_bell.wav */; };
+		0B2DC9EECEB843C2FCBA84A0 /* hype_powerup.wav in Resources */ = {isa = PBXBuildFile; fileRef = A086BB834FFEBB7248D63B7A /* hype_powerup.wav */; };
+		F3E58B837421B32656482BC4 /* hype_coin8.wav in Resources */ = {isa = PBXBuildFile; fileRef = 59775B0170A7A03C305C8B0C /* hype_coin8.wav */; };
+		B9986BB8ED312D91B7F8DB48 /* hype_jackpot.wav in Resources */ = {isa = PBXBuildFile; fileRef = BFD7CC9DC544634175D34345 /* hype_jackpot.wav */; };
+		8C014D741F8F061BC8FBEA65 /* hype_combo.wav in Resources */ = {isa = PBXBuildFile; fileRef = CBEB095C409AAC768C777B86 /* hype_combo.wav */; };
+		570442405150400DDE02E56D /* hype_bonus.wav in Resources */ = {isa = PBXBuildFile; fileRef = 431E24A87ED8C7E79C50E8E8 /* hype_bonus.wav */; };
+		DE777DDC64826CBA71CF2AC7 /* hype_victory.wav in Resources */ = {isa = PBXBuildFile; fileRef = 08BE4D55127CD5F8A66678A9 /* hype_victory.wav */; };
+		678CE44BA717AEE71406D4B9 /* hype_payday.wav in Resources */ = {isa = PBXBuildFile; fileRef = 5657A655A9C16A92CB684F11 /* hype_payday.wav */; };
+		5A2BA6FE0314DBACFC858A1B /* hype_unlock.wav in Resources */ = {isa = PBXBuildFile; fileRef = 48C6463318E1087C2C4332A9 /* hype_unlock.wav */; };
+		011C69008F1A283E5E555C0F /* hype_xp.wav in Resources */ = {isa = PBXBuildFile; fileRef = B7CF3DA0E3E751329F73A8F0 /* hype_xp.wav */; };
+		B316FB1C955989099AE8FEB2 /* hype_gem.wav in Resources */ = {isa = PBXBuildFile; fileRef = 7AB341093318C68CAC42852B /* hype_gem.wav */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		5B6D77B47FACD1653DB936F8 /* BoatsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40CA40CE00C3CB119C80678 /* BoatsLiveActivity.swift */; };
 		8693C59C4CE71930DD4094FC /* BoatsShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259E724E227DF0C18A608C45 /* BoatsShared.swift */; };
@@ -91,6 +101,16 @@
 		45561D327AC3C9C983EADFF2 /* hype_gong.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_gong.wav; sourceTree = "<group>"; };
 		CD95A7A0351BE1EA6455FB06 /* hype_arcade.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_arcade.wav; sourceTree = "<group>"; };
 		F6E3D5EBC1E5333517ED6DA1 /* hype_bell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_bell.wav; sourceTree = "<group>"; };
+		A086BB834FFEBB7248D63B7A /* hype_powerup.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_powerup.wav; sourceTree = "<group>"; };
+		59775B0170A7A03C305C8B0C /* hype_coin8.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_coin8.wav; sourceTree = "<group>"; };
+		BFD7CC9DC544634175D34345 /* hype_jackpot.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_jackpot.wav; sourceTree = "<group>"; };
+		CBEB095C409AAC768C777B86 /* hype_combo.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_combo.wav; sourceTree = "<group>"; };
+		431E24A87ED8C7E79C50E8E8 /* hype_bonus.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_bonus.wav; sourceTree = "<group>"; };
+		08BE4D55127CD5F8A66678A9 /* hype_victory.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_victory.wav; sourceTree = "<group>"; };
+		5657A655A9C16A92CB684F11 /* hype_payday.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_payday.wav; sourceTree = "<group>"; };
+		48C6463318E1087C2C4332A9 /* hype_unlock.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_unlock.wav; sourceTree = "<group>"; };
+		B7CF3DA0E3E751329F73A8F0 /* hype_xp.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_xp.wav; sourceTree = "<group>"; };
+		7AB341093318C68CAC42852B /* hype_gem.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = hype_gem.wav; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		55F417AD6BF0DF36ACE0374C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		91D779D0DEFB8AE0DD7AFA60 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -173,6 +193,16 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				A086BB834FFEBB7248D63B7A /* hype_powerup.wav */,
+				59775B0170A7A03C305C8B0C /* hype_coin8.wav */,
+				BFD7CC9DC544634175D34345 /* hype_jackpot.wav */,
+				CBEB095C409AAC768C777B86 /* hype_combo.wav */,
+				431E24A87ED8C7E79C50E8E8 /* hype_bonus.wav */,
+				08BE4D55127CD5F8A66678A9 /* hype_victory.wav */,
+				5657A655A9C16A92CB684F11 /* hype_payday.wav */,
+				48C6463318E1087C2C4332A9 /* hype_unlock.wav */,
+				B7CF3DA0E3E751329F73A8F0 /* hype_xp.wav */,
+				7AB341093318C68CAC42852B /* hype_gem.wav */,
 				C8428AA974EC0B755484A964 /* hype_chaching.wav */,
 				A352848FBE765E64C8FCE968 /* hype_coins.wav */,
 				F8AE175B63AD7913FC13F128 /* hype_airhorn.wav */,
@@ -323,6 +353,16 @@
 			files = (
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
+				0B2DC9EECEB843C2FCBA84A0 /* hype_powerup.wav in Resources */,
+				F3E58B837421B32656482BC4 /* hype_coin8.wav in Resources */,
+				B9986BB8ED312D91B7F8DB48 /* hype_jackpot.wav in Resources */,
+				8C014D741F8F061BC8FBEA65 /* hype_combo.wav in Resources */,
+				570442405150400DDE02E56D /* hype_bonus.wav in Resources */,
+				DE777DDC64826CBA71CF2AC7 /* hype_victory.wav in Resources */,
+				678CE44BA717AEE71406D4B9 /* hype_payday.wav in Resources */,
+				5A2BA6FE0314DBACFC858A1B /* hype_unlock.wav in Resources */,
+				011C69008F1A283E5E555C0F /* hype_xp.wav in Resources */,
+				B316FB1C955989099AE8FEB2 /* hype_gem.wav in Resources */,
 				FA14543374D1BA7AF5C0216C /* hype_chaching.wav in Resources */,
 				5BAFCB76CC943A5BACA17294 /* hype_coins.wav in Resources */,
 				A75B33CF0D92AF597896239E /* hype_airhorn.wav in Resources */,
