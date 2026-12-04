@@ -5,7 +5,7 @@
 // NSHealthUpdateUsageDescription.
 //
 // JavaScript (window.Capacitor.Plugins.BoatsHealth):
-//   requestAccess()                        -> { asked }   read: steps, body weight · write: workouts, active calories
+//   requestAccess()                        -> { asked }   read: steps, body weight, heart rate, active calories · write: workouts, active calories
 //   latestWeight()                         -> { kg, at } or {}   (at = ms since 1970)
 //   saveWorkout({ id, start, end, kcal })  -> { saved, reason? }   start/end in ms; id prevents duplicates
 
@@ -24,7 +24,7 @@ public class BoatsHealthPlugin: CAPPlugin, CAPBridgedPlugin {
     ]
 
     private let store = HKHealthStore()
-    private var readTypes: Set<HKObjectType> { [HKQuantityType(.stepCount), HKQuantityType(.bodyMass)] }
+    private var readTypes: Set<HKObjectType> { [HKQuantityType(.stepCount), HKQuantityType(.bodyMass), HKQuantityType(.heartRate), HKQuantityType(.activeEnergyBurned)] }   // heart rate + active calories: from a watch/ring during a workout (v326)
     private var shareTypes: Set<HKSampleType> { [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned)] }
 
     @objc func requestAccess(_ call: CAPPluginCall) {

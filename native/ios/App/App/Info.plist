@@ -50,7 +50,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>BOATS uses the camera so you can take photos for your workout posts and profile.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>BOATS reads your steps and body weight from Apple Health to show your step goal and keep your weigh-ins up to date.</string>
+	<string>BOATS reads your steps and body weight to show your step goal and keep your weigh-ins up to date, and the heart rate and active calories your Apple Watch or other wearable records during a workout, to make your workout calories more accurate.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>BOATS saves your finished workouts and the calories they burn to Apple Health, so they count toward your Activity rings.</string>
 	<key>NSMicrophoneUsageDescription</key>
