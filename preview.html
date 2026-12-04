@@ -2798,7 +2798,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v323';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v324';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3307,7 +3307,9 @@ function hypeSound(k,force){ try{ if(!force&&!Pf.sound) return; const c=ac(); if
   else { [0,.42].forEach(a=>{ T(1046,a,1.2,.3,'sine'); T(2512,a,.8,.12,'sine'); T(3346,a,.5,.06,'sine'); N(a,.03,.25,4000,2,'bandpass'); }); }
   try{ hap('MEDIUM'); }catch(_){} }catch(e){} }
 function hypeSoundPicker(){ const cur=Pf.hypeSnd||'chaching'; return `<div class="stack" style="gap:8px"><span class="flabel">Hype sound</span><span class="muted small" style="margin-top:-4px">Plays when someone hypes you, in the app and on your phone’s notification. Tap to hear it.</span><div class="list hslist">${HYPE_SND.map(([k,n])=>`<button class="li ${k===cur?'on':''}" data-a="hype-snd" data-v="${k}"><span class="hsdot"></span><span class="grow"><span class="t">${n}</span></span>${ic('sound','sm')}</button>`).join('')}</div></div>`; }
-function pushPrefSync(){ try{ if(window.boatsSavePushPref) window.boatsSavePushPref({hypeSnd:Pf.hypeSnd||'chaching'}); }catch(e){} }
+// v324: Android plays a notification sound per channel, so each hype sound gets its own channel (made once)
+function hypeChannels(){ try{ if(!IS_ANDROID_APP) return; const L=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications; if(!L||!L.createChannel) return; let done=''; try{ done=localStorage.getItem('boatsHypeCh')||''; }catch(e){} if(done==='2') return; HYPE_SND.forEach(([k,n])=>{ L.createChannel({id:'boats_hype_'+k,name:'Hype · '+n,description:'When someone hypes you',importance:5,visibility:1,vibration:true,sound:'hype_'+k+'.wav'}).catch(()=>{}); }); try{ localStorage.setItem('boatsHypeCh','2'); }catch(e){} }catch(e){} }
+function pushPrefSync(){ try{ hypeChannels(); if(window.boatsSavePushPref) window.boatsSavePushPref({hypeSnd:Pf.hypeSnd||'chaching'}); }catch(e){} }
 setTimeout(pushPrefSync,9000);
 function streakDying(){ try{ const left=streakDaysLeft(); if(left==null||left<=0||!streak()) return false; const d=new Date(); d.setHours(0,0,0,0); const end=d.getTime()+left*864e5; return end-Date.now()<=32*3600e3; }catch(e){ return false; } }
 
