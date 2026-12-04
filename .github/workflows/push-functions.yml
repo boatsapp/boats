@@ -1,0 +1,31 @@
+name: Push notification functions
+# Deploys web/functions (Firebase Cloud Functions that send BOATS push notifications) when they change on main.
+# Separate from the site deploy so a functions problem can never block the website.
+# Needs the Firebase project on the Blaze (pay-as-you-go) plan.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/functions/**"
+      - ".github/workflows/push-functions.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install function dependencies
+        working-directory: web/functions
+        run: npm install --no-audit --no-fund
+      - name: Write service account
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
+      - name: Deploy functions
+        working-directory: web
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: npx --yes firebase-tools@15 deploy --only functions --project boats-40d0f --non-interactive --force
