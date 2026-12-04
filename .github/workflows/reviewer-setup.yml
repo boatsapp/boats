@@ -1,0 +1,26 @@
+name: App Review account setup
+on:
+  workflow_dispatch:
+    inputs:
+      do:
+        description: "list (read-only) or apply"
+        required: true
+        default: "list"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock firebase-admin@12 sharp@0.33.5
+      - name: Write service account
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > "$RUNNER_TEMP/sa.json"
+      - name: Reviewer account
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+          DO: ${{ inputs.do }}
+        run: node tools/reviewer-setup.mjs
