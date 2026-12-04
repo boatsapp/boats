@@ -121,7 +121,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Someone else's card: no pack. It pops up with one spin (`.tcard.popin`, faces swapped at 53/217ms), then floats and can be tilted/flipped. The pack tear stays only for your own card and store purchases.
 - Card numbers (`fmtKK`): under 1,000 as is; 1K-999K (whole K); then 1M, 1.1M ... 99.9M; 100M-999M. Never more than 3 digits.
 - Longest streak shows just the number (no "days").
-- Membership badge mockup: `docs/mockups/membership-badges.html` (https://claude.ai/artifact/A2JFcKfxs6wLZVpdk6Gvf1). 10 names (pick: BOATS Captain), 7 icons (pick: gold wheel), extras (glow, gold photo ring, hype shimmer, story hat). Waiting on the owner's pick before building.
+- Membership badge mockup: `docs/mockups/membership-badges.html` (https://claude.ai/artifact/A2JFcKfxs6wLZVpdk6Gvf1). 10 names (pick: BOATS Captain), 7 icons (pick: gold wheel), extras (glow, gold photo ring, hype shimmer, story hat). Page renamed BOATS Membership (Dec 4): perks = priority help, direct feedback line, members-only theme/card front/card back (overlay pack later, locked when not subscribed), early access to new store items and beta features, the badge. Not gold-focused. Idea noted: BOATS member events in Nashville. Waiting on the owner's name/icon pick before building.
 
 ## v325 (Dec 4, 2026)
 - Every store row (finishes, backs, overlay packs, themes) and its swipe preview: new items first, cheapest to priciest (Price TBD last), then the one in use, then owned (`chOrd(list,pre,priceIdx,inUse)`).
