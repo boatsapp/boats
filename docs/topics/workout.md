@@ -23,6 +23,9 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v320: owner changed their mind: unapproved peptides are back in the tracker (retatrutide, BPC-157, TB-500, CJC-1295, ipamorelin,
+  sermorelin, GHK-Cu, AOD-9604, MOTS-c, NAD+, "Something else" with a name) under "Not FDA-approved". Retatrutide shows weight change like GLP-1s.
+  Still owner-only until launch; App Review may question unapproved peptides, so launch it after approval.
 v319: peptide tracker = FDA-approved only (semaglutide incl. Rybelsus, tirzepatide, liraglutide, dulaglutide, exenatide,
   tesamorelin, bremelanotide, setmelanotide, pramlintide; no "other"), and **owner-only** until `PEP_LAUNCH = true`
   (`pepAllowed()`; hidden from the page and from search for everyone else, incl. the App Review account).
