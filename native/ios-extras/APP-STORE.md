@@ -17,6 +17,7 @@ the native app changes. Everything here can be pasted into App Store Connect onc
 | Privacy Policy URL | https://carrytheboats.app/privacy | |
 | Copyright | © 2026 Josue Concepcion | |
 | Price | Free | |
+| Availability | All countries **except the 27 EU countries** (owner, Dec 4: BOATS has paid options planned, so no EU "trader" listing for now). Add the EU later together with trader details. | |
 
 Keyword rules followed: no words already in the name ("BOATS", "workout", "tracker" are indexed from it), no
 competitor names, commas without spaces.
@@ -97,8 +98,10 @@ What these are: a short message to the Apple employee who tests BOATS before app
 > Safety (user-generated content): posts, comments and direct messages. Users agree to the Terms (zero tolerance for abuse) at sign-up, abusive text is filtered, and any post, comment, profile or chat can be reported and any user blocked from the ••• menus. Reports reach the developer, who acts on them within 24 hours.
 > Account deletion: Profile → Settings → Walk the plank → Delete. It deletes all data and disconnects Sign in with Apple.
 
-Before submitting: create the demo account (one email/password account only for Apple, with a few workouts and a
-post), and do not use the owner's account (it shows owner-only previews).
+Demo account (created Dec 4): **review@carrytheboats.app**, password given to the owner in chat (not stored in git;
+keep it in the password manager). Signs in with the "Sign in with email" link on the sign-in screen (v305). Before
+submitting, sign in once on the phone and give it a few workouts and one post. Never use the owner's account (it
+shows owner-only previews).
 
 ## 5. Compliance check of the app itself (Dec 2)
 

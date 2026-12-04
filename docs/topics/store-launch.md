@@ -50,6 +50,9 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - iPhone build check on GitHub's Macs: `.github/workflows/ios.yml` (simulator, unsigned) on every native-ios push.
   **First successful build Dec 2** (Xcode 26.3): app + widgets compile, BoatsWidgets.appex is embedded, one harmless
   Firebase deprecation warning. GitHub's arm Macs were out of capacity; the Intel runner did the build.
+- **v305 (Dec 4):** "Sign in with email" link (test accounts) + Firebase Email/Password turned on (one-time job
+  `.github/workflows/auth-email-setup.yml`). Apple reviewer account review@carrytheboats.app created (password with the
+  owner only). Owner decision: **leave the EU off at launch** (paid options planned; no DSA trader listing yet).
 - **v304 (Dec 4):** push notifications live end to end on the server side: apps save FCM tokens to devices/{uid}
   (Android session's script, shipped together), `tools/push-sender.mjs` + `.github/workflows/push.yml` (every 5 min)
   sends follower / like / comment / message pushes, skips blocks, max 3 per person per run, removes dead tokens. iPhone
