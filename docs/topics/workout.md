@@ -23,6 +23,7 @@
 `streak()` (~2402), `ringCelebrate(ring, days)` (~3641), `isSolo()` (~3960).
 
 ## Status
+v321: themes = flat page backgrounds (theme base color, no glow behind pages); week strip classic gray; menu ring/flame/ring/links/accents stay themed. Sounds muted for 1.5 s after coming back and while lock-screen/widget set taps are applied (`QUIETT`).
 v320: owner changed their mind: unapproved peptides are back in the tracker (retatrutide, BPC-157, TB-500, CJC-1295, ipamorelin,
   sermorelin, GHK-Cu, AOD-9604, MOTS-c, NAD+, "Something else" with a name) under "Not FDA-approved". Retatrutide shows weight change like GLP-1s.
   Still owner-only until launch; App Review may question unapproved peptides, so launch it after approval.
