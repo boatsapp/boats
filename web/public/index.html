@@ -1401,6 +1401,31 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v317: Chest: the space under the chest never changes size; the timer fades back in after the lid slams shut and hides while you knock */
+.chhero .chcta{min-height:202px;justify-content:flex-start}
+.chcta .chtf{transition:opacity .35s ease,transform .35s ease}.chcta .chtf.in{animation:chtfin .6s ease both}
+@keyframes chtfin{from{opacity:0;transform:translateY(6px)}}
+.chcta.knocking .chtf{opacity:0;transform:translateY(-4px)}
+/* v317: Store / My loot swipe: one smooth pill slides with your finger */
+@property --chp{syntax:'<number>';inherits:true;initial-value:0}
+.chtabs{position:relative}.chtabs button{flex:1;position:relative;z-index:1;white-space:nowrap}.chtabs button.on{background:none!important}
+.chtabs::before{content:'';position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 4px);border-radius:999px;background:rgba(232,184,74,.22);box-shadow:inset 0 0 0 1px rgba(232,184,74,.25);transform:translateX(calc(min(max(var(--chp,0),0),1) * (100% + 2px)))}
+.chduo .chpage{contain:layout paint;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* v317: Ice card: drops slide down and run off the edge, frosty haze breathes */
+.tcdrops b.drip{position:absolute;top:-6%;width:2.4%;aspect-ratio:1/1.25;border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.98) 0 16%,rgba(255,255,255,.3) 30%,rgba(160,205,235,.25) 60%,rgba(90,150,200,.45) 100%);box-shadow:0 1px 1px rgba(30,70,100,.25);opacity:0;animation:tcdrip var(--d) var(--dl) infinite cubic-bezier(.6,0,.85,.45)}
+.tcdrops b.drip::before{content:'';position:absolute;left:34%;right:34%;bottom:88%;height:0;border-radius:3px;background:linear-gradient(180deg,rgba(200,232,252,0),rgba(200,232,252,.65));animation:tctrail var(--d) var(--dl) infinite cubic-bezier(.6,0,.85,.45)}
+@keyframes tcdrip{0%{top:-6%;opacity:0}6%{opacity:1}55%{top:38%}90%{top:96%;opacity:1}100%{top:110%;opacity:0}}
+@keyframes tctrail{0%{height:0}55%{height:700%}90%{height:1400%;opacity:1}100%{height:1400%;opacity:0}}
+.tcdrops::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 38% at 50% 0%,rgba(255,255,255,.4),transparent 62%),radial-gradient(110% 30% at 50% 100%,rgba(255,255,255,.28),transparent 70%);animation:tcfog 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes tcfog{from{opacity:.55}to{opacity:1}}
+/* v317: Fire card: flames flicker at the bottom, embers and ash float up off the card */
+.tcembers{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:inherit}
+.tcembers::before{content:'';position:absolute;left:-12%;right:-12%;bottom:-6%;height:48%;background:radial-gradient(60% 70% at 50% 100%,rgba(255,214,110,.6),rgba(255,100,24,.3) 45%,transparent 72%);mix-blend-mode:screen;transform-origin:50% 100%;animation:tcflick 1.4s ease-in-out infinite alternate}
+@keyframes tcflick{0%{opacity:.6;transform:scaleY(.9)}45%{opacity:1;transform:scaleY(1.06) translateX(-1%)}100%{opacity:.75;transform:scaleY(.96) translateX(1.5%)}}
+.tcembers i{position:absolute;bottom:-4%;width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff5cc 0,#ffb347 42%,rgba(255,90,20,0) 72%);filter:drop-shadow(0 0 3px rgba(255,140,40,.95));opacity:0;animation:tcember var(--d) var(--dl) linear infinite}
+.tcembers i.ash{background:rgba(64,56,52,.85);filter:none;border-radius:30% 70% 45% 55%}
+@keyframes tcember{0%{bottom:-4%;transform:translateX(0) rotate(0);opacity:0}12%{opacity:1}50%{transform:translateX(var(--sx)) rotate(160deg)}85%{opacity:.85}100%{bottom:104%;transform:translateX(calc(var(--sx) * -.6)) rotate(320deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tcdrops b.drip,.tcdrops b.drip::before,.tcembers i,.tcembers::before,.tcdrops::after{animation:none}}
 /* v314: quick notes are an iOS-style pop-up in the middle of the screen (no pill at the top) */
 html body .savednote{white-space:normal!important;width:max-content;top:50%;left:50%;transform:translate(-50%,-50%);flex-direction:column;gap:10px!important;border-radius:22px!important;padding:20px 22px!important;max-width:min(78vw,290px);text-align:center;font-size:15px;line-height:1.3;animation:hudin .24s cubic-bezier(.2,1.2,.4,1)}
 html body .savednote.out{opacity:0;transform:translate(-50%,-50%) scale(.94)}
@@ -2754,7 +2779,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v316';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v317';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3818,7 +3843,7 @@ function tcFront(uid,fin){ const d=tcData(uid), c=d.c; fin=fin||(uid===Social.me
     ${d.lift?`<div class="tcspec"><i>SPECIAL</i><div><b>${esc(d.lift.n)}</b><b class="num">${fmtN(d.lift.w)}<small>${d.u}</small></b></div></div>`:''}
     ${d.rows.length?`<div class="tcrows">${d.rows.map(([l,v])=>`<div><span>${l}</span><b class="num">${v}</b></div>`).join('')}</div>`:''}
     <div class="tcfoot"><svg viewBox="0 0 24 24" aria-hidden="true">${TC_BOAT}</svg><span>BOATS</span><em>·</em><span>${(typeof TC_FINK!=='undefined'&&TC_FINK[fin]?TC_FINK[fin][1]:'Paper').toUpperCase()}</span><svg class="tcdot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></div>
-    <i class="tcgrain"></i><i class="tclight"></i>${fin==='ice'?tcDrops():''}</div>`; }
+    <i class="tcgrain"></i><i class="tclight"></i>${fin==='ice'?tcDrops():''}${fin==='fire'?tcEmbers():''}</div>`; }
 // v299: one list of card backs in the owner's price tiers. [key, name, gold (null = open), tier]. 'f:x' = the back that matches finish x.
 // Removed: Paper back, duplicate upright Monogram (f:monogram), Black Marble, Lava, Galaxy.
 const CH_BK=[['radar','Radar',0,'free'],
@@ -4127,7 +4152,7 @@ async function chMount3D(holder){ try{ if(CHSNAP&&!holder.style.backgroundImage)
   const ease=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
   let last=performance.now(), raf=0; const tick=now=>{ if(!holder.isConnected){ cancelAnimationFrame(raf); r.dispose(); pm.dispose(); return; } const dt=Math.min(.05,(now-last)/1000); last=now; const t=(now-st.t0)/1000;
     chest.position.y=0; chest.position.x=0; let shk=0; if(st.shake){ const s=(now-st.shake)/1000; if(s<.4){ shk=1-s/.4; chest.position.x=Math.sin(s*70)*.05*shk; chest.rotation.z=Math.sin(s*55)*.025*shk; } else chest.rotation.z=0; }
-    if(st.target>st.open) st.open=Math.min(st.target,st.open+dt/0.9); else if(st.target<st.open) st.open=Math.max(st.target,st.open-dt/0.5);
+    if(st.target>st.open) st.open=Math.min(st.target,st.open+dt/0.9); else if(st.target<st.open) st.open=Math.max(st.target,st.open-dt/(st.slam?0.13:0.5));
     let lidA=-ease(Math.min(1,st.open))*1.95; if(st.ready&&!st.target&&shk) lidA=-Math.abs(Math.sin(shk*20))*.07*shk;
     hinge.rotation.x=lidA; const o=Math.min(1,st.open*1.4); coins.visible=st.open>.05; glow.intensity=o*9; halo.material.opacity=Math.max(o*.9,st.target?0:(.2+Math.sin(t*1.5)*.08+Math.sin(t*4.7)*.025+(shk*.35))); halo.scale.set(3.2+Math.sin(t*1.5)*.15,2.2+Math.sin(t*1.5)*.1,1); key.intensity=2.4-o*.4;
     r.render(sc,cam); if(!holder._snap&&(holder._fr=(holder._fr||0)+1)>=3){ holder._snap=1; try{ CHSNAP=r.domElement.toDataURL('image/png'); }catch(e){} holder.style.backgroundImage='none'; } raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick);
@@ -4144,7 +4169,7 @@ function ovPkBg(x,W,H,k){ const o=CH_OV.find(z=>z[0]===k)||CH_OV[0], st=o[5]||['
 function chHtml(){ const left=chLeft(), broke=chBroke(), owned=CH_OV.filter(o=>chOwned('ov:'+o[0]));
   return `${chHead(false)}
   <div class="chpv"><span>Preview only you can see</span><button class="chpvt" id="chbroke">${broke?'Showing: real balance':'Showing: unlimited'}</button></div>
-  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small">Your next free chest opens in</span><b class="num" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`}<div class="chhow"><span class="${left?'':'on'}"><b>1</b>Knock on the chest to open it</span><span class="${left?'':'on'}"><b>2</b>Get up to 50 free gold</span><span class="${left?'on':''}"><b>3</b>A new chest every 24 hours</span></div>${refStoreRow()}</div></div>
+  <div class="chhero ${left?'':'ready'}">${ch3D()}<div class="chcta">${left?`<span class="muted small chtf">Your next free chest opens in</span><b class="num chtf" id="chtimer">${fmtClock(left)}</b>`:`<span class="chknocktxt" id="chknocktxt">Knock on the chest</span><span class="muted small">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`}<div class="chhow"><span class="${left?'':'on'}"><b>1</b>Knock on the chest to open it</span><span class="${left?'':'on'}"><b>2</b>Get up to 50 free gold</span><span class="${left?'on':''}"><b>3</b>A new chest every 24 hours</span></div>${refStoreRow()}</div></div>
   <div class="chsec"><b>Gold</b><span>Spend it on anything here</span></div>
   <div class="chrow center">${CH_GOLD.map(([n,a,p,t],i)=>`<button class="chitem gold" data-chbuy="${i}"><span class="chart gold">${t?`<em>${t}</em>`:''}<span class="chpile">${'<i class="chcoin"></i>'.repeat(i*2+1)}</span></span><b>${n}</b><span class="chamt">${chCoin(12)}${fmtN(a)}</span><span class="chprice usd">${p}</span></button>`).join('')}</div>
   <div class="chsec"><b>Card finishes</b><span>Tap to see it on your card</span></div>
@@ -4199,7 +4224,11 @@ const chDkCard=h=>`<div class="tcard tilty" style="width:100%;height:100%"><div 
 function tcTiltVars(el,rx,ry){ if(!el) return; const c=v=>Math.max(0,Math.min(100,v)), s=(k,v)=>el.style.setProperty(k,v); s('--rx',rx.toFixed(1)); s('--ry',ry.toFixed(1)); s('--tilt',ry.toFixed(1)); s('--mx',c(50+ry*1.5).toFixed(1)+'%'); s('--my',c(42-rx*1.5).toFixed(1)+'%'); s('--lx',c(50+ry*.8).toFixed(1)+'%'); s('--ly',c(30-rx*.6).toFixed(1)+'%'); s('--ang',(115+ry*.9).toFixed(1)+'deg'); }
 function tcDrops(){ if(tcDrops.h) return tcDrops.h; let s=11; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; }; let h='';
   for(let i=0;i<38;i++){ const big=r()>.78, w=big?2.6+r()*2.6:.9+r()*1.5, run=big&&r()<.55; h+=`<i class="${run?'run':''}" style="left:${(1+r()*95).toFixed(1)}%;top:${(3+r()*93).toFixed(1)}%;width:${w.toFixed(2)}%;aspect-ratio:1/${run?1.3:1.08}${run?`;--tr:${(120+r()*260).toFixed(0)}%`:''}"></i>`; }
+  for(let i=0;i<7;i++) h+=`<b class="drip" style="left:${(6+r()*86).toFixed(1)}%;--d:${(7+r()*6).toFixed(1)}s;--dl:${(-r()*12).toFixed(1)}s"></b>`;
   return tcDrops.h=`<i class="tcdrops">${h}</i>`; }
+function tcEmbers(){ if(tcEmbers.h) return tcEmbers.h; let s=23; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; }; let h='';
+  for(let i=0;i<34;i++){ const ash=r()<.35; h+=`<i class="${ash?'ash':''}" style="left:${(r()*96).toFixed(1)}%;--s:${(ash?1.8+r()*2.2:1.4+r()*2.4).toFixed(2)}%;--sx:${(r()*30-15).toFixed(0)}px;--d:${(3.5+r()*4).toFixed(1)}s;--dl:${(-r()*8).toFixed(1)}s"></i>`; }
+  return tcEmbers.h=`<i class="tcembers">${h}</i>`; }
 // v299: the card on top tilts a little by itself as it arrives; drag up/down (or around) to tilt it further; light follows the angle.
 function chDeck(keys,idx,o){ const m=chModal(`<div class="chdk ${o.cls||''}"><div class="chdk-stage"></div><span class="chdk-hint">${o.hint||'Swipe for more · drag up or down to tilt'}</span><div class="chdk-info"></div><span class="chpg-n"></span></div>`); m.classList.add('paged');
   const root=m.querySelector('.chdk'), st=root.querySelector('.chdk-stage'), info=root.querySelector('.chdk-info'), n=root.querySelector('.chpg-n'); let i=Math.max(0,Math.min(keys.length-1,idx)), d=null, noClick=0; const els=new Map(), seen=new Set();
@@ -4259,7 +4288,7 @@ const BK_EM={ boat:`<path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>`,
 const BK_FOR={paper:'boat',chrome:'wheel',holo:'boat',gold:'wheel',origleg:'boat',legendary:'boat',black:'ring',monogram:'ring',carbon:'anchor',marble:'ring',rosegold:'wheel',deepsea:'anchor',emerald:'ring',prism:'boat',monotilt:'ring',galaxy:'boat',starlight:'boat',fire:'flame',ice:'anchor',lava:'flame'};
 function chMatchBacks(){ return []; } // v299: matching backs live in CH_BK now
 function tcBackMatch(fin){ const f=TC_FINK[fin]; if(!f) return ''; const ink=f[3]==='l'?'ink-l':'';
-  return `<div class="tcf paper fin-${fin} ${ink} bkface"><i class="tcframe"></i><svg class="bkem em-${BK_FOR[fin]||'boat'}" viewBox="0 0 24 24" aria-hidden="true">${(BK_FOR[fin]||'boat')==='wheel'?`<g class="whl">${BK_EM.wheel}</g>`:BK_EM[BK_FOR[fin]||'boat']}</svg><b class="bkw">BOATS</b><span class="bks">CREW CARD</span><i class="tcgrain"></i><i class="tclight"></i>${fin==='ice'?tcDrops():''}</div>`; }
+  return `<div class="tcf paper fin-${fin} ${ink} bkface"><i class="tcframe"></i><svg class="bkem em-${BK_FOR[fin]||'boat'}" viewBox="0 0 24 24" aria-hidden="true">${(BK_FOR[fin]||'boat')==='wheel'?`<g class="whl">${BK_EM.wheel}</g>`:BK_EM[BK_FOR[fin]||'boat']}</svg><b class="bkw">BOATS</b><span class="bks">CREW CARD</span><i class="tcgrain"></i><i class="tclight"></i>${fin==='ice'?tcDrops():''}${fin==='fire'?tcEmbers():''}</div>`; }
 // v299: theme preview = a small phone with the feed, a workout card and the accent in that theme. Use / turn off (owner preview).
 // v299: theme preview = a small phone with the feed, a workout card and the accent in that theme. Use / turn off (owner preview).
 // v300: each theme has its own sounds; tap to hear them.
@@ -4304,16 +4333,16 @@ function openLoot(){ openChest(1); }
 // ---- v286: Treasure Chest pages (My loot on the left, Store on the right), swipe between them ----
 const CHD={p:0,t:0};
 function chHead(lt){ const broke=chBroke(); return `<div class="chtop chtop2"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button><div class="chttl"><b>Treasure Chest</b><div class="chtabs" role="tablist"><button role="tab" data-chtab="0" aria-selected="${!lt}" class="${lt?'':'on'}">Store</button><button role="tab" data-chtab="1" aria-selected="${!!lt}" class="${lt?'on':''}">My loot</button></div></div>${lt?`<span class="chbal ghost">${chCoin(16)}<span>${broke?fmtN(chBal()):'∞'}</span></span>`:`<button class="chbal" id="chbalbtn" aria-label="Get gold">${chCoin(16)}<span id="chbal" class="${broke?'':'inf'}">${broke?fmtN(chBal()):'∞'}</span></button>`}</div>`; }
-function chDuoSet(p,anim){ CHD.p=p; const sp=askEl.querySelector('.chpage.stpg'), lp=askEl.querySelector('.chpage.lootpg'); if(!sp||!lp) return; const tr=anim?'transform .45s cubic-bezier(.25,1,.5,1)':'none';
-  sp.style.transition=tr; lp.style.transition=tr; sp.style.visibility='visible'; lp.style.visibility='visible'; sp.style.transform=`translate3d(${(-p*100).toFixed(3)}vw,0,0)`; lp.style.transform=`translate3d(${((1-p)*100).toFixed(3)}vw,0,0)`; }
+function chDuoSet(p,anim){ CHD.p=p; const sp=askEl.querySelector('.chpage.stpg'), lp=askEl.querySelector('.chpage.lootpg'); if(!sp||!lp) return; const tr=anim?'transform .5s cubic-bezier(.22,1,.36,1),opacity .5s ease':'none'; const sc=askEl.querySelector('.chduo'); if(sc){ sc.style.transition=anim?'--chp .5s cubic-bezier(.22,1,.36,1)':'none'; sc.style.setProperty('--chp',String(p)); }
+  sp.style.transition=tr; lp.style.transition=tr; sp.style.visibility='visible'; lp.style.visibility='visible'; sp.style.transform=`translate3d(${(-p*100).toFixed(3)}vw,0,0)`; lp.style.transform=`translate3d(${((1-p)*100).toFixed(3)}vw,0,0)`; const cl=v=>Math.max(0,Math.min(1,v)); sp.style.opacity=String(1-.35*cl(p)); lp.style.opacity=String(1-.35*cl(1-p)); }
 function chTabsSync(t){ CHD.t=t; askEl.querySelectorAll('[data-chtab]').forEach(b=>{ const on=+b.dataset.chtab===t; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); }); }
 function chDuoGo(t,anim=true){ chTabsSync(t); const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; if(anim&&!RM&&Math.abs(CHD.p-t)>.001){ try{ navigator.vibrate&&navigator.vibrate(6); }catch(_){} } chDuoSet(t,anim&&!RM); }
 function chTabsWire(){ askEl.querySelectorAll('[data-chtab]').forEach(b=>b.onclick=()=>chDuoGo(+b.dataset.chtab)); chTabsSync(CHD.t||0); }
 function chDuoWire(t){ const sc=askEl.querySelector('.chduo'); if(!sc) return; CHD.p=t; CHD.t=t; chDuoSet(t,false); chTabsWire(); let d=null;
   const start=(x,y,tg)=>{ if(tg.closest){ if(tg.closest('.chmodal,.packfx,input,.chconfirm')) return; const row=tg.closest('.chrow'); if(row&&row.scrollWidth>row.clientWidth+4) return; } d={x,y,p:CHD.p,ax:'',v:0,lx:x,lt:performance.now()}; };
   const move=(x,y,e)=>{ if(!d) return false; const dx=x-d.x, dy=y-d.y; if(!d.ax){ if(Math.abs(dx)<10&&Math.abs(dy)<10) return false; d.ax=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'; } if(d.ax!=='x') return false;
-    const now=performance.now(); d.v=d.v*.5+((x-d.lx)/Math.max(1,now-d.lt))*.5; d.lx=x; d.lt=now; let p=d.p-dx/innerWidth; if(p<0) p*=.3; if(p>1) p=1+(p-1)*.3; chDuoSet(p,false); return true; };
-  const end=()=>{ if(!d) return; const q=d; d=null; if(q.ax!=='x') return; CHD.noClick=Date.now(); const dp=CHD.p-q.p; chDuoGo(q.v<-.35||dp>.22?1:q.v>.35||dp<-.22?0:(CHD.p>.5?1:0)); };
+    const now=performance.now(); d.v=d.v*.5+((x-d.lx)/Math.max(1,now-d.lt))*.5; d.lx=x; d.lt=now; let p=d.p-dx/innerWidth; if(p<0) p*=.3; if(p>1) p=1+(p-1)*.3; CHD.np=p; if(!CHD.raf) CHD.raf=requestAnimationFrame(()=>{ CHD.raf=0; chDuoSet(CHD.np,false); }); return true; };
+  const end=()=>{ if(!d) return; const q=d; d=null; if(CHD.raf){ cancelAnimationFrame(CHD.raf); CHD.raf=0; chDuoSet(CHD.np,false); } if(q.ax!=='x') return; CHD.noClick=Date.now(); const dp=CHD.p-q.p; chDuoGo(q.v<-.35||dp>.22?1:q.v>.35||dp<-.22?0:(CHD.p>.5?1:0)); };
   sc.addEventListener('touchstart',e=>{ if(e.touches.length===1) start(e.touches[0].clientX,e.touches[0].clientY,e.target); else d=null; },{passive:true,capture:true});
   sc.addEventListener('touchmove',e=>{ if(d&&move(e.touches[0].clientX,e.touches[0].clientY)&&e.cancelable) e.preventDefault(); },{passive:false,capture:true});
   sc.addEventListener('touchend',end,true); sc.addEventListener('touchcancel',end,true);
@@ -4349,7 +4378,7 @@ function ovPkStats(d,i){ d=d||{}; const unit=String(d.unit||(typeof Pf!=='undefi
 // v316: overlay packs redone (owner, Dec 4): streetwear, sleek and the same system everywhere.
 // Fonts: the streak lettering (Inter Tight 900, tight, lowercase) for words and numbers + Helvetica Neue caps for labels.
 // Bright pack colors, a hard drop shadow, the boat icon at the top and "logged on BOATS" at the bottom (skipped on full
-// stories and stickers, which draw their own). Five layouts per pack: headline, big number, board, tape (edge to edge), stamp.
+// stories and stickers, which draw their own). v317: the feed version only keeps the small boat icon (no "logged on BOATS"). Five layouts per pack: headline, big number, board, tape (edge to edge), stamp.
 const OVPK_AC={gymrat:'#C8FF3D',gymbaddie:'#FF5FB0',pirate:'#FF4D4D',treasure:'#FFD23F',deepsea:'#38E1FF'};
 const OVPK_LAY={gymrat:['A','E','B','C','D'],gymbaddie:['E','B','A','D','C'],pirate:['A','B','E','C','D'],treasure:['E','B','C','A','D'],deepsea:['C','B','E','A','D']};
 function ovPackDraw(x,W,H,pk,i,d){ d=d||{}; const idx=ovPackIdx(pk), slot=Math.max(0,idx.indexOf(i)>=0?idx.indexOf(i):i%5), lay=(OVPK_LAY[pk]||'ABCDE')[slot]||'A';
@@ -4362,7 +4391,7 @@ function ovPackDraw(x,W,H,pk,i,d){ d=d||{}; const idx=ovPackIdx(pk), slot=Math.m
   const rr=(X,Y,w,h,r)=>{ x.beginPath(); if(x.roundRect) x.roundRect(X,Y,w,h,r); else x.rect(X,Y,w,h); };
   x.save(); x.textBaseline='alphabetic'; hard();
   if(!OV_NOMARK){ const is=6*u; x.save(); x.translate(W/2-is/2,4.5*u); x.scale(is/24,is/24); x.strokeStyle=wh; x.lineJoin='miter'; x.miterLimit=8; x.lineWidth=2.2; for(const p of (OVP.boat||[])) x.stroke(new Path2D(p)); x.restore();
-    T('logged on BOATS',3.6,W/2,(hu-4.5)*u,'center',wh,D,900,-.03,60); }
+  }
   if(lay==='A'){ const ws=word.split(' '), lines=ws.length>1?[ws.slice(0,Math.ceil(ws.length/2)).join(' '),ws.slice(Math.ceil(ws.length/2)).join(' ')]:[word]; const sz=lines.length>1?17:22, lh=sz*.84; let y=hu-24-(lines.length-1)*lh;
     lines.forEach((ln,k)=>{ T(ln,sz,7*u,y*u,'left',k===lines.length-1&&lines.length>1?ac:(lines.length>1?wh:ac),D,900,-.05,86); y+=lh; });
     none(); x.fillStyle=ac; x.fillRect(7*u,(hu-20.5)*u,13*u,1.1*u); hard();
@@ -4457,7 +4486,8 @@ function drawOvConcept(x,W,H,o,j,d,h){ const {T,icon,u,D,IN,ac}=h, C=CH_OV_CONCE
     T(`EST. BOATS · ${stk} DAYS`,2.6,800,mut,cx,by+9*u,'center',.16,IN); } }
 function ovPkName(k,i){ if(i<5) return (CH_OV_ITEMS[k]||[])[i]||''; const c=CH_OV_CONCEPTS[k], w=c&&c.w[i-5]; return w?w.replace(/(^|\s)\S/g,s=>s.toUpperCase()):''; }
 
-function chKnock(){ const cx=document.getElementById('chx'); if(!cx||chLeft()||cx.classList.contains('open')) return; CH3.knock=(CH3.knock||0)+1; if(CH3.st) CH3.st.shake=performance.now(); SFX.knock(); cx.classList.remove('knocked'); void cx.offsetWidth; cx.classList.add('knocked'); try{ navigator.vibrate&&navigator.vibrate(CH3.knock<(CH3.need||3)?18:[20,40,30]); }catch(_){} try{ if(Pf.sound) tick&&tick(); }catch(_){}
+function chKnock(){ const cx=document.getElementById('chx'); if(!cx||cx.classList.contains('open')) return;
+  if(chLeft()){ if(CH3.st) CH3.st.shake=performance.now(); try{ SFX.knock(); }catch(_){} cx.classList.remove('knocked'); void cx.offsetWidth; cx.classList.add('knocked'); try{ navigator.vibrate&&navigator.vibrate(16); }catch(_){} const cta=cx.parentElement&&cx.parentElement.querySelector('.chcta'); if(cta){ cta.classList.add('knocking'); clearTimeout(chKnock.t); chKnock.t=setTimeout(()=>cta.classList.remove('knocking'),1600); } return; } CH3.knock=(CH3.knock||0)+1; if(CH3.st) CH3.st.shake=performance.now(); SFX.knock(); cx.classList.remove('knocked'); void cx.offsetWidth; cx.classList.add('knocked'); try{ navigator.vibrate&&navigator.vibrate(CH3.knock<(CH3.need||3)?18:[20,40,30]); }catch(_){} try{ if(Pf.sound) tick&&tick(); }catch(_){}
   const need=CH3.need||3, tx=document.getElementById('chknocktxt'); if(tx) tx.textContent=CH3.knock<need?['Keep knocking…','Something’s moving…','Almost…','One more?'][Math.min(3,CH3.knock-1)]:'';
   if(CH3.knock>=need) setTimeout(chOpenDaily,350); }
 // real-balance preview: purchases add gold with a count-up, spending deducts
@@ -4512,12 +4542,25 @@ SFX.aah=function(){ const c=this.c(); if(!c) return; const t=c.currentTime+.02, 
   for(const f of [523.25,659.25,783.99]) voice(f,t,.14,.08,'sawtooth',3200);
   for(const f of [523.25,659.25,783.99,1046.5]) for(const d of [-.004,.004]) voice(f*(1+d),t+.17,2.2,.07,'sawtooth',3600);
   for(const [f,st] of [[2093,t+.2],[2637,t+.28],[3136,t+.36],[4186,t+.46]]) voice(f,st,1.3,.05,'sine',9000); };
+// v317: Chest closes hard (slam + shake), then the timer fades back in. Before it's ready you can knock all you want.
+function chTimerStart(){ clearInterval(chWire.t); chWire.t=setInterval(()=>{ const el=document.getElementById('chtimer'); if(!el){ if(!askEl.querySelector('.chpage')) clearInterval(chWire.t); return; } const l=chLeft(); if(!l){ clearInterval(chWire.t); chRefresh(); return; } el.textContent=fmtClock(l); },1000); }
+function chSlamShut(){ const x=document.getElementById('chx'); if(!x) return; const st=CH3.st;
+  if(st){ st.slam=true; st.target=0; st.ready=false; } else { const c=document.getElementById('c3'); if(c){ c.style.transition='transform .14s cubic-bezier(.7,0,1,.5)'; c.style.transform=''; } }
+  x.classList.remove('open');
+  setTimeout(()=>{ try{ SFX.knock(); setTimeout(()=>SFX.knock(),90); }catch(_){} try{ navigator.vibrate&&navigator.vibrate([35,40,20]); }catch(_){} if(st){ st.shake=performance.now(); st.slam=false; } x.classList.remove('knocked'); void x.offsetWidth; x.classList.add('knocked'); },150);
+  setTimeout(()=>{ const cta=x.parentElement&&x.parentElement.querySelector('.chcta'); if(!cta) return; const keep=[...cta.querySelectorAll('.chhow,.chref2')], l=chLeft(); CH3.knock=0;
+    cta.innerHTML=l?`<span class="muted small chtf in">Your next free chest opens in</span><b class="num chtf in" id="chtimer">${fmtClock(l)}</b>`:`<span class="chknocktxt chtf in" id="chknocktxt">Knock on the chest</span><span class="muted small chtf in">Free every day. No purchase needed.${tcAllowed()?' (You can replay it.)':''}</span>`;
+    keep.forEach(n=>cta.appendChild(n)); if(l) chTimerStart(); },650); }
+// v317: phone notification when the free chest resets (apps only; chest is app-only), tap opens the Chest
+function chestNotify(){ try{ if(!IS_NATIVE||!tcAllowed()) return; const L=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications; if(!L) return;
+  const M=[['Ahoy! The chest is unlocked','Fresh gold washed ashore. Knock to claim it.'],['X marks the spot','Your free chest reset. Today’s loot is waiting.'],['Loot’s back in the hold','Knock on the chest to grab your free gold.'],['Gold ahoy, sailor','A new chest just surfaced. Claim it before the tide turns.'],['The vault creaks open…','Your daily treasure is ready. Come knock.']], m=M[Math.floor(Math.random()*M.length)];
+  Promise.resolve(L.cancel({notifications:[{id:7300}]})).catch(()=>{}).then(()=>L.schedule({notifications:[{id:7300,title:m[0],body:m[1],schedule:{at:new Date((Pf.chestAt||Date.now())+CH_DAY),allowWhileIdle:true},extra:{go:'chest'}}]})).catch(()=>{}); }catch(e){} }
 function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('chx'), box=document.getElementById('chxcoins'), amt=(lo=>lo+Math.floor(Math.random()*(51-lo)))([0,0,10,20,25,30][Math.min(5,CH3.knock||1)]), c=document.getElementById('c3');
   x.classList.add('open'); SFX.creak(); setTimeout(()=>SFX.coins(14,.9),620); if(CH3.st&&document.getElementById('glbox')?.classList.contains('gl')){ CH3.st.target=1; } else if(c){ c.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)'; c.style.transform='rotateX(-22deg) rotateY(-8deg)'; } try{ navigator.vibrate&&navigator.vibrate([15,60,25]); }catch(_){}
   for(let i=0;i<12;i++){ const k=document.createElement('i'); k.className='chcoin fly'; k.style.setProperty('--dx',(Math.random()*220-110)+'px'); k.style.setProperty('--dy',(-130-Math.random()*110)+'px'); k.style.animationDelay=(.55+i*.05)+'s'; box.appendChild(k); }
-  const cta=x.parentElement.querySelector('.chcta'); cta.innerHTML=`<b class="chwin">+<span id="chwin">0</span>${chCoin(22)}</b><span class="muted small">${tcAllowed()?'Everyone else waits 24 hours. You can replay it.':'Come back in 24 hours'}</span>`;
+  const cta=x.parentElement.querySelector('.chcta'), keepN=[...cta.querySelectorAll('.chhow,.chref2')]; cta.innerHTML=`<b class="chwin">+<span id="chwin">0</span>${chCoin(22)}</b><span class="muted small">${tcAllowed()?'Everyone else waits 24 hours. You can replay it.':'Come back in 24 hours'}</span>`; keepN.forEach(n=>cta.appendChild(n));
   const t0=performance.now(); const tick=()=>{ const f=Math.min(1,(performance.now()-t0-650)/800); const el=document.getElementById('chwin'); if(el){ const nv=Math.max(0,Math.round(amt*Math.max(0,f))); if(nv!==+el.textContent&&f>0&&(!tick.l||performance.now()-tick.l>55)){ tick.l=performance.now(); SFX.tick(f); } el.textContent=nv; } if(f<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  Pf.chestAt=Date.now(); document.querySelectorAll('.fchest.ready').forEach(b=>b.classList.remove('ready')); const was0=chBal(); Pf.mockGold=was0+amt; Store.save(); if(chBroke()) setTimeout(()=>chCountUp(was0,Pf.mockGold,2400),1400); setTimeout(chRefresh,tcAllowed()?5200:4200); }
+  Pf.chestAt=Date.now(); chestNotify(); document.querySelectorAll('.fchest.ready').forEach(b=>b.classList.remove('ready')); const was0=chBal(); Pf.mockGold=was0+amt; Store.save(); if(chBroke()) setTimeout(()=>chCountUp(was0,Pf.mockGold,2400),1400); setTimeout(chSlamShut,tcAllowed()?4600:3800); }
 function chPackFx(kind,k){ const me=Social.me(), isF=kind==='fin', nm=isF?(TC_FINK[k]||[])[1]:(chBkItem(k)||[])[1]; if(!nm) return;
   const fx=document.createElement('div'); fx.className='packfx v2';
   fx.innerHTML=`<button class="tcbtn chmx" aria-label="Close">${ic('x','sm')}</button><div class="pfx2-hint">Swipe across the top to tear it open</div><div class="pfx2-stage"><i class="pfx-rays"></i><i class="pkglow"></i><div class="pkfloat"><div class="tcard sealed"><div class="tcface front">${isF?tcBack():tcFront(me)}</div><div class="tcface back">${isF?tcFront(me,k):tcBack(k)}</div></div></div>${tcSleeveHtml('BOATS',esc(nm.toUpperCase())+(isF?' FINISH':' BACK'))}</div><div class="pfx2-name"><b>${esc(nm)}${isF?'':' back'}</b><span>New ${isF?'card finish':'card back'} unlocked</span></div><div class="pfx-btns"><button class="btn primary ios" id="pfxeq">Equip</button><button class="btn ios" id="pfxdone">Done</button></div>`;
@@ -7927,6 +7970,7 @@ window.addEventListener('unhandledrejection',e=>reportErr('background',e.reason)
     if(asked) return; asked = true; try{ localStorage.setItem('boatsNotifAsked', '1'); }catch(e){}
     try{ if(PN){ const r = await PN.requestPermissions(); if(r.receive === 'granted') await PN.register(); } else if(LN) await LN.requestPermissions(); }catch(e){}
   }
+  if(LN){ try{ LN.addListener('localNotificationActionPerformed', ev => { try{ const ex=(ev.notification&&ev.notification.extra)||{}; if(ex.go==='chest') setTimeout(()=>{ try{ if(tcAllowed()){ askEl.innerHTML=''; openChest(); } }catch(_){} },500); }catch(e){} }); }catch(e){} }
   if(PN){
     PN.addListener('registration', t => { try{ window.boatsSavePushToken && window.boatsSavePushToken(t.value, PLATFORM); }catch(e){} });
     PN.addListener('pushNotificationActionPerformed', ev => {
