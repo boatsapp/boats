@@ -124,6 +124,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Membership naming/badge ideas given to the owner (waiting on a pick): name BOATS Premium vs Captain; badge next to username on feed, comments, profile.
 
 ## Status
+- v317 Chest: space under the chest fixed (`.chcta` min-height, 1-2-3 + invite row kept while open), lid slams shut + shake then the timer fades in (`chSlamShut`, `st.slam`), knocking before it's ready just shakes (timer hides while knocking). Phone notification when the free chest resets (`chestNotify`, local id 7300, pirate lines, tap opens the Chest). Store/My loot swipe: rAF, sliding pill (`--chp`), soft fade. Ice card: drops slide down and run off (`b.drip`), haze; Fire card: flicker + embers/ash rising (`tcEmbers`).
 - v308 (Dec 4): overlay packs = owner's 5 picks each (`CH_OV_PICKS`, indexes 0-4 original designs, 5-24 = concepts):
   Gym Rat: Rack Hog, Gym Rat, Reps, Pump Meter, Rat Report. Gym Baddie: Glute Day, Pump Report, Baddie Monthly, Hot Girl
   Walk, Baddie Board. Pirate: Captain's Log, Ship's Log, Loot, Crew Board, Cannon Power. Treasure: Gold Streak, Treasure
