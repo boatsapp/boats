@@ -1378,6 +1378,27 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v311: themes reach the rest of the app: DM bubbles, send/camera/publish buttons, rest-over flash; live ring stays green
+   everywhere; the feedback button is a small round button that hides while you scroll */
+:root[data-cth] .bub.me,:root[data-cth] .bub.me.hasphoto span:not(.dmphoto),:root[data-cth] .recsend,:root[data-cth] .dmcam,:root[data-cth] .finbtn.pub{background:linear-gradient(135deg,rgba(var(--th-rgb),1),rgba(var(--th2-rgb),1))!important;color:#141210!important}
+:root[data-cth] .finbtn.pub small{color:rgba(20,18,16,.75)!important}
+:root[data-cth] .flash{background:radial-gradient(60% 45% at 50% 50%,rgba(var(--th-rgb),.32),rgba(var(--th-rgb),0) 75%)!important}
+:root[data-cth] .flash::after{background:conic-gradient(from 0deg,rgba(255,255,255,.8),rgba(var(--th-rgb),.45) 40deg,transparent 85deg)!important}
+:root[data-cth] .wnbox .wnic{background:linear-gradient(160deg,rgba(var(--th-rgb),.28),rgba(var(--th-rgb),.08))!important;border-color:rgba(var(--th-rgb),.35)!important}
+.avbtn.pst-gym .av.lg{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #4FC283,0 0 16px rgba(79,194,131,.45)!important}
+html body .fbk{width:38px;height:38px;padding:0!important;justify-content:center;gap:0;transition:opacity .25s,transform .25s}
+html body .fbk span{display:none}html body .fbk svg{width:18px;height:18px}
+body.scrolling .fbk{opacity:0;transform:translateY(10px) scale(.9);pointer-events:none}
+/* v311: workout cards keep the classic colors in every theme (easy to read mid-set); finish screen glow in the theme color */
+:root[data-cth] .ex-card{--bg:#0A0A09;--surface:#1A1A19;--surface-2:#242423;--line:#2B2B29;--fg:#EDECE8;--muted:#9C9992;--faint:#6E6C67;--accent:#5BC0EB;--accent-soft:#12303F;--good:#4FC283;--good-soft:#173324;--streak:#FF6A2E;--streak-soft:#3A2116;--bad:#FF6B55;--bad-soft:#3A1C17;--miss:#B85A4D}
+:root[data-cth][data-theme="light"] .ex-card{--bg:#F2F2F0;--surface:#FFFFFF;--surface-2:#E6E6E2;--line:#E2E2DE;--fg:#111110;--muted:#6B6B66;--faint:#A3A29C;--accent:#2E9FD8;--accent-soft:#E1F1FA;--good:#2F9E62;--good-soft:#E2F3E9;--streak:#F2541B;--streak-soft:#FDE9E0;--bad:#D2452E;--bad-soft:#FBE6E2;--miss:#C46A5C}
+:root[data-cth] .fin3{background:radial-gradient(120% 80% at 50% 36%,color-mix(in srgb,rgb(var(--fin-rgb,63,211,154)) 16%,#050505),#050505 72%)}
+/* v311: share a see-through sticker (like Strava): copy it and paste into an Instagram / Snapchat story, or save it */
+.stkpop .stkprev{margin:6px 0 2px;height:150px;border-radius:14px;background:repeating-conic-gradient(#2b2b29 0 25%,#3a3a37 0 50%) 0 0/18px 18px;display:grid;place-items:center;overflow:hidden}
+:root[data-theme="light"] .stkpop .stkprev{background:repeating-conic-gradient(#e4e4e0 0 25%,#f4f4f1 0 50%) 0 0/18px 18px}
+.stkpop .stkprev img{max-width:86%;max-height:132px;object-fit:contain}.stkpop .stkprev .muted{font-size:13px}
+.stkpop .stkgo{width:100%;margin-top:8px}.stkpop .askbtns .btn{white-space:nowrap}
+.stkpop ol{margin:6px 0 4px;padding-left:20px;text-align:left;font-size:14px;line-height:1.5}
 /* v310: app themes change the whole experience: glow behind every screen (no more flat black), streak flame/ring/dots,
    progress colors and links in the theme color, and a slow glowing ring that travels around the menu */
 @property --cthang{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -1532,7 +1553,7 @@ html body .wd .dot.done{background:#FF4B3A;box-shadow:0 0 6px rgba(255,75,58,.55
 /* v295: workout complete - three looks picked at random (radar lock, sets ring, stamp) */
 .fin3{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 80% at 50% 36%,#0f2219,#050505 72%);color:#F4F3EF;animation:fadeS .25s ease;overflow:hidden}
 .fin3 .fbox{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center}
-.fin3 .feb{font:800 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#3FD39A;margin-top:18px}
+.fin3 .feb{font:800 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--fin,#3FD39A);margin-top:18px}
 .fin3 .ftl{font:900 34px/1.02 var(--display);letter-spacing:-.03em;margin:8px 0 4px}
 .fin3 .fsub{color:rgba(244,243,239,.6);font-size:14px}
 .fin3 .fst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:18px}
@@ -1550,19 +1571,19 @@ html body .wd .dot.done{background:#FF4B3A;box-shadow:0 0 6px rgba(255,75,58,.55
 .fin3 .fchk svg{width:70px;height:70px;stroke:#04130c;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.2)}
 .fin3 .fchk.on svg{animation:fin3pop .55s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes fin3pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
-.fin3 .fshock{position:absolute;left:0;top:0;width:170px;height:170px;border-radius:50%;border:2px solid #3FD39A;opacity:0}
+.fin3 .fshock{position:absolute;left:0;top:0;width:170px;height:170px;border-radius:50%;border:2px solid var(--fin,#3FD39A);opacity:0}
 .fin3 .fshock.on{animation:fin3shock .8s ease-out forwards}
 @keyframes fin3shock{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 .fin3 .fring{position:relative;width:170px;height:170px}.fin3 .fring>svg{width:170px;height:170px;transform:rotate(-90deg)}
 .fin3 .fring .seg{stroke:#2a2a26;stroke-width:11;fill:none;transition:stroke .15s}
-.fin3 .fring .seg.on{stroke:#3FD39A;filter:drop-shadow(0 0 4px rgba(63,211,154,.7))}
+.fin3 .fring .seg.on{stroke:var(--fin,#3FD39A);filter:drop-shadow(0 0 4px rgba(var(--fin-rgb,63,211,154),.7))}
 .fin3 .fring .fmid{position:absolute;inset:0;display:grid;place-items:center;font:900 36px var(--display);font-variant-numeric:tabular-nums}
-.fin3 .fring .fmid svg{position:absolute;width:62px;height:62px;stroke:#3FD39A;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.fin3 .fring .fmid svg{position:absolute;width:62px;height:62px;stroke:var(--fin,#3FD39A);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
 .fin3 .fring.done .fmid span{opacity:0;transition:opacity .2s}.fin3 .fring.done .fmid svg{animation:fin3draw .45s ease-out forwards}
 @keyframes fin3draw{to{stroke-dashoffset:0}}
 .fin3 .fstamp{font:900 68px/.9 var(--display);letter-spacing:-.05em;opacity:0;transform:scale(2.6) rotate(-8deg);animation:fin3slam .42s cubic-bezier(.3,1.3,.5,1) .2s forwards}
 @keyframes fin3slam{0%{opacity:0;transform:scale(2.6) rotate(-8deg)}70%{opacity:1;transform:scale(.94) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
-.fin3 .fstamp em{display:block;font:800 13px var(--body);letter-spacing:.3em;color:#3FD39A;font-style:normal;margin-top:12px}
+.fin3 .fstamp em{display:block;font:800 13px var(--body);letter-spacing:.3em;color:var(--fin,#3FD39A);font-style:normal;margin-top:12px}
 .fin3 .fshake{animation:fin3shake .35s .55s}
 @keyframes fin3shake{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
 .fin3 .fstage{position:relative;width:170px;height:170px}.fin3 .fstage canvas{width:170px;height:170px;display:block}
@@ -1572,8 +1593,8 @@ html body .wd .dot.done{background:#FF4B3A;box-shadow:0 0 6px rgba(255,75,58,.55
 .fin3 .fflap::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.8)}
 .fin3 .fflap.flip{animation:fin3flip .09s linear}
 @keyframes fin3flip{50%{transform:scaleY(.1)}}
-.fin3 .fflapw{font:900 12px var(--body);letter-spacing:.32em;color:#3FD39A;margin-top:10px}
-.fin3 .fbadge{width:62px;height:62px;border-radius:50%;background:#3FD39A;display:grid;place-items:center;margin:14px auto 0;opacity:0;transform:scale(.2)}
+.fin3 .fflapw{font:900 12px var(--body);letter-spacing:.32em;color:var(--fin,#3FD39A);margin-top:10px}
+.fin3 .fbadge{width:62px;height:62px;border-radius:50%;background:var(--fin,#3FD39A);display:grid;place-items:center;margin:14px auto 0;opacity:0;transform:scale(.2)}
 .fin3 .fbadge.on{animation:fin3pop .55s cubic-bezier(.2,1.6,.4,1) forwards}.fin3.settled .fbadge{opacity:1;transform:none;animation:none}
 .fin3 .fbadge svg{width:32px;height:32px;stroke:#04130c;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .fin3.settled .fchk svg{opacity:1;transform:none;animation:none}
@@ -2661,7 +2682,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v310';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v311';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3228,17 +3249,19 @@ function doneLine(a){ const id=String((a&&a.id)||''); let h=0; for(const ch of i
 function finTone(f,t0,d,type,g,f2){ const c=SFX.c(); if(!c) return; const t=c.currentTime+t0, o=c.createOscillator(), v=c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+d); v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g||.18,t+.01); v.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(v).connect(c.destination); o.start(t); o.stop(t+d+.05); }
 function finLock(){ finTone(392,0,.5,'triangle',.16); finTone(587,.02,.5,'triangle',.12); finTone(784,.05,.75,'sine',.12); finTone(120,0,.18,'sine',.3,60); hap('HEAVY'); setTimeout(()=>hap('MEDIUM'),130); try{ if(!IS_NATIVE) navigator.vibrate&&navigator.vibrate([30,40,70]); }catch(_){} }
 function finCount(delay){ setTimeout(()=>document.querySelectorAll('.fin3 [data-fcount]').forEach(el=>{ const to=+el.dataset.fcount, t0=performance.now(); const f=t=>{ if(!el.isConnected) return; const k=Math.min(1,(t-t0)/700); el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString(); if(k<1) requestAnimationFrame(f); }; el.textContent='0'; requestAnimationFrame(f); }),delay); }
-function finAnim(V,hit,sets,settled){ const root=document.querySelector('.fin3.fin'+V); if(!root) return; const still=settled||matchMedia('(prefers-reduced-motion: reduce)').matches, quiet=!!settled; const done=()=>{ if(S.sheet&&S.sheet.kind==='done') S.sheet.fin=true; };
+// NEWV: finish screens draw in the theme color (classic BOATS keeps the green)
+function finRGB(){ try{ return getComputedStyle(document.documentElement).getPropertyValue('--fin-rgb').trim()||'63,211,154'; }catch(e){ return '63,211,154'; } }
+function finAnim(V,hit,sets,settled){ const FR=finRGB(), FC=`rgb(${FR})`; const root=document.querySelector('.fin3.fin'+V); if(!root) return; const still=settled||matchMedia('(prefers-reduced-motion: reduce)').matches, quiet=!!settled; const done=()=>{ if(S.sheet&&S.sheet.kind==='done') S.sheet.fin=true; };
   if(V==='A'){ const cv=document.getElementById('fincv'); if(!cv) return; const x=cv.getContext('2d'), W=340, C=170, R=160, t0=performance.now(), dur=still?1:1800, pinged=[], blips=[[.3,-.5,.25],[-.45,.2,.5],[.15,.55,.75],[-.2,-.6,.95]]; let locked=false;
     const draw=t=>{ if(!cv.isConnected) return; const e=(t-t0)/dur, k=Math.min(1,e); x.clearRect(0,0,W,W);
       x.fillStyle='#071510'; x.beginPath(); x.arc(C,C,R,0,7); x.fill();
       const ang=-Math.PI/2+k*Math.PI*2;
-      x.fillStyle='rgba(63,211,154,.22)'; x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,-Math.PI/2,ang); x.closePath(); x.fill();
-      for(let i=0;i<24;i++){ const a2=ang-i*.035; x.fillStyle=`rgba(63,211,154,${.5*(1-i/24)})`; x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,a2-.036,a2); x.closePath(); x.fill(); }
-      x.strokeStyle='rgba(63,211,154,.25)'; x.lineWidth=2; for(let i=1;i<=4;i++){ x.beginPath(); x.arc(C,C,R*i/4,0,7); x.stroke(); }
+      x.fillStyle=`rgba(${FR},.22)`; x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,-Math.PI/2,ang); x.closePath(); x.fill();
+      for(let i=0;i<24;i++){ const a2=ang-i*.035; x.fillStyle=`rgba(${FR},${.5*(1-i/24)})`; x.beginPath(); x.moveTo(C,C); x.arc(C,C,R,a2-.036,a2); x.closePath(); x.fill(); }
+      x.strokeStyle=`rgba(${FR},.25)`; x.lineWidth=2; for(let i=1;i<=4;i++){ x.beginPath(); x.arc(C,C,R*i/4,0,7); x.stroke(); }
       x.beginPath(); x.moveTo(C-R,C); x.lineTo(C+R,C); x.moveTo(C,C-R); x.lineTo(C,C+R); x.stroke();
-      blips.forEach(([bx,by,at],i)=>{ if(k>=at){ if(!pinged[i]){ pinged[i]=1; if(!quiet){ finTone(1320,0,.25,'sine',.08); hap('LIGHT'); } } const age=Math.min(1,(e-at)*2); x.fillStyle=`rgba(63,211,154,${1-age*.5})`; x.beginPath(); x.arc(C+bx*R,C+by*R,6+age*5,0,7); x.fill(); } });
-      if(e>=1){ const f=Math.min(1,(e-1)*4); x.fillStyle=`rgba(63,211,154,${f})`; x.beginPath(); x.arc(C,C,R*(.92+.08*f),0,7); x.fill(); }
+      blips.forEach(([bx,by,at],i)=>{ if(k>=at){ if(!pinged[i]){ pinged[i]=1; if(!quiet){ finTone(1320,0,.25,'sine',.08); hap('LIGHT'); } } const age=Math.min(1,(e-at)*2); x.fillStyle=`rgba(${FR},${1-age*.5})`; x.beginPath(); x.arc(C+bx*R,C+by*R,6+age*5,0,7); x.fill(); } });
+      if(e>=1){ const f=Math.min(1,(e-1)*4); x.fillStyle=`rgba(${FR},${f})`; x.beginPath(); x.arc(C,C,R*(.92+.08*f),0,7); x.fill(); }
       if(e>=1&&!locked){ locked=true; root.querySelector('.fchk')?.classList.add('on'); if(!quiet){ root.querySelector('.fshock')?.classList.add('on'); finLock(); } done(); }
       if(e<1.4) requestAnimationFrame(draw); };
     requestAnimationFrame(draw); if(!quiet) finCount(2300); return; }
@@ -3249,26 +3272,26 @@ function finAnim(V,hit,sets,settled){ const root=document.querySelector('.fin3.f
     const lockNow=()=>{ locked=true; root.querySelector('.fchk')?.classList.add('on'); if(!quiet) finLock(); done(); };
     const f=t=>{ if(!cv.isConnected) return; const e=(t-t0)/1000; let more=false;
       if(V==='D'){ const C=170; x.clearRect(0,0,340,340);
-        for(let k=0;k<3;k++){ const st=k*.5; if(e>st){ const a=Math.min(1,(e-st)/1.1); if(a<1){ x.strokeStyle=`rgba(63,211,154,${(1-a)*.9})`; x.lineWidth=4; x.beginPath(); x.arc(C,C,40+a*125,0,7); x.stroke(); } if(n<=k){ n=k+1; if(!quiet){ finTone(1200,0,.35,'sine',.09); finTone(1800,.02,.25,'sine',.04); hap('LIGHT'); } } } }
-        const p=Math.min(1,Math.max(0,(e-1.5)*4)); x.fillStyle=`rgba(63,211,154,${.15+p*.85})`; x.beginPath(); x.arc(C,C,66+6*Math.sin(p*Math.PI),0,7); x.fill();
+        for(let k=0;k<3;k++){ const st=k*.5; if(e>st){ const a=Math.min(1,(e-st)/1.1); if(a<1){ x.strokeStyle=`rgba(${FR},${(1-a)*.9})`; x.lineWidth=4; x.beginPath(); x.arc(C,C,40+a*125,0,7); x.stroke(); } if(n<=k){ n=k+1; if(!quiet){ finTone(1200,0,.35,'sine',.09); finTone(1800,.02,.25,'sine',.04); hap('LIGHT'); } } } }
+        const p=Math.min(1,Math.max(0,(e-1.5)*4)); x.fillStyle=`rgba(${FR},${.15+p*.85})`; x.beginPath(); x.arc(C,C,66+6*Math.sin(p*Math.PI),0,7); x.fill();
         if(p<1){ x.save(); x.translate(C-38,C-40); x.scale(3.2,3.2); x.strokeStyle='#F4F3EF'; x.lineWidth=.95; x.lineJoin='miter'; x.globalAlpha=1-p; x.stroke(BP); x.restore(); }
         if(e>=1.5&&!locked) lockNow(); more=e<2.2; }
       else if(V==='E'){ const C=170, R=150, k=Math.min(1,e/1.7); x.clearRect(0,0,340,340);
         if(!locked){ x.save(); x.beginPath(); x.arc(C,C,R,0,7); x.clip(); x.fillStyle='#0b1a14'; x.fillRect(0,0,340,340); const lvl=C+R-(2*R+10)*(1-Math.pow(1-k,2));
-          for(const [amp,ph,al] of [[9,0,.45],[7,1.7,.85]]){ x.fillStyle=`rgba(63,211,154,${al})`; x.beginPath(); x.moveTo(0,340); for(let px=0;px<=340;px+=6) x.lineTo(px,lvl+Math.sin(px/38+e*5+ph)*amp*(1-k*.6)); x.lineTo(340,340); x.fill(); }
-          x.restore(); x.strokeStyle='rgba(63,211,154,.5)'; x.lineWidth=3; x.beginPath(); x.arc(C,C,R,0,7); x.stroke();
+          for(const [amp,ph,al] of [[9,0,.45],[7,1.7,.85]]){ x.fillStyle=`rgba(${FR},${al})`; x.beginPath(); x.moveTo(0,340); for(let px=0;px<=340;px+=6) x.lineTo(px,lvl+Math.sin(px/38+e*5+ph)*amp*(1-k*.6)); x.lineTo(340,340); x.fill(); }
+          x.restore(); x.strokeStyle=`rgba(${FR},.5)`; x.lineWidth=3; x.beginPath(); x.arc(C,C,R,0,7); x.stroke();
           const tk=Math.floor(k*8); if(tk>last&&k<1){ last=tk; if(!quiet) finTone(500+tk*60,0,.07,'sine',.05); } }
         if(k>=1&&!locked) lockNow();
-        if(locked){ x.fillStyle='#3FD39A'; x.beginPath(); x.arc(C,C,R,0,7); x.fill(); }
+        if(locked){ x.fillStyle=FC; x.beginPath(); x.arc(C,C,R,0,7); x.fill(); }
         more=e<2.4; }
       else { const k=Math.min(1,e/1.8), ease=1-Math.pow(1-k,3), wy=200; x.clearRect(0,0,480,300);
-        x.strokeStyle='rgba(63,211,154,.6)'; x.lineWidth=5; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+Math.sin(px/28+e*4)*7); x.stroke();
-        x.strokeStyle='rgba(63,211,154,.25)'; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+24+Math.sin(px/34-e*3)*6); x.stroke();
+        x.strokeStyle=`rgba(${FR},.6)`; x.lineWidth=5; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+Math.sin(px/28+e*4)*7); x.stroke();
+        x.strokeStyle=`rgba(${FR},.25)`; x.beginPath(); for(let px=0;px<=480;px+=6) x.lineTo(px,wy+24+Math.sin(px/34-e*3)*6); x.stroke();
         const bx=30+ease*300, by=wy-22+Math.sin(bx/28+e*4)*7; x.save(); x.translate(bx-34,by-40); x.scale(3,3); x.strokeStyle='#F4F3EF'; x.lineWidth=1.3; x.lineJoin='miter'; x.stroke(BP); x.restore();
         const fx=420, fy=wy-30;
         if(k>=1&&!locked){ locked=true; if(!quiet){ finTone(147,0,.7,'sawtooth',.08); finTone(220,0,.7,'sawtooth',.06); setTimeout(finLock,250); } done(); }
         if(!locked){ x.fillStyle='#E8B84A'; x.beginPath(); x.arc(fx,fy,16,0,7); x.fill(); x.fillRect(fx-2,fy-46,4,36); }
-        else { const p=Math.min(1,Math.max(0,(e-1.8)*4)); x.fillStyle='#3FD39A'; x.beginPath(); x.arc(fx,fy,16+p*24,0,7); x.fill(); if(p>0){ x.save(); x.translate(fx-22*p,fy-22*p); x.scale(1.85*p,1.85*p); x.strokeStyle='#04130c'; x.lineWidth=3.4; x.lineCap='round'; x.lineJoin='round'; x.stroke(new Path2D('M5 12.5l4.5 4.5L19 7.5')); x.restore(); } }
+        else { const p=Math.min(1,Math.max(0,(e-1.8)*4)); x.fillStyle=FC; x.beginPath(); x.arc(fx,fy,16+p*24,0,7); x.fill(); if(p>0){ x.save(); x.translate(fx-22*p,fy-22*p); x.scale(1.85*p,1.85*p); x.strokeStyle='#04130c'; x.lineWidth=3.4; x.lineCap='round'; x.lineJoin='round'; x.stroke(new Path2D('M5 12.5l4.5 4.5L19 7.5')); x.restore(); } }
         more=e<2.6; }
       if(more) requestAnimationFrame(f); };
     requestAnimationFrame(f); if(!quiet) finCount(V==='D'?2200:V==='E'?2400:2500); return; }
@@ -3902,7 +3925,7 @@ const TH_X={allgold:{d:['232,184,74','255,214,120','#F2C14E','#F5D274'],l:['184,
   sunset:{d:['255,138,92','255,184,92','#FF8A5C','#FFB35C'],l:['224,102,58','214,140,30','#E0663A','#C7811A']}};
 // v310: each theme also recolors the streak (flame, ring, dots), progress greens and links, and sets the glow colors
 function thX(k,m){ const x=(TH_X[k]||{})[m]; if(!x) return {}; const h=x[2].replace('#',''), rgb=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).join(',');
-  return {'th-rgb':x[0],'th2-rgb':x[1],'th-a':m==='d'?'.26':'.16',streak:x[2],'streak-rgb':rgb,'streak-soft':`color-mix(in srgb,${x[2]} 16%,${m==='d'?'#111':'#fff'})`,good:x[3],'good-soft':`color-mix(in srgb,${x[3]} 16%,${m==='d'?'#111':'#fff'})`}; }
+  return {fin:x[2],'fin-rgb':rgb,'th-rgb':x[0],'th2-rgb':x[1],'th-a':m==='d'?'.26':'.16',streak:x[2],'streak-rgb':rgb,'streak-soft':`color-mix(in srgb,${x[2]} 16%,${m==='d'?'#111':'#fff'})`,good:x[3],'good-soft':`color-mix(in srgb,${x[3]} 16%,${m==='d'?'#111':'#fff'})`}; }
 function cthCss(){ const v=p=>Object.entries(p).map(([a,b])=>`--${a}:${b}`).join(';'); return CH_TH.map(([k,,,,p])=>{ const L={...p.l,...thX(k,'l')}, D={...p.d,...thX(k,'d')}; return `:root[data-cth="${k}"]{${v(L)}}@media (prefers-color-scheme:dark){:root[data-cth="${k}"]:not([data-theme="light"]){${v(D)}}}:root[data-cth="${k}"][data-theme="dark"]{${v(D)}}`; }).join('\n'); }
 function cthApply(){ try{ const k=(tcAllowed()&&Pf.cosTheme&&CH_TH.some(t=>t[0]===Pf.cosTheme))?Pf.cosTheme:'', r=document.documentElement; if(!document.getElementById('cthcss')){ const s=document.createElement('style'); s.id='cthcss'; s.textContent=cthCss(); document.head.appendChild(s); } if((r.dataset.cth||'')===k) return; if(k) r.dataset.cth=k; else delete r.dataset.cth; }catch(e){} }
 function thMock(k,dark){ dark=dark!==false; const t=CH_TH.find(x=>x[0]===k), p=t?(dark?t[4].d:t[4].l):(dark?TH_BASE.d:TH_BASE.l);
@@ -4948,6 +4971,7 @@ let FPG=null;
 // Swiping through a suite's moves must never move the exercise cards behind it (scroll chaining at the ends)
 document.addEventListener('touchstart',e=>{ const m=e.target.closest&&e.target.closest('.sumoves'); if(!m||m.scrollWidth<=m.clientWidth+2) return; const car=document.getElementById('car'); if(car){ car.style.overflowX='hidden'; } },{passive:true,capture:true});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{ const car=document.getElementById('car'); if(car&&car.style.overflowX==='hidden'){ setTimeout(()=>{ car.style.overflowX=''; },60); } },{passive:true,capture:true}));
+let SCRT=0; document.addEventListener('scroll',()=>{ document.body.classList.add('scrolling'); clearTimeout(SCRT); SCRT=setTimeout(()=>document.body.classList.remove('scrolling'),700); },{capture:true,passive:true});
 document.addEventListener('scroll',e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains('sumoves')) t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4); },true);
 // v225: pinch to zoom feed photos (Instagram-style: zooms over the page, springs back when you let go)
 (()=>{ let Z=null; const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
@@ -6044,7 +6068,7 @@ function vSheet(){
       <div class="fpbody">
       <textarea class="fgcap" id="f-cap" rows="1" maxlength="200" placeholder="Caption your workout" aria-label="Caption">${esc(sh.caption||'')}</textarea>
       <div class="fgacts">${hasPic&&!pt?`<button class="fgpost" data-a="fin-post-now">${ic('send','sm')}Post</button>`:`<button class="fgpost" data-a="fin-private">${ic('check','sm')}${hasPic?'Save · 3 posts today':'Save workout'}</button>`}</div>
-      ${hasPic?`<div class="fghalf"><button class="fgshare" data-a="fin-story" aria-label="Share story to Instagram or Snapchat">${ic('share','sm')}Share as story</button>${!pt?`<button class="fgshare" data-a="fin-private" aria-label="Save privately">${ic('lock','sm')}Private</button>`:''}</div>`:''}
+      ${hasPic?`<div class="fghalf"><button class="fgshare" data-a="stk-open" aria-label="Share story to Instagram or Snapchat">${ic('share','sm')}Share as story</button>${!pt?`<button class="fgshare" data-a="fin-private" aria-label="Save privately">${ic('lock','sm')}Private</button>`:''}</div>`:(hasEx?`<div class="fghalf"><button class="fgshare" data-a="stk-open" aria-label="Share a sticker to Instagram or Snapchat">${ic('share','sm')}Share sticker</button></div>`:'')}
       <button class="fgdel" data-a="discard-ask">Delete workout</button>
       </div>
       ${sh.exOpen?`<div class="fgpanel" data-a="fin-ex-close"><div class="fgpcard" data-stop><div class="rowx"><b class="h2" style="flex:1;font-size:20px">${esc(workoutLabel(a.day))}</b><button class="iconbtn" data-a="fin-ex-close" aria-label="Close">${ic('x')}</button></div>
@@ -6109,7 +6133,7 @@ function vSheet(){
        ${isShared(w.id)?`<div class="rowx" style="gap:8px;color:var(--muted);font-size:13px"><span style="color:var(--good);display:inline-flex">${ic('check','sm')}</span>Public on your feed. Change the look and update it.</div>${w.pump?`<button class="btn primary" data-a="ex-update" data-v="${esc(w.id)}">${ic('reset','sm')}Update post</button>`:''}`
          :w.pump?`<button class="btn primary" data-a="ex-post" data-v="${esc(w.id)}" ${Social.postedToday()?'disabled':''}>${ic('send','sm')}Post to feed</button>${Social.postedToday()?'<div class="muted small">You’ve shared 3 posts today. Post this one tomorrow.</div>':''}`
          :`<button class="btn primary" data-a="pump-add" data-v="${esc(w.id)}">${ic('camera','sm')}Add a photo to post it</button>`}
-       <button class="btn ghost" data-a="ov-save">${ic('dl','sm')}Save story</button>`); }
+       <button class="btn ghost" data-a="stk-open">${ic('share','sm')}Share to story</button>`); }
   if(sh.kind==='emailin'){ return wrap(`<div class="rowx"><span class="h2" style="flex:1">Sign in with email</span><button class="iconbtn" data-a="close-sheet" aria-label="Close">${ic('x')}</button></div>`,
       `<p class="muted" style="margin:0">For test accounts. Most people sign in with Apple or Google.</p>
        <div class="field"><label for="em-addr">Email</label><input class="input" id="em-addr" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
@@ -7081,6 +7105,10 @@ const A = {
     S.sheet.step='config'; S.sheet.draft=newDraft(e.id); renderSheet(); toast('Saved to your exercises. Only you can see it.'); },
   'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy){ reflEl().innerHTML=''; savedNote('Thanks! Your friend gets a bonus after your first workout'); } else glassNote('No one with that username yet'); render(); },
   'ref-open'(){ refOpen(); },
+  'stk-open'(){ stkOpen(); },
+  'stk-copy'(){ stkCopy(); },
+  'stk-save'(){ stkSaveIt(); },
+  'stk-full'(){ askEl.innerHTML=''; if(S.sheet&&S.sheet.kind==='finish') A['fin-story'](); else A['ov-save'](); },
   'ref-share'(){ reflEl().innerHTML=''; A['text-invite'](); },
   'ref-close'(){ reflEl().innerHTML=''; },
   'ref-hide'(){ Pf.refHide=Date.now(); Store.save(); document.querySelectorAll('.chref2').forEach(x=>x.remove()); },
@@ -7596,10 +7624,28 @@ async function storyFromPortraitBlob(){
   x.save(); x.fillStyle='#fff'; x.globalAlpha=.72; x.textAlign='center'; x.textBaseline='middle'; x.font='600 30px Inter,sans-serif'; x.shadowColor='rgba(0,0,0,.4)'; x.shadowBlur=20; x.fillText('carrytheboats.app',W/2,Math.round(cy+ch+(H-cy-ch)/2)); x.restore();
   return new Promise(res=>c.toBlob(b=>res(b),'image/jpeg',.9));
 }
+// v311: see-through sticker of the chosen overlay (no photo), cropped tight with a soft shadow so it reads on any story.
+// Copy it, then paste it into an Instagram or Snapchat story as a sticker you can move and resize (works like Strava's).
+let STK=null;
+function stkId(sh){ const a=Pf.active; try{ if(sh.kind==='finish'&&a&&a.pump&&a.sov!=null){ const ovs=ovListOf({kind:'story',pump:a.pump,sov:a.sov}), o=ovs[Math.max(0,Math.min(a.sov||0,ovs.length-1))]; if(o&&o.id&&o.id!=='none') return o.id; } }catch(e){}
+  let id='none'; try{ id=ovIdOf(sh); }catch(e){} if(!id||id==='none'){ try{ const l=ovListOf({...sh,kind:'story'}).filter(o=>o.id&&o.id!=='none'); id=(l[0]||{}).id||''; }catch(e){} if(!id) id=(postOvs()[0]||{}).id||'none'; } return id; }
+async function stickerBlob(){ const sh=S.sheet; if(!sh) return null; const w=ovWorkout(sh); if(!w) return null; await ovFonts(); const id=stkId(sh); if(!id||id==='none') return null;
+  const W=1080,H=1920,t=document.createElement('canvas'); t.width=W; t.height=H; const tx=t.getContext('2d'); drawOvAny(tx,W,H,id,ovData(w),'light');
+  const b=ovBox(tx,W,H); if(!b||b.w<8||b.h<8) return null; const pad=34, c=document.createElement('canvas'); c.width=b.w+pad*2; c.height=b.h+pad*2; const x=c.getContext('2d');
+  x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=18; x.shadowOffsetY=2; x.drawImage(t,b.x,b.y,b.w,b.h,pad,pad,b.w,b.h); return new Promise(r=>c.toBlob(r,'image/png')); }
+function stkOpen(){ ASKFN=null; const sh=S.sheet; if(!sh) return; const full=sh.kind==='finish'?!!((Pf.active&&Pf.active.pump)||sh.pump):sh.kind==='export';
+  STK=stickerBlob().catch(()=>null);
+  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox refpop stkpop" data-stop role="dialog" aria-label="Share to your story"><button class="refx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Share to your story</b><p class="refhow">A see-through sticker you can move and resize in Instagram or Snapchat.</p><div class="stkprev" id="stkprev"><span class="muted">Making your sticker…</span></div><button class="btn primary stkgo" data-a="stk-copy">Copy sticker</button><div class="askbtns"><button class="btn" data-a="stk-save">Save sticker</button>${full?`<button class="btn" data-a="stk-full">Full story</button>`:''}</div></div></div>`;
+  STK.then(b=>{ const p=document.getElementById('stkprev'); if(!p) return; p.innerHTML=b?`<img src="${URL.createObjectURL(b)}" alt="Your BOATS sticker">`:'<span class="muted">Pick an overlay first</span>'; }); }
+function stkDone(){ const box=askEl.querySelector('.stkpop'); if(!box) return; box.innerHTML=`<button class="refx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="refpopg" style="font-size:20px">Copied</span><b>Now paste it in your story</b><ol><li>Open Instagram or Snapchat and start a story</li><li>Tap the screen like you’re going to type</li><li>Press and hold, then tap <b>Paste</b></li></ol><p class="refhow">Pinch to resize it and drag it anywhere.</p><button class="btn primary stkgo" data-a="ask-no">Done</button>`; }
+function stkSaveIt(note){ (STK||Promise.resolve(null)).then(b=>{ if(!b){ glassNote('Pick an overlay first'); return; } dlTrack(); if(note) glassNote(note); shareOrSave(b,true,'sticker'); }); }
+function stkCopy(){ const p=STK||Promise.resolve(null);
+  try{ if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':p.then(b=>{ if(!b) throw new Error('none'); return b; })})]).then(()=>{ dlTrack(); stkDone(); }).catch(()=>stkSaveIt('Copy isn’t allowed here, so it was saved instead')); return; } }catch(e){}
+  stkSaveIt('Copy isn’t allowed here, so it was saved instead'); }
 async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
 function dlTrack(){ try{ const now=Date.now(); Pf.dls=[...(Pf.dls||[]).filter(t=>now-t<30*864e5),now].slice(-200); Pf.dlTotal=(Pf.dlTotal||0)+1; Store.save(); Social.publish(); }catch(e){} }
-async function shareOrSave(blob,preferShare){
-  const name=`boats-${(S.sheet&&S.sheet.bg==='photo')?'story':'overlay'}-${dateKey()}.png`;
+async function shareOrSave(blob,preferShare,nm){
+  const name=`boats-${nm||((S.sheet&&S.sheet.bg==='photo')?'story':'overlay')}-${dateKey()}.png`;
   if(preferShare){ try{ const f=new File([blob],name,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e&&e.name==='AbortError') return; } }
   try{ const dl=window.claude&&claude.use?await claude.use('downloads'):null;
     if(dl){ try{ await dl.save({filename:name,data:blob}); toast(preferShare?'Saved. Open Instagram or Snapchat and add it from your photos.':'Saved'); }catch(e){ if(e&&e.code==='declined') return; toast('Could not save here. Long-press the preview to save it.'); } return; } }catch(e){}
