@@ -41,6 +41,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false   # this branch isn't the default one; keep the download cache anyway
       - name: Install Capacitor and plugins
         working-directory: native
         run: npm ci && npx cap sync android
