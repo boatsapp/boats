@@ -1401,6 +1401,14 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v312: sticker preview is full screen at story size (9:16), one Download button */
+.stkfull{z-index:70;background:rgba(6,6,6,.94)!important;flex-direction:column;justify-content:flex-start!important;align-items:stretch!important;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px))!important;color:#F4F3EF}
+.stkfull .stkhd{display:flex;align-items:center;justify-content:space-between;min-height:40px}.stkfull .stkhd b{font:800 17px var(--display)}
+.stkfull .stkx{width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;padding:0}.stkfull .stkx svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.stkfull .stkframe{flex:1;min-height:0;align-self:center;aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:repeating-conic-gradient(#262624 0 25%,#333331 0 50%) 0 0/22px 22px;border:1px solid rgba(255,255,255,.1)}
+.stkfull .stkframe img{width:100%;height:100%;object-fit:contain;display:block}
+.stkfull .stkhint{margin:0;text-align:center;font-size:13px;color:rgba(244,243,239,.65)}
+.stkfull .stkbtns{display:flex;gap:10px}.stkfull .stkbtns .btn{flex:1;height:50px;white-space:nowrap}.stkfull .stkbtns .btn.primary{background:#F4F3EF!important;color:#111110!important;border:0!important}.stkfull .stkbtns .btn:not(.primary){background:rgba(255,255,255,.1);color:#fff;border:0}
 /* v311: themes reach the rest of the app: DM bubbles, send/camera/publish buttons, rest-over flash; live ring stays green
    everywhere; the feedback button is a small round button that hides while you scroll */
 :root[data-cth] .bub.me,:root[data-cth] .bub.me.hasphoto span:not(.dmphoto),:root[data-cth] .recsend,:root[data-cth] .dmcam,:root[data-cth] .finbtn.pub{background:linear-gradient(135deg,rgba(var(--th-rgb),1),rgba(var(--th2-rgb),1))!important;color:#141210!important}
@@ -2713,7 +2721,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v311';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v312';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -7136,7 +7144,6 @@ const A = {
   'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy){ reflEl().innerHTML=''; savedNote('Thanks! Your friend gets a bonus after your first workout'); } else glassNote('No one with that username yet'); render(); },
   'ref-open'(){ refOpen(); },
   'stk-open'(){ stkOpen(); },
-  'stk-copy'(){ stkCopy(); },
   'stk-save'(){ stkSaveIt(); },
   'stk-full'(){ askEl.innerHTML=''; if(S.sheet&&S.sheet.kind==='finish') A['fin-story'](); else A['ov-save'](); },
   'ref-share'(){ reflEl().innerHTML=''; A['text-invite'](); },
@@ -7655,23 +7662,22 @@ async function storyFromPortraitBlob(){
   return new Promise(res=>c.toBlob(b=>res(b),'image/jpeg',.9));
 }
 // v311: see-through sticker of the chosen overlay (no photo), cropped tight with a soft shadow so it reads on any story.
-// Copy it, then paste it into an Instagram or Snapchat story as a sticker you can move and resize (works like Strava's).
+// Download it, then add it to an Instagram or Snapchat story as a sticker you can move and resize (works like Strava's).
 let STK=null;
 function stkId(sh){ const a=Pf.active; try{ if(sh.kind==='finish'&&a&&a.pump&&a.sov!=null){ const ovs=ovListOf({kind:'story',pump:a.pump,sov:a.sov}), o=ovs[Math.max(0,Math.min(a.sov||0,ovs.length-1))]; if(o&&o.id&&o.id!=='none') return o.id; } }catch(e){}
   let id='none'; try{ id=ovIdOf(sh); }catch(e){} if(!id||id==='none'){ try{ const l=ovListOf({...sh,kind:'story'}).filter(o=>o.id&&o.id!=='none'); id=(l[0]||{}).id||''; }catch(e){} if(!id) id=(postOvs()[0]||{}).id||'none'; } return id; }
+// v312: the sticker is a full 9:16 story-size see-through PNG (1080x1920), the overlay blown up exactly like the full
+// story, so it lines up when added in Instagram or Snapchat. One tap downloads it to the phone (owner, Dec 4).
 async function stickerBlob(){ const sh=S.sheet; if(!sh) return null; const w=ovWorkout(sh); if(!w) return null; await ovFonts(); const id=stkId(sh); if(!id||id==='none') return null;
-  const W=1080,H=1920,t=document.createElement('canvas'); t.width=W; t.height=H; const tx=t.getContext('2d'); drawOvAny(tx,W,H,id,ovData(w),'light');
-  const b=ovBox(tx,W,H); if(!b||b.w<8||b.h<8) return null; const pad=34, c=document.createElement('canvas'); c.width=b.w+pad*2; c.height=b.h+pad*2; const x=c.getContext('2d');
-  x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=18; x.shadowOffsetY=2; x.drawImage(t,b.x,b.y,b.w,b.h,pad,pad,b.w,b.h); return new Promise(r=>c.toBlob(r,'image/png')); }
+  const W=1080,H=1920,oc=document.createElement('canvas'); oc.width=W; oc.height=H; const ox=oc.getContext('2d'); drawOvAny(ox,W,H,id,ovData(w),'light');
+  const bb=ovBox(ox,W,H); if(!bb||bb.w<8||bb.h<8) return null; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const top=210, bot=H-170, k=Math.max(1,Math.min(1.75,(W*.88)/bb.w,(bot-top)/bb.h)), dw=bb.w*k, dh=bb.h*k;
+  x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=20; x.shadowOffsetY=2; x.drawImage(oc,bb.x,bb.y,bb.w,bb.h,(W-dw)/2,top+((bot-top)-dh)/2,dw,dh); return new Promise(r=>c.toBlob(r,'image/png')); }
 function stkOpen(){ ASKFN=null; const sh=S.sheet; if(!sh) return; const full=sh.kind==='finish'?!!((Pf.active&&Pf.active.pump)||sh.pump):sh.kind==='export';
   STK=stickerBlob().catch(()=>null);
-  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox refpop stkpop" data-stop role="dialog" aria-label="Share to your story"><button class="refx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Share to your story</b><p class="refhow">A see-through sticker you can move and resize in Instagram or Snapchat.</p><div class="stkprev" id="stkprev"><span class="muted">Making your sticker…</span></div><button class="btn primary stkgo" data-a="stk-copy">Copy sticker</button><div class="askbtns"><button class="btn" data-a="stk-save">Save sticker</button>${full?`<button class="btn" data-a="stk-full">Full story</button>`:''}</div></div></div>`;
+  askEl.innerHTML=`<div class="scrim stkfull" data-stop role="dialog" aria-label="Share to your story"><div class="stkhd"><b>Story sticker</b><button class="stkx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="stkframe" id="stkprev"><span class="muted">Making your sticker…</span></div><p class="stkhint">See-through, story size. Add it in Instagram or Snapchat from your photos, then move and resize it.</p><div class="stkbtns"><button class="btn primary" data-a="stk-save">${ic('dl','sm')}Download</button>${full?`<button class="btn" data-a="stk-full">Full story</button>`:''}</div></div>`;
   STK.then(b=>{ const p=document.getElementById('stkprev'); if(!p) return; p.innerHTML=b?`<img src="${URL.createObjectURL(b)}" alt="Your BOATS sticker">`:'<span class="muted">Pick an overlay first</span>'; }); }
-function stkDone(){ const box=askEl.querySelector('.stkpop'); if(!box) return; box.innerHTML=`<button class="refx" data-a="ask-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="refpopg" style="font-size:20px">Copied</span><b>Now paste it in your story</b><ol><li>Open Instagram or Snapchat and start a story</li><li>Tap the screen like you’re going to type</li><li>Press and hold, then tap <b>Paste</b></li></ol><p class="refhow">Pinch to resize it and drag it anywhere.</p><button class="btn primary stkgo" data-a="ask-no">Done</button>`; }
-function stkSaveIt(note){ (STK||Promise.resolve(null)).then(b=>{ if(!b){ glassNote('Pick an overlay first'); return; } dlTrack(); if(note) glassNote(note); shareOrSave(b,true,'sticker'); }); }
-function stkCopy(){ const p=STK||Promise.resolve(null);
-  try{ if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':p.then(b=>{ if(!b) throw new Error('none'); return b; })})]).then(()=>{ dlTrack(); stkDone(); }).catch(()=>stkSaveIt('Copy isn’t allowed here, so it was saved instead')); return; } }catch(e){}
-  stkSaveIt('Copy isn’t allowed here, so it was saved instead'); }
+function stkSaveIt(){ (STK||Promise.resolve(null)).then(b=>{ if(!b){ glassNote('Pick an overlay first'); return; } dlTrack(); shareOrSave(b,true,'sticker'); }); }
 async function overlayBlob(){ const c=document.createElement('canvas'); await drawOverlayInto(c,null); return new Promise(r=>c.toBlob(b=>r(b),'image/png')); }
 function dlTrack(){ try{ const now=Date.now(); Pf.dls=[...(Pf.dls||[]).filter(t=>now-t<30*864e5),now].slice(-200); Pf.dlTotal=(Pf.dlTotal||0)+1; Store.save(); Social.publish(); }catch(e){} }
 async function shareOrSave(blob,preferShare,nm){
