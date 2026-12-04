@@ -117,6 +117,12 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - My loot ends with the BOATS Gold membership card (no "Go to the store" button).
 - Knock odds: each knock is 50/50 to open (guaranteed by the 5th). Gold by knock it opened on: 1st 0-50, 2nd 10-50, 3rd 20-50, 4th 25-50, 5th 30-50.
 
+## v315 (Dec 4, 2026)
+- Someone else's card: no pack. It pops up with one spin (`.tcard.popin`, faces swapped at 53/217ms), then floats and can be tilted/flipped. The pack tear stays only for your own card and store purchases.
+- Card numbers (`fmtKK`): under 1,000 as is; 1K-999K (whole K); then 1M, 1.1M ... 99.9M; 100M-999M. Never more than 3 digits.
+- Longest streak shows just the number (no "days").
+- Membership naming/badge ideas given to the owner (waiting on a pick): name BOATS Premium vs Captain; badge next to username on feed, comments, profile.
+
 ## Status
 - v308 (Dec 4): overlay packs = owner's 5 picks each (`CH_OV_PICKS`, indexes 0-4 original designs, 5-24 = concepts):
   Gym Rat: Rack Hog, Gym Rat, Reps, Pump Meter, Rat Report. Gym Baddie: Glute Day, Pump Report, Baddie Monthly, Hot Girl
@@ -164,7 +170,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
   for the owner to preview: `CHEST_GLOW_PREVIEW = true` in `chestBtn()`; set false to glow only when free gold waits.
 - v287 (Dec 3): card, chests, overlay packs and gold are app-only. `tcAllowed()` = false on the website for everyone
   (owner too); in the iPhone/Android apps owner-only until `PERKS_LAUNCH = true` (flip on app launch day).
-- v292 live for the owner only (app-only since v287). Store-in-app mockup waiting on the owner's OK.
+- v315 live (card perks app-only, owner-only until PERKS_LAUNCH). Store-in-app mockup waiting on the owner's OK.
 
 ## Next
 - Owner reviews the three v299 previews: picks 5 of the 20 overlay concepts, sees Holo + Ice and sets their prices, OKs the gold numbers per tier,
