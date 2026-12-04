@@ -123,6 +123,12 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Longest streak shows just the number (no "days").
 - Membership badge mockup: `docs/mockups/membership-badges.html` (https://claude.ai/artifact/A2JFcKfxs6wLZVpdk6Gvf1). 10 names (pick: BOATS Captain), 7 icons (pick: gold wheel), extras (glow, gold photo ring, hype shimmer, story hat). Waiting on the owner's pick before building.
 
+## v325 (Dec 4, 2026)
+- Every store row (finishes, backs, overlay packs, themes) and its swipe preview: new items first, cheapest to priciest (Price TBD last), then the one in use, then owned (`chOrd(list,pre,priceIdx,inUse)`).
+- Live Radar back = 2,500 (most expensive back).
+- Overlay packs: store tile fans all 5 blurred until owned; preview stays blurred until bought. Buying opens a sticker pack (`chStickerFx`): pack tinted in its colors with a STICKERS stamp, tear it, the stack peeks out, then the 5 overlays open in the swipe viewer.
+- Theme sounds: 4 even squares (Set, Rest, PR, Save).
+
 ## Status
 - v322: Chest background solid again (`#ask .scrim.chduo`). Card viewer (finishes/backs): name above the card, tier under it (tiers renamed Basic / Rare / Epic / Legendary in `TC_TIER`), unlock, then "x of y"; no hint text, no descriptions. "Missed set" sound + tap at either end of a deck/pager. Smoother: one redraw per frame while dragging, side cards pause animations.
 - v321 Chest: one glow behind both pages (on `.chduo`), tab says "Loot", swipe right on Store closes the Chest, invite row X softer with no divider. Speed: 3D chest only redraws when visible and something moves (idle ~20 fps, none when scrolled away or on Loot), pixel ratio max 1.75, store mini cards don't animate.
