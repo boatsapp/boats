@@ -17,11 +17,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    # Two Mac types in parallel: GitHub's newest Macs were out of capacity on Dec 2, so whichever starts first answers.
+    # Only the Intel Mac: GitHub's newer macos-15 Macs often never start (no capacity), get cancelled after waiting in
+    # line, and turned the whole run red even though the Intel build passed (Dec 3). Add macos-15 back if that changes.
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-15]
+        os: [macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:

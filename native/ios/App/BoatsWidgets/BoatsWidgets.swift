@@ -89,10 +89,10 @@ struct BoatsProvider: TimelineProvider {
             for k in 1...36 { entries.append(BoatsEntry(date: Date.now.addingTimeInterval(Double(k) * 5), s: s)) }
         }
         if let r = s.runningRest {
-            // Numbers and the progress line count down by themselves; these extra entries move the compass needle
-            // and the boat on the line in small steps, and flip to "Ready" when the rest ends.
-            var d = Date.now.addingTimeInterval(5)
-            while d < r.untilDate { entries.append(BoatsEntry(date: d, s: s)); d.addTimeInterval(5) }
+            // Numbers and the progress line count down by themselves; these extra entries move the radar line one
+            // step every second (and the compass needle), and flip to "Ready" when the rest ends.
+            var d = Date.now.addingTimeInterval(1)
+            while d < r.untilDate && entries.count < 600 { entries.append(BoatsEntry(date: d, s: s)); d.addTimeInterval(1) }
             entries.append(BoatsEntry(date: r.untilDate, s: s))
         }
         completion(Timeline(entries: entries, policy: .never))
@@ -166,12 +166,16 @@ private struct Wordmark: View {
 private struct StyleBackground: View {
     var fractionLeft: Double? = nil
     var date: Date = .now
+    var sweep: ClosedRange<Date>? = nil
+    /// Seconds per turn of the radar arm. nil = one slow turn over the whole rest (Live Activity, which can't get
+    /// new timeline entries every few seconds).
+    var sweepPeriod: TimeInterval? = nil
     var body: some View {
         ZStack {
             LinearGradient(colors: [theme.top, theme.bottom], startPoint: .top, endPoint: .bottom)
             switch theme {
             case .waves: WavesDeco()
-            case .radar: RadarDeco(angle: (date.timeIntervalSince1970 / 5).rounded(.down) * 45).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            case .radar: RadarDeco(sweep: sweep, date: date, period: sweepPeriod).frame(width: 150, height: 150).offset(x: 30, y: -30).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             case .compass: CompassDeco(fractionLeft: fractionLeft).frame(width: 130, height: 130).offset(x: 26, y: -26).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             default: EmptyView()
             }
@@ -198,16 +202,63 @@ private struct WavesDeco: View {
     }
 }
 
+/// Radar like the example page the owner picked (Dec 3): rings plus a green line with a fading glow behind it.
+/// Widgets can't spin things smoothly (only timers move by themselves, and the clock-hand rotation no longer
+/// builds), so the line moves one step per timeline entry: every second during rest on the Home Screen, like a
+/// watch's second hand (one turn every 12 s). The Live Activity can't get entries, so there it shows the line
+/// where it was when the screen last updated.
 private struct RadarDeco: View {
-    var angle: Double = 0
+    var sweep: ClosedRange<Date>? = nil
+    var date: Date = .now
+    var period: TimeInterval? = nil
+    private var angle: Double {
+        guard let r = sweep else { return 50 }
+        let turn = max(1, period ?? 12)
+        let t = max(0, date.timeIntervalSince(r.lowerBound))
+        return (t / turn).truncatingRemainder(dividingBy: 1) * 360
+    }
     var body: some View {
-        ZStack {
-            ForEach(1..<5, id: \.self) { i in
-                Circle().stroke(theme.accent.opacity(0.16), lineWidth: 1).scaleEffect(CGFloat(i) / 4)
+        GeometryReader { g in
+            let d = min(g.size.width, g.size.height), rad = d / 2
+            ZStack {
+                ForEach(1..<5, id: \.self) { i in
+                    Circle().stroke(theme.accent.opacity(0.16), lineWidth: 1).frame(width: d * CGFloat(i) / 4, height: d * CGFloat(i) / 4)
+                }
+                Rectangle().fill(theme.accent.opacity(0.12)).frame(width: d, height: 1)
+                Rectangle().fill(theme.accent.opacity(0.12)).frame(width: 1, height: d)
+                ZStack {
+                    RadarWedge(degrees: 70)
+                        .fill(AngularGradient(gradient: Gradient(colors: [theme.accent.opacity(0.0), theme.accent.opacity(0.42)]),
+                                              center: .center, startAngle: .degrees(-70), endAngle: .degrees(0)))
+                        .frame(width: d, height: d)
+                    Capsule().fill(theme.accent).frame(width: rad, height: 2)
+                        .shadow(color: theme.accent.opacity(0.9), radius: 3)
+                        .offset(x: rad / 2)
+                }
+                .rotationEffect(.degrees(angle - 90))
+                Circle().fill(theme.accent).frame(width: 5, height: 5).shadow(color: theme.accent, radius: 3)
             }
-            Circle().trim(from: 0, to: 0.2).fill(AngularGradient(colors: [theme.accent.opacity(0.35), .clear], center: .center))
-                .rotationEffect(.degrees(-90 + angle))
+            .frame(width: g.size.width, height: g.size.height)
         }
+    }
+}
+
+/// Pie slice ending at 3 o'clock (0 degrees) and reaching `degrees` back the other way: the glow behind the line.
+private struct RadarWedge: Shape {
+    var degrees: Double
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        let c = CGPoint(x: r.midX, y: r.midY)
+        let rad = min(r.width, r.height) / 2
+        p.move(to: c)
+        var a = -degrees
+        while a <= 0.001 {
+            let t = a * .pi / 180
+            p.addLine(to: CGPoint(x: c.x + rad * CGFloat(cos(t)), y: c.y + rad * CGFloat(sin(t))))
+            a += 5
+        }
+        p.closeSubpath()
+        return p
     }
 }
 
@@ -362,7 +413,7 @@ private struct NoWorkout: View {
 
 private extension View {
     func boatsWidget(_ e: BoatsEntry) -> some View {
-        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date) }
+        containerBackground(for: .widget) { StyleBackground(fractionLeft: e.s.runningRest?.fractionLeft(at: e.date), date: e.date, sweep: e.s.runningRest.map { $0.startDate...$0.untilDate }, sweepPeriod: 12) }
             .widgetURL(BoatsShared.deepLink)
     }
 }
@@ -529,7 +580,7 @@ struct RestLiveActivity: Widget {
         ActivityConfiguration(for: RestActivityAttributes.self) { context in
             LiveLockView(state: context.state, stale: context.isStale)
                 .padding(16)
-                .background(StyleBackground(fractionLeft: nil))
+                .background(StyleBackground(fractionLeft: nil, sweep: restRange(context.state, stale: context.isStale)))
                 .activityBackgroundTint(theme.bottom)
                 .activitySystemActionForegroundColor(ink)
                 .widgetURL(BoatsShared.deepLink)

@@ -5,12 +5,15 @@
 //   sync({ json })     store the workout snapshot, refresh widgets + Live Activity + "Rest over" alert
 //   drainActions()     -> { actions: [{ t, ex?, set?, at }] }  taps made on widgets since last call
 //   clear()            workout over / signed out: remove everything
+//   torchAvailable()   -> { ok }  this iPhone has a flashlight
+//   torchBlink({ times })  blink the flashlight (rest over, only works while BOATS is open)
 //   event "widgetAction"  fired when a widget button was tapped while the app is open
 
 import Foundation
 import Capacitor
 import WidgetKit
 import UIKit
+import AVFoundation
 
 @objc(BoatsWidgetPlugin)
 public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -20,6 +23,8 @@ public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "sync", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "drainActions", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "torchAvailable", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "torchBlink", returnType: CAPPluginReturnPromise),
     ]
 
     override public func load() {
@@ -61,6 +66,35 @@ public class BoatsWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func drainActions(_ call: CAPPluginCall) {
         call.resolve(["actions": BoatsStore.drain().map(\.dictionary)])
+    }
+
+    // Flashlight blink when rest ends (owner, Dec 3). The torch needs no iPhone permission; BOATS asks with its
+    // own pop-up when the setting is turned on. iPhone only allows the torch while the app is on screen.
+    @objc func torchAvailable(_ call: CAPPluginCall) {
+        let dev = AVCaptureDevice.default(for: .video)
+        call.resolve(["ok": dev?.hasTorch == true])
+    }
+
+    @objc func torchBlink(_ call: CAPPluginCall) {
+        let times = max(1, min(6, call.getInt("times") ?? 3))
+        guard let dev = AVCaptureDevice.default(for: .video), dev.hasTorch, dev.isTorchAvailable else {
+            call.resolve(["ok": false])
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
+            func set(_ on: Bool) {
+                do {
+                    try dev.lockForConfiguration()
+                    if on { try dev.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel) } else { dev.torchMode = .off }
+                    dev.unlockForConfiguration()
+                } catch {}
+            }
+            for i in 0..<times {
+                set(true); usleep(180_000)
+                set(false); if i < times - 1 { usleep(170_000) }
+            }
+            call.resolve(["ok": true])
+        }
     }
 
     @objc func clear(_ call: CAPPluginCall) {

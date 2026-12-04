@@ -9,9 +9,14 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 
 ## Status (Dec 2, 2026)
 - Apple Developer Program: owner enrolled and paid (Individual, $99/yr).
-- Google Play Console (corrected Dec 2): owner has **not paid the $25 / no developer account yet**; Google blocks the BOATS Gmail with a "make sure it's really you" security check. Owner filed the Play support form (new developer → creating a developer account). Fix plan: BOATS Gmail in its own browser profile, recovery phone + 2-Step Verification, retry daily. Do NOT switch to another Gmail. Old note: ("can't verify it's you"), retrying Dec 3.
+- Google Play Console (corrected Dec 2): owner has **not paid the $25 / no developer account yet**; Google blocks the BOATS Gmail with a "make sure it's really you" security check. Owner filed the Play support form (new developer → creating a developer account). Fix plan: BOATS Gmail in its own browser profile, recovery phone + 2-Step Verification, retry daily. (Superseded Dec 3: another established Gmail is OK, see below.) Old note: ("can't verify it's you"), retrying Dec 3.
   Likely fixes: payments profile name/address must match the ID exactly (middle name, accents); clear photo; proof of
   address if asked; never open a second account; Play Console Help → Contact support if it fails again.
+- **Dec 3, Gmail question (owner):** the BOATS Gmail still fails Google's "make sure it's you" check. Since no Play developer
+  account exists yet (nothing paid), using another Gmail is fine: pick an **established** Gmail with a phone number and
+  2-Step Verification (a brand-new Gmail tends to hit the same check), make the Play developer account there once, then
+  add the BOATS Gmail as an Admin user. Developer name / contact email on the listing are separate and changeable. Apple:
+  "can't upload files" = documents already submitted; wait for Apple's email, don't re-enroll.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
 ## iPhone app (branch `native-ios`, started Dec 2, 2026)
@@ -125,6 +130,23 @@ Native shell loads the live site (web features keep shipping without review). Bu
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
 
 ## Next
+- **Dec 3, flashlight (v285, needs the same rebuild):** `torchAvailable` / `torchBlink` added to BoatsWidgetPlugin.swift
+  (AVFoundation torch, no iPhone permission; BOATS asks with its own pop-up when "Flashlight when rest ends" is turned on).
+  Only works while BOATS is open; outside the app = iPhone's LED Flash for Alerts.
+- **Dec 3 (latest), radar v3 (needs a rebuild):** owner didn't like v2 (layered rings) and wants the plain green line
+  from the widget picker page (rings + line with a 70° fading glow). Smooth spinning isn't possible in widgets, so
+  the line steps once per second during rest (timeline entries every 1 s, one turn per 12 s, like a second hand).
+  Live Activity shows the line still (no timeline there). v2 code removed. Earlier note kept below for history.
+- **Dec 3 (later), radar sweep v2 (needs a rebuild):** owner: the timer ring "fills in like an Activity ring", wants the
+  sweeping arm from the example page. New `RadarSweep`: concentric timer rings = a wedge; each turn is a bright wedge
+  plus 3 later-starting copies in the background colour that wipe it out just behind the edge = arm + fading tail.
+  Home Screen: one turn every 4 s (next turns drawn from each 5 s timeline entry); Live Activity: one slow turn per
+  rest. Not compiled here (no Swift on Linux). If it fails to build or looks wrong, the old ring is commit 6b054c2.
+- **Dec 3, iPhone widgets (needs a rebuild on the Mac: pull native-ios, Run in Xcode):** radar sweep is a timer ring that
+  travels once around the radar during each rest, moving by itself (Home Screen + Live Activity). `_clockHandRotationEffect`
+  is private and FAILED the build (don't retry it). Owner to confirm the look from a screenshot; "Rest over" alert is scheduled 3.5 s early (was 2.5 s; owner still heard it 3-4 s late, Dec 3) to cancel out iPhone's delivery delay (owner heard
+  3-4 s late). If it now rings early, lower the 3.5 in `BoatsAlerts.syncRest`. Website v284 stopped the in-app
+  double chime/flash on return and the stopwatch "Goal" line (no rebuild needed for those).
 - **iPhone, owner (Dec 3):** install Xcode; register App ID `app.carrytheboats` with capabilities Push Notifications,
   Sign in with Apple, HealthKit, App Groups; register App Group `group.app.carrytheboats`; create the App Store Connect
   record (name BOATS: Workout Tracker, SKU boats-ios-001); create an **APNs key (.p8)** (Keys → +, tick Apple Push
