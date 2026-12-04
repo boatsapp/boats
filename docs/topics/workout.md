@@ -52,7 +52,9 @@ Shipped through v285 (Dec 3):
   (`RESTAUD`) when the engine is stuck. Pump pic taken in the full-screen mid-workout camera: "Share as story" now saves
   the full 9:16 story (photo + overlay), story download keeps a copy on the workout; both copy a BOATS link
   (`shareLinkOf`: post if shared, else profile). iPhone can't play app sounds during a phone call or with the silent switch on.
-- Owner asked for a bigger + in "add new workout": which screen? (not found yet)
+- v307: saved stories are full 9:16 like a Snapchat filter (`storyComposite(...,big)` + `storyFrame` + `ovBox`: the
+  overlay is measured and blown up to fill the space, BOATS on top, CARRYTHEBOATS.APP at the bottom); finish-screen
+  "Share as story" uses it too (no more small post on a blurred background). Bigger + on the Add an exercise card.
 - **Workout complete (v296, owner):** all 7 picked at random each time (`sh.v`): A Radar lock, B Sets ring, C Stamp,
   D Sonar ping, E Water fill, F Boat comes home, G Scoreboard; all with
   Time / Sets hit / Lifted boxes + End workout / Keep going. Check locks in with sound + `hap()` buzz (`finAnim`,

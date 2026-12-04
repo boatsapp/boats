@@ -1401,6 +1401,10 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v307: gold invite sticker, bigger + on Add an exercise */
+html body .invsticker.gold{background:linear-gradient(160deg,#f7dc8a,#b8862a)!important;color:#2a1d05!important;box-shadow:0 4px 16px rgba(232,184,74,.35)!important}
+.refpop .refhow{font-size:13px;color:var(--muted);margin:2px 0 0}.refpop details{margin-top:10px;text-align:left}.refpop summary{font-size:12.5px;color:var(--muted);cursor:pointer}.refpop .refin2{display:flex;gap:8px;margin-top:8px}.refpop .refin2 .input{flex:1;min-width:0;height:40px}.refpop .refin2 .btn{width:auto;flex:none}
+.ex-card.add .ico.addplus svg{width:36px!important;height:36px!important;stroke-width:2.2}
 /* v306: invite reward cards, no scroll bars between Store and My loot */
 .refcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(232,184,74,.35);background:linear-gradient(135deg,rgba(232,184,74,.14),rgba(232,184,74,.04));color:var(--fg);font:inherit}
 .refcard .refg{flex:none;min-width:58px;height:40px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;font:900 16px/1 var(--display)}
@@ -2655,7 +2659,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v306';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v307';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3076,10 +3080,10 @@ const Social = {
     if(!Store.db||!Store.uid) return;
     this.col=Store.db.collection('people'); this.ok=true;
     const timer=setTimeout(()=>{ if(!this.loaded){ this.loaded=true; refreshSocial(); } },10000);
-    this.col.onSnapshot(s=>{ clearTimeout(timer); this.loaded=true; const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.people=m; refreshSocial(); },
+    this.col.onSnapshot(s=>{ clearTimeout(timer); this.loaded=true; const m={}; s.docs.forEach(d=>{ const x=d.data(); if(!x) return; if(d.id!==Store.uid&&hiddenUser(x)){ HIDE_UIDS.add(d.id); return; } m[d.id]=x; }); this.people=m; if(HIDE_UIDS.size&&this.posts){ const q={...this.posts}; HIDE_UIDS.forEach(u=>delete q[u]); this.posts=q; } refreshSocial(); },
       ()=>{ clearTimeout(timer); this.loaded=true; refreshSocial(); });
     this.publish();
-    Store.db.collection('posts').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.posts=m; refreshSocial(); try{ healPhotos(); }catch(e){} },()=>{});
+    Store.db.collection('posts').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&!(HIDE_UIDS.has(d.id)&&d.id!==Store.uid)) m[d.id]=x; }); this.posts=m; refreshSocial(); try{ healPhotos(); }catch(e){} },()=>{});
     Store.db.collection('dms').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x) m[d.id]=x; }); this.dms=m; refreshSocial(); },()=>{});
     try{ Store.db.collection('founders').onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.n) m[d.id]=x.n; }); this.founders=m; refreshSocial(); },()=>{}); }catch(e){}
     if(window.boatsWatchOfficial) window.boatsWatchOfficial(id=>{ this.officialUid=id; refreshSocial(); }); try{ ovWatch(); }catch(e){}
@@ -3153,6 +3157,9 @@ function notifyCheck(){ if(!Social.loaded||!Pf||!Pf.onboarded||!Social.ok&&!PREV
   for(const t of dmThreads()){ for(const m of t.msgs){ if(m.me) continue; const id=`d|${t.u}|${m.at}`; if(NOTE.seen.has(id)) continue; NOTE.seen.add(id); if(!NOTE.ready||m.at<NOTE.since||t.req) continue; if(S.fview==='chat'&&S.chatWith===t.u) continue; ev.push({kind:'dm',uid:t.u,at:m.at,text:m.audio?'sent a voice note':m.photo||m.pimg?'sent a photo':m.text}); } }
   NOTE.ready=true; if(ev.length){ const dm=ev.filter(e=>e.kind==='dm').length; showNote(ev[ev.length-1],Math.max(ev.length,actUnreadList().length+dm)); } }
 /* achievement pop-ups during a workout: PRs only, once per exercise, at most 3 per workout, a couple of seconds after the set is logged */
+// v307: the App Review test account is invisible to everyone else (profile, posts, search, boards) and gets no Founding Crew number
+const HIDE_USERS=['applereviewer']; const HIDE_UIDS=new Set();
+function hiddenUser(x){ return HIDE_USERS.includes(String((x&&x.username)||'').toLowerCase()); }
 const HYPE_GAP=30*60000;
 // v306: one hype per person per workout (their workout start time); not working out = the old 30 min gap
 function hypedNow(v){ const hw=(((cardOf(v)||{}).status)||{}).activeSince||0; if(hw) return (Pf.hypeW||{})[v]===hw; return Date.now()-((Pf.hypeAt||{})[v]||0)<HYPE_GAP; }
@@ -3282,10 +3289,12 @@ function refCheck(){ try{ if(!Pf||!Pf.onboarded||!Social.me) return; const me=So
   Pf.refGold={at:Date.now(),uid:hit[0]}; Pf.mockGold=(Pf.mockGold||0)+500; Store.save(); setTimeout(()=>refPop(hit[0]),700); }catch(e){} }
 function refPop(uid){ if(askEl.innerHTML){ setTimeout(()=>refPop(uid),4000); return; } ASKFN=null; try{ saveCue(); }catch(e){}
   askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox" data-stop role="dialog" aria-label="Invite bonus"><span class="refpopg">+500</span><b>Invite bonus!</b><span class="muted small">@${esc(Social.nameOf(uid))} joined BOATS and finished their first workout. 500 gold is in your chest.</span><div class="askbtns"><button class="btn" data-a="ask-no">Nice</button><button class="btn primary" data-a="ref-chest">Open chest</button></div></div></div>`; }
+function refOpen(){ ASKFN=null; const young=refYoung()&&!Pf.refBy&&!Pf.refNo;
+  askEl.innerHTML=`<div class="scrim askscrim" data-a="ask-no"><div class="askbox refpop" data-stop role="dialog" aria-label="Invite a friend, get 500 gold"><span class="refpopg">+500</span><b>Invite a friend, get 500 gold</b><p class="refhow">Share your link. When a friend signs up with it and finishes their first workout, 500 gold goes to your chest. One time only.</p><div class="askbtns"><button class="btn" data-a="ask-no">Not now</button><button class="btn primary" data-a="ref-share">Share my link</button></div>${young?`<details><summary>Were you invited? Enter their username</summary><div class="refin2"><input class="input" id="ref-in" placeholder="Their username" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm" data-a="ref-set">Save</button></div></details>`:''}</div></div>`; }
 function refPromo(){ let h=''; if(refYoung()&&!Pf.refBy&&!Pf.refNo) h+=`<div class="refin"><span>Invited by a friend?</span><input class="input" id="ref-in" placeholder="Their username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(Pf.refName||'')}"><button class="btn sm" data-a="ref-set">Save</button></div>`;
   if(tcAllowed()) h+=Pf.refGold?`<div class="refcard done"><b>Invite bonus earned</b><span>+500 gold went to your chest</span></div>`:`<button class="refcard" data-a="text-invite"><span class="refg">+500</span><span class="reft"><b>Invite a friend, get 500 gold</b><span>When they join and finish their first workout. One time only.</span></span>${ic('right','sm')}</button>`;
   return h; }
-function refStoreRow(){ return Pf.refGold?'':`<button class="chref" data-a="text-invite"><b>+500</b><span>Invite a friend. When they finish their first workout, 500 gold is yours. One time only.</span></button>`; }
+function refStoreRow(){ return Pf.refGold?'':`<button class="chref" data-a="ref-open"><b>+500</b><span>Invite a friend. When they finish their first workout, 500 gold is yours. One time only.</span></button>`; }
 // v306: share links: the post if it's on your feed, otherwise your profile
 function shareLinkOf(sh){ try{ const me=Social.me(); if(sh&&sh.kind==='export'&&sh.id&&typeof isShared==='function'&&isShared(sh.id)) return `https://carrytheboats.app/?p=${me}:${sh.id}`; return `https://carrytheboats.app/?u=${me}`; }catch(e){ return 'https://carrytheboats.app/'; } }
 function copyLinkNote(link){ try{ if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>savedNote('Link copied. Add it as a link on your story')).catch(()=>{}); }catch(e){} }
@@ -5294,9 +5303,8 @@ function findResults(noInv){ const q=(S.findQ||'').trim().toLowerCase(), me=Soci
 const CHEST_GLOW_PREVIEW=true;   // v293: owner wants to see the glow now; set false to glow only when today's free gold is waiting
 function chestBtn(){ const ready=CHEST_GLOW_PREVIEW||Date.now()-(Pf.chestAt||0)>=CH_DAY; return `<button class="iconbtn fchest ${ready?'ready':''}" data-a="chest-open" aria-label="Treasure Chest${ready?', free gold waiting':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5h17v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10.5a8.5 6 0 0 1 17 0"/><path d="M8 5.6v14.9M16 5.6v14.9"/><rect x="10.3" y="11.8" width="3.4" height="3.6" rx=".6"/></svg></button>`; }
 function vExplore(){ return `<div class="screen">
-    <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div><button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button></div>
+    <div class="exphead"><div class="stack" style="gap:4px"><span class="eyebrow">Find your crew</span><h1 class="h1">Explore</h1></div>${tcAllowed()&&!Pf.refGold?`<button class="invsticker gold" data-a="ref-open" aria-label="Invite a friend, get 500 gold">+500 gold · Invite</button>`:`<button class="invsticker" data-a="text-invite" aria-label="Invite friends to BOATS">${ic('plus','sm')}Invite friends</button>`}</div>
     <div class="search expsearch">${ic('search','sm')}<input class="input" id="find-q" placeholder="Search people" value="${esc(S.findQ||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></div>
-    ${refPromo()}
     <div class="stack" id="findres" style="gap:8px">${findResults(true)}</div>
   </div>${tabbar()}`; }
 function vFind(){ return `<div class="screen">
@@ -6911,7 +6919,7 @@ const A = {
   'discard-ask'(){ askConfirm('Delete this workout?','Nothing from this session will be saved.','Delete',()=>A.discard(),'Keep it'); },
   'save-private'(){ const sh=S.sheet; if(!sh) return; readTitle(); sh.share=false; sh.storyDone=true; return A['save-workout'](); },
   'fin-post'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; if(textBlocked((document.getElementById('f-cap')||{}).value||'')) return blockedNote(); if(Social.postedToday()){ toast('You’ve shared 3 posts today, the daily limit. Save it and post tomorrow.'); return; } readTitle(); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
-  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); let b=null; const a=Pf.active; if(a&&a.pump&&a.sov!=null){ try{ const fk={kind:'story',pump:a.pump,sov:a.sov}, ovs=ovListOf(fk), o=ovs[Math.max(0,Math.min(a.sov||0,ovs.length-1))]; const c=await storyComposite(a.pump,o?o.id:'none',{...workoutFrom(a,sh),pump:a.pump}); b=await new Promise(r=>c.toBlob(r,'image/png')); }catch(e){ b=null; } } if(!b){ try{ b=await storyFromPortraitBlob(); }catch(e){} } if(!b) b=await overlayBlob(); if(!b) return; const link=shareLinkOf(sh); copyLinkNote(link); try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],text:link}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
+  async 'fin-story'(){ dlTrack(); const sh=S.sheet; if(!sh||!Pf.active) return; readTitle(); let b=null; const a=Pf.active; { try{ const pump=(a&&a.pump)||sh.pump||''; let id='none'; if(a&&a.pump&&a.sov!=null){ const ovs=ovListOf({kind:'story',pump:a.pump,sov:a.sov}), o=ovs[Math.max(0,Math.min(a.sov||0,ovs.length-1))]; id=o?o.id:'none'; } else id=ovIdOf(sh); const c=await storyComposite(pump,id,{...workoutFrom(a,sh),pump},true); b=await new Promise(r=>c.toBlob(r,'image/png')); }catch(e){ b=null; } } if(!b){ try{ b=await storyFromPortraitBlob(); }catch(e){} } if(!b) b=await overlayBlob(); if(!b) return; const link=shareLinkOf(sh); copyLinkNote(link); try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],text:link}); else await shareOrSave(b,false); }catch(e){ if(e&&e.name==='AbortError') return; } if(S.sheet===sh){ sh.storyShared=true; renderSheet(); } },
   async 'fin-share'(){ const sh=S.sheet; if(!sh||!Pf.active||S.saving) return; readTitle(); const b=ovIdOf(sh)==='none'?null:await overlayBlob(); if(b){ try{ const f=new File([b],`boats-story-${dateKey()}.png`,{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f]}); else await shareOrSave(b,false); }catch(e){} } if(S.sheet!==sh) S.sheet=sh; sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'fin-dl'(){ dlTrack(); const sh=S.sheet; readTitle(); let b=null; try{ b=await storyFromPortraitBlob(); }catch(e){} if(!b) b=await overlayBlob(); if(b) await shareOrSave(b,false); sh.share=true; sh.storyDone=true; return A['save-workout'](); },
   async 'save-workout'(){
@@ -7042,7 +7050,9 @@ const A = {
     const sh=S.sheet, tr=sh.newTrack||'weight'; if(tr!=='time'&&!sh.newCat){ toast('Pick a muscle group.'); return; } if(tr==='weight'&&!(sh.newEq||[]).length){ toast('Pick the equipment you use.'); return; }
     const e={id:'c_'+uid(),n:n.slice(0,60),c:tr==='time'?'cardio':sh.newCat,m:(m||'Custom').slice(0,60),p:50,own:true,track:tr}; if(tr==='weight') e.eq=[...sh.newEq]; if(tr==='reps') e.eq=['Bodyweight']; Pf.custom.push(e); rebuildEx(); Store.save();
     S.sheet.step='config'; S.sheet.draft=newDraft(e.id); renderSheet(); toast('Saved to your exercises. Only you can see it.'); },
-  'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy) savedNote('Thanks! Your friend gets a bonus after your first workout'); else glassNote('No one with that username yet'); render(); },
+  'ref-set'(){ const v=String((document.getElementById('ref-in')||{}).value||'').trim().replace(/^@/,''); if(!v) return; if(v.toLowerCase()===String(Pf.username||'').toLowerCase()){ glassNote('That’s you'); return; } Pf.refName=v; Store.save(); refCheck(); if(Pf.refBy){ askEl.innerHTML=''; savedNote('Thanks! Your friend gets a bonus after your first workout'); } else glassNote('No one with that username yet'); render(); },
+  'ref-open'(){ refOpen(); },
+  'ref-share'(){ askEl.innerHTML=''; A['text-invite'](); },
   'ref-chest'(){ askEl.innerHTML=''; A['chest-open'](); },
   async 'text-invite'(){ const txt=inviteText()+'\n'+inviteLink(); if(navigator.share){ try{ await navigator.share({text:txt}); return; }catch(e){ if(e&&e.name==='AbortError') return; } } try{ await navigator.clipboard.writeText(txt); toast('Invite copied. Paste it in a text.'); }catch(e){ toast('Copy failed. Long-press the message above to copy it.'); } if(matchMedia('(pointer:coarse)').matches) location.href='sms:?&body='+encodeURIComponent(txt); },
   'copy-invite'(){ const txt=inviteText()+'\n'+inviteLink(), box=document.getElementById('invite-msg'); const sel=()=>{ const r=document.createRange(); r.selectNodeContents(box); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Text selected. Copy it to send.'); };
@@ -7501,13 +7511,25 @@ const ovListOf=sh=>SCROP(sh)?postOvs():storyOvsFor(ovWorkout(sh));
 function drawOvAny(x,W,H,id,d,tone){ if(!id||id==='none') return; if(String(id).startsWith('k-')&&H>W*1.3){ const h=Math.round(W*1.25); x.save(); x.translate(0,Math.round((H-h)/2)); drawPackOv(x,W,h,id,d,tone); x.restore(); return; } if(!isPostOv(id)||H<=W*1.3) return drawOv(x,W,H,id,d,tone); const h=Math.round(W*1.25), t=document.createElement('canvas'); t.width=W; t.height=h; drawOv(t.getContext('2d'),W,h,id,d,tone); x.drawImage(t,0,Math.round((H-h)/2)); }
 function ovIdOf(sh){ if(ovMode(sh)==='story'||SCROP(sh)){ const l=ovListOf(sh); return (l[Math.min(sh.sov||0,l.length-1)]||{}).id||'none'; } return (postOvs()[sh.pov||0]||postOvs()[0]).id; }
 async function ovFonts(){ try{ await Promise.all([document.fonts.load('900 100px "Inter Tight"'),document.fonts.load('800 30px "Inter"'),document.fonts.load('700 30px "Inter"')]); }catch(e){} }
-async function storyComposite(pump,id,w){ await ovFonts(); const W=1080,H=1920, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,W,H); let tone='light';
+async function storyComposite(pump,id,w,big){ await ovFonts(); const W=1080,H=1920, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,W,H); let tone='light';
   if(pump){ try{ const im=await loadImg(pump); const k=Math.max(W/im.width,H/im.height), iw=im.width*k, ih=im.height*k; x.drawImage(im,Math.floor((W-iw)/2)-1,Math.floor((H-ih)/2)-1,Math.ceil(iw)+2,Math.ceil(ih)+2); tone=await autoTone(pump); }catch(e){} }
+  if(big){ storyFrame(x,W,H,tone,()=>{ if(w&&w.items&&id&&id!=='none'){ const oc=document.createElement('canvas'); oc.width=W; oc.height=H; const ox=oc.getContext('2d'); drawOvAny(ox,W,H,id,ovData(w),tone); const bb=ovBox(ox,W,H); if(!bb){ x.drawImage(oc,0,0); return; } const top=210, bot=H-170, k=Math.max(1,Math.min(1.75,(W*.88)/bb.w,(bot-top)/bb.h)), dw=bb.w*k, dh=bb.h*k; x.drawImage(oc,bb.x,bb.y,bb.w,bb.h,(W-dw)/2,top+((bot-top)-dh)/2,dw,dh); } }); return c; }
   if(w&&w.items&&id&&id!=='none') drawOvAny(x,W,H,id,ovData(w),tone); return c; }
+// v307: saved stories fill the whole 9:16 screen like a Snapchat filter: soft shade top and bottom, the overlay a bit
+// bigger, the BOATS wordmark at the top and carrytheboats.app at the bottom
+// the box the overlay really covers (ignores faint shadow), so the story can blow it up to fill the screen
+function ovBox(ox,W,H){ try{ const d=ox.getImageData(0,0,W,H).data; let x0=W,y0=H,x1=-1,y1=-1; for(let y=0;y<H;y+=2){ const r=y*W*4; for(let xx=0;xx<W;xx+=2){ if(d[r+xx*4+3]>140){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } } } if(x1<0) return null; const pad=24; x0=Math.max(0,x0-pad); y0=Math.max(0,y0-pad); x1=Math.min(W,x1+pad); y1=Math.min(H,y1+pad); return {x:x0,y:y0,w:x1-x0,h:y1-y0}; }catch(e){ return null; } }
+function storyFrame(x,W,H,tone,drawOv){ const ink=tone==='dark'?'17,17,16':'255,255,255', sh=tone==='dark'?'255,255,255':'0,0,0';
+  let g=x.createLinearGradient(0,0,0,H*.22); g.addColorStop(0,`rgba(${sh},.45)`); g.addColorStop(1,`rgba(${sh},0)`); x.fillStyle=g; x.fillRect(0,0,W,H*.22);
+  g=x.createLinearGradient(0,H*.72,0,H); g.addColorStop(0,`rgba(${sh},0)`); g.addColorStop(1,`rgba(${sh},.55)`); x.fillStyle=g; x.fillRect(0,H*.72,W,H*.28);
+  drawOv();
+  x.save(); x.fillStyle=`rgb(${ink})`; x.textAlign='center'; x.textBaseline='alphabetic'; x.shadowColor=`rgba(${sh},.35)`; x.shadowBlur=12;
+  x.font='900 64px "Inter Tight", Inter, sans-serif'; try{ x.letterSpacing='-2px'; }catch(e){} x.fillText('BOATS',W/2,150);
+  try{ x.letterSpacing='3px'; }catch(e){} x.font='800 30px Inter, sans-serif'; x.globalAlpha=.9; x.fillText('CARRYTHEBOATS.APP',W/2,H-86); x.restore(); }
 function ovDots(n,k){ const M=3; let a=0,b=n; if(n>M){ a=Math.max(0,Math.min(n-M,k-Math.floor(M/2))); b=a+M; } let h=''; for(let i=a;i<b;i++){ const edge=n>M&&((i===a&&a>0)||(i===b-1&&b<n)); h+=`<i class="${i===k?'on':''} ${edge?'sm':''}"></i>`; } return h; }
 function feedCrop(src,out){ const W=1080,H=1350; out.width=W; out.height=H; out.getContext('2d').drawImage(src,0,(1920-H)/2,W,H,0,0,W,H); return out; }
 async function drawOverlayInto(c,force){
-  if(SCROP(S.sheet)){ const sh=S.sheet, w=ovWorkout(sh); if(!c||!w) return; const comp=await storyComposite(w.pump||sh.pump,ovIdOf(sh),w); if(force==='story'){ c.width=1080; c.height=1920; c.getContext('2d').drawImage(comp,0,0); } else feedCrop(comp,c); return; }
+  if(SCROP(S.sheet)){ const sh=S.sheet, w=ovWorkout(sh); if(!c||!w) return; const comp=await storyComposite(w.pump||sh.pump,ovIdOf(sh),w,force==='story'); if(force==='story'){ c.width=1080; c.height=1920; c.getContext('2d').drawImage(comp,0,0); } else feedCrop(comp,c); return; }
   const sh=S.sheet; if(!c||!sh||!/^(export|finish|story)$/.test(sh.kind)) return; const w=ovWorkout(sh); if(!w) return; await ovFonts();
   const mode=force||ovMode(sh), W=1080, H=mode==='story'?1920:1350; if(c.width!==W) c.width=W; if(c.height!==H) c.height=H; const x=c.getContext('2d'); x.clearRect(0,0,W,H);
   const id=force==='story'?ovIdOf({...sh,kind:'story'}):ovIdOf(sh); let tone='light';
@@ -7592,7 +7614,7 @@ Store.init().catch(()=>{}).then(()=>{
   try{ const qp=new URLSearchParams(location.search).get('p'); if(qp&&Pf&&Pf.onboarded){ history.replaceState(null,'',location.pathname); const [pu,pi]=qp.split(':'); let n=0; const t=setInterval(()=>{ if((((Social.posts||{})[pu]||{}).items||[]).some(x=>x.id===pi)||++n>40){ clearInterval(t); A['posts-open'](qp); } },250); } }catch(e){}
   try{ const qu=new URLSearchParams(location.search).get('u'); if(qu&&Pf&&Pf.onboarded){ history.replaceState(null,'',location.pathname); let n=0; const t=setInterval(()=>{ if((Social.people||{})[qu]||++n>40){ clearInterval(t); if(qu!==Social.me()) A.person(qu); else A.tab('me'); } },250); } }catch(e){}
   if(Pf&&Pf.pinReload){ S.pinNow=Pf.pinReload; Pf.pinReload=null; Store.save(); }
-  if(window.boatsClaimFounder&&Pf&&Pf.onboarded) window.boatsClaimFounder().then(n=>{ if(n&&!Social.founders[Social.me()]){ Social.founders={...Social.founders,[Social.me()]:n}; refreshSocial(); } });
+  if(window.boatsClaimFounder&&Pf&&Pf.onboarded&&!HIDE_USERS.includes(String(Pf.username||'').toLowerCase())) window.boatsClaimFounder().then(n=>{ if(n&&!Social.founders[Social.me()]){ Social.founders={...Social.founders,[Social.me()]:n}; refreshSocial(); } });
   if(window.boatsClaimName&&Pf&&Pf.onboarded&&Pf.username&&Pf.nameClaimed!==Pf.username) window.boatsClaimName(Pf.username,Pf.nameClaimed).then(r=>{ if(r==='ok'){ Pf.nameClaimed=Pf.username; Store.save(); } else if(r==='taken'){ S.nameTaken=true; Pf.nameAt=0; render(); } });
 });
 window.addEventListener('error',e=>reportErr('page',e.error||e.message));
