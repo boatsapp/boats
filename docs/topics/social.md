@@ -46,7 +46,7 @@
   place and slides back up with the boat fading at the same time. Code: `PTR`, `ptrPaint()`.
 
 ## Status
-- v311 sticker sharing (owner: "very important", like Strava): "Share as story" (finish sheet) / "Share to story" (past workout) open `stkOpen()`: see-through sticker of the chosen overlay (`stickerBlob()`, cropped, soft shadow), **Copy sticker** (clipboard, then paste into an IG/Snap story; falls back to saving), **Save sticker**, **Full story** (old behavior). No photo: "Share sticker". Next: direct Instagram/Snapchat buttons in the native apps (needs a Meta app ID + Snap Kit; owner to sign up).
+- v311 sticker sharing (owner: "very important", like Strava): "Share as story" (finish sheet) / "Share to story" (past workout) open `stkOpen()`: see-through sticker of the chosen overlay (`stickerBlob()`, cropped, soft shadow), v312: full-screen 9:16 preview, sticker is a 1080x1920 see-through PNG, one **Download** button (copy removed, owner), **Full story** (old behavior). No photo: "Share sticker". Next: direct Instagram/Snapchat buttons in the native apps (needs a Meta app ID + Snap Kit; owner to sign up).
 - v309: invite reward: Explore sticker says "Invite a friend, get gold"; pop-up has an X, "Share link" on one line, and opens in its own layer (`#refl`, `reflEl()`) so it never closes the Chest. Chest invite row sits under the 1-2-3 steps with a big X (`Pf.refHide`) and disappears once they send an invite (`Pf.refShared`, set by text-invite).
 - v297: feed header = New post + chest | BOATS wordmark | DMs + inbox (heart icon replaced by inbox). Explore invite button straight.
 v291: new header + Explore tab live (invite sticker next to the title).
