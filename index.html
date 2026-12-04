@@ -1399,6 +1399,11 @@ html:root[data-cth] body::after{background:var(--thg),var(--bg)!important;backgr
 .avbtns .btn{height:50px!important;min-height:0!important;padding:0 12px!important;font-size:15px!important}
 .askbtns .btn{height:46px;min-height:0}
 .dlopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto!important;padding:12px 14px!important;text-align:left}.dlopt b{font-size:15px}.dlopt span{font-size:12.5px;opacity:.75;font-weight:500}
+/* v315: someone else's card pops up with one spin, then floats */
+.tcard.popin{animation:tcpopin 1.15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tcpopin{0%{opacity:0;transform:translateY(40px) scale(.62) rotateY(0)}18%{opacity:1}70%{transform:translateY(-6px) scale(1.03) rotateY(340deg)}100%{opacity:1;transform:translateY(0) scale(1) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.tcard.popin{animation:none}}
+
 /* v313: theme header strip matches the glow (was a solid band in the apps); Share next to Download on the story screen;
    overlay dots show every overlay and you can drag across them to jump fast (like the workout dots) */
 :root[data-cth] body::after{background:color-mix(in srgb,var(--bg) 35%,transparent)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -2718,7 +2723,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v314';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v315';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -3768,12 +3773,12 @@ function tcTier(uid){ const n=memberNo(uid); return n?{t:n<=100?'Founding Crew':
 const TC_BOAT='<path d="M2 12h7.2L12 3.5l2.8 8.5H22l-3.6 6.5H5.6z"/>';
 const TC_LB=0.45359237;
 function tcConv(v,from){ v=+v||0; const to=Pf.unit||'lb'; from=from||'lb'; return from===to?v:to==='kg'?v*TC_LB:v/TC_LB; }
-function fmtKK(n){ n=Math.round(n||0); return n>=1e6?(n/1e6).toFixed(n<1e7?1:0).replace(/\.0$/,'')+'M':n>=1000?(n/1000).toFixed(n<1e4?1:0).replace(/\.0$/,'')+'K':String(n); }
+function fmtKK(n){ n=Math.max(0,Math.round(n||0)); if(n<1000) return String(n); if(n<1e6) return Math.floor(n/1000)+'K'; const m=n/1e6; return (m<100?(Math.floor(m*10)/10).toFixed(1).replace(/\.0$/,''):String(Math.floor(m)))+'M'; }
 function tcData(uid){ const c=cardOf(uid)||{}, s=c.tc||{}, u=Pf.unit||'lb';
   return { c, s, u, tier:tcTier(uid), ph:HQ[uid+'_avatar']||c.photo||'', name:c.username||'Lifter',
     exp:s.vol!=null?fmtKK(tcConv(s.vol,s.unit)):null,
     lift:s.lift?{n:s.lift.n,w:Math.round(tcConv(s.lift.w,s.lift.u||s.unit)*10)/10}:null,
-    rows:[['Longest streak',s.longest!=null?fmtN(s.longest)+(s.longest===1?' day':' days'):null],['Days aboard',s.aboard!=null?fmtN(s.aboard):(c.wcount!=null?fmtN(c.wcount):null)],['Crew',s.crew!=null?fmtN(s.crew):null]].filter(r=>r[1]!=null),
+    rows:[['Longest streak',s.longest!=null?fmtN(s.longest):null],['Days aboard',s.aboard!=null?fmtN(s.aboard):(c.wcount!=null?fmtN(c.wcount):null)],['Crew',s.crew!=null?fmtN(s.crew):null]].filter(r=>r[1]!=null),
     rank:(()=>{ try{ const r=streakRank(uid); if(r.c&&r.c<=5) return {n:r.c,w:stateOf(c.town)}; if(r.g&&r.g<=5) return {n:r.g,w:''}; }catch(_){} return null; })() }; }
 function tcFront(uid,fin){ const d=tcData(uid), c=d.c; fin=fin||(uid===Social.me()&&tcAllowed()?Pf.tcFinish:'')||'paper'; if(typeof TC_FINK!=='undefined'&&!TC_FINK[fin]) fin='paper'; const ink=(typeof TC_FINK!=='undefined'&&TC_FINK[fin]&&TC_FINK[fin][3]==='l')?'ink-l':'';
   return `<div class="tcf paper fin-${fin} ${ink}"><i class="tcframe"></i>
@@ -3808,17 +3813,17 @@ function tcBack(k){ k=k||(tcAllowed()?Pf.tcBack:'')||'radar'; if(!CH_BK.some(b=>
 function openTradingCard(uid){ const mine=uid===Social.me(), reveal=mine, c=cardOf(uid)||{};
   askEl.innerHTML=`<div class="scrim askscrim tcscrim" data-a="ask-no"><div class="tcwrap" data-stop role="dialog" aria-label="${esc(c.username||'')} crew card">
     <div class="tctop"><button class="tcbtn" data-a="ask-no" aria-label="Close">${ic('x','sm')}</button></div>
-    <div class="tcstage"><div class="tcshadow"></div><div class="tcard ${reveal?'sealed':'floating'}" id="tcard"><div class="tcface front">${tcFront(uid)}</div><div class="tcface back">${tcBack()}</div></div>
+    <div class="tcstage"><div class="tcshadow"></div><div class="tcard ${reveal?'sealed':'popin'}" id="tcard"><div class="tcface front">${tcFront(uid)}</div><div class="tcface back">${tcBack()}</div></div>
       ${reveal?tcSleeveHtml('BOATS','YOUR CREW CARD'):''}</div>
     <div class="tcbar2 ${reveal?'hide':''}" id="tcbar2"><button class="btn" id="tcshare">${ic('share','sm')}Share</button></div>
   </div></div>`;
-  tcWire(uid,reveal); }
+  tcWire(uid,reveal); if(!reveal){ const cd=document.getElementById('tcard'); setTimeout(()=>{ if(cd.classList.contains('popin')) tcFlipFace(cd,180,false); },53); setTimeout(()=>{ if(cd.classList.contains('popin')) tcFlipFace(cd,0,false); },217); setTimeout(()=>{ if(!cd||!cd.isConnected||!cd.classList.contains('popin')) return; cd.classList.remove('popin'); cd.classList.add('floating'); },1200); } }
 function tcWire(uid,reveal){ const card=document.getElementById('tcard'); if(!card) return;
   { const sy=window.scrollY, b=document.body; b.style.position='fixed'; b.style.top=(-sy)+'px'; b.style.left='0'; b.style.right='0'; const sc=document.querySelector('.tcscrim'); if(sc) sc.addEventListener('touchmove',e=>{ if(e.cancelable) e.preventDefault(); },{passive:false});
     const ob=new MutationObserver(()=>{ if(!document.getElementById('tcard')){ ob.disconnect(); b.style.position=''; b.style.top=''; b.style.left=''; b.style.right=''; window.scrollTo(0,sy); } }); ob.observe(askEl,{childList:true}); }
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; let rx=0, ry=0, drag=null, flipped=false; card.classList.add('tilty');
   const paint=(anim)=>{ tcFlipFace(card,ry+(flipped?180:0),anim); tcTiltVars(card,rx,ry); card.style.setProperty('--tilt',ry.toFixed(1)); card.style.transition=anim?'transform .55s cubic-bezier(.2,.8,.2,1)':'none'; card.style.transform=`rotateX(${rx}deg) rotateY(${ry+(flipped?180:0)}deg)`; const t=Math.max(-60,Math.min(60,ry)); card.style.setProperty('--lx',(50+t*.8)+'%'); card.style.setProperty('--ly',(30-rx*.6)+'%'); const sh=document.querySelector('.tcshadow'); if(sh) sh.style.transform=`translateX(${-t*.5}px) scaleX(${1-Math.min(.35,Math.abs(t)/180)})`; };
-  card.addEventListener('pointerdown',e=>{ if(card.classList.contains('sealed')) return; try{ card.setPointerCapture(e.pointerId); }catch(_){} drag={x:e.clientX,y:e.clientY,moved:false}; card.classList.remove('floating'); });
+  card.addEventListener('pointerdown',e=>{ if(card.classList.contains('sealed')) return; try{ card.setPointerCapture(e.pointerId); }catch(_){} drag={x:e.clientX,y:e.clientY,moved:false}; card.classList.remove('floating','popin','spin'); });
   card.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true; ry=Math.max(-70,Math.min(70,dx*.45)); rx=Math.max(-50,Math.min(50,-dy*.4)); paint(false); });
   const up=()=>{ if(!drag) return; if(!drag.moved){ flipped=!flipped; try{ navigator.vibrate&&navigator.vibrate(8); }catch(_){} } drag=null; rx=0; ry=0; paint(true); if(!RM) setTimeout(()=>{ if(!drag&&!flipped) card.classList.add('floating'); },600); };
   card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up);
