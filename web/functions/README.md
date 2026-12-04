@@ -15,6 +15,9 @@ Sends pushes to the iPhone + Android apps through Firebase Cloud Messaging (owne
 - `pushq/{uid}` holds held-back likes (no client access; functions only).
 
 ## Going live (owner OK needed: pushing main deploys)
+**Important:** main already has a 5-minute push job (`.github/workflows/push.yml` + `tools/push-sender.mjs`, v304). Deploy
+these Functions OR keep that job, never both: in the same change that deploys the Functions, delete/disable push.yml.
+
 1. Owner: Firebase console → project boats-40d0f → bottom-left **Upgrade** → **Blaze** (pay as you go, add a card). At BOATS's size the
    free monthly allowance covers it (expected $0). Set a budget alert: Google Cloud console → Billing → Budgets & alerts → $5.
 2. Owner: Google Cloud console → IAM → the service account used by the `FIREBASE_SERVICE_ACCOUNT` GitHub secret → add roles

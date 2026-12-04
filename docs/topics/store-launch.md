@@ -37,6 +37,13 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   1080x1920 in `screenshots/plain` (realistic) and `screenshots/captioned`. Owner to pick plain vs captioned.
 - Compliance pack written: privacy label + data safety answers, age rating 13+/Teen, review notes, checklist.
 
+- **Dec 4 (v304, iPhone session): Android extras script is LIVE on main** (back button, rest-alert settings, push token
+  -> devices/{uid}, devices rule). Do not run it again. v304 also added a 5-minute GitHub job (`tools/push-sender.mjs`,
+  `.github/workflows/push.yml`) that sends pushes via FCM. My Firebase Cloud Functions (`web/functions`, instant, batching,
+  quiet hours, per-category switches) are NOT deployed: deploy only one of the two, or people get every push twice.
+  When the Functions go live, disable push.yml in the same change.
+- Play Console: "Create app" is blocked until the owner verifies a phone number (doable now) and access to an Android
+  device (needs the phone; Play Console app on it). Waiting for the owner's Android phone + testers.
 - **Dec 3: owner's Google Play account is approved/verified.** Dec 4: Firebase Android app added (test SHA-1/256),
   `GOOGLE_SERVICES_JSON` + 4 upload-key secrets set; first **signed** .aab built (run 47235184850, v1.0.23).
   Upload key SHA-1 `D8:44:D2:65:2B:74:52:B5:22:C1:64:94:87:AD:42:F8:71:EA:AC:99`, SHA-256
