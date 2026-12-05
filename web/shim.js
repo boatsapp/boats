@@ -140,7 +140,9 @@ const nativeCredential = async kind => {
     const r = await N.signInWithApple({ skipNativeAuth: true });
     return new OAuthProvider("apple.com").credential({ idToken: r.credential.idToken, rawNonce: r.credential.nonce });
   }
-  const r = await N.signInWithGoogle({ skipNativeAuth: true });
+  // Android: Google's classic sign-in screen (the newer Credential Manager sheet failed with "[16] Account reauth failed")
+  const android = window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "android";
+  const r = await N.signInWithGoogle(android ? { skipNativeAuth: true, useCredentialManager: false } : { skipNativeAuth: true });
   return GoogleAuthProvider.credential(r.credential.idToken);
 };
 const nativeSignIn = async kind => {
