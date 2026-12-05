@@ -82,6 +82,23 @@ jobs:
           chmod +x gradlew
           # retry once: Maven downloads on the runners sometimes fail for a moment
           M="--init-script ci-maven-mirror.gradle"; ./gradlew --no-daemon $M assembleDebug bundleRelease || { echo "Retrying after a download hiccup..."; sleep 30; ./gradlew --no-daemon $M assembleDebug bundleRelease; }
+      - name: Check Google sign-in config (no secrets printed)
+        run: |
+          f=native/android/app/google-services.json
+          if [ -f "$f" ]; then
+            python3 - "$f" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          for c in d.get("client",[]):
+              pkg=c.get("client_info",{}).get("android_client_info",{}).get("package_name")
+              oc=c.get("oauth_client",[])
+              print("package:",pkg,"| oauth clients:",[(o.get("client_type"),(o.get("android_info") or {}).get("certificate_hash","")) for o in oc])
+              other=[o.get("client_type") for o in (c.get("services",{}).get("appinvite_service",{}).get("other_platform_oauth_client",[]))]
+              print("  other platform clients (3 = web):",other)
+          PY
+          fi
+          v=$(find native/android/app/build/generated -name values.xml -path "*google*" | head -1)
+          [ -n "$v" ] && grep -o 'name="default_web_client_id">[^<]*' "$v" | sed 's/>\(.\{8\}\).*\(.\{28\}\)$/> \1...\2/' || echo "no generated google values.xml"
       - name: Check permissions in the built app
         run: |
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
