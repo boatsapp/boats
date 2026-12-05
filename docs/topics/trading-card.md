@@ -132,7 +132,7 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 ## v331 (Dec 5, 2026) prices locked (owner said go)
 - Gold: Pouch 500 $4.99, Chest 1,200 $9.99, Vault 2,500 $14.99 (one Legendary).
 - BOATS Gold: yearly first $59.99/yr (crossed $89.99, "Save 37%") or $7.99/mo (crossed $12.99), 7-day free trial, "Early member price. Lock in this price for as long as you stay a member." (`goldOpen`, `gold-plan`).
-- Members: 1,000 gold each month (`goldMonthly`, preview grants on store open), double daily chest gold, early access, priority feedback, verified check, gold set.
+- Members list (v332): 1,000 gold every month, double daily chest gold, early access to beta features, early access to new items, priority feedback, verified checkmark, the gold set (card front and back, theme, sticker pack). GLP-1 tracker left off the list until its post-launch update.
 - GLP-1 / peptide tracker is a members feature: non-members see a locked card with "Unlock with BOATS Gold"; pep-setup / pep-log gated. Still hidden until PEP_LAUNCH (planned ~1 week after app launch).
 - Owner must really raise the price for new members later, or the crossed-out price is misleading. Advice given: early-member price for launch + ~90 days, then $9.99/mo / $69.99/yr, later $12.99 / $89.99.
 - Not built: "Strength insights" (owner hasn't answered). Real billing (StoreKit / Play Billing) not built.
