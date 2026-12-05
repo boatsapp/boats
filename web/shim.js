@@ -150,7 +150,9 @@ const nativeSignIn = async kind => {
     if(/cancel|1001|12501/i.test(m)) return;          // person closed the sheet (Apple 1001, Google 12501)
     if(e && e.code === "auth/account-exists-with-different-credential")
       return window.toast && window.toast("This email already uses another sign-in. Try the other button.");
-    window.toast && window.toast("Sign-in failed. Try again.");
+    // show the real reason (short) so problems in the phone apps can be diagnosed
+    const why = String((e && (e.code || e.message)) || "unknown").replace(/\s+/g, " ").slice(0, 90);
+    window.toast && window.toast("Sign-in failed (" + why + "). Try again.");
   }
 };
 // ===== Push token storage for web/shim.js (Android app) =====
