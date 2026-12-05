@@ -6,6 +6,10 @@ on:
         description: "list (read-only) or apply"
         required: true
         default: "list"
+      name:
+        description: "username of the review account (applereviewer or googlereviewer)"
+        required: true
+        default: "googlereviewer"
 permissions:
   contents: read
 jobs:
@@ -23,4 +27,5 @@ jobs:
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
           DO: ${{ inputs.do }}
+          NAME: ${{ inputs.name }}
         run: node tools/reviewer-setup.mjs
