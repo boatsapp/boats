@@ -137,6 +137,12 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Owner must really raise the price for new members later, or the crossed-out price is misleading. Advice given: early-member price for launch + ~90 days, then $9.99/mo / $69.99/yr, later $12.99 / $89.99.
 - Not built: "Strength insights" (owner hasn't answered). Real billing (StoreKit / Play Billing) not built.
 
+## v333 (Dec 5, 2026) Strength Insights (BOATS Gold)
+- New Progress card `ins` (`insCard`, `insData`), shown only where `tcAllowed()` (owner in the app until launch). Free cards (Strength chart per lift + overall score, weekly volume, Rep PRs, calendar, weigh-ins) stay free.
+- Gold card: This week (lifted vs last 4 weeks, best week), Muscle balance (sets per Chest/Back/Legs/Shoulders/Arms/Core in the last 7 days with a flag), 1-rep max trends for the top 3 lifts (weekly estimated max line, "at this pace you hit X in ~N weeks", strongest day, best set), Plateau alerts (no gain in 3 weeks).
+- Non-members: the card is blurred with "Unlock with BOATS Gold". Added "Strength Insights" to the BOATS Gold list.
+- Overview page of all membership/price changes: `docs/mockups/gold-and-insights.html`.
+
 ## Status
 - v329: BOATS Gold pop-up (`goldOpen`): ~~$19.99~~ $13.99/mo, new members $9.99 first month; priority feedback, exclusive items, early access, verified check, beta features; Gold set members-only (`GOLD_ONLY`, `goldLock`, v330): Gold Legendary finish + Gold Legendary back (f:legendary), All Gold theme, Treasure sticker pack (`Pf.member`; owner can toggle the preview). Header chest icon is now a gold loot bag. Owner store reset to brand-new once (`Pf.storeReset1`). Chest-ready notification rescheduled on every app open. Invite row hidden -> store moves up.
 - v322: Chest background solid again (`#ask .scrim.chduo`). Card viewer (finishes/backs): name above the card, tier under it (tiers renamed Basic / Rare / Epic / Legendary in `TC_TIER`), unlock, then "x of y"; no hint text, no descriptions. "Missed set" sound + tap at either end of a deck/pager. Smoother: one redraw per frame while dragging, side cards pause animations.
