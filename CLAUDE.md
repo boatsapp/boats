@@ -14,6 +14,7 @@ The owner jumps between topics. When a message is about one of these, **read tha
 | Store launch | `docs/topics/store-launch.md` | Apple + Google accounts, compliance, listings, native app (Capacitor) |
 | Social | `docs/topics/social.md` | feed, posts, hypes, DMs, activity, stories, follows |
 | Workout screens | `docs/topics/workout.md` | session screen, suites, timers, streak rings, workouts list, profile |
+| Creators | `docs/topics/creators.md` | influencer codes/links, revenue share, Noah Stefferson |
 | Brand & design | `BACKLOG.md` (Brand section) | logos, icons, boot radar, design canvases |
 
 Other references: `BACKLOG.md` (owner's wishlist), `NATIVE-APP-TODO.md`, `STORE-COMPLIANCE.md`, `EXERCISE_DEMOS.md`.
