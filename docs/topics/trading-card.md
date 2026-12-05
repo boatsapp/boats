@@ -129,6 +129,14 @@ tilt, flip, scroll lock), `tcTier()` (Paper / Shiny / Legendary / Foil), `fmtKx(
 - Overlay packs: store tile fans all 5 blurred until owned; preview stays blurred until bought. Buying opens a sticker pack (`chStickerFx`): pack tinted in its colors with a STICKERS stamp, tear it, the stack peeks out, then the 5 overlays open in the swipe viewer.
 - Theme sounds: 4 even squares (Set, Rest, PR, Save).
 
+## v331 (Dec 5, 2026) prices locked (owner said go)
+- Gold: Pouch 500 $4.99, Chest 1,200 $9.99, Vault 2,500 $14.99 (one Legendary).
+- BOATS Gold: yearly first $59.99/yr (crossed $89.99, "Save 37%") or $7.99/mo (crossed $12.99), 7-day free trial, "Early member price. Lock in this price for as long as you stay a member." (`goldOpen`, `gold-plan`).
+- Members: 1,000 gold each month (`goldMonthly`, preview grants on store open), double daily chest gold, early access, priority feedback, verified check, gold set.
+- GLP-1 / peptide tracker is a members feature: non-members see a locked card with "Unlock with BOATS Gold"; pep-setup / pep-log gated. Still hidden until PEP_LAUNCH (planned ~1 week after app launch).
+- Owner must really raise the price for new members later, or the crossed-out price is misleading. Advice given: early-member price for launch + ~90 days, then $9.99/mo / $69.99/yr, later $12.99 / $89.99.
+- Not built: "Strength insights" (owner hasn't answered). Real billing (StoreKit / Play Billing) not built.
+
 ## Status
 - v329: BOATS Gold pop-up (`goldOpen`): ~~$19.99~~ $13.99/mo, new members $9.99 first month; priority feedback, exclusive items, early access, verified check, beta features; Gold set members-only (`GOLD_ONLY`, `goldLock`, v330): Gold Legendary finish + Gold Legendary back (f:legendary), All Gold theme, Treasure sticker pack (`Pf.member`; owner can toggle the preview). Header chest icon is now a gold loot bag. Owner store reset to brand-new once (`Pf.storeReset1`). Chest-ready notification rescheduled on every app open. Invite row hidden -> store moves up.
 - v322: Chest background solid again (`#ask .scrim.chduo`). Card viewer (finishes/backs): name above the card, tier under it (tiers renamed Basic / Rare / Epic / Legendary in `TC_TIER`), unlock, then "x of y"; no hint text, no descriptions. "Missed set" sound + tap at either end of a deck/pager. Smoother: one redraw per frame while dragging, side cards pause animations.
