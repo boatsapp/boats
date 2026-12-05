@@ -45,9 +45,11 @@ with ~20-35%, and almost nothing after refunds. 50% of net is still one of the b
 - Pages: `docs/mockups/creator-program.html` (general, for any creator) and `docs/mockups/creator-noah.html` (Noah's pitch).
 
 ## Status (Dec 5, 2026)
-- Plan drafted, nothing built. Reminder set for the owner to invite Noah (Dec 5, 5:07 PM Central).
+- Creator codes live (v334). Noah's link: https://carrytheboats.app/?c=noah, code NOAH.
+- Pages published privately: general https://claude.ai/artifact/PnSMdwgpMVxrRT3aHuoaNu, Noah https://claude.ai/artifact/FospHi45aQy8BV53Bzw1vM (owner shares them from the page's Share menu).
+- Reminder set for the owner to invite Noah (Dec 5, 5:07 PM Central).
 
 ## Next
-- Owner picks the deal terms (share %, window, recruit bonus, follower perk).
-- Build: creator codes + `?ref=` links on sign-up, tag purchases with the creator, creator dashboard, monthly payout report.
+- Build when billing exists: credit purchases to `creator`, creator earnings screen, monthly payout report.
+- Build before launch: Noah's Split as a featured program, Stefferson pack, launch challenge (owner said go on the ideas).
 - Draft the DM / pitch to Noah and the one-page creator agreement.
