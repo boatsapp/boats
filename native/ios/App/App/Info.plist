@@ -54,7 +54,7 @@
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>BOATS saves your finished workouts and the calories they burn to Apple Health, so they count toward your Activity rings.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>BOATS uses the microphone to record sound for short workout videos.</string>
+	<string>BOATS uses the microphone so you can send voice notes in messages and record sound for short workout videos.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>BOATS saves your workout cards and photos to your library when you tap Save.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
