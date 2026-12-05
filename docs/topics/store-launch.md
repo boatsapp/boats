@@ -44,6 +44,10 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   push.yml (5-minute job) removed in the same change. Deploys via `.github/workflows/push-functions.yml` when web/functions changes.
 - Play Console: "Create app" is blocked until the owner verifies a phone number (doable now) and access to an Android
   device (needs the phone; Play Console app on it). Waiting for the owner's Android phone + testers.
+- **Dec 5: Play Console app created** (BOATS: Workout Tracker, app.carrytheboats, Free, Play App Signing = Google key).
+  Internal testing release 1.0.27 published (owner only). Play app-signing SHA-1/256 added to Firebase,
+  GOOGLE_SERVICES_JSON updated; build 1.0.28 (run 47471182651) has the final Firebase file -> upload as next internal release.
+  Next: setup forms (app content, listing) -> closed test with 15-20 Android testers (12 must stay 14 days).
 - **Dec 3: owner's Google Play account is approved/verified.** Dec 4: Firebase Android app added (test SHA-1/256),
   `GOOGLE_SERVICES_JSON` + 4 upload-key secrets set; first **signed** .aab built (run 47235184850, v1.0.23).
   Upload key SHA-1 `D8:44:D2:65:2B:74:52:B5:22:C1:64:94:87:AD:42:F8:71:EA:AC:99`, SHA-256
