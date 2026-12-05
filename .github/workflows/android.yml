@@ -97,8 +97,12 @@ jobs:
               print("  other platform clients (3 = web):",other)
           PY
           fi
-          v=$(find native/android/app/build/generated -name values.xml -path "*google*" | head -1)
+          v=$(find native/android/app/build/generated -iname values.xml -ipath "*googleservices*" | head -1); echo "generated file: $v"
           [ -n "$v" ] && grep -o 'name="default_web_client_id">[^<]*' "$v" | sed 's/>\(.\{8\}\).*\(.\{28\}\)$/> \1...\2/' || echo "no generated google values.xml"
+      - name: Check default_web_client_id inside the built app
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT" dump resources native/android/app/build/outputs/apk/debug/app-debug.apk | grep -A2 "default_web_client_id" | head -6 || true
       - name: Check permissions in the built app
         run: |
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
