@@ -8,6 +8,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
 - Legal pages (live): carrytheboats.app/terms, /privacy, /delete-account. Operator: Josue Concepcion. Updated Dec 1, 2026.
 
 ## Status (Dec 2, 2026)
+- **Dec 5:** Closed test 1.0.28 in Google review (12h+). Apple enrollment still pending (~3 days). Google sign-in in the
+  Play-installed app still fails with **error 10** after all SHA-1 checks matched. Next try: add the Play Console
+  **Post-quantum cryptography key** SHA-1/SHA-256 (App integrity → Play app signing) to Firebase, then refresh the
+  GOOGLE_SERVICES_JSON secret and rebuild. Android has Google sign-in only (no email login), so testers are blocked until fixed.
+  Tester page (claude.ai artifact, private until owner shares): https://claude.ai/artifact/HbHQkNk3XhrNVXmWp3W3Mx
+  Owner has 15 testers lined up (Instagram group chat); their Gmails go into the "Crew Testers" list.
 - Apple Developer Program: owner enrolled and paid (Individual, $99/yr).
 - Google Play Console: owner signed up; **identity verification failed** ("can't verify it's you"), retrying Dec 3.
   Likely fixes: payments profile name/address must match the ID exactly (middle name, accents); clear photo; proof of
@@ -140,6 +146,8 @@ Native shell loads the live site (web features keep shipping without review). Bu
 test first → haptics, push, camera/photos, Sign in with Apple → Apple Health / Health Connect → widgets → iOS submit.
 
 ## Next
+- **Dec 5 (top):** fix error 10 (post-quantum key fingerprints), then restore the plain sign-in error text in `web/shim.js`
+  (live push, owner OK). Add testers' Gmails, send join link after review passes. Play Billing for gold after launch prep.
 - **Owner (Android, can do now):** steps A-C in `native/ANDROID-OWNER-STEPS.md`: install the test APK, add the Firebase
   Android app (test SHA-1 `1F:BB:22:29:9B:47:67:F7:96:E0:5E:EA:57:D0:51:24:95:35:6B:8B`) and the `GOOGLE_SERVICES_JSON`
   secret, create the upload key on the Mac + 4 GitHub secrets. After Google verification: step D (Play Console, closed test).
