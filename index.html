@@ -1378,6 +1378,22 @@ body.kbopen .scrim.botscrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100d
 :root[data-theme="light"] .np2post{background:#141412!important;color:#fff!important}:root[data-theme="light"] .np2 .np2cap textarea{background:var(--surface)!important}
 
 /* v223: end workout matches the New post style */
+/* v333: Strength Insights (BOATS Gold) on Progress */
+.insgold{font:800 10px/1 Inter,sans-serif;letter-spacing:.1em;padding:4px 7px;border-radius:999px;background:linear-gradient(160deg,#f7dc8a,#b8862a);color:#2a1d05;margin-left:8px}
+.insblk{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.insblk>b{font:800 14px var(--body)}
+.insbars{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.insbar{display:grid;grid-template-columns:74px minmax(0,1fr) 28px;align-items:center;gap:8px;font-size:12.5px}
+.insbar i{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.insbar em{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#b8862a,#F2C14E)}
+.insbar b{text-align:right;font-size:12.5px}
+.insflag{margin:4px 0 0;font-size:13px;line-height:1.35;padding:9px 11px;border-radius:12px;background:var(--surface-2)}.insflag.warn{background:rgba(255,150,50,.13)}
+.inslift{display:flex;flex-direction:column;gap:3px;padding:8px 0}.inslift+.inslift{border-top:1px dashed var(--line)}
+.insspark{width:100%;height:32px;display:block}.insspark polyline{fill:none;stroke:#F2C14E;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.insc.locked{position:relative;overflow:hidden}
+.insblur{filter:blur(6px);opacity:.55;pointer-events:none;max-height:360px;overflow:hidden;user-select:none}
+.inslock{position:absolute;left:0;right:0;bottom:0;top:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;background:linear-gradient(180deg,transparent,var(--surface) 60%)}
+.inslock b{font:900 18px var(--display)}.inslock span{font-size:13px;color:var(--muted);max-width:270px}.inslock .btn{width:auto}
+
 /* v331: BOATS Gold plans (yearly first), early-member price */
 .goldplans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 2px}
 .gplan{position:relative;border:1.5px solid var(--line);background:var(--surface-2);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--fg);cursor:pointer}
@@ -2858,7 +2874,7 @@ function places(){ if(PL) return PL; const rank=new Map(PLACES_TOP.split('|').ma
 const placeValid = t => !!t && places().set.has(String(t).trim().toLowerCase());
 function placeMatches(q){ q=String(q||'').trim().toLowerCase().replace(/\s+/g,' '); if(q.length<2) return []; const out=[];
   for(const x of places().list){ if(x.lc.startsWith(q)||x.lc.replace(',','').startsWith(q)){ out.push(x.n); if(out.length>=6) break; } } return out; }
-const BUILD = 'v332';   // preview copy: nothing is saved, resets on every open
+const BUILD = 'v333';   // preview copy: nothing is saved, resets on every open
 /* ---------- data ---------- */
 const EX = [
  ['chest-press','Chest Press','push','Chest · Triceps · Front delts',1],
@@ -4711,7 +4727,7 @@ const goldLock=(t,k)=>!Pf.member&&(GOLD_ONLY[t]||[]).includes(k);
 function goldOpen(){ const on=!!Pf.member, y=(S.goldPlan||'y')==='y'; reflEl().innerHTML=`<div class="scrim askscrim" data-a="ref-close"><div class="askbox refpop goldpop" data-stop role="dialog" aria-label="BOATS Gold"><button class="refx" data-a="ref-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="goldbadge">BOATS GOLD</span><b>BOATS Gold membership</b>
   <div class="goldplans" role="radiogroup" aria-label="Plan"><button class="gplan ${y?'on':''}" data-a="gold-plan" data-v="y" role="radio" aria-checked="${y}"><em>SAVE 37%</em><small>Yearly</small><s>$89.99</s><b>$59.99</b><small>$5.00 / month</small></button><button class="gplan ${y?'':'on'}" data-a="gold-plan" data-v="m" role="radio" aria-checked="${!y}"><small>Monthly</small><s>$12.99</s><b>$7.99</b><small>per month</small></button></div>
   <span class="goldearly"><b>Early member price.</b> Lock in this price for as long as you stay a member.</span>
-  <ul class="goldlist"><li>1,000 gold every month</li><li>Double gold from the daily chest</li><li>Early access to beta features</li><li>Early access to new items</li><li>Priority feedback</li><li>Verified checkmark</li><li>The gold set, members only: card front and back, theme and sticker pack</li></ul>
+  <ul class="goldlist"><li>1,000 gold every month</li><li>Double gold from the daily chest</li><li>Strength Insights: muscle balance, 1-rep max forecasts, plateau alerts</li><li>Early access to beta features</li><li>Early access to new items</li><li>Priority feedback</li><li>Verified checkmark</li><li>The gold set, members only: card front and back, theme and sticker pack</li></ul>
   <button class="btn primary" data-a="gold-join">${on?'You’re a member':'Start 7-day free trial'}</button><span class="pepnote">${on?'Thanks for being a member.':`Free for 7 days, then ${y?'$59.99 / year':'$7.99 / month'}. Cancel anytime in the App Store or Google Play.`}</span></div></div>`; }
 function goldMonthly(){ if(!Pf.member) return; const m=new Date().toISOString().slice(0,7); if(Pf.goldMonth===m) return; Pf.goldMonth=m; Pf.mockGold=(Pf.mockGold||0)+1000; Store.save(); try{ glassNote('+1,000 member gold for this month'); }catch(_){} }
 function chOpenDaily(){ if(chLeft()) return; const x=document.getElementById('chx'), box=document.getElementById('chxcoins'), amt=(lo=>lo+Math.floor(Math.random()*(51-lo)))([0,0,10,20,25,30][Math.min(5,CH3.knock||1)])*(Pf.member?2:1), c=document.getElementById('c3');
@@ -5083,7 +5099,36 @@ function onTrack(pts,exp,up){ if(pts.length<2||!exp.length) return ''; const las
   const ahead=up==='weight'?(Math.sign(exp[exp.length-1].v-exp[0].v)||1)*d:d;
   return ahead>tol?'<span class="tag good">Ahead of expected</span>':ahead<-tol?'<span class="tag bad">Behind expected</span>':'<span class="tag">On track</span>'; }
 const RANGES={'1m':{w:4,l:'1M'},'3m':{w:13,l:'3M'},'6m':{w:26,l:'6M'},'1y':{w:52,l:'1Y'}};
-function chartOrder(){ const all=['str','reps','bw','cal','pep'], saved=Pf.chartOrder||[]; if(!saved.length) return all; const o=saved.filter(k=>all.includes(k)); return [...o,...all.filter(k=>!o.includes(k))]; }
+// ---- v333: Strength Insights (BOATS Gold). Free Progress cards stay free; this is the coach layer on top ----
+const INS_G=['Chest','Back','Legs','Shoulders','Arms','Core'];
+function insGroup(id){ const e=exOf(id), m=String(e.m||'').toLowerCase().split('·')[0]; for(const [r,g] of [[/chest|pec/,'Chest'],[/back|lat|trap|rhomb|rear delt/,'Back'],[/quad|ham|glute|calf|calves|leg|adduct|abduct/,'Legs'],[/shoulder|delt/,'Shoulders'],[/bicep|tricep|forearm|arm/,'Arms'],[/\bab|core|oblique/,'Core']]) if(r.test(m)) return g; return {push:'Chest',pull:'Back',legs:'Legs',arms:'Arms',core:'Core'}[e.c]||null; }
+const insE1=(w,r)=>w*(1+Math.min(12,r)/30);
+function insData(){ const now=Date.now(), W=7*864e5, ws=Store.workouts.filter(w=>w.items&&w.items.length);
+  const cnt=(a,b)=>{ const o=Object.fromEntries(INS_G.map(g=>[g,0])); for(const w of ws){ if(w.startedAt<a||w.startedAt>=b) continue; for(const it of w.items){ if(it.cardio) continue; const g=insGroup(it.exId); if(g) o[g]+=(it.sets||[]).filter(s=>num(s.r)>0||num(s.w)>0).length; } } return o; };
+  const wk=cnt(now-W,now+1);
+  const lifts=new Map(); for(const w of ws) for(const it of w.items){ if(it.cardio||!(it.sets||[]).length) continue; let b=0, bs=null; for(const s of it.sets){ const v=insE1(num(s.w),num(s.r)); if(num(s.w)>0&&num(s.r)>0&&v>b){ b=v; bs=s; } } if(!b) continue; const k=keyOf(it.exId,it.equip); if(!lifts.has(k)) lifts.set(k,{id:it.exId,eq:it.equip,s:[]}); lifts.get(k).s.push({t:w.startedAt,v:b,w:num(bs.w),r:num(bs.r)}); }
+  const L=[...lifts.values()].filter(l=>l.s.length>=3).sort((a,b)=>b.s.length-a.s.length).slice(0,3).map(l=>{ l.s.sort((a,b)=>a.t-b.t);
+    const weeks=[]; for(let i=7;i>=0;i--){ const a=now-(i+1)*W, b=now-i*W, m=Math.max(0,...l.s.filter(x=>x.t>=a&&x.t<b).map(x=>x.v)); weeks.push(m||null); }
+    const pts=weeks.map((v,i)=>v?[i,v]:null).filter(Boolean); let slope=0; if(pts.length>=2){ const n=pts.length, mx=pts.reduce((t,p)=>t+p[0],0)/n, my=pts.reduce((t,p)=>t+p[1],0)/n; let nu=0,de=0; for(const [x,y] of pts){ nu+=(x-mx)*(y-my); de+=(x-mx)**2; } slope=de?nu/de:0; }
+    const cur=Math.max(...l.s.map(x=>x.v)), step=Pf.unit==='kg'?10:25, goal=Math.ceil((cur+1)/step)*step, eta=slope>.3?Math.max(1,Math.ceil((goal-cur)/slope)):null;
+    const r3=Math.max(0,...l.s.filter(x=>x.t>=now-3*W).map(x=>x.v)), p3=Math.max(0,...l.s.filter(x=>x.t<now-3*W&&x.t>=now-6*W).map(x=>x.v)), plateau=l.s.filter(x=>x.t>=now-3*W).length>=3&&p3>0&&r3<=p3*1.005;
+    const days=[[],[],[],[],[],[],[]]; l.s.forEach(x=>days[new Date(x.t).getDay()].push(x.v)); const avg=days.map(a=>a.length?a.reduce((p,c)=>p+c,0)/a.length:0);
+    return {...l,weeks,slope,cur,goal,eta,plateau,bestDay:l.s.length>=4?avg.indexOf(Math.max(...avg)):-1,top:l.s.reduce((a,b)=>b.v>a.v?b:a)}; });
+  const vol=(a,b)=>ws.filter(w=>w.startedAt>=a&&w.startedAt<b).reduce((t,w)=>t+volume(w).v,0), s0=weekStart().getTime(), thisV=vol(s0,now+1), avg4=[1,2,3,4].reduce((t,i)=>t+vol(s0-i*W,s0-(i-1)*W),0)/4, bestV=Math.max(thisV,...Array.from({length:26},(_,i)=>vol(s0-(i+1)*W,s0-i*W)));
+  return {wk,L,thisV,avg4,bestV,nW:ws.filter(w=>w.startedAt>=s0).length}; }
+function insCard(){ if(!tcAllowed()) return ''; let d; try{ d=insData(); }catch(e){ return ''; }
+  const head=`<div class="rowx"><span class="h2">Strength Insights</span><span class="insgold">GOLD</span><span class="spacer"></span><span class="handle chandle" data-drag="1" aria-label="Hold and drag to move this chart">${ic('grip','sm')}</span></div>`, u=Pf.unit;
+  const mx=Math.max(1,...INS_G.map(g=>d.wk[g])), used=INS_G.filter(g=>d.wk[g]>0), hi=INS_G.slice().sort((a,b)=>d.wk[b]-d.wk[a])[0], lo=INS_G.slice().sort((a,b)=>d.wk[a]-d.wk[b])[0];
+  const flag=!used.length?'Log a workout this week to see your balance.':d.wk[lo]===0?`${lo} got no sets this week, while ${hi} got ${d.wk[hi]}.`:d.wk[lo]<=d.wk[hi]/2?`${lo} got ${d.wk[lo]/d.wk[hi]<.34?'about a third of':'about half'} the sets ${hi} got this week.`:'Nicely balanced this week.';
+  const spark=w=>{ const v=w.filter(Boolean); if(v.length<2) return ''; const a=Math.min(...v), b=Math.max(...v), r=b-a||1; return `<svg class="insspark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="${w.map((x,i)=>x?`${(i/7*100).toFixed(1)},${(29-(x-a)/r*26).toFixed(1)}`:null).filter(Boolean).join(' ')}"/></svg>`; };
+  const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], pct=d.avg4?Math.round((d.thisV-d.avg4)/d.avg4*100):null, pl=d.L.filter(l=>l.plateau);
+  const body=`<div class="insblk"><b>This week</b><div class="stats"><div class="stat"><div class="k">Lifted</div><div class="v num">${fmtBig(d.thisV)}</div></div><div class="stat"><div class="k">vs last 4 wks</div><div class="v num" style="color:${pct>0?'var(--good)':'var(--fg)'}">${pct==null?'–':(pct>0?'+':'')+pct+'%'}</div></div><div class="stat"><div class="k">Best week</div><div class="v num">${fmtBig(d.bestV)}</div></div></div><span class="muted small">${d.nW} workout${d.nW===1?'':'s'} so far this week.</span></div>
+    <div class="insblk"><b>Muscle balance</b><span class="muted small">Sets in the last 7 days</span><div class="insbars">${INS_G.map(g=>`<div class="insbar"><span>${g}</span><i><em style="width:${Math.round(d.wk[g]/mx*100)}%"></em></i><b class="num">${d.wk[g]}</b></div>`).join('')}</div><p class="insflag">${flag}</p></div>
+    <div class="insblk"><b>1-rep max trends</b><span class="muted small">Estimated from your best set each week</span>${d.L.length?d.L.map(l=>`<div class="inslift"><div class="rowx"><b>${esc(exOf(l.id).n)}</b><span class="spacer"></span><b class="num">${fmtN(Math.round(l.cur))} ${u}</b></div>${spark(l.weeks)}<span class="muted small">${l.eta?`At this pace you hit ${fmtN(l.goal)} ${u} in about ${l.eta} week${l.eta===1?'':'s'}.`:l.slope<0?'Trending down lately. A lighter week can help you bounce back.':'Holding steady.'}</span>${l.bestDay>=0?`<span class="muted small">Strongest day: ${DAYS[l.bestDay]} · Best set ${fmtN(l.top.w)} × ${l.top.r}</span>`:''}</div>`).join(''):'<span class="muted small">Log a lift 3 times to see its trend.</span>'}</div>
+    <div class="insblk"><b>Plateau alerts</b>${pl.length?pl.map(l=>`<p class="insflag warn">${esc(exOf(l.id).n)} hasn’t moved in 3 weeks. Try a lighter deload week or switch your rep range.</p>`).join(''):'<span class="muted small">No plateaus. Everything is still moving.</span>'}</div>`;
+  if(Pf.member) return `<section class="card stack pcard insc" data-key="ins" style="gap:14px">${head}${body}</section>`;
+  return `<section class="card stack pcard insc locked" data-key="ins" style="gap:14px">${head}<div class="insblur" aria-hidden="true">${body}</div><div class="inslock"><b>Strength Insights</b><span>Muscle balance, 1-rep max forecasts, plateau alerts and your weekly recap.</span><button class="btn primary" data-a="gold-open">Unlock with BOATS Gold</button></div></section>`; }
+function chartOrder(){ const all=['str','ins','reps','bw','cal','pep'], saved=Pf.chartOrder||[]; if(!saved.length) return all; const o=saved.filter(k=>all.includes(k)); return [...o,...all.filter(k=>!o.includes(k))]; }
 function exHistory(){
   const m=new Map();
   for(const w of [...Store.workouts].reverse()) for(const it of w.items){ if(it.cardio||!it.sets.length) continue; const k=keyOf(it.exId,it.equip), b=bestSet(it); if(!b||!b.w) continue; if(!m.has(k)) m.set(k,[]); m.get(k).push({t:w.startedAt,v:b.w,label:`${shortDate(w.startedAt)} · ${b.w} × ${b.r}`}); }
@@ -5150,7 +5195,7 @@ function streakRank(uid){ const c=cardOf(uid), sN=streakOf(c); if(!sN) return {s
 function avgTime(){ const ws=Store.workouts.slice(0,20).map(durOf).filter(d=>d>5*60000&&d<5*3600000); return ws.length?fmtDur(ws.reduce((a,b)=>a+b,0)/ws.length):'–'; }
 // v318: Progress page tools (owner, Dec 4). Cards fold open/closed with the arrow by their name (all open by default,
 // the peptide tracker closed), hold the name to remove a card, the search icon finds any chart and brings it back.
-const PC_META={str:['Strength','strength lift lifts score 1rm max bench squat deadlift chart'],reps:['Rep PRs','pr prs personal record records reps best'],bw:['Weigh-ins','weight weigh weigh-in weigh-ins bodyweight scale lb kg'],cal:['Training Calendar','calendar days history streak heatmap month'],pep:['Peptide tracker','peptide peptides glp glp-1 glp1 semaglutide ozempic wegovy rybelsus tirzepatide mounjaro zepbound liraglutide saxenda victoza trulicity dulaglutide exenatide bydureon tesamorelin egrifta vyleesi imcivree symlin retatrutide bpc bpc-157 tb-500 tb500 cjc ipamorelin sermorelin ghk aod mots nad injection shot dose']};
+const PC_META={str:['Strength','strength lift lifts score 1rm max bench squat deadlift chart'],ins:['Strength Insights','insights gold muscle balance plateau forecast recap 1rm trend'],reps:['Rep PRs','pr prs personal record records reps best'],bw:['Weigh-ins','weight weigh weigh-in weigh-ins bodyweight scale lb kg'],cal:['Training Calendar','calendar days history streak heatmap month'],pep:['Peptide tracker','peptide peptides glp glp-1 glp1 semaglutide ozempic wegovy rybelsus tirzepatide mounjaro zepbound liraglutide saxenda victoza trulicity dulaglutide exenatide bydureon tesamorelin egrifta vyleesi imcivree symlin retatrutide bpc bpc-157 tb-500 tb500 cjc ipamorelin sermorelin ghk aod mots nad injection shot dose']};
 const pcHidden=k=>(Pf.pcHide||[]).includes(k);
 const pcClosed=k=>{ const f=Pf.pcFold||{}; return k in f?!!f[k]:k==='pep'; };
 function pcWrap(k,h){ if(!h) return ''; const closed=pcClosed(k); h=h.replace('class="card stack pcard"',`class="card stack pcard ${closed?'closed':''}"`);
@@ -5234,7 +5279,7 @@ function vProgress(){
       ${(()=>{ const last=Pf.bwLog[Pf.bwLog.length-1]; return last&&sameDay(last.t,Date.now())&&!S.bwEdit2?`<div class="rowx" style="gap:8px"><span class="ico" style="color:var(--good)">${ic('check','sm')}</span><div style="flex:1;min-width:0"><b>${fmtN(last.w)} ${Pf.unit}</b> <span class="muted small">logged today</span></div><button class="link small" data-a="bw-edit2">Update</button></div>`
         :`<div class="rowx" style="gap:8px"><div class="inwrap"><input class="input num" id="bw-in" inputmode="decimal" placeholder="Today's weight" value="${last&&sameDay(last.t,Date.now())?fmtN(last.w):''}"><span class="suf">${Pf.unit}</span></div><button class="btn sm primary" style="height:50px" data-a="bw-log">Log</button></div>`; })()}
       ${bw.length>1?`<div class="list">${[...Pf.bwLog].reverse().slice(0,5).map(x=>`<div class="li" style="padding:10px 14px"><span class="grow small">${new Date(x.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><b class="num">${fmtN(x.w)} ${Pf.unit}</b></div>`).join('')}</div>`:''}
-    </section>`, reps:repPrCard(), cal:calendarCard(), pep:pepCard()}; return chartOrder().filter(k=>!pcHidden(k)&&(k!=='pep'||pepAllowed())).map(k=>pcWrap(k,cards[k])).join(''); })()}</div>
+    </section>`, reps:repPrCard(), cal:calendarCard(), pep:pepCard(), ins:insCard()}; return chartOrder().filter(k=>!pcHidden(k)&&(k!=='pep'||pepAllowed())).map(k=>pcWrap(k,cards[k])).join(''); })()}</div>
   </div>${tabbar()}`;
 }
 
