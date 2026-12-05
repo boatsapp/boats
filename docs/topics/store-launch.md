@@ -44,6 +44,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   push.yml (5-minute job) removed in the same change. Deploys via `.github/workflows/push-functions.yml` when web/functions changes.
 - Play Console: "Create app" is blocked until the owner verifies a phone number (doable now) and access to an Android
   device (needs the phone; Play Console app on it). Waiting for the owner's Android phone + testers.
+- **Dec 5: everything sent to Google for review**: closed test "Alpha" (release "Crew first Test", 1.0.28, United States,
+  tester list "Crew Testers", feedback boatsapplication@gmail.com), store listing (8 phone shots, icon, banner), content
+  rating (All other apps; UGC yes; purchases yes, no chance-based), target 13+, data safety (incl. purchase history,
+  approximate location = typed town, other info = sex), health apps (activity + weight), Health Connect (steps, heart rate,
+  active calories), reviewer Google account in App access. Managed publishing OFF (testers get it as soon as approved).
+  Next: owner adds testers to "Crew Testers" (no re-review), sends join link; 12+ must stay 14 days; Play Billing before launch.
 - **Dec 5: Play Console app created** (BOATS: Workout Tracker, app.carrytheboats, Free, Play App Signing = Google key).
   Internal testing release 1.0.27 published (owner only). Play app-signing SHA-1/256 added to Firebase,
   GOOGLE_SERVICES_JSON updated; build 1.0.28 (run 47471182651) has the final Firebase file -> upload as next internal release.
