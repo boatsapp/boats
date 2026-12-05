@@ -44,6 +44,12 @@ Full compliance details: `STORE-COMPLIANCE.md`. Native-only features: `NATIVE-AP
   push.yml (5-minute job) removed in the same change. Deploys via `.github/workflows/push-functions.yml` when web/functions changes.
 - Play Console: "Create app" is blocked until the owner verifies a phone number (doable now) and access to an Android
   device (needs the phone; Play Console app on it). Waiting for the owner's Android phone + testers.
+- **Dec 5 sign-in debugging (Play-installed internal build):** Credential Manager -> "[16] Account reauth failed"; switched
+  Android to classic Google sign-in (live in web/shim.js, useCredentialManager:false on Android) -> error **10**.
+  Verified: Play signing SHA-1 E6:11...8:93:4F in Firebase + Google Cloud Android OAuth client (app.carrytheboats);
+  default_web_client_id in the APK = 355163071345-q7952b8u34... (Web application client, exists); consent screen In production;
+  google-services.json has Android clients d844 (upload) + e611 (Play). Likely Google propagation delay. If still 10 on
+  Dec 6: owner creates a fresh Android OAuth client by hand; then restore the plain error message in shim.js.
 - **Dec 5: everything sent to Google for review**: closed test "Alpha" (release "Crew first Test", 1.0.28, United States,
   tester list "Crew Testers", feedback boatsapplication@gmail.com), store listing (8 phone shots, icon, banner), content
   rating (All other apps; UGC yes; purchases yes, no chance-based), target 13+, data safety (incl. purchase history,
