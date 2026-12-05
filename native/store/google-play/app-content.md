@@ -67,7 +67,15 @@ count as sharing.
 - Pick: **Fitness and wellness → Activity and fitness tracking** (and **Physical activity / workout logging**).
 - Not a medical device, no medical claims.
 
-## Health Connect permissions declaration
+## Health Connect permissions declaration (UPDATED Dec 5: 3 permissions)
+Since commit c2b3f45 (Dec 4) the build also reads **heart rate** and **active calories** (workout summary from a watch/ring:
+avg + max heart rate and kcal saved with the workout; samples not stored). Play Console asks for each:
+READ_STEPS, READ_ACTIVE_CALORIES_BURNED, READ_HEART_RATE. Owner filled them on Dec 5 with per-permission texts
+(steps: shown on phone only; heart rate / calories: totals saved with the user's workout history, never shared/sold/ads).
+Data safety: covered by Health info + Fitness info (collected, not shared).
+
+### Original (steps only) section
+
 Play Console asks for this because the app requests `android.permission.health.READ_STEPS` (the **only** Health Connect
 permission in the build; the plugin's other ~45 health permissions are stripped on purpose).
 
