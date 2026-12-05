@@ -31,6 +31,19 @@ with ~20-35%, and almost nothing after refunds. 50% of net is still one of the b
   refunds and chargebacks deducted, either side can end it with 30 days' notice (earned money still paid).
 - Real purchases need StoreKit / Play Billing first (not built), so payouts start after billing is live.
 
+## v334 (Dec 5, 2026): creator codes built
+- Link `https://carrytheboats.app/?c=noah` saves the code in the browser; the first time the person is signed in (first 14 days only)
+  it goes on their profile (`Pf.creator`, published on their card as `creator`). Or they type the code in Settings > Invite (first 14 days).
+- Codes live in `CREATORS` (index.html): `noah` = Noah Stefferson. Add a creator by adding a line there.
+- Joining with a code gives 500 gold (owner-only preview until launch). One code per person, can't change it later.
+- Native app installs from the App Store lose the link, so creators should also say the code out loud / in captions.
+- Not built yet: crediting purchases (needs real billing), creator earnings screen, monthly payout report.
+
+## Deal change (owner, Dec 5): revenue only
+- No per-user payments. Creators earn only from real revenue: 50% of net revenue from their people for as long as each person
+  keeps paying (no 12-month limit). Recruit bonus 10% of net from creators they bring in, also lifetime, paid from BOATS' share.
+- Pages: `docs/mockups/creator-program.html` (general, for any creator) and `docs/mockups/creator-noah.html` (Noah's pitch).
+
 ## Status (Dec 5, 2026)
 - Plan drafted, nothing built. Reminder set for the owner to invite Noah (Dec 5, 5:07 PM Central).
 
