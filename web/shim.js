@@ -140,7 +140,9 @@ const nativeCredential = async kind => {
     const r = await N.signInWithApple({ skipNativeAuth: true });
     return new OAuthProvider("apple.com").credential({ idToken: r.credential.idToken, rawNonce: r.credential.nonce });
   }
-  const r = await N.signInWithGoogle({ skipNativeAuth: true });
+  // Android: Google's classic sign-in screen (the newer Credential Manager sheet failed with "[16] Account reauth failed")
+  const android = window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "android";
+  const r = await N.signInWithGoogle(android ? { skipNativeAuth: true, useCredentialManager: false } : { skipNativeAuth: true });
   return GoogleAuthProvider.credential(r.credential.idToken);
 };
 const nativeSignIn = async kind => {
@@ -150,7 +152,9 @@ const nativeSignIn = async kind => {
     if(/cancel|1001|12501/i.test(m)) return;          // person closed the sheet (Apple 1001, Google 12501)
     if(e && e.code === "auth/account-exists-with-different-credential")
       return window.toast && window.toast("This email already uses another sign-in. Try the other button.");
-    window.toast && window.toast("Sign-in failed. Try again.");
+    // show the real reason (short) so problems in the phone apps can be diagnosed
+    const why = String((e && (e.code || e.message)) || "unknown").replace(/\s+/g, " ").slice(0, 90);
+    window.toast && window.toast("Sign-in failed (" + why + "). Try again.");
   }
 };
 // ===== Push token storage for web/shim.js (Android app) =====
